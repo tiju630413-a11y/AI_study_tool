@@ -114,6 +114,7 @@ def zenn():
 
 # ---- Bluesky（公式の公開 API。本文は当てはまった言葉を調べるのに使うだけで、保存しない） ----
 BAPI = ['https://api.bsky.app/xrpc/', 'https://public.api.bsky.app/xrpc/']
+ART = {'AIイラスト', 'AIart', 'AI画像', 'AIillustration', 'AI生成', 'AI動画', 'AIアート'}  # 絵の投稿は「画像・動画」だけに分ける
 def bget(method, params):
     last = None
     for base in BAPI:
@@ -149,7 +150,7 @@ def bsky():
             d = jdate(rec.get('createdAt'))
             if not d: continue
             out.append({'id': f'b:{m[1]}/{m[2]}', 's': 'bsky', 'u': f'https://bsky.app/profile/{h}/post/{m[2]}', 't': '', 'a': (au.get('displayName') or h)[:40], 'au': h[:60],
-                        'd': d.date().isoformat(), 'tg': tags[:6], 'n': {'lk': lk, 'rp': rp}, 'pop': lk + 3 * rp + 2 * qt + 2 * bm, 'kw': k, 'c': cats(text, ' '.join(tags))})
+                        'd': d.date().isoformat(), 'tg': tags[:6], 'n': {'lk': lk, 'rp': rp}, 'pop': lk + 3 * rp + 2 * qt + 2 * bm, 'kw': k, 'c': ['media'] if set(tags) & ART else cats(text, ' '.join(tags))})
         time.sleep(1)
     # 同じ人の投稿が並びすぎないように、1人あたり per_author 件まで（反応の多い順）
     lim, seen, byau = CFG['bsky'].get('per_author', 3), set(), {}

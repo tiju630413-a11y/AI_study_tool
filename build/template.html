@@ -33,7 +33,7 @@ a{color:var(--blue)}
 #app{position:fixed;left:0;right:0;top:calc(env(safe-area-inset-top) + 48px);bottom:calc(env(safe-area-inset-bottom) + 60px);overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch}
 .wrap{max-width:720px;margin:0 auto;padding:14px 14px 32px}
 #nav{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--card);border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom)}
-#nav button{flex:1;border:0;background:none;padding:7px 0 6px;display:flex;flex-direction:column;align-items:center;gap:1px;font-size:calc(11.5px*var(--z));color:var(--mut);cursor:pointer;min-width:0}
+#nav button{flex:1;border:0;background:none;padding:7px 0 6px;display:flex;flex-direction:column;align-items:center;gap:1px;font-size:calc(11.5px*min(var(--z),1.08));color:var(--mut);cursor:pointer;min-width:0;white-space:nowrap;overflow:hidden}
 #nav svg{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 #nav button[aria-current="page"]{color:var(--acc);font-weight:700}
 h2{font-size:calc(19px*var(--z));margin:4px 0 10px;line-height:1.45}
@@ -172,6 +172,15 @@ a.btn{display:inline-block;text-decoration:none}
 .dots i{width:10px;height:10px;border-radius:50%;background:var(--line);display:inline-block}
 .dots i.on{background:var(--acc)}
 .xnew{border-bottom:1px solid var(--line);padding:9px 0}
+.xnew .tag{margin:4px 4px 0 0}
+.tag.new{background:var(--acc);color:#fff}
+html[data-theme="dark"] .tag.new{color:#15122b}
+.tag.skip{background:var(--warnb);color:var(--ink2)}
+.xfill label.f{margin-top:8px}
+.xfill textarea{min-height:2.6em}
+.xbar{display:flex;gap:6px;align-items:center;margin:10px 0 0}
+.xbar input{flex:1;min-width:0}
+.more{display:block;width:100%;margin:12px 0 4px}
 .xnew a{color:var(--ink);font-weight:700;text-decoration:none;word-break:break-word}
 .xnew a:hover{text-decoration:underline}
 .cnav button{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -228,12 +237,12 @@ details.box>summary .bar{display:block;margin:6px 0 0}
 .msb input{width:22px;height:22px;margin-top:2px;flex:0 0 auto;accent-color:var(--acc)}
 .msb div{flex:1;min-width:0}
 .pj-done{color:var(--ok);font-weight:700}
-#nav button{font-size:calc(11px*var(--z))}
+#nav button{font-size:calc(11px*min(var(--z),1.08))}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<header id="top"><h1>AI 学習ツール<small id="subv"></small></h1><button class="tb" id="thb" aria-label="明るさを切りかえる">ダーク</button></header>
+<header id="top"><h1>AI 学習ツール<small id="subv"></small></h1><button class="tb" id="fzb" aria-label="文字の大きさを切りかえる">文字</button><button class="tb" id="thb" aria-label="明るさを切りかえる">ダーク</button></header>
 <main id="app"><div class="wrap" id="v"></div></main>
 <nav id="nav" aria-label="画面の切りかえ">
 <button data-tab="home"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>ホーム</button>
@@ -251,9 +260,9 @@ const PAGES = 'https://tiju630413-a11y.github.io/AI_study_tool/';
 let ST = {};
 try { ST = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { ST = {}; }
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(ST)); } catch (e) {} };
-ST.bm = ST.bm || []; ST.rc = ST.rc || []; ST.done = ST.done || []; ST.sk = ST.sk || {}; ST.ck = ST.ck || {}; ST.qz = ST.qz || {}; ST.saved = ST.saved || []; ST.rd = ST.rd || []; ST.qw = ST.qw || []; ST.ex = ST.ex || {}; ST.cs = ST.cs || {}; ST.pj = ST.pj || {}; ST.can = ST.can || {}; ST.rv = ST.rv || {}; ST.xr = ST.xr || {};
+ST.bm = ST.bm || []; ST.rc = ST.rc || []; ST.done = ST.done || []; ST.sk = ST.sk || {}; ST.ck = ST.ck || {}; ST.qz = ST.qz || {}; ST.saved = ST.saved || []; ST.rd = ST.rd || []; ST.qw = ST.qw || []; ST.ex = ST.ex || {}; ST.cs = ST.cs || {}; ST.pj = ST.pj || {}; ST.can = ST.can || {}; ST.rv = ST.rv || {}; ST.xr = ST.xr || {}; ST.xb = ST.xb || []; ST.xv = ST.xv || {};
 const arr = v => Array.isArray(v) ? v : (v ? [v] : []);
-const V = { tab: 'home', lt: 'map', mp: 'goal', cell: null, pr: 'ex', ex: null, cs: null, pj: null, kt: null, exlv: 'all', exdom: 'all', pt: 'text', nt: 'digest', mt: 'safe', card: null, day: null, how: null, tool: null, q: '', cat: 'all', gq: '', sq: '', nd: null, nk: 'all', ns: 'all', nq: '', tla: 'all', sk: 'before', quiz: null, tplsc: 'all', xu: null, xs: 'cur', xfu: 'all', xfk: 'all', xfs: 'all', back: [] };
+const V = { tab: 'home', lt: 'map', mp: 'goal', cell: null, pr: 'ex', ex: null, cs: null, pj: null, kt: null, exlv: 'all', exdom: 'all', pt: 'text', nt: 'digest', mt: 'safe', card: null, day: null, how: null, tool: null, q: '', cat: 'all', gq: '', sq: '', nd: null, nk: 'all', ns: 'all', nq: '', tla: 'all', sk: 'before', quiz: null, tplsc: 'all', xu: null, xs: 'cur', xfu: 'all', xfk: 'all', xfs: 'all', xfc: 'all', xq: '', xn: 40, xsort: 'new', xsk: false, back: [] };
 const C = {}; D.cards.forEach(c => C[c.id] = c);
 const CATN = {}; D.cats.forEach(([k, n]) => CATN[k] = n);
 const EXM = {}; D.ex.forEach(x => EXM[x.id] = x);
@@ -308,7 +317,7 @@ function viewHome() {
   h += `</div>`;
   const xl = EXS.cur[0];
   h += `<div class="box"><div class="row"><b style="flex:1">SNS・記事の活用例</b><button class="chip sm" data-go="prompt:uses">ひらく</button></div>`;
-  if (xl) { const nn = EXS.cur.filter(x => x.at === xl.at).length; h += `<p class="mut" style="margin:4px 0 0">${esc(xl.at)} に ${nn} 件を整理</p><button class="li" data-xu="${esc(xl.id)}" style="border:0;padding:4px 0 0"><b>${esc(xl.t)}</b><span>${esc(xl.goal)}</span></button>`; }
+  if (xl) { const nn = EXS.cur.filter(x => x.at === xl.at).length, nb = ST.xb.filter(k => xget(k) && !(ST.xr[k] && ST.xr[k].r)).length; h += `<p class="mut" style="margin:4px 0 0">${esc(xl.at)} に ${nn} 件を整理・全部で ${EXS.cur.length} 件${nb ? `・あとで試す ${nb} 件` : ''}</p><button class="li" data-xu="${esc(xl.id)}" style="border:0;padding:4px 0 0"><b>${xnew(xl) ? '<i class="tag new">新</i>' : ''}${esc(xl.t)}</b><span>${esc(xl.goal)}</span></button>`; }
   else if (EXS.state === 'ng') h += `<p class="mut">読みこめませんでした。電波のある所で開き直してください。</p>`;
   else if (EXS.state === 'ok') h += `<p class="mut">毎朝、Qiita・Zenn・Bluesky の投稿から選んで整理します。</p>`;
   else h += `<p class="mut">読みこみ中…</p>`;
@@ -748,7 +757,14 @@ function viewTpl() {
   return h;
 }
 /* ---- 活用例（SNS・記事から） ---- */
-const EXS = { state: 'init', cur: [], cands: [], st: null, at: '' };
+const EXS = { state: 'init', cur: [], cands: [], st: null, at: '', skip: new Map() };
+const XSKN = Object.fromEntries(D.xv.skip || []);
+function xcats(t) { const s = String(t || '').toLowerCase(); return Object.entries(D.xv.auto || {}).filter(([k, ws]) => XUSEN[k] && ws.some(w => s.includes(w.toLowerCase()))).map(([k]) => k).slice(0, 3); }
+function xph(tpl) { const out = []; String(tpl).replace(/\{([^{}\n]{1,40})\}/g, (m, k) => { if (!out.includes(k)) out.push(k); return m; }); return out; }
+function xfilled(x) { const v = ST.xv[x.id] || {}; return x.tpl.replace(/\{([^{}\n]{1,40})\}/g, (m, k) => (v[k] || '').trim() ? v[k].trim() : m); }
+function xnew(x) { const d = new Date(); d.setDate(d.getDate() - 1); const y = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; return (x.at || '') >= y; }
+function xhit(x, q) { const n = norm(q).trim(); if (!n) return true; return [x.t, x.goal, x.how, x.tpl, x.chk, x.a, (x.tg || []).join(' '), (x.kw || []).join(' '), arr(x.use).map(k => XUSEN[k]).join(' '), arr(x.kata).map(k => (XKAT[k] || {}).n).join(' '), arr(x.c).map(k => XUSEN[k]).join(' ')].some(v => norm(v).includes(n)); }
+async function share(txt) { if (navigator.share) { try { await navigator.share({ text: txt }); return; } catch (e) { if (e && e.name === 'AbortError') return; } } copy(txt); }
 const XID = /^(q:[0-9a-f]+|z:[^/\s]+\/(articles|books)\/[^/\s]+|b:did:[a-z0-9:._%-]+\/[A-Za-z0-9]+)$/;
 const XURL = /^https:\/\/(qiita\.com|zenn\.dev|bsky\.app)\/[^\s"'<>]+$/;
 const XSC = [['再現しやすさ', ['むずかしい', 'ふつう', 'やさしい']], ['仕事で使える', ['少し', 'ふつう', 'よく使える']], ['安全', ['注意が要る', 'ふつう', '安心']]];
@@ -756,38 +772,41 @@ const XRN = { ok: '使えた', fix: '直して使えた', ng: '合わなかっ�
 function xsum(x) { return arr(x.sc).reduce((a, b) => a + (+b || 0), 0); }
 async function loadEx() {
   if (EXS.state !== 'init') return; EXS.state = 'load';
-  const [c, n, st] = await Promise.all([getJSON('examples/curated.json'), getJSON('examples/cands.json'), getJSON('examples/status.json')]);
+  const [c, n, st, sk] = await Promise.all([getJSON('examples/curated.json'), getJSON('examples/cands.json'), getJSON('examples/status.json'), getJSON('examples/skip.json')]);
+  EXS.skip = new Map((sk && Array.isArray(sk.items) ? sk.items : []).filter(x => x && typeof x.id === 'string').map(x => [x.id, String(x.r || 'other')]));
   const gone = new Set(st && Array.isArray(st.gone) ? st.gone : []);
   const ok = x => x && typeof x.id === 'string' && XID.test(x.id) && typeof x.u === 'string' && XURL.test(x.u) && XSRCN[x.s] && !gone.has(x.id) && /^\d{4}-\d{2}-\d{2}$/.test(x.d || '');
   EXS.cur = (c && Array.isArray(c.items) ? c.items : []).filter(x => ok(x) && typeof x.t === 'string' && typeof x.tpl === 'string' && typeof x.goal === 'string')
     .map(x => Object.assign({}, x, { use: arr(x.use).filter(k => XUSEN[k]), kata: arr(x.kata).filter(k => XKAT[k]), tool: arr(x.tool).map(String), sc: arr(x.sc).map(v => Math.max(0, Math.min(2, +v || 0))), cards: arr(x.cards).filter(k => C[k]), how: String(x.how || ''), chk: String(x.chk || ''), a: String(x.a || ''), at: String(x.at || '') }));
   EXS.cur.sort((a, b) => b.at.localeCompare(a.at) || xsum(b) - xsum(a) || b.d.localeCompare(a.d));
-  EXS.cands = (n && Array.isArray(n.items) ? n.items : []).filter(x => ok(x)).map(x => Object.assign({}, x, { t: String(x.t || ''), a: String(x.a || ''), tg: arr(x.tg).map(String), kw: arr(x.kw).map(String) }));
+  EXS.cands = (n && Array.isArray(n.items) ? n.items : []).filter(x => ok(x)).map(x => { const y = Object.assign({}, x, { t: String(x.t || ''), a: String(x.a || ''), tg: arr(x.tg).map(String), kw: arr(x.kw).map(String), pop: +x.pop || 0 }); y.c = arr(x.c).filter(k => XUSEN[k]); if (!y.c.length) y.c = xcats(y.t + ' ' + y.tg.join(' ') + ' ' + y.kw.join(' ')); return y; });
   EXS.st = st || {}; EXS.at = (c && c.updated) || '';
   EXS.state = (c || n) ? 'ok' : 'ng';
-  const ae = document.activeElement; if (ae && /^(hq|sq|gq|nq)$/.test(ae.id)) return;
-  if (ae && ae.tagName === 'TEXTAREA') return;
+  const ae = document.activeElement; if (ae && /^(hq|sq|gq|nq|xq)$/.test(ae.id)) return;
+  if (ae && (ae.tagName === 'TEXTAREA' || (ae.tagName === 'INPUT' && ae.dataset && ae.dataset.xph))) return;
   if (V.tab === 'home' || (V.tab === 'prompt' && V.pt === 'uses')) render(true);
 }
 function xget(id) { return EXS.cur.find(x => x.id === id); }
-function xFiltered() { return EXS.cur.filter(x => (V.xfu === 'all' || x.use.includes(V.xfu)) && (V.xfk === 'all' || x.kata.includes(V.xfk))); }
-function xRow(x) { const r = ST.xr[x.id]; return `<button class="li" data-xu="${esc(x.id)}"><b>${r && r.r ? (r.r === 'ng' ? '× ' : '✓ ') : ''}${esc(x.t)}</b><span>${esc(x.goal)}</span><span class="xm">${esc(XSRCN[x.s])}・${esc(x.d)}${x.kata.slice(0, 2).map(k => `<i class="tag">${esc(XKAT[k].n)}</i>`).join('')}</span></button>`; }
-function adaptPrompt(x) { return `次のひな形を、私の場面に合わせて書き直してください。\n・先に、足りない情報を3つまで質問してください。私が答えてから書き直してください。\n・会社の秘密や個人情報は入れません。必要な所は { } のまま残してください。\n\n私の場面：（ここに書く）\n\nひな形：\n${x.tpl}`; }
+function xFiltered() { return EXS.cur.filter(x => (V.xfu === 'all' || x.use.includes(V.xfu)) && (V.xfk === 'all' || x.kata.includes(V.xfk)) && xhit(x, V.xq)); }
+function xRow(x) { const r = ST.xr[x.id], bm = ST.xb.includes(x.id); return `<button class="li" data-xu="${esc(x.id)}"><b>${r && r.r ? (r.r === 'ng' ? '× ' : '✓ ') : bm ? '★ ' : ''}${esc(x.t)}</b><span>${esc(x.goal)}</span><span class="xm">${xnew(x) ? '<i class="tag new">新</i>' : ''}${esc(XSRCN[x.s])}・${esc(x.d)}${x.kata.slice(0, 2).map(k => `<i class="tag">${esc(XKAT[k].n)}</i>`).join('')}</span></button>`; }
+function adaptPrompt(x) { return `次のひな形を、私の場面に合わせて書き直してください。\n・先に、足りない情報を3つまで質問してください。私が答えてから書き直してください。\n・会社の秘密や個人情報は入れません。必要な所は { } のまま残してください。\n\n私の場面：（ここに書く）\n\nひな形：\n${xfilled(x)}`; }
 function viewUses() {
   let h = `<h2>活用例</h2><p class="lead">Qiita・Zenn・Bluesky の公開の投稿から毎日候補を集め、Claude が読んで「何ができるか・頼み方の型・自分用のひな形」にまとめています。元の文はリンク先で読みます。</p>`;
   if (EXS.state === 'init' || EXS.state === 'load') { loadEx(); return h + `<p class="mut">読みこみ中…</p>`; }
   if (EXS.state === 'ng') return h + `<div class="box warn">活用例を読みこめませんでした。電波のある所で開き直すか、GitHub Pages の版（${esc(PAGES)}）で見てください。</div>`;
-  const nrec = Object.keys(ST.xr).filter(k => xget(k)).length;
-  h += seg('xs', V.xs, [['cur', `整理ずみ ${EXS.cur.length}`], ['new', `新着の候補 ${EXS.cands.length}`], ['rec', `試した記録${nrec ? ' ' + nrec : ''}`]]);
+  const nrec = new Set(Object.keys(ST.xr).concat(ST.xb).filter(k => xget(k))).size;
+  h += seg('xs', V.xs, [['cur', `整理ずみ ${EXS.cur.length}`], ['new', `候補 ${EXS.cands.filter(x => !EXS.skip.has(x.id)).length}`], ['rec', `記録${nrec ? ' ' + nrec : ''}`]]);
+  if (V.xs !== 'rec') h += `<input type="search" id="xq" value="${esc(V.xq)}" placeholder="${V.xs === 'new' ? '候補をさがす（例：画像、議事録、Excel）' : '活用例をさがす（例：画像、議事録、採点）'}" aria-label="活用例をさがす" style="margin-bottom:6px">`;
   if (V.xs === 'new') return h + viewXNew();
   if (V.xs === 'rec') return h + viewXRec();
   if (!EXS.cur.length) return h + `<div class="box"><p style="margin:0">まだ整理した例がありません。毎朝7時台に、新しい候補から選んで整理します。「新着の候補」では、集めた投稿のリンクを見られます。</p></div>`;
-  const uc = k => EXS.cur.filter(x => x.use.includes(k)).length, kc = k => EXS.cur.filter(x => x.kata.includes(k)).length;
+  const base = EXS.cur.filter(x => xhit(x, V.xq));
+  const uc = k => base.filter(x => x.use.includes(k)).length, kc = k => base.filter(x => x.kata.includes(k)).length;
   const fchips = (key, cur, opts, cnt) => `<div class="chips hs">${[['all', 'すべて']].concat(opts.filter(([k]) => cnt(k))).map(([k, n]) => `<button class="chip sm" data-${key}="${k}" aria-pressed="${cur === k}">${esc(n)}${k !== 'all' ? `<span class="cnt">${cnt(k)}</span>` : ''}</button>`).join('')}</div>`;
   h += `<p class="lab">用途</p>` + fchips('xfu', V.xfu, D.xv.use, uc);
   h += `<p class="lab">頼み方の型</p>` + fchips('xfk', V.xfk, D.xv.kata.map(([k, n]) => [k, n]), kc);
   const list = xFiltered();
-  h += list.length ? `<div class="box" style="padding-top:2px;margin-top:10px">${list.map(xRow).join('')}</div>` : `<p class="mut">この組み合わせの例はまだありません。</p>`;
+  h += list.length ? `<p class="mut" style="margin:10px 0 0">${list.length} 件</p><div class="box" style="padding-top:2px;margin-top:4px">${list.map(xRow).join('')}</div>` : `<p class="mut" style="margin-top:10px">この条件の例はまだありません。${V.xq ? `「候補」でもさがせます。<button class="chip sm" data-xs="new">候補でさがす</button>` : ''}</p>`;
   h += `<p class="note">整理は Claude が毎朝行います${EXS.at ? `（最後に整理：${esc(EXS.at)}）` : ''}。元の投稿の考え方をもとに自分の言葉で書いたもので、元の文そのままではありません。使う前に、元の投稿と自分の場面で確かめてください。</p>`;
   return h;
 }
@@ -797,10 +816,14 @@ function viewUse() {
   if (!x) return h + `<p class="mut">${EXS.state === 'ok' ? 'この例は見つかりませんでした。元の投稿が消された可能性があります。' : (loadEx(), '読みこみ中…')}</p>`;
   const r = ST.xr[x.id] || {};
   const cards = [...new Set(x.cards.concat(...x.kata.map(k => XKAT[k].c)))].filter(k => C[k]).slice(0, 5);
-  h += `<p class="mut" style="margin:0">活用例・${esc(x.use.map(k => XUSEN[k]).join('・'))}・${esc(LVN3[x.lv] || '')}</p><h2>${esc(x.t)}</h2>`;
+  const bm = ST.xb.includes(x.id);
+  h += `<p class="mut" style="margin:0">活用例・${esc(x.use.map(k => XUSEN[k]).join('・'))}・${esc(LVN3[x.lv] || '')}</p><div class="row" style="align-items:flex-start"><h2 style="flex:1">${esc(x.t)}</h2><button class="star" data-xb="${esc(x.id)}" aria-pressed="${bm}" aria-label="あとで試す">${bm ? '★' : '☆'}</button></div>`;
   h += `<div class="box"><b>何ができるか</b><p style="margin:4px 0 0">${esc(x.goal)}</p><p class="mut" style="margin:6px 0 0">使う AI：${esc(x.tool.join('・'))}</p></div>`;
   h += `<div class="box"><b>要点</b><p style="margin:4px 0 6px">${esc(x.how)}</p><p class="lab" style="margin-top:2px">頼み方の型</p><div class="chips">${x.kata.map(k => `<button class="chip sm" data-xfk2="${k}">${esc(XKAT[k].n)}</button>`).join('')}</div></div>`;
-  h += `<div class="box acc"><b>自分用のひな形</b><p class="note" style="margin:2px 0 0">{ } の所を、自分の場面に書きかえて使います。</p><div class="out">${esc(x.tpl)}</div><div class="row" style="flex-wrap:wrap;gap:6px"><button class="btn sm" data-xcopy="${esc(x.id)}">コピー</button><button class="btn sm ghost" data-xadapt="${esc(x.id)}">自分の場面に直してもらう文をコピー</button><button class="btn sm ghost" data-xsave="${esc(x.id)}">保存</button></div></div>`;
+  const ph = xph(x.tpl), v = ST.xv[x.id] || {}, LONG = /文|資料|データ|答え|文字起こし|案|本文|結果|プロンプト|お手本|設問|事実|メモ|原稿|一覧|内容/;
+  h += `<div class="box acc"><b>自分用のひな形</b><p class="note" style="margin:2px 0 0">{ } の所に書きこむと、下の文に入ります。会社の秘密や個人情報は入れないでください（この端末にだけ保存）。</p>`;
+  if (ph.length) h += `<details class="box xfill" style="margin:8px 0 0;padding:8px 10px" ${Object.values(v).some(s => (s || '').trim()) ? 'open' : ''}><summary><b>書きこむ所（${ph.length}）</b></summary>${ph.map((k, i) => `<label class="f" for="xph${i}">${esc(k)}</label>${LONG.test(k) ? `<textarea id="xph${i}" data-xph="${esc(x.id)}|${esc(k)}" rows="3">${esc(v[k] || '')}</textarea>` : `<input type="text" id="xph${i}" data-xph="${esc(x.id)}|${esc(k)}" value="${esc(v[k] || '')}">`}`).join('')}<div class="row" style="margin-top:8px"><button class="btn sm ghost" data-xclr="${esc(x.id)}">書いた所を消す</button></div></details>`;
+  h += `<div class="out" id="xfill">${esc(xfilled(x))}</div><div class="row" style="flex-wrap:wrap;gap:6px"><button class="btn sm" data-xcopy="${esc(x.id)}">コピー</button><button class="btn sm ghost" data-xshare="${esc(x.id)}">共有</button><button class="btn sm ghost" data-xsave="${esc(x.id)}">保存</button><button class="btn sm ghost" data-xadapt="${esc(x.id)}">AI に場面に合わせて直してもらう文をコピー</button></div><p class="note" style="margin:6px 0 0">「共有」から、Claude・ChatGPT・Gemini などのアプリへ送れます（端末によります）。</p></div>`;
   h += `<div class="box warn"><b>確かめること</b><p style="margin:4px 0 0">${esc(x.chk)}</p></div>`;
   h += `<div class="box"><b>見立て</b>${XSC.map(([n, lab], i) => `<div class="row" style="margin-top:6px"><span style="flex:1">${n}</span><span class="dots" aria-hidden="true">${[0, 1].map(j => `<i class="${j < x.sc[i] ? 'on' : ''}"></i>`).join('')}</span><span class="mut" style="min-width:5.5em;text-align:right">${lab[x.sc[i] || 0]}</span></div>`).join('')}</div>`;
   h += `<div class="box"><b>試した記録</b><p class="note" style="margin:2px 0 6px">この端末にだけ保存されます。</p><div class="chips">${Object.entries(XRN).map(([k, n]) => `<button class="chip sm" data-xr="${esc(x.id)}|${k}" aria-pressed="${r.r === k}">${n}</button>`).join('')}</div><textarea data-xnote="${esc(x.id)}" placeholder="どの場面で、どう直したか（この端末に保存）" aria-label="試した記録のメモ">${esc(r.n || '')}</textarea></div>`;
@@ -811,26 +834,38 @@ function viewUse() {
 }
 function viewXNew() {
   const st = EXS.st || {}, done = new Set(EXS.cur.map(x => x.id));
-  const list = EXS.cands.filter(x => V.xfs === 'all' || x.s === V.xfs).slice().sort((a, b) => b.d.localeCompare(a.d) || (b.pop || 0) - (a.pop || 0)).slice(0, 80);
-  let h = `<p class="note" style="margin:0 0 8px">自動で集めた候補です。保存しているのは、題名・投稿者・日付・リンクと反応の数だけです。毎朝、よいものを選んで「整理ずみ」に入れます。${st._run ? `最後に集めた時刻：${esc(st._run)}` : ''}</p>`;
-  h += `<div class="chips hs">${[['all', 'すべて']].concat(D.xv.src).map(([k, n]) => `<button class="chip sm" data-xfs="${k}" aria-pressed="${V.xfs === k}">${esc(n)}<span class="cnt">${k === 'all' ? EXS.cands.length : EXS.cands.filter(x => x.s === k).length}</span></button>`).join('')}</div>`;
+  const bySrc = EXS.cands.filter(x => (V.xfs === 'all' || x.s === V.xfs) && (V.xsk || !EXS.skip.has(x.id)) && xhit(x, V.xq));
+  const list = bySrc.filter(x => V.xfc === 'all' || x.c.includes(V.xfc)).sort((a, b) => V.xsort === 'pop' ? (b.pop - a.pop || b.d.localeCompare(a.d)) : (b.d.localeCompare(a.d) || b.pop - a.pop));
+  let h = `<p class="note" style="margin:0 0 8px">自動で集めた候補です。保存しているのは、題名・投稿者・日付・リンク・反応の数だけです。毎朝、よいものを選んで「整理ずみ」に入れます。${st._run ? `最後に集めた時刻：${esc(st._run)}` : ''}</p>`;
+  const base = EXS.cands.filter(x => (V.xsk || !EXS.skip.has(x.id)) && xhit(x, V.xq));
+  h += `<p class="lab">投稿元</p><div class="chips hs">${[['all', 'すべて']].concat(D.xv.src).map(([k, n]) => `<button class="chip sm" data-xfs="${k}" aria-pressed="${V.xfs === k}">${esc(n)}<span class="cnt">${k === 'all' ? base.length : base.filter(x => x.s === k).length}</span></button>`).join('')}</div>`;
+  const cc = k => bySrc.filter(x => x.c.includes(k)).length;
+  h += `<p class="lab">用途</p><div class="chips hs">${[['all', 'すべて']].concat(D.xv.use.filter(([k]) => cc(k) || V.xfc === k)).map(([k, n]) => `<button class="chip sm" data-xfc="${k}" aria-pressed="${V.xfc === k}">${esc(n)}<span class="cnt">${k === 'all' ? bySrc.length : cc(k)}</span></button>`).join('')}</div>`;
+  h += `<div class="row" style="margin-top:8px;flex-wrap:wrap;gap:6px"><button class="chip sm" data-xsort="new" aria-pressed="${V.xsort === 'new'}">新しい順</button><button class="chip sm" data-xsort="pop" aria-pressed="${V.xsort === 'pop'}">反応の多い順</button><button class="chip sm" data-xsk="1" aria-pressed="${V.xsk}">見送りも見る</button></div>`;
   const errs = Object.entries(st.src || {}).filter(([k, v]) => v && v.err && v.err.length && !v.n).map(([k]) => XSRCN[k] || k);
   if (errs.length) h += `<p class="note">前回、取れなかった先：${esc(errs.join('・'))}</p>`;
-  if (!list.length) return h + `<p class="mut">まだ候補がありません。</p>`;
-  h += list.map(x => {
-    const title = x.t || ('Bluesky の投稿' + (x.kw.length ? '（' + x.kw.slice(0, 3).join('・') + '）' : ''));
-    const n = x.n || {}, re = [n.lk ? '♡' + n.lk : '', n.sk ? 'ストック ' + n.sk : '', n.rp ? 'リポスト ' + n.rp : ''].filter(Boolean).join('・');
-    return `<div class="xnew"><span class="mut">${esc(x.d)}・${esc(XSRCN[x.s])}・${esc(x.a)}${re ? '・' + esc(re) : ''}</span><div style="margin-top:2px"><a href="${esc(x.u)}" target="_blank" rel="noopener noreferrer">${esc(title)} ↗</a></div>${done.has(x.id) ? `<button class="chip sm" data-xu="${esc(x.id)}" style="margin-top:6px">整理ずみを見る</button>` : ''}</div>`;
+  if (!list.length) return h + `<p class="mut" style="margin-top:10px">この条件の候補はありません。</p>`;
+  h += `<p class="mut" style="margin:10px 0 0">${list.length} 件</p>`;
+  h += list.slice(0, V.xn).map(x => {
+    const title = x.t || ('Bluesky の投稿' + (x.kw.length ? '（' + x.kw.filter(k => k !== 'プロンプト').slice(0, 3).join('・') + '）' : ''));
+    const n = x.n || {}, re = [n.lk ? '♡' + n.lk : '', n.sk ? 'ストック ' + n.sk : '', n.rp ? 'リポスト ' + n.rp : ''].filter(Boolean).join('・'), sk = EXS.skip.get(x.id);
+    return `<div class="xnew"><span class="mut">${esc(x.d)}・${esc(XSRCN[x.s])}・${esc(x.a)}${re ? '・' + esc(re) : ''}</span><div style="margin-top:2px"><a href="${esc(x.u)}" target="_blank" rel="noopener noreferrer">${esc(title)} ↗</a></div><div>${x.c.map(k => `<i class="tag">${esc(XUSEN[k])}</i>`).join('')}${sk ? `<i class="tag skip">見送り：${esc(XSKN[sk] || sk)}</i>` : ''}</div>${done.has(x.id) ? `<button class="chip sm" data-xu="${esc(x.id)}" style="margin-top:6px">整理ずみを見る</button>` : ''}</div>`;
   }).join('');
+  if (list.length > V.xn) h += `<button class="btn ghost more" data-xmore="1">もっと見る（あと ${list.length - V.xn} 件）</button>`;
   return h;
 }
 function viewXRec() {
+  const bms = ST.xb.filter(k => xget(k) && !(ST.xr[k] && ST.xr[k].r));
   const ids = Object.keys(ST.xr).filter(k => xget(k));
-  if (!ids.length) return `<p class="mut">まだありません。例のページの「試した記録」で残せます。</p>`;
-  const cnt = k => ids.filter(id => ST.xr[id].r === k).length;
-  let h = `<div class="box"><div class="row">${Object.entries(XRN).map(([k, n]) => `<div style="flex:1;text-align:center"><b style="font-size:calc(20px*var(--z))">${cnt(k)}</b><div class="mut">${n}</div></div>`).join('')}</div></div>`;
-  h += `<div class="box" style="padding-top:2px">${ids.sort((a, b) => (ST.xr[b].d || '').localeCompare(ST.xr[a].d || '')).map(id => { const x = xget(id), r = ST.xr[id]; return xRow(x).replace('</button>', `${r.r ? `<span>${esc(XRN[r.r])}・${esc(r.d || '')}</span>` : ''}${r.n ? `<span>${esc(r.n.slice(0, 80))}</span>` : ''}</button>`); }).join('')}</div>`;
-  h += `<button class="btn sm ghost" data-xrcopy="1">記録をまとめてコピー</button>`;
+  if (!ids.length && !bms.length) return `<p class="mut">まだありません。例のページの ☆（あとで試す）と「試した記録」で残せます。</p>`;
+  let h = '';
+  if (bms.length) h += `<h3>あとで試す<span class="cnt">${bms.length}</span></h3><div class="box" style="padding-top:2px">${bms.map(id => xRow(xget(id))).join('')}</div>`;
+  if (ids.length) {
+    const cnt = k => ids.filter(id => ST.xr[id].r === k).length;
+    h += `<h3>試した記録<span class="cnt">${ids.length}</span></h3><div class="box"><div class="row">${Object.entries(XRN).map(([k, n]) => `<div style="flex:1;text-align:center"><b style="font-size:calc(20px*var(--z))">${cnt(k)}</b><div class="mut">${n}</div></div>`).join('')}</div></div>`;
+    h += `<div class="box" style="padding-top:2px">${ids.sort((a, b) => (ST.xr[b].d || '').localeCompare(ST.xr[a].d || '')).map(id => { const x = xget(id), r = ST.xr[id]; return xRow(x).replace('</button>', `${r.r ? `<span>${esc(XRN[r.r])}・${esc(r.d || '')}</span>` : ''}${r.n ? `<span>${esc(r.n.slice(0, 80))}</span>` : ''}</button>`); }).join('')}</div>`;
+    h += `<button class="btn sm ghost" data-xrcopy="1">記録をまとめてコピー</button>`;
+  }
   return h;
 }
 function xrText() { return Object.keys(ST.xr).filter(k => xget(k)).map(id => { const x = xget(id), r = ST.xr[id]; return `■ ${x.t}（${XRN[r.r] || '記録'}・${r.d || ''}）\n${r.n || ''}\n元の投稿：${x.u}`; }).join('\n\n'); }
@@ -1264,6 +1299,7 @@ function render(keepScroll) {
   app.scrollTop = keepScroll ? top : 0;
   $('#thb').textContent = document.documentElement.getAttribute('data-theme') === 'dark' ? 'ライト' : 'ダーク';
   const a = document.querySelector('#dchips [aria-pressed="true"]'); if (a) a.scrollIntoView({ block: 'nearest', inline: 'center' });
+  document.querySelectorAll('#v .chips.hs').forEach(c => { if (c.id === 'dchips') return; const p = c.querySelector('[aria-pressed="true"]'); if (p && p.offsetLeft + p.offsetWidth > c.clientWidth) c.scrollLeft = Math.max(0, p.offsetLeft - 24); });
 }
 let HD = 0;
 function pushH() { try { history.pushState({ d: ++HD }, ''); } catch (e) { HD = 0; } }
@@ -1274,7 +1310,7 @@ function go(tab, sub) { V.back = []; clearDetail(); V.tab = tab; if (sub) { if (
 function openCard(id) { if (!C[id]) return; V.back.push(backEntry()); pushH(); V.tab = 'learn'; V.card = id; V.how = null; render(); }
 function openP(k, id) { V.back.push(backEntry()); pushH(); clearDetail(); V.tab = 'prac'; V[k] = id; render(); }
 function goBack() { const b = V.back.pop(); if (b) { VK.forEach(k => V[k] = b[k]); render(); $('#app').scrollTop = b.y || 0; } else { clearDetail(); render(); } }
-window.addEventListener('popstate', () => { if (HD > 0) HD--; if (V.back.length) goBack(); });
+window.addEventListener('popstate', () => { if (HD > 0) HD--; goBack(); });
 function uiBack() { if (HD > 0) { try { history.back(); return; } catch (e) {} } goBack(); }
 function savePT() { ST.pt = PT; save(); }
 function saveIM() { ST.im = IM; save(); }
@@ -1325,14 +1361,21 @@ document.addEventListener('click', e => {
   if (d.pt) { V.pt = d.pt; V.xu = null; return render(); }
   if (d.xu) { V.back.push(backEntry()); pushH(); clearDetail(); V.tab = 'prompt'; V.pt = 'uses'; V.xu = d.xu; return render(); }
   if (d.xunav) { V.xu = d.xunav; return render(); }
-  if (d.xs) { V.xs = d.xs; V.xu = null; return render(); }
+  if (d.xs) { V.xs = d.xs; V.xu = null; V.xn = 40; return render(); }
   if (d.xfu) { V.xfu = d.xfu; return render(true); }
   if (d.xfk) { V.xfk = d.xfk; return render(true); }
   if (d.xfk2) { V.back = []; V.xfk = d.xfk2; V.xfu = 'all'; V.xs = 'cur'; V.xu = null; return render(); }
-  if (d.xfs) { V.xfs = d.xfs; return render(true); }
-  if (d.xcopy) { const x = xget(d.xcopy); return x && copy(x.tpl); }
+  if (d.xfs) { V.xfs = d.xfs; V.xn = 40; return render(true); }
+  if (d.xfc) { V.xfc = d.xfc; V.xn = 40; return render(true); }
+  if (d.xsort) { V.xsort = d.xsort; V.xn = 40; return render(true); }
+  if (d.xsk) { V.xsk = !V.xsk; V.xn = 40; return render(true); }
+  if (d.xmore) { V.xn += 40; return render(true); }
+  if (d.xb) { const id = d.xb; ST.xb = ST.xb.includes(id) ? ST.xb.filter(k => k !== id) : [id].concat(ST.xb); save(); toast(ST.xb.includes(id) ? '「あとで試す」に入れました' : '外しました'); return render(true); }
+  if (d.xshare) { const x = xget(d.xshare); return x && share(xfilled(x)); }
+  if (d.xclr) { if (!confirm('書きこんだ所を消しますか？')) return; delete ST.xv[d.xclr]; save(); return render(true); }
+  if (d.xcopy) { const x = xget(d.xcopy); return x && copy(xfilled(x)); }
   if (d.xadapt) { const x = xget(d.xadapt); return x && copy(adaptPrompt(x)); }
-  if (d.xsave) { const x = xget(d.xsave); if (!x) return; ST.saved.unshift({ n: '活用例：' + x.t, t: x.tpl, d: today() }); ST.saved = ST.saved.slice(0, 50); save(); return toast('保存しました'); }
+  if (d.xsave) { const x = xget(d.xsave); if (!x) return; ST.saved.unshift({ n: '活用例：' + x.t, t: xfilled(x), d: today() }); ST.saved = ST.saved.slice(0, 50); save(); return toast('保存しました'); }
   if (d.xr) { const i = d.xr.lastIndexOf('|'), id = d.xr.slice(0, i), v = d.xr.slice(i + 1); const r = ST.xr[id] || (ST.xr[id] = {}); r.r = r.r === v ? '' : v; r.d = today(); if (!r.r && !r.n) delete ST.xr[id]; save(); toast(r.r ? '記録しました' : 'もどしました'); return render(true); }
   if (d.xrcopy) { const t = xrText(); if (!t) return toast('まだ記録がありません'); return copy(t); }
   if (d.pst) { PT.st = d.pst; savePT(); return render(true); }
@@ -1374,7 +1417,7 @@ document.addEventListener('click', e => {
   if (d.how) { V.back.push(backEntry()); pushH(); V.tab = 'more'; V.card = null; V.how = d.how; return render(); }
   if (d.ckreset) { ST.ck = {}; save(); return render(true); }
   if (d.fz) { ST.fz = d.fz; save(); document.documentElement.style.setProperty('--z', d.fz); document.documentElement.setAttribute('data-fz', d.fz); return render(true); }
-  if (d.wipe) { if (confirm('学びの記録（コース・演習・お気に入り・チェック・保存したプロンプト・活用例の試した記録）をすべて消しますか？')) { const th = ST.th; ST = { th, bm: [], rc: [], done: [], sk: {}, ck: {}, qz: {}, saved: [], rd: [], qw: [], ex: {}, cs: {}, pj: {}, can: {}, rv: {}, xr: {} }; save(); toast('消しました'); render(); } return; }
+  if (d.wipe) { if (confirm('学びの記録（コース・演習・お気に入り・チェック・保存したプロンプト・活用例の記録と書きこみ）をすべて消しますか？')) { const th = ST.th; ST = { th, bm: [], rc: [], done: [], sk: {}, ck: {}, qz: {}, saved: [], rd: [], qw: [], ex: {}, cs: {}, pj: {}, can: {}, rv: {}, xr: {}, xb: [], xv: {} }; save(); toast('消しました'); render(); } return; }
 });
 document.addEventListener('change', e => {
   const t = e.target; if (!t.dataset) return;
@@ -1385,6 +1428,8 @@ document.addEventListener('change', e => {
 document.addEventListener('input', e => {
   const t = e.target, id = t.id;
   if (id === 'hq') { V.q = t.value; const pos = t.selectionStart; render(true); const n = $('#hq'); n.focus(); try { n.setSelectionRange(pos, pos); } catch (er) {} return; }
+  if (id === 'xq') { V.xq = t.value; V.xn = 40; const pos = t.selectionStart; render(true); const n = $('#xq'); n.focus(); try { n.setSelectionRange(pos, pos); } catch (er) {} return; }
+  if (t.dataset && t.dataset.xph) { const s2 = t.dataset.xph, i = s2.indexOf('|'), xid = s2.slice(0, i), k = s2.slice(i + 1); const o = ST.xv[xid] || (ST.xv[xid] = {}); o[k] = t.value; if (!Object.values(o).some(v => (v || '').trim())) delete ST.xv[xid]; save(); const x = xget(xid), f = $('#xfill'); if (x && f) f.textContent = xfilled(x); return; }
   if (id === 'sq' || id === 'gq' || id === 'nq') { V[id] = t.value; const pos = t.selectionStart; render(true); const n = $('#' + id); n.focus(); try { n.setSelectionRange(pos, pos); } catch (er) {} return; }
   if (t.dataset && t.dataset.rv) { ST.rv[t.dataset.rv] = t.value; save(); return; }
   if (t.dataset && t.dataset.xnote) { const id = t.dataset.xnote, r = ST.xr[id] || (ST.xr[id] = {}); r.n = t.value; r.d = today(); if (!r.r && !r.n) delete ST.xr[id]; save(); return; }
@@ -1396,6 +1441,7 @@ document.addEventListener('input', e => {
   if (id === 'ed_part') { IM.ed.part = t.value; saveIM(); return refreshImage(); }
   if (id === 'ed_nw') { IM.ed.nw = t.value; saveIM(); return refreshImage(); }
 });
+$('#fzb').addEventListener('click', () => { const L = ['1', '1.15', '1.3'], n = L[(L.indexOf(ST.fz || '1') + 1) % L.length]; ST.fz = n; save(); document.documentElement.style.setProperty('--z', n); document.documentElement.setAttribute('data-fz', n); toast({ '1': 'ふつうの文字', '1.15': '大きい文字', '1.3': 'とても大きい文字' }[n]); render(true); });
 $('#thb').addEventListener('click', () => { const dk = document.documentElement.getAttribute('data-theme') === 'dark'; if (dk) document.documentElement.removeAttribute('data-theme'); else document.documentElement.setAttribute('data-theme', 'dark'); ST.th = dk ? 'l' : 'd'; save(); render(true); });
 $('#subv').textContent = '版 ' + D.ver;
 render();
