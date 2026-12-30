@@ -6,7 +6,7 @@ from src import S
 from cards import CATS, CARDS
 from prompt import ROLES, TASKS, READERS, FORMATS, LENS, TONES, CHECKS, TPL, TPL_SCENES
 from imgdata import (IMG, IMG_MODES, IMG_PRESETS, IMG_STEPS, IMG_SECS, IMG_EDIT_PARTS, IMG_EDIT_KEEP, IMG_REF_IMGS, IMG_REF_KEEP, IMG_UP_FIX, IMG_UP_KEEP, IMG_UP_SIZE,
-                     VID, VID_STEPS, VID_MODES, VID_HOW, VID_REF, VID_EDIT_PARTS)
+                     VID, VID_STEPS, VID_MODES, VID_HOW, VID_REF, VID_EDIT_PARTS, IMG_PRESET_CATS, VID_PRESETS)
 from world import TL, TL_AREAS, CASES, TOOLS, TOOLS_AT, TOOLS_PICK, SAFE, HOWTO
 from learn import MCQ, SKILLS, GLOSS
 from system import LEVELS, DOMAINS, FW_DSS, FW_AIL, FW_UN_DIM, FW_UN_LV, GK, GP, FW_SRC, GOALS, EX, CASES2, PROJ, KATA, COURSE2, OLD_COURSE
@@ -91,7 +91,10 @@ for g in IMG:
         if wk not in IGK: err.append(('img when', k, wk)); continue
         for x in ids:
             if x not in [o[0] for o in IGK[wk].get('opts', [])]: err.append(('img when id', k, x))
+PCATS = [c[0] for c in IMG_PRESET_CATS]
+if len({p['id'] for p in IMG_PRESETS + VID_PRESETS}) != len(IMG_PRESETS) + len(VID_PRESETS): err.append(('preset dup id',))
 for p in IMG_PRESETS:
+    if p.get('c') not in PCATS: err.append(('preset cat', p['id']))
     kd = p['s'].get('kind')
     if kd not in KINDS: err.append(('preset kind', p['id']))
     for k, v in p['s'].items():
@@ -120,6 +123,25 @@ for g in VID:
     for kd in g.get('on', []):
         if kd not in KINDS: err.append(('vid on', g['k'], kd))
 vstep = [k for _, _, ks in VID_STEPS for k in ks]
+for p in VID_PRESETS:
+    if p.get('c') not in PCATS: err.append(('vpreset cat', p['id']))
+    if p.get('how', 'text') not in [h[0] for h in VID_HOW]: err.append(('vpreset how', p['id']))
+    kd = p['s'].get('kind')
+    if kd not in KINDS: err.append(('vpreset kind', p['id']))
+    for k, v in p['s'].items():
+        if k == 'kind': continue
+        g = VGK.get(k) or IGK.get(k)
+        if not g or 'opts' not in g: err.append(('vpreset key', p['id'], k)); continue
+        if k not in vstep: err.append(('vpreset not in steps', p['id'], k))
+        if g.get('on') and kd not in g['on']: err.append(('vpreset hidden', p['id'], k))
+        oids = {o[0] for o in g['opts']}
+        for x in (v if isinstance(v, list) else [v]):
+            if x not in oids: err.append(('vpreset val', p['id'], k, x))
+        if g.get('one') and isinstance(v, list): err.append(('vpreset one', p['id'], k))
+        if not g.get('one') and not isinstance(v, list): err.append(('vpreset multi', p['id'], k))
+    for k in p.get('f', {}):
+        g = VGK.get(k) or IGK.get(k)
+        if not g or 'free' not in g or k not in vstep: err.append(('vpreset free', p['id'], k))
 for k in vstep:
     if k not in VGK and k not in IGK: err.append(('vid step', k))
 if sorted(k for k in vstep if k in VGK) != sorted(VGK): err.append(('vid steps', sorted(set(VGK) ^ set(vstep))))
@@ -223,7 +245,7 @@ _xbad = [k for k in XV['kata'] for c in k[2] if c not in _cid]
 assert not _xbad, ('ex_vocab kata cards', _xbad)
 D = dict(ver=VER, checked=CHECKED, cats=CATS, cards=CARDS, src=S, roles=ROLES, tasks=TASKS, readers=READERS, formats=FORMATS, lens=LENS, tones=TONES,
          checks=CHECKS, tpl=TPL, scenes=TPL_SCENES, img=IMG, imgmodes=IMG_MODES, presets=IMG_PRESETS, imgsteps=IMG_STEPS, imgsecs=IMG_SECS, imgedit=[IMG_EDIT_PARTS, IMG_EDIT_KEEP], imgref=[IMG_REF_IMGS, IMG_REF_KEEP], imgup=[IMG_UP_FIX, IMG_UP_KEEP, IMG_UP_SIZE],
-         vid=VID, vidsteps=VID_STEPS, vidmodes=VID_MODES, vidhow=VID_HOW, vidref=VID_REF, videdit=VID_EDIT_PARTS, tl=TL, tlareas=TL_AREAS, cases=CASES, tools=TOOLS, toolsat=TOOLS_AT,
+         vid=VID, vidsteps=VID_STEPS, vidmodes=VID_MODES, presetcats=IMG_PRESET_CATS, vidpresets=VID_PRESETS, vidhow=VID_HOW, vidref=VID_REF, videdit=VID_EDIT_PARTS, tl=TL, tlareas=TL_AREAS, cases=CASES, tools=TOOLS, toolsat=TOOLS_AT,
          pick=TOOLS_PICK, safe=SAFE, howto=HOWTO, course=COURSE, mcq=MCQ, skills=SKILLS, gloss=GLOSS,
          levels=LEVELS, domains=DOMAINS, fw=dict(dss=FW_DSS, ail=FW_AIL, undim=FW_UN_DIM, unlv=FW_UN_LV, gk=GK, gp=GP, src=FW_SRC),
          goals=[dict(dom=k[0], lv=k[1], **v) for k, v in GOALS.items()], ex=EX, cs=CASES2, pj=PROJ, kata=KATA, oldcourse=OLD_COURSE, xv=XV)

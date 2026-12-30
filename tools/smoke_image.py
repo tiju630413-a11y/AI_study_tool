@@ -59,14 +59,19 @@ async def main():
         print('dog breed after', await pg.evaluate("!!document.querySelector('[data-g=\"dogb\"]')"))
         # おまかせセット
         pres = await pg.evaluate("D.presets.map(p=>p.id)")
+        print('image preset cats', await pg.evaluate("(()=>{IM.step='use';IM.md='new';render(true);return [...document.querySelectorAll('[data-imprc]')].map(b=>b.textContent).join(' ')})()"))
         for pid in pres:
-            await pg.evaluate("(()=>{IM.step='use';IM.md='new';render(true)})()"); await pg.wait_for_timeout(50)
+            await pg.evaluate(f"(()=>{{const p=D.presets.find(x=>x.id==='{pid}');IM.prc=p.c;IM.step='use';IM.md='new';render(true)}})()"); await pg.wait_for_timeout(40)
             await pg.click(f'[data-impre="{pid}"]'); await pg.wait_for_timeout(60)
+            hid = await pg.evaluate("Object.keys(IM.s).filter(k=>k!=='kind'&&!gShown(IG(k)))")
+            if hid: odd.append((pid, 'hidden', str(hid)))
             for m in ['gem', 'gemen', 'head', 'sd', 'mj']:
                 t = await pg.evaluate(f"(()=>{{IM.mode='{m}';return buildImage()}})()"); chk(f'{pid}:{m}', t); outs[f'{pid}:{m}'] = t
-        await pg.evaluate("(()=>{IM.mode='gem';IM.step='out';render(true)})()"); await shot('preset_out')
+        await pg.evaluate("(()=>{IM.mode='gem';IM.step='use';IM.prc='season';render(true)})()"); await shot('presets')
+        await pg.evaluate("(()=>{IM.step='out';render(true)})()"); await shot('preset_out')
+        print('div labels', await pg.evaluate("(()=>{IM.s={kind:'kf'};IM.step='use';render(true);return document.querySelectorAll('#istep .cdiv').length})()"))
         # 添付画像をもとに作る
-        await pg.evaluate("(()=>{IM.step='use';render(true)})()"); await pg.click('[data-impre="pr_kenshu"]'); await pg.click('[data-immd="ref"]'); await pg.wait_for_timeout(100)
+        await pg.evaluate("(()=>{IM.step='use';IM.prc='work';render(true)})()"); await pg.click('[data-impre="pr_kenshu"]'); await pg.click('[data-immd="ref"]'); await pg.wait_for_timeout(100)
         await pg.click('[data-imrimg="o"]'); await pg.click('[data-imrimg="ps"]'); await pg.wait_for_timeout(100)
         print('ref steps', await pg.evaluate("imSteps().map(s=>s[0])"), 'wear hidden', await pg.evaluate("!gShown(IG('wtheme'))"), 'face hidden', await pg.evaluate("!gShown(IG('eye'))"))
         bad['ref'] = await pg.evaluate(ovf); await shot('ref_top')
@@ -123,6 +128,17 @@ async def main():
             for m in ['gem', 'en', 'head']:
                 t = await pg.evaluate(f"(()=>{{VD.mode='{m}';return buildVideo()}})()"); chk(f'v{kd}:{m}', t); outs[f'v{kd}:{m}'] = t
             await pg.evaluate("(()=>{VD.s={kind:VD.s.kind};VD.f={};saveVD();})()")
+        # 動画のおすすめセット
+        await pg.evaluate("(()=>{VD.how='text';VD.step='what';render(true)})()"); await pg.wait_for_timeout(100)
+        print('video preset cats', await pg.evaluate("[...document.querySelectorAll('[data-vprc]')].map(b=>b.textContent).join(' ')"))
+        for pid in await pg.evaluate("D.vidpresets.map(p=>p.id)"):
+            await pg.evaluate(f"(()=>{{const p=D.vidpresets.find(x=>x.id==='{pid}');VD.prc=p.c;VD.step='what';render(true)}})()"); await pg.wait_for_timeout(40)
+            await pg.click(f'[data-vpre="{pid}"]'); await pg.wait_for_timeout(50)
+            hid = await pg.evaluate("Object.keys(VD.s).filter(k=>k!=='kind'&&!vShown(VG(k)))")
+            if hid: odd.append((pid, 'hidden', str(hid)))
+            for m in ['gem', 'en', 'head']:
+                t = await pg.evaluate(f"(()=>{{VD.mode='{m}';return buildVideo()}})()"); chk(f'{pid}:{m}', t); outs[f'{pid}:{m}'] = t
+        await pg.evaluate("(()=>{VD.mode='gem';VD.step='what';VD.prc='life';render(true)})()"); await shot('v_presets')
         for how in ['i2v', 'fl', 'ref', 'edit']:
             await pg.click(f'[data-vhow="{how}"]'); await pg.wait_for_timeout(100)
             if how == 'ref': await pg.click('[data-vref="s"]')

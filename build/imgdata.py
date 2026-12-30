@@ -749,7 +749,7 @@ IMG_SECS = [
   ['act', '', 'Expression and pose', '表情とポーズ', '。'], ['item', '持ち物は、', 'Props', '持ち物', '、'],
   ['ani', '', 'Animal details', '動物', '。'], ['veh', '', 'Vehicle details', '乗り物', '。'], ['food', '', 'Food styling', '料理', '。'], ['obj', '', 'Product details', '商品', '。'],
 ['arch', '', 'Interior and view', '建物・室内', '。'], ['cr', '', 'Creature details', '空想の生き物', '。'], ['diag', '', 'Diagram style', '図解', '。'],
-  ['place', '場所は、', 'Setting', '場所', '、'], ['time', '', 'Time and weather', '季節・時間・天気', '、'], ['light', '光は、', 'Lighting', '光', '、'],
+  ['place', '場所は、', 'Setting', '場所', '、'], ['time', '', 'Time and weather', '季節・行事・時間・天気', '、'], ['light', '光は、', 'Lighting', '光', '、'],
   ['cam', '', 'Camera', '構図とカメラ', '。'], ['color', '色と雰囲気は、', 'Color and mood', '色と雰囲気', '、'], ['mat', '素材の質感は、', 'Materials', '素材・質感', '、'],
   ['sheet', '', 'Layout', '設定画', '。'], ['qual', '', 'Image quality', '画質', '。'], ['real', '', 'Realism', '自然に見せる', '。'], ['avoid', '', 'Avoid', '仕上がりの注意', '。'],
 ]
@@ -849,7 +849,7 @@ VID = [
    ['mo_rot', 'ゆっくり回る', 'ゆっくり回る', 'rotates slowly'], ['mo_float', '浮かぶ', 'ふわりと浮かぶ', 'floats gently in the air'], ['mo_open', '開く', 'ふたが開く', 'its lid opens'],
    ['mo_build', '組み立てられる', '部品が組み立てられていく', 'its parts assemble together'], ['mo_light', '光が流れる', '表面を光が流れる', 'a streak of light glides across its surface']]),
  dict(k='mvpl', t='動き（いくつでも）', on=['kpl'], opts=[
-   ['mpl_bloom', '花が開く', '花が開いていく（タイムラプス）', 'blooms open in a time-lapse'], ['mpl_sway', '風にゆれる', '風にゆれる', 'sways in the breeze'],
+   ['mpl_bloom', '花が開く', '花が開いていく（タイムラプス）', 'the flowers bloom open in a time-lapse'], ['mpl_sway', '風にゆれる', '風にゆれる', 'the plants sway in the breeze'],
    ['mpl_fall', '花びらが散る', '花びらが舞い散る', 'petals drift down'], ['mpl_rain', '雨つぶ', '葉に雨つぶが落ちる', 'raindrops fall on the leaves']]),
  dict(k='mvland', t='動き（いくつでも）', on=['kland'], opts=[
    ['ml_cloud', '雲が流れる', '雲が流れる', 'clouds drift across the sky'], ['ml_wave', '波が寄せる', '波が寄せては返す', 'waves roll in and out'], ['ml_tree', '木々がゆれる', '木々が風にゆれる', 'trees sway in the wind'],
@@ -931,7 +931,7 @@ VID = [
  dict(k='vextra', t='付け足し（自由に）', free='例：最後の1秒は、ロゴを入れる余白のために静止'),
 ]
 VID_STEPS = [
-  ('what', '何を', ['vstyle', 'vsubj', 'num', 'age', 'region', 'build', 'hlen', 'hcol', 'wtheme', 'job', 'wcol', 'ani', 'dogb', 'catb', 'veh', 'vera', 'vcol', 'fdish', 'otype', 'plant', 'terrain', 'btype', 'crtype', 'dtype']),
+  ('what', '何を', ['vstyle', 'vsubj', 'num', 'age', 'region', 'build', 'hlen', 'hcol', 'wtheme', 'job', 'wcol', 'ani', 'dogb', 'catb', 'aage', 'veh', 'vera', 'vcol', 'fdish', 'otype', 'plant', 'terrain', 'btype', 'crtype', 'dtype']),
   ('act', '動き', ['mvp', 'mva', 'mvv', 'mvfood', 'mvobj', 'mvpl', 'mvland', 'mvarch', 'mvcr', 'mvdiag', 'expr', 'vact', 'vtime', 'vspeed']),
   ('cam', 'カメラ', ['vshot', 'vangle', 'vmove', 'vcamspd', 'vlens', 'vcut']),
   ('feel', '場所と光', ['bg', 'sky', 'season', 'time', 'weather', 'light', 'tone', 'mood', 'vpace']),
@@ -944,3 +944,504 @@ VID_HOW = [('text', '文章から作る'), ('i2v', '画像を動かす'), ('fl',
 VID_REF = [['p', '人物・キャラクター', '人物（キャラクター）', 'the character'], ['o', '物・商品', '物（商品）', 'the product'], ['s', '画風', '画風', 'the visual style'], ['m', '動きの見本（短い動画）', '動きの見本', 'the motion reference clip']]
 VID_EDIT_PARTS = ['物を消す', '物を替える', '背景', '服', '天気・時間', '色', 'カメラの動き', '音', 'セリフ']
 IMG_MODES = [('gem', 'Gemini（自然な文・日本語）'), ('gemen', 'Gemini・ChatGPT（英語）'), ('head', '見出しつき（どの AI でも）'), ('sd', 'Stable Diffusion 系（タグ）'), ('mj', 'Midjourney')]
+
+# ================= 拡充（2026-12-30 第2版：仕事とプライベートの用途・場面・行事） =================
+_G = {g['k']: g for g in IMG}
+def _ext(k, opts):
+    ids = {o[0] for o in _G[k]['opts']}
+    for o in opts:
+        assert o[0] not in ids, (k, o[0]); ids.add(o[0])
+    _G[k]['opts'] += opts
+def _order(k, groups):
+    """[(小見出し, [id…]), …] の順に並べ、小見出しを div に入れる。のこりは最後"""
+    g = _G[k]; byid = {o[0]: o for o in g['opts']}; out = []; div = {}
+    for lab, ids in groups:
+        for i, x in enumerate(ids):
+            assert x in byid, (k, x)
+            if i == 0: div[x] = lab
+            out.append(byid.pop(x))
+    assert not byid, (k, sorted(byid))
+    g['opts'] = out; g['div'] = div
+def _add(after_step, groups, steps=IMG_STEPS):
+    for g in groups: IMG.append(g); _G[g['k']] = g
+
+# ---- 用途（仕事・暮らし・あいさつ・創作）----
+_add('use', [dict(k='purpose', t='用途', one=True, rnd=False, sec='-', note='何に使うかを書くと、AI が構図や余白を合わせやすくなります（Gemini の資料）。', opts=[
+  ['pu_slide', '研修・会議のスライド', '研修や会議のスライドに入れる画像。文字を重ねても読みやすいように', 'an image for a training or meeting slide, with room for overlaid text to stay readable', 'presentation slide image'],
+  ['pu_doc', '資料・マニュアルの説明図', '資料やマニュアルで手順を説明する画像。要点がひと目で分かるように', 'an explanatory image for a manual, with the key point clear at a glance', 'manual illustration'],
+  ['pu_news', '社内報・広報', '社内報の記事に使う写真。自然で親しみやすく', 'a photo for a company newsletter, natural and friendly', 'newsletter photo'],
+  ['pu_recruit', '採用ページ', '採用ページで職場の雰囲気を伝える画像。明るく、信頼できる印象に', 'a recruiting-page image that conveys a bright, trustworthy workplace', 'recruitment photo'],
+  ['pu_product', '商品・サービスの紹介', '商品やサービスを紹介する画像。主役がはっきり分かるように', 'an image introducing a product or service, with the hero subject unmistakable', 'product showcase'],
+  ['pu_ad', '広告・バナー', 'Web 広告のバナーに使う画像。小さく表示しても主役が分かるように', 'an online ad banner that still reads clearly at a small size', 'advertising banner'],
+  ['pu_web', 'Web サイトのメイン画像', 'Web サイトの一番上に置くメイン画像。横に文字を置く余白を空けて', 'a website hero image with empty space beside the subject for a headline', 'website hero image, copy space'],
+  ['pu_event', 'イベントの告知', 'イベントの告知ポスターに使う画像。にぎわいが伝わるように', 'an event announcement poster image that feels lively', 'event poster'],
+  ['pu_profile', '仕事のプロフィール', '名刺や社員紹介に使うプロフィール写真', 'a professional profile photo for a business card or staff page', 'professional headshot'],
+  ['pu_report', '報告書・提案書の表紙', '報告書や提案書の表紙に使う画像。落ち着いた印象で', 'a calm, polished cover image for a report or proposal', 'report cover'],
+  ['pu_onlinebg', 'オンライン会議の背景', 'オンライン会議の背景に使う画像。人が前に立っても見やすく、真ん中はすっきりと', 'a video-call background that stays uncluttered in the center where a person will appear', 'virtual background'],
+  ['pu_icon', 'SNS のアイコン', 'SNS のアイコンに使う画像。小さな丸に切り抜いても分かるように', 'a social media avatar that still reads when cropped into a small circle', 'avatar, profile icon'],
+  ['pu_post', 'SNS の投稿', 'SNS に投稿する画像。目を引くけれど自然に', 'an eye-catching but natural social media post', 'social media post'],
+  ['pu_story', 'SNS のストーリー', 'SNS のストーリーに使う縦長の画像。上と下に文字を置く余白を空けて', 'a vertical story image with space at the top and bottom for text', 'vertical story'],
+  ['pu_wall', 'スマホの待ち受け', 'スマホの待ち受け画像。時計やアイコンが重なる上と下はすっきりと', 'a phone wallpaper, keeping the top and bottom clean for the clock and icons', 'phone wallpaper'],
+  ['pu_pcwall', 'パソコンの壁紙', 'パソコンの壁紙。アイコンが並ぶ左側はすっきりと', 'a desktop wallpaper, keeping the left side clean for icons', 'desktop wallpaper'],
+  ['pu_blog', 'ブログの見出し画像', 'ブログ記事の見出しに使う画像', 'a header image for a blog post', 'blog header image'],
+  ['pu_thumb', '動画のサムネイル', '動画のサムネイル。小さくても主役と表情が分かるように', 'a video thumbnail where the subject and expression read even when small', 'video thumbnail'],
+  ['pu_memory', '思い出の1枚', '旅行や休日の思い出の写真のように', 'like a cherished photo from a trip or a day off', 'memory photo'],
+  ['pu_petmemo', 'ペットの記念', 'ペットの記念に残す写真のように', 'like a keepsake portrait of a beloved pet', 'pet portrait'],
+  ['pu_room', '部屋に飾るアート', '部屋に飾るアートポスター', 'an art print to hang on a wall at home', 'wall art print'],
+  ['pu_nenga', '年賀状', '年賀状に使う画像。新年らしく、おめでたい雰囲気で', 'a New Year greeting card image with a festive, auspicious feel', 'new year card'],
+  ['pu_summer', '暑中見舞い', '暑中見舞いのはがきに使う、涼しげな画像', 'a cool, refreshing image for a summer greeting card', 'summer greeting card'],
+  ['pu_xmas', 'クリスマスカード', 'クリスマスカードに使う画像', 'a Christmas card image', 'christmas card'],
+  ['pu_bday', '誕生日カード', '誕生日を祝うカードに使う画像', 'a birthday card image', 'birthday card'],
+  ['pu_wed', '結婚式のウェルカムボード', '結婚式のウェルカムボードに使う画像。上品で、ふたりの名前を入れる余白を空けて', 'an elegant wedding welcome board with space for the couple’s names', 'wedding welcome board'],
+  ['pu_thanks', 'お礼のカード', 'お礼の気持ちを伝えるカードに使う、やさしい画像', 'a gentle image for a thank-you card', 'thank you card'],
+  ['pu_invite', '招待状', 'パーティーの招待状に使う画像', 'an image for a party invitation', 'invitation card'],
+  ['pu_cover', '本の表紙', '本の表紙に使う絵。上と下に題名と著者名を入れる余白を空けて', 'a book cover with space at the top and bottom for the title and author name', 'book cover'],
+  ['pu_illust', '小説の挿絵', '小説の挿絵。場面の空気が伝わるように', 'an illustration for a novel that captures the mood of the scene', 'novel illustration'],
+  ['pu_chara', 'キャラクターの設定', 'キャラクターの設定に使う絵。服と特徴がよく分かるように', 'a character design image that clearly shows the outfit and features', 'character design'],
+  ['pu_book', '絵本の1ページ', '絵本の1ページ。やさしく、分かりやすく', 'a gentle, easy-to-read picture-book page', 'picture book page'],
+  ['pu_game', 'ゲームの素材', 'ゲームの素材に使う絵。背景は単色ですっきりと', 'a game asset on a plain single-color background', 'game asset'],
+  ['pu_sticker', 'ステッカー・スタンプ', 'ステッカーやスタンプに使う絵。太い白いふちどりをつけ、背景は単色で', 'a sticker design with a thick white outline on a plain background', 'sticker, white border'],
+  ['pu_goods', 'グッズの柄（T シャツ・トート）', 'T シャツやトートバッグに印刷する柄。背景は単色で、形がはっきりと', 'a print design for a T-shirt or tote bag, with bold shapes on a plain background', 'tshirt print design'],
+  ['pu_logo', 'ロゴの案', 'ロゴの案。シンプルな形で、小さくしても分かるように', 'a logo concept with a simple shape that works at small sizes', 'logo design, simple'],
+  ['pu_music', '音楽のジャケット', '音楽のジャケットに使う正方形の絵', 'a square album cover artwork', 'album cover']])])
+_order('purpose', [('仕事・学び', ['pu_slide', 'pu_doc', 'pu_news', 'pu_recruit', 'pu_product', 'pu_ad', 'pu_web', 'pu_event', 'pu_profile', 'pu_report', 'pu_onlinebg']),
+  ('暮らし・SNS', ['pu_icon', 'pu_post', 'pu_story', 'pu_wall', 'pu_pcwall', 'pu_blog', 'pu_thumb', 'pu_memory', 'pu_petmemo', 'pu_room']),
+  ('季節のあいさつ・お祝い', ['pu_nenga', 'pu_summer', 'pu_xmas', 'pu_bday', 'pu_wed', 'pu_thanks', 'pu_invite']),
+  ('創作・グッズ', ['pu_cover', 'pu_illust', 'pu_chara', 'pu_book', 'pu_game', 'pu_sticker', 'pu_goods', 'pu_logo', 'pu_music'])])
+
+# ---- 場面（人物が何をしているか）----
+_add('act', [dict(k='scene', t='場面', one=True, on=P, sec='act', opts=[
+  ['sc_meet', '会議で話し合う', '会議で話し合っている場面', 'a scene of people discussing in a meeting', 'meeting'], ['sc_present', '発表する', '人前で発表している場面', 'a scene of giving a presentation', 'presentation'],
+  ['sc_train', '研修で学ぶ', '研修で学んでいる場面', 'a scene of learning in a training session', 'training session'], ['sc_interview', '面接', '面接の場面', 'a job interview scene', 'job interview'],
+  ['sc_remote', '在宅で仕事', '家で仕事をしている場面', 'a scene of working from home', 'working from home'], ['sc_serve', '接客する', 'お客さまに接客している場面', 'a scene of serving a customer', 'customer service'],
+  ['sc_site', '現場で作業', '現場で作業している場面', 'a scene of hands-on work on site', 'on-site work'], ['sc_success', 'チームで成功を喜ぶ', 'チームで成功を喜んでいる場面', 'a scene of a team celebrating a success', 'team celebration'],
+  ['sc_cafe', 'カフェでくつろぐ', '休日にカフェでくつろいでいる場面', 'a scene of relaxing at a cafe on a day off', 'relaxing at cafe'], ['sc_read', '読書', '読書を楽しんでいる場面', 'a scene of enjoying a book', 'reading'],
+  ['sc_game', 'ゲームを楽しむ', 'ゲームを楽しんでいる場面', 'a scene of enjoying a video game', 'playing video games'], ['sc_movie', '映画を見る', '部屋で映画を見ている場面', 'a scene of watching a movie at home', 'watching movie'],
+  ['sc_shop', '買い物', '買い物を楽しんでいる場面', 'a scene of enjoying shopping', 'shopping'], ['sc_walk', '散歩', 'のんびり散歩している場面', 'a scene of a leisurely walk', 'leisurely walk'],
+  ['sc_morning', '朝の身じたく', '朝の身じたくをしている場面', 'a scene of getting ready in the morning', 'morning routine'], ['sc_night', '夜のくつろぎ', '夜、部屋でくつろいでいる場面', 'a scene of unwinding at home at night', 'relaxing at night'],
+  ['sc_cookhome', '家で料理', '家で料理をしている場面', 'a scene of cooking at home', 'cooking at home'], ['sc_cleanup', '片づけ・掃除', '部屋を片づけている場面', 'a scene of tidying up a room', 'tidying up'],
+  ['sc_travel', '旅行', '旅行を楽しんでいる場面', 'a scene of enjoying a trip', 'travel'], ['sc_picnic', 'ピクニック', 'ピクニックをしている場面', 'a picnic scene', 'picnic'],
+  ['sc_hanami', '花見', '桜の下で花見をしている場面', 'a cherry-blossom viewing scene', 'hanami'], ['sc_fes', '夏祭り', '夏祭りを楽しんでいる場面', 'a summer festival scene', 'summer festival'],
+  ['sc_fire', '花火を見る', '花火を見上げている場面', 'a scene of watching fireworks', 'watching fireworks'], ['sc_camp', 'キャンプ', 'キャンプを楽しんでいる場面', 'a camping scene', 'camping'],
+  ['sc_bbq', 'バーベキュー', 'バーベキューを楽しんでいる場面', 'a barbecue scene', 'barbecue'], ['sc_party', 'パーティー', 'パーティーを楽しんでいる場面', 'a party scene', 'party'],
+  ['sc_bday', '誕生日を祝う', '誕生日を祝っている場面', 'a birthday celebration scene', 'birthday celebration'], ['sc_wedding', '結婚式', '結婚式の場面', 'a wedding scene', 'wedding'],
+  ['sc_hatsu', '初詣', '神社に初詣に来た場面', 'a New Year shrine visit scene', 'new year shrine visit'], ['sc_xmas', 'クリスマス', 'クリスマスを過ごしている場面', 'a Christmas scene', 'christmas'],
+  ['sc_run', 'ランニング', 'ランニングをしている場面', 'a running scene', 'running'], ['sc_yoga', 'ヨガ', 'ヨガをしている場面', 'a yoga scene', 'yoga'], ['sc_gym', '筋トレ', 'ジムで体をきたえている場面', 'a scene of working out at the gym', 'workout'],
+  ['sc_hike', '登山', '山を登っている場面', 'a hiking scene', 'hiking'], ['sc_ski', 'スキー・スノーボード', '雪山ですべっている場面', 'a skiing scene on a snowy mountain', 'skiing'], ['sc_surf', 'サーフィン', 'サーフィンをしている場面', 'a surfing scene', 'surfing'],
+  ['sc_cycle', 'サイクリング', 'サイクリングをしている場面', 'a cycling scene', 'cycling'], ['sc_golf', 'ゴルフ', 'ゴルフをしている場面', 'a golf scene', 'golf'], ['sc_tennis', 'テニス', 'テニスをしている場面', 'a tennis scene', 'tennis'],
+  ['sc_soccer', 'サッカー', 'サッカーをしている場面', 'a soccer scene', 'soccer'], ['sc_fish', '釣り', '釣りをしている場面', 'a fishing scene', 'fishing'], ['sc_garden', 'ガーデニング', '庭の手入れをしている場面', 'a gardening scene', 'gardening'],
+  ['sc_paint', '絵を描く', '絵を描いている場面', 'a scene of painting a picture', 'painting'], ['sc_music', '楽器を演奏', '楽器を演奏している場面', 'a scene of playing an instrument', 'playing instrument'],
+  ['sc_sing', '歌う', '歌っている場面', 'a singing scene', 'singing'], ['sc_photo', '写真を撮る', '写真を撮って歩いている場面', 'a scene of walking around taking photos', 'photography walk']])])
+_order('scene', [('仕事・学び', ['sc_meet', 'sc_present', 'sc_train', 'sc_interview', 'sc_remote', 'sc_serve', 'sc_site', 'sc_success']),
+  ('暮らし', ['sc_cafe', 'sc_read', 'sc_game', 'sc_movie', 'sc_shop', 'sc_walk', 'sc_morning', 'sc_night', 'sc_cookhome', 'sc_cleanup']),
+  ('おでかけ・行事', ['sc_travel', 'sc_picnic', 'sc_hanami', 'sc_fes', 'sc_fire', 'sc_camp', 'sc_bbq', 'sc_party', 'sc_bday', 'sc_wedding', 'sc_hatsu', 'sc_xmas']),
+  ('スポーツ・趣味', ['sc_run', 'sc_yoga', 'sc_gym', 'sc_hike', 'sc_ski', 'sc_surf', 'sc_cycle', 'sc_golf', 'sc_tennis', 'sc_soccer', 'sc_fish', 'sc_garden', 'sc_paint', 'sc_music', 'sc_sing', 'sc_photo'])])
+
+# ---- 季節の行事 ----
+_add('place', [dict(k='event', t='季節の行事・お祝い', one=True, sec='time', opts=[
+  ['ev_newyear', '正月', '門松や鏡もちのある正月', 'during the Japanese New Year, with kadomatsu and kagami mochi decorations', 'japanese new year decorations'],
+  ['ev_setsubun', '節分', '豆まきをする節分', 'during Setsubun, with roasted beans for the bean-throwing ritual', 'setsubun'],
+  ['ev_valentine', 'バレンタイン', 'チョコレートとハートのあるバレンタイン', 'on Valentine’s Day, with chocolates and hearts', 'valentine'],
+  ['ev_hina', 'ひな祭り', '桃の花とひな人形のあるひな祭り', 'during the Doll Festival, with peach blossoms and hina dolls', 'hinamatsuri'],
+  ['ev_hanami', '花見', '満開の桜の下の花見', 'at a cherry-blossom viewing under full bloom', 'hanami'],
+  ['ev_tanabata', '七夕', '短冊をつるした笹のある七夕', 'during Tanabata, with paper wishes hung on bamboo', 'tanabata'],
+  ['ev_natsu', '夏祭り', 'ちょうちんと屋台の並ぶ夏祭り', 'at a summer festival with paper lanterns and food stalls', 'summer festival, lanterns'],
+  ['ev_hanabi', '花火大会', '大きな花火が上がる花火大会', 'at a fireworks festival with big fireworks overhead', 'fireworks festival'],
+  ['ev_tsukimi', 'お月見', 'すすきと団子をそなえたお月見', 'at a moon-viewing night with pampas grass and dango', 'tsukimi'],
+  ['ev_halloween', 'ハロウィン', 'かぼちゃのランタンのあるハロウィン', 'on Halloween, with jack-o’-lanterns', 'halloween, jack-o-lantern'],
+  ['ev_xmas', 'クリスマス', 'ツリーと明かりのかがやくクリスマス', 'at Christmas, with a glowing tree and lights', 'christmas, christmas tree'],
+  ['ev_nye', '大みそか', '年越しを待つ大みそか', 'on New Year’s Eve, waiting for the new year', 'new years eve'],
+  ['ev_bday', '誕生日', '風船とケーキのある誕生日', 'at a birthday with balloons and a cake', 'birthday, balloons'],
+  ['ev_wedding', '結婚式', '花で飾られた結婚式', 'at a wedding decorated with flowers', 'wedding decorations'],
+  ['ev_ceremony', '入社式・式典', '晴れやかな入社式や式典', 'at a bright, formal welcome ceremony', 'ceremony'],
+  ['ev_thanks', '母の日・父の日', '感謝を伝える母の日・父の日', 'on Mother’s Day or Father’s Day, a day for giving thanks', 'gratitude'],
+])])
+
+for st, grp in (('use', 'purpose'), ('act', 'scene'), ('place', 'event')):
+    for i, (k, t, ks) in enumerate(IMG_STEPS):
+        if k == st:
+            if grp == 'purpose': ks.insert(0, grp)
+            elif grp == 'scene': ks.insert(0, grp)
+            else: ks.insert(ks.index('season'), grp)
+
+# ---- 用途と比：ラベルを暮らしの用途にも ----
+for o in _G['ar']['opts']:
+    o[1] = {'a11': 'アイコン・正方形（1:1）', 'a45': 'SNS の投稿（4:5）', 'a34': '縦の写真（3:4）', 'a43': '横の写真（4:3）', 'a169': 'スライド・サムネ・PC の壁紙（16:9）',
+            'a916': 'スマホの壁紙・ストーリー（9:16）', 'a32': '写真のプリント（3:2）', 'a23': 'ポスター・はがき・本の表紙（2:3）', 'a219': '映画のような横長（21:9）'}[o[0]]
+    o[3] = {'a11': 'a square image', 'a169': 'a slide, thumbnail or desktop wallpaper', 'a916': 'a phone wallpaper or story', 'a23': 'a poster, postcard or book cover'}.get(o[0], o[3])
+
+# ---- 画風 ----
+_ext('style', [
+  ['s_bw', '白黒写真', '白黒の写真', 'a black-and-white photograph', 'black and white photo'], ['s_old', '色あせた昔の写真', '色あせた昔の写真', 'a faded vintage photograph', 'vintage faded photo'],
+  ['s_selfie', '自撮り風', 'スマホで撮った自撮りのような写真', 'a smartphone selfie-style photo', 'selfie'], ['s_dio', 'ジオラマ（ミニチュア）', 'ミニチュアのジオラマを撮ったような写真', 'a photo of a miniature diorama', 'miniature diorama'],
+  ['s_gouache', 'ガッシュ（不透明水彩）', 'ガッシュで描いた、マットな絵', 'a matte gouache painting', 'gouache painting'], ['s_acryl', 'アクリル画（厚塗り）', '絵の具を厚く塗ったアクリル画', 'a thick impasto acrylic painting', 'impasto acrylic'],
+  ['s_crayon', 'クレヨン', 'クレヨンで描いた絵', 'a crayon drawing', 'crayon drawing'], ['s_lino', '版画（リノカット）', 'リノリウム版画のような絵', 'a linocut print', 'linocut print'],
+  ['s_emb', '刺しゅう', '布に刺しゅうしたような絵', 'an embroidered artwork on fabric', 'embroidery'], ['s_realpaint', '写実的な絵画', '写真のように細かく描いた写実画', 'a hyperrealistic painting', 'hyperrealistic painting'],
+  ['s_chalk', '黒板のチョーク絵', '黒板にチョークで描いた絵', 'a chalk drawing on a blackboard', 'chalkboard art'], ['s_mosaic', 'モザイク画', '小さなタイルを並べたモザイク画', 'a tile mosaic', 'mosaic'],
+  ['s_manuscript', '古い写本の挿絵', 'ヨーロッパの古い写本の挿絵のような絵', 'an illuminated medieval manuscript illustration', 'illuminated manuscript'], ['s_nouveau', 'アール・ヌーヴォー', '曲線の飾りの多いアール・ヌーヴォーの絵', 'an Art Nouveau illustration with flowing ornamental lines', 'art nouveau'],
+  ['s_sticker', 'ステッカー（白いふちどり）', '太い白いふちどりのあるステッカーのようなイラスト', 'a die-cut sticker illustration with a thick white border', 'sticker, white border, die-cut'], ['s_comic', 'アメコミ風', '太い線と強い影のアメリカンコミックのような絵', 'an American comic-book style illustration with bold ink lines', 'comic book style'],
+  ['s_gekiga', '劇画', '写実的で線の細かい白黒の劇画', 'a gritty, detailed black-and-white gekiga manga drawing', 'gekiga, detailed manga'], ['s_yume', 'ゆめかわいい', '淡いパステルの、ゆめかわいいイラスト', 'a dreamy pastel "yume-kawaii" illustration', 'pastel dreamy cute'],
+  ['s_lofi', 'lo-fi のイラスト', '落ち着いた色の lo-fi なイラスト', 'a calm lo-fi style illustration', 'lofi illustration'], ['s_vapor', 'ヴェイパーウェイブ', 'ピンクと水色のヴェイパーウェイブの絵', 'a vaporwave artwork in pink and cyan', 'vaporwave'],
+  ['s_neonsign', 'ネオンサイン', 'ネオン管で描いたような絵', 'an artwork drawn in glowing neon tubes', 'neon sign art'], ['s_blue', '設計図（青焼き）', '青地に白い線の設計図のような絵', 'a blueprint-style drawing with white lines on blue', 'blueprint'],
+  ['s_amigurumi', '編みぐるみ', '毛糸で編んだ編みぐるみ', 'a crocheted amigurumi figure', 'amigurumi, crochet'], ['s_felt', '羊毛フェルト', '羊毛フェルトで作った人形', 'a needle-felted wool figure', 'needle felted'],
+  ['s_origami', '折り紙', '折り紙で作ったような立体', 'an origami paper sculpture', 'origami'], ['s_papercraft', 'ペーパークラフト', '紙を組み立てたペーパークラフト', 'a papercraft model', 'papercraft'],
+  ['s_glasswork', 'ガラス細工', '透きとおったガラス細工', 'a delicate glass sculpture', 'glass sculpture'], ['s_plush', 'ぬいぐるみ', 'やわらかなぬいぐるみ', 'a soft plush toy', 'plush toy'],
+  ['s_holo', 'ホログラム', '光るホログラムのような映像', 'a glowing holographic projection', 'hologram'], ['s_isoroom', '小さな部屋の 3D', 'ななめ上から見た小さな部屋の 3D の模型', 'an isometric 3D miniature room', 'isometric 3d room']])
+_order('style', [('写真', ['s_photo', 's_cine', 's_doc', 's_film', 's_polar', 's_bw', 's_old', 's_selfie', 's_dio']),
+  ('絵画・手描き', ['s_water', 's_oil', 's_gouache', 's_acryl', 's_realpaint', 's_pencil', 's_cpen', 's_pastel', 's_crayon', 's_chalk', 's_ink', 's_ukiyo', 's_lino', 's_cut', 's_emb', 's_glass', 's_mosaic', 's_manuscript', 's_nouveau']),
+  ('イラスト・漫画', ['s_anime', 's_manga', 's_gekiga', 's_comic', 's_chibi', 's_yume', 's_book', 's_line', 's_flat', 's_iso', 's_icon', 's_sticker', 's_lofi', 's_retro', 's_pop', 's_vapor', 's_cyber', 's_neonsign', 's_blue', 's_pixel']),
+  ('立体・素材', ['s_3d', 's_r3d', 's_lowpoly', 's_isoroom', 's_voxel', 's_clay', 's_fig', 's_amigurumi', 's_felt', 's_plush', 's_origami', 's_papercraft', 's_glasswork', 's_holo'])])
+
+# ---- 背景・場所 ----
+_ext('bg', [
+  ['b_cowork', 'コワーキングスペース', 'コワーキングスペース', 'a coworking space', 'coworking space'], ['b_homeoffice', '自宅の仕事机', '自宅の仕事机', 'a home office desk', 'home office'],
+  ['b_lobby', '受付・ロビー', '会社の受付ロビー', 'a company reception lobby', 'reception lobby'], ['b_server', 'サーバールーム', 'サーバールーム', 'a server room', 'server room'],
+  ['b_constr', '建設現場', '建設現場', 'a construction site', 'construction site'], ['b_farm', '畑・ビニールハウス', '畑とビニールハウス', 'farm fields and greenhouses', 'farm, greenhouse'], ['b_proktchn', '店の厨房', 'レストランの厨房', 'a restaurant kitchen', 'commercial kitchen'],
+  ['b_bedroom', '寝室', '寝室', 'a bedroom', 'bedroom'], ['b_balcony', 'ベランダ', 'ベランダ', 'a balcony', 'balcony'], ['b_yard', '家の庭', '家の庭', 'a home garden', 'backyard garden'], ['b_window', '窓辺', '明るい窓辺', 'a bright windowsill', 'windowsill'],
+  ['b_dining', '食卓', '家の食卓', 'a dining table at home', 'dining table'], ['b_cabin', '森の小屋', '森の中の小屋', 'a cabin in the woods', 'forest cabin'],
+  ['b_amuse', '遊園地', '遊園地', 'an amusement park', 'amusement park'], ['b_aqua', '水族館', '水族館の大きな水槽の前', 'in front of a large aquarium tank', 'aquarium'], ['b_zoo', '動物園', '動物園', 'a zoo', 'zoo'],
+  ['b_shrine', '神社の参道', '神社の参道', 'a shrine approach path', 'shrine path'], ['b_onsen', '温泉旅館', '温泉旅館', 'a hot-spring inn', 'onsen ryokan'], ['b_matsuri', '夏祭りの屋台', '夏祭りの屋台の並ぶ通り', 'a street lined with summer festival stalls', 'festival stalls'],
+  ['b_hanabi', '花火の夜空の下', '花火が上がる夜空の下', 'under a night sky filled with fireworks', 'fireworks night sky'], ['b_camp', 'キャンプ場', 'キャンプ場', 'a campsite', 'campsite'], ['b_ski', 'スキー場', '雪山のスキー場', 'a snowy ski resort', 'ski resort'],
+  ['b_resort', '南の島のビーチ', '南の島のビーチ', 'a tropical island beach', 'tropical beach'], ['b_euro', 'ヨーロッパの石畳の街', 'ヨーロッパの石畳の街', 'a cobblestone European street', 'european cobblestone street'], ['b_nightmkt', 'アジアの夜市', 'アジアの夜市', 'an Asian night market', 'night market'],
+  ['b_chapel', '結婚式のチャペル', '結婚式のチャペル', 'a wedding chapel', 'wedding chapel'], ['b_live', 'ライブ会場', 'ライブ会場', 'a concert venue', 'concert stage'], ['b_cinema', '映画館', '映画館', 'a movie theater', 'movie theater'],
+  ['b_museum', '美術館', '美術館', 'an art museum', 'art museum'], ['b_train', '電車の中', '電車の中', 'inside a train', 'train interior'], ['b_car', '車の中', '車の中', 'inside a car', 'car interior'], ['b_plane', '飛行機の窓辺', '飛行機の窓辺', 'by an airplane window', 'airplane window'],
+  ['b_roof', 'ビルの屋上', 'ビルの屋上', 'a building rooftop', 'rooftop'], ['b_lake', '湖のほとり', '湖のほとり', 'a lakeside', 'lakeside'], ['b_fflower', '花畑', '一面の花畑', 'a field of flowers', 'flower field'],
+  ['b_sakura', '桜並木', '桜並木', 'a path lined with cherry trees', 'cherry blossom path'], ['b_momiji', '紅葉の山道', '紅葉の山道', 'a mountain path in autumn colors', 'autumn forest path'], ['b_beach', '砂浜', '砂浜', 'a sandy beach', 'beach'],
+  ['b_undersea', '海の中', '海の中', 'underwater in the sea', 'underwater'], ['b_clouds', '雲の上', '雲の上', 'above the clouds', 'above the clouds'],
+  ['b_castle', '古城', 'ヨーロッパの古城', 'an old European castle', 'castle'], ['b_maglib', '魔法の図書館', '本が宙に浮く魔法の図書館', 'a magical library with floating books', 'magic library'],
+  ['b_future', '近未来の街', '近未来の街', 'a near-future city', 'futuristic city'], ['b_station2', '宇宙ステーション', '宇宙ステーションの中', 'inside a space station', 'space station'], ['b_dream', '夢の中のような空間', '夢の中のような空間', 'a dreamlike space', 'dreamlike']])
+_order('bg', [('仕事', ['b_office', 'b_meet', 'b_class', 'b_cowork', 'b_homeoffice', 'b_lobby', 'b_factory', 'b_ware', 'b_constr', 'b_lab', 'b_server', 'b_shop', 'b_proktchn', 'b_hosp', 'b_farm', 'b_stage']),
+  ('暮らし', ['b_home', 'b_kitchen', 'b_dining', 'b_bedroom', 'b_window', 'b_balcony', 'b_yard', 'b_cafe', 'b_lib', 'b_gym', 'b_night', 'b_cabin']),
+  ('おでかけ', ['b_city', 'b_station', 'b_train', 'b_car', 'b_airport', 'b_plane', 'b_road', 'b_country', 'b_park', 'b_amuse', 'b_aqua', 'b_zoo', 'b_museum', 'b_cinema', 'b_live', 'b_roof', 'b_shrine', 'b_garden', 'b_onsen', 'b_matsuri', 'b_hanabi', 'b_camp', 'b_ski', 'b_resort', 'b_euro', 'b_nightmkt', 'b_chapel']),
+  ('自然', ['b_forest', 'b_sakura', 'b_momiji', 'b_fflower', 'b_lake', 'b_sea', 'b_beach', 'b_mount', 'b_snow', 'b_undersea', 'b_clouds']),
+  ('空想・背景だけ', ['b_fantasy', 'b_castle', 'b_maglib', 'b_future', 'b_space', 'b_station2', 'b_dream', 'b_studio', 'b_plain', 'b_grad', 'b_bokeh'])])
+
+# ---- ポーズ ----
+_ext('pose', [
+  ['p_nap', 'うたた寝', 'ソファでうたた寝している', 'dozing on a sofa', 'napping'], ['p_bike', '自転車に乗る', '自転車に乗っている', 'riding a bicycle', 'riding bicycle'],
+  ['p_hike', '山道を登る', '山道を登っている', 'hiking up a mountain trail', 'hiking'], ['p_umb', '傘をさして歩く', '傘をさして歩いている', 'walking with an umbrella', 'walking with umbrella'],
+  ['p_lookup', '空を見上げる', '空を見上げている', 'looking up at the sky', 'looking up at sky'], ['p_high5', 'ハイタッチ', 'ハイタッチをしている', 'giving a high five', 'high five'],
+  ['p_hug', 'ハグ', 'やさしくハグしている', 'sharing a warm hug', 'hug'], ['p_toast', '乾杯', 'グラスで乾杯している', 'raising glasses in a toast', 'toast, cheers'],
+  ['p_eat', '食事をする', '食事をしている', 'eating a meal', 'eating'], ['p_selfie', '自撮りする', 'スマホで自撮りしている', 'taking a selfie with a smartphone', 'taking selfie'],
+  ['p_sing', 'マイクで歌う', 'マイクを持って歌っている', 'singing into a microphone', 'singing'], ['p_paint', '絵を描く', 'キャンバスに絵を描いている', 'painting on a canvas', 'painting'],
+  ['p_water', '花に水をやる', '花に水をやっている', 'watering flowers', 'watering plants'], ['p_shopbag', '買い物袋を持つ', '買い物袋を持って歩いている', 'walking with shopping bags', 'shopping bags'],
+  ['p_pet', '子犬を抱く', '小さな子犬を抱いている', 'holding a small puppy', 'holding puppy'], ['p_yoga', 'ヨガのポーズ', 'ヨガのポーズをとっている', 'holding a yoga pose', 'yoga pose'], ['p_breath', '深呼吸', '目を閉じて深呼吸している', 'taking a deep breath with eyes closed', 'deep breath']])
+_order('pose', [('立つ', ['p_stand', 'p_contra', 'p_arms', 'p_hip', 'p_pocket', 'p_lean']),
+  ('座る・休む', ['p_sit', 'p_cross', 'p_floor', 'p_squat', 'p_kneel', 'p_relax', 'p_nap']),
+  ('動く', ['p_walk', 'p_run', 'p_jump', 'p_stretch', 'p_dance', 'p_bike', 'p_hike', 'p_umb', 'p_lookup']),
+  ('身ぶり・2人で', ['p_wave', 'p_point', 'p_bow', 'p_shake', 'p_high5', 'p_hug', 'p_toast', 'p_clap', 'p_cheer', 'p_think', 'p_talk']),
+  ('仕事', ['p_pc', 'p_write', 'p_explain', 'p_phone', 'p_carry', 'p_check', 'p_scan', 'p_drive']),
+  ('暮らし・趣味', ['p_read', 'p_cup', 'p_eat', 'p_cook', 'p_selfie', 'p_photo', 'p_guitar', 'p_sing', 'p_paint', 'p_water', 'p_shopbag', 'p_pet', 'p_yoga', 'p_breath'])])
+
+# ---- 表情 ----
+_ext('expr', [
+  ['e_proud', '得意げ', '得意げな表情', 'a proud, pleased expression', 'smug'], ['e_kind', 'やさしいまなざし', 'やさしいまなざし', 'a kind, gentle gaze', 'gentle eyes'],
+  ['e_mischief', 'いたずらっぽい', 'いたずらっぽい表情', 'a mischievous expression', 'mischievous smile'], ['e_awe', '見とれる', '見とれている表情', 'an awestruck expression', 'awestruck'],
+  ['e_blank', '真顔', '真顔', 'a neutral, straight face', 'neutral expression'], ['e_nervous', '緊張している', '緊張した表情', 'a nervous expression', 'nervous'],
+  ['e_pout', 'ふくれっつら', 'ふくれっつら', 'a pouting expression', 'pouting'], ['e_tear', '涙ぐむ', 'うっすら涙ぐんだ表情', 'eyes slightly teary with emotion', 'teary eyes']])
+
+# ---- 服装 ----
+_ext('wtheme', [
+  ['wt_fem', 'フェミニン', 'やわらかなフェミニンな服', 'soft feminine clothing', 'feminine fashion'], ['wt_amekaji', 'アメカジ', 'アメリカンカジュアル', 'American casual style', 'americana casual'],
+  ['wt_used', '古着', '古着のコーディネート', 'a thrifted vintage outfit', 'thrift fashion'], ['wt_trad', 'トラッド', 'トラッドな服', 'classic preppy style', 'preppy'],
+  ['wt_punk', 'パンク', 'パンクな服', 'punk fashion', 'punk fashion'], ['wt_gothic', 'ゴシック', '黒を基調にしたゴシックな服', 'gothic fashion in black', 'gothic fashion'],
+  ['wt_resort', 'リゾート', 'リゾートの軽やかな服', 'light resort wear', 'resort wear'], ['wt_guest', '結婚式のゲスト', '結婚式のゲストの装い', 'wedding guest attire', 'wedding guest outfit'],
+  ['wt_wdress', 'ウェディングドレス', 'ウェディングドレス', 'a wedding gown', 'wedding dress'], ['wt_tux', 'タキシード', 'タキシード', 'a tuxedo', 'tuxedo'],
+  ['wt_stage', 'ステージ衣装', 'ステージ衣装', 'a stage performance outfit', 'stage outfit'], ['wt_wamod', '和モダン', '和の柄を取り入れたモダンな服', 'modern clothing with Japanese patterns', 'japanese modern fashion'],
+  ['wt_jinbei', '甚平', '甚平', 'a jinbei summer outfit', 'jinbei'], ['wt_pajama', 'パジャマ', 'パジャマ', 'pajamas', 'pajamas'],
+  ['wt_halloween', 'ハロウィンの仮装', 'ハロウィンの仮装（魔女やかぼちゃ）', 'a Halloween costume, like a witch or a pumpkin', 'halloween costume'], ['wt_santa', 'サンタの衣装', 'サンタクロースの衣装', 'a Santa Claus outfit', 'santa costume'],
+  ['wt_ninja', '忍者', '忍者の装束', 'a ninja outfit', 'ninja outfit'], ['wt_samurai', '侍', '侍の装い', 'a samurai outfit', 'samurai outfit'], ['wt_hero', 'ヒーローのスーツ（オリジナル）', 'オリジナルのヒーローのスーツ', 'an original superhero suit', 'original superhero suit']])
+_G['wtheme']['fo'] = ['wt_wdress', 'wt_fem']; _G['wtheme']['mo'] = ['wt_tux']
+_order('wtheme', [('仕事', ['wt_suit', 'wt_bc', 'wt_office', 'wt_work']),
+  ('ふだん', ['wt_casual', 'wt_smart', 'wt_fem', 'wt_trad', 'wt_amekaji', 'wt_used', 'wt_street', 'wt_minimal', 'wt_mode', 'wt_vintage', 'wt_punk', 'wt_gothic', 'wt_room', 'wt_pajama']),
+  ('おでかけ・式', ['wt_outdoor', 'wt_sport', 'wt_resort', 'wt_formal', 'wt_guest', 'wt_wdress', 'wt_tux', 'wt_stage']),
+  ('和装', ['wt_kimono', 'wt_yukata', 'wt_hakama', 'wt_jinbei', 'wt_wamod', 'wt_edo']),
+  ('行事・空想', ['wt_halloween', 'wt_santa', 'wt_fantasy', 'wt_sf', 'wt_steam', 'wt_ninja', 'wt_samurai', 'wt_hero'])])
+_ext('job', [
+  ['jb_vet', '獣医', '白衣を着た獣医', 'a veterinarian in a white coat', 'veterinarian'], ['jb_pharm', '薬剤師', '白衣を着た薬剤師', 'a pharmacist in a white coat', 'pharmacist'],
+  ['jb_baker', 'パン職人', 'パン職人のエプロンと帽子', 'a baker’s apron and cap', 'baker'], ['jb_florist', '花屋', '花屋のエプロン', 'a florist’s apron', 'florist'],
+  ['jb_garden', '庭師', '庭師の作業着', 'gardener’s work clothes', 'gardener'], ['jb_carp', '大工', '大工の作業着と道具ベルト', 'carpenter work clothes with a tool belt', 'carpenter'],
+  ['jb_photog', 'カメラマン', 'カメラを持ったカメラマンの服', 'a photographer’s outfit with a camera', 'photographer'], ['jb_lib', '司書', '図書館の司書の服', 'a librarian’s outfit', 'librarian'],
+  ['jb_guide', 'ツアーガイド', 'ツアーガイドの服と小さな旗', 'a tour guide outfit with a small flag', 'tour guide'], ['jb_trainer', 'スポーツのトレーナー', 'スポーツのトレーナーのウェア', 'a sports trainer’s athletic wear', 'fitness trainer'],
+  ['jb_driver', '運転士', '運転士の制服と帽子', 'a train driver uniform and cap', 'train driver'], ['jb_designer', 'デザイナー', 'デザイナーらしいシンプルな服', 'a designer’s simple, stylish outfit', 'designer'],
+  ['jb_writer', '作家', '書斎で仕事をする作家の服', 'a writer’s comfortable study clothes', 'writer']])
+_ext('top', [['tp_aloha', 'アロハシャツ', 'アロハシャツ', 'an aloha shirt', 'aloha shirt'], ['tp_graphic', '絵柄の T シャツ', '絵柄の入った T シャツ', 'a graphic T-shirt', 'graphic tee'], ['tp_frill', 'フリルのブラウス', 'フリルのついたブラウス', 'a frilled blouse', 'frilled blouse']])
+_G['top']['fo'] = _G['top'].get('fo', []) + ['tp_frill']
+_ext('outer', [['ot_cape', 'ケープ', 'ケープ', 'a cape', 'cape'], ['ot_poncho', 'ポンチョ', 'ポンチョ', 'a poncho', 'poncho'], ['ot_coach', 'コーチジャケット', 'コーチジャケット', 'a coach jacket', 'coach jacket'], ['ot_fleece', 'フリース', 'フリースの上着', 'a fleece jacket', 'fleece jacket']])
+_ext('bottom', [['bt_overall', 'オーバーオール', 'オーバーオール', 'overalls', 'overalls'], ['bt_hakama2', '袴（はかま）', '袴', 'hakama trousers', 'hakama']])
+_ext('dress', [['dr_resort', 'リゾートワンピース', '軽やかなリゾートワンピース', 'a breezy resort dress', 'resort dress'], ['dr_tiered', 'ティアードワンピース', '段のあるティアードワンピース', 'a tiered dress', 'tiered dress']])
+_ext('shoes', [['sh_heels', '低めのヒール', '低めのヒール', 'low heels', 'low heels'], ['sh_rain', 'レインブーツ', 'レインブーツ', 'rain boots', 'rain boots'], ['sh_slip', 'スリッポン', 'スリッポン', 'slip-on shoes', 'slip-ons'], ['sh_zori', '草履', '草履', 'zori sandals', 'zori']])
+_G['shoes']['fo'] = _G['shoes'].get('fo', []) + ['sh_heels']
+_ext('acc', [
+  ['ac_straw', '麦わら帽子', '麦わら帽子', 'a straw hat', 'straw hat'], ['ac_crown', '花冠', '花冠', 'a flower crown', 'flower crown'], ['ac_veil', 'ベール', 'ベール', 'a bridal veil', 'veil'],
+  ['ac_santa', 'サンタの帽子', 'サンタの帽子', 'a Santa hat', 'santa hat'], ['ac_cam', '首から下げたカメラ', '首から下げたカメラ', 'a camera hanging from the neck', 'camera strap'],
+  ['ac_hp', 'ヘッドホン', 'ヘッドホン', 'headphones', 'headphones'], ['ac_swatch', 'スマートウォッチ', 'スマートウォッチ', 'a smartwatch', 'smartwatch'], ['ac_susp', 'サスペンダー', 'サスペンダー', 'suspenders', 'suspenders']])
+_G['acc']['fo'] = _G['acc'].get('fo', []) + ['ac_veil']
+_ext('item', [
+  ['i_cake', 'ケーキ', 'ケーキ', 'a cake', 'cake'], ['i_balloon', '風船', '風船', 'balloons', 'balloons'], ['i_spark', '手持ち花火', '手持ち花火', 'a sparkler', 'sparkler'],
+  ['i_wine', 'ワイングラス', 'ワイングラス', 'a wine glass', 'wine glass'], ['i_gift', 'プレゼントの箱', 'プレゼントの箱', 'a wrapped gift box', 'gift box'], ['i_suitcase', 'スーツケース', 'スーツケース', 'a suitcase', 'suitcase'],
+  ['i_map', '地図', '紙の地図', 'a paper map', 'map'], ['i_sketch', 'スケッチブック', 'スケッチブック', 'a sketchbook', 'sketchbook'], ['i_violin', 'バイオリン', 'バイオリン', 'a violin', 'violin'],
+  ['i_rod', '釣りざお', '釣りざお', 'a fishing rod', 'fishing rod'], ['i_ball', 'ボール', 'ボール', 'a ball', 'ball'], ['i_racket', 'ラケット', 'ラケット', 'a racket', 'racket'],
+  ['i_mat', 'ヨガマット', 'ヨガマット', 'a yoga mat', 'yoga mat'], ['i_dumbbell', 'ダンベル', 'ダンベル', 'a dumbbell', 'dumbbell'], ['i_leash', '犬のリード', '犬のリード', 'a dog leash', 'dog leash'],
+  ['i_ctrl', 'ゲームのコントローラー', 'ゲームのコントローラー', 'a game controller', 'game controller'], ['i_letter', '手紙', '手紙', 'a letter', 'letter'], ['i_lantern', 'ちょうちん', 'ちょうちん', 'a paper lantern', 'paper lantern'],
+  ['i_uchiwa', 'うちわ', 'うちわ', 'a round paper fan', 'uchiwa fan'], ['i_shopbag', '買い物袋', '買い物袋', 'shopping bags', 'shopping bag'], ['i_ice', 'アイスクリーム', 'アイスクリーム', 'an ice cream cone', 'ice cream']])
+
+# ---- 光・天気・色・雰囲気 ----
+_ext('light', [
+  ['l_komore', '木もれ日', '木の葉のあいだからさす木もれ日', 'dappled sunlight through leaves', 'dappled sunlight'], ['l_sunset', '夕日', '低い夕日の光', 'low warm sunset light', 'sunset light'],
+  ['l_moon', '月明かり', '青白い月明かり', 'pale moonlight', 'moonlight'], ['l_fire', '花火の光', '花火に照らされた光', 'light from bursting fireworks', 'fireworks light'],
+  ['l_bonfire', 'たき火', 'ゆらめくたき火の光', 'flickering campfire light', 'campfire light'], ['l_illumi', 'イルミネーション', 'きらめくイルミネーションの光', 'twinkling festive illuminations', 'fairy lights'],
+  ['l_stained', 'ステンドグラスの光', 'ステンドグラスを通した色の光', 'colored light through stained glass', 'stained glass light'], ['l_water', '水面のゆらめく光', '水面に反射してゆらめく光', 'shimmering light reflected off water', 'caustics, water reflections']])
+_ext('weather', [['we_petal', '花びらが舞う', '花びらが舞う', 'with petals drifting in the air', 'falling petals'], ['we_leaf', '落ち葉が舞う', '落ち葉が舞う', 'with autumn leaves drifting down', 'falling leaves'], ['we_haze', 'かすみ', 'うっすらかすみがかかる', 'in a soft haze', 'haze']])
+_ext('tone', [['o_jp', '和の色（藍・朱・金）', '藍・朱・金などの和の色', 'traditional Japanese colors such as indigo, vermilion and gold', 'japanese traditional colors'],
+  ['o_neon', 'ネオンカラー', '鮮やかなネオンカラー', 'vivid neon colors', 'neon colors'], ['o_earth', 'アースカラー', '土や木のようなアースカラー', 'earthy natural tones', 'earth tones'], ['o_gold', '金と黒', '金と黒の高級感のある色', 'luxurious black and gold', 'black and gold']])
+_ext('mood', [['m_cozy', 'ほっこり', 'ほっこりした雰囲気', 'a cozy, heartwarming mood', 'cozy'], ['m_romance', 'ロマンチック', 'ロマンチックな雰囲気', 'a romantic mood', 'romantic'],
+  ['m_festive', 'おめでたい', 'おめでたい雰囲気', 'a festive, celebratory mood', 'festive'], ['m_dreamy', '夢のよう', '夢のような雰囲気', 'a dreamy mood', 'dreamy'],
+  ['m_epic', '壮大', '壮大な雰囲気', 'an epic, grand mood', 'epic'], ['m_quiet', 'しずか', 'しずかな雰囲気', 'a hushed, quiet mood', 'serene'], ['m_cute', 'かわいい', 'かわいい雰囲気', 'a cute mood', 'cute'], ['m_fresh', 'さわやか', 'さわやかな雰囲気', 'a fresh, breezy mood', 'refreshing']])
+_ext('font', [['ft_pop', 'ポップ体', '元気なポップ体', 'a playful bubbly typeface', 'bubbly font'], ['ft_cute', 'かわいい手書き', 'かわいい丸い手書きの文字', 'cute rounded handwriting', 'cute handwritten font'],
+  ['ft_chalk', 'チョークの文字', '黒板のチョークの文字', 'chalkboard lettering', 'chalk lettering'], ['ft_neon', 'ネオンの文字', 'ネオン管の文字', 'glowing neon lettering', 'neon text'],
+  ['ft_retro', 'レトロな看板の文字', 'レトロな看板の文字', 'retro signboard lettering', 'retro lettering'], ['ft_script', '英字の筆記体', '英字の筆記体', 'an elegant script typeface', 'script font']])
+
+# ---- 動物 ----
+_ext('ani', [
+  ['an_hedge', 'ハリネズミ', 'ハリネズミ', 'hedgehog', 'hedgehog'], ['an_ferret', 'フェレット', 'フェレット', 'ferret', 'ferret'], ['an_buncho', '文鳥', '文鳥', 'Java sparrow', 'java sparrow'],
+  ['an_enaga', 'シマエナガ', 'シマエナガ', 'long-tailed tit', 'long-tailed tit'], ['an_chick', 'ひよこ', 'ひよこ', 'chick', 'chick'], ['an_kingyo', '金魚', '金魚', 'goldfish', 'goldfish'],
+  ['an_alpaca', 'アルパカ', 'アルパカ', 'alpaca', 'alpaca'], ['an_capy', 'カピバラ', 'カピバラ', 'capybara', 'capybara'], ['an_redpanda', 'レッサーパンダ', 'レッサーパンダ', 'red panda', 'red panda'],
+  ['an_koala', 'コアラ', 'コアラ', 'koala', 'koala'], ['an_seaotter', 'ラッコ', 'ラッコ', 'sea otter', 'sea otter'], ['an_seal', 'アザラシ', 'アザラシ', 'seal', 'seal'], ['an_squirrel', 'リス', 'リス', 'squirrel', 'squirrel'],
+  ['an_sloth', 'ナマケモノ', 'ナマケモノ', 'sloth', 'sloth'], ['an_hippo', 'カバ', 'カバ', 'hippopotamus', 'hippo'], ['an_camel', 'ラクダ', 'ラクダ', 'camel', 'camel'], ['an_wolf', 'オオカミ', 'オオカミ', 'wolf', 'wolf'],
+  ['an_crane', 'ツル', 'ツル', 'red-crowned crane', 'crane bird'], ['an_swan', '白鳥', '白鳥', 'swan', 'swan'], ['an_flamingo', 'フラミンゴ', 'フラミンゴ', 'flamingo', 'flamingo'],
+  ['an_jelly', 'クラゲ', 'クラゲ', 'jellyfish', 'jellyfish'], ['an_octo', 'タコ', 'タコ', 'octopus', 'octopus'], ['an_shark', 'サメ', 'サメ', 'shark', 'shark'],
+  ['an_beetle', 'カブトムシ', 'カブトムシ', 'rhinoceros beetle', 'rhinoceros beetle'], ['an_ladybug', 'テントウムシ', 'テントウムシ', 'ladybug', 'ladybug']])
+_order('ani', [('ペット', ['an_dog', 'an_cat', 'an_rab', 'an_ham', 'an_hedge', 'an_ferret', 'an_parrot', 'an_buncho', 'an_kingyo', 'an_turtle']),
+  ('身近・家畜', ['an_bird', 'an_enaga', 'an_chick', 'an_horse', 'an_cow', 'an_sheep', 'an_pig', 'an_alpaca', 'an_capy', 'an_squirrel', 'an_tanuki', 'an_fox', 'an_deer']),
+  ('動物園', ['an_panda', 'an_redpanda', 'an_koala', 'an_bear', 'an_lion', 'an_tiger', 'an_wolf', 'an_ele', 'an_gir', 'an_hippo', 'an_camel', 'an_monkey', 'an_sloth', 'an_owl', 'an_peng', 'an_flamingo', 'an_crane', 'an_swan']),
+  ('海・水辺', ['an_dolph', 'an_whale', 'an_seaotter', 'an_seal', 'an_otter', 'an_fish', 'an_jelly', 'an_octo', 'an_shark', 'an_frog']),
+  ('虫・むかし', ['an_bfly', 'an_beetle', 'an_ladybug', 'an_dino'])])
+_ext('dogb', [
+  ['db_mame', '豆柴', '豆柴', 'mame shiba', 'mame shiba'], ['db_spitz', '日本スピッツ', '日本スピッツ', 'Japanese Spitz', 'japanese spitz'], ['db_shih', 'シーズー', 'シーズー', 'Shih Tzu', 'shih tzu'],
+  ['db_malt', 'マルチーズ', 'マルチーズ', 'Maltese', 'maltese'], ['db_york', 'ヨークシャーテリア', 'ヨークシャーテリア', 'Yorkshire Terrier', 'yorkshire terrier'], ['db_pug', 'パグ', 'パグ', 'pug', 'pug'],
+  ['db_boston', 'ボストンテリア', 'ボストンテリア', 'Boston Terrier', 'boston terrier'], ['db_jack', 'ジャックラッセルテリア', 'ジャックラッセルテリア', 'Jack Russell Terrier', 'jack russell terrier'],
+  ['db_schn', 'ミニチュアシュナウザー', 'ミニチュアシュナウザー', 'miniature schnauzer', 'miniature schnauzer'], ['db_cav', 'キャバリア', 'キャバリア', 'Cavalier King Charles Spaniel', 'cavalier'],
+  ['db_samoyed', 'サモエド', 'サモエド', 'Samoyed', 'samoyed'], ['db_bern', 'バーニーズマウンテンドッグ', 'バーニーズマウンテンドッグ', 'Bernese Mountain Dog', 'bernese mountain dog'], ['db_dober', 'ドーベルマン', 'ドーベルマン', 'Doberman', 'doberman']])
+_ext('catb', [
+  ['cb_chashiro', '茶白', '茶白の猫', 'orange-and-white cat', 'orange and white cat'], ['cb_shirokuro', '白黒', '白黒の猫', 'black-and-white cat', 'black and white cat'], ['cb_persian', 'ペルシャ', 'ペルシャ猫', 'Persian cat', 'persian cat'],
+  ['cb_norw', 'ノルウェージャンフォレストキャット', 'ノルウェージャンフォレストキャット', 'Norwegian Forest Cat', 'norwegian forest cat'], ['cb_brit', 'ブリティッシュショートヘア', 'ブリティッシュショートヘア', 'British Shorthair', 'british shorthair'],
+  ['cb_somali', 'ソマリ', 'ソマリ', 'Somali cat', 'somali cat'], ['cb_sib', 'サイベリアン', 'サイベリアン', 'Siberian cat', 'siberian cat'], ['cb_bengal', 'ベンガル', 'ベンガル', 'Bengal cat', 'bengal cat'], ['cb_siam', 'シャム', 'シャム猫', 'Siamese cat', 'siamese cat']])
+_ext('apose', [
+  ['ap_sun', 'ひなたぼっこ', 'ひなたぼっこをしている', 'basking in the sun', 'sunbathing'], ['ap_belly', 'おなかを見せる', 'おなかを見せて寝ころんでいる', 'lying belly-up', 'belly up'],
+  ['ap_peek', '箱から顔を出す', '箱から顔を出している', 'peeking out of a box', 'peeking out of box'], ['ap_wait', 'じっと見つめる', '前足をそろえてじっと見つめている', 'sitting neatly and staring intently', 'staring'],
+  ['ap_carry', 'くわえて運ぶ', 'おもちゃをくわえて運んでいる', 'carrying a toy in its mouth', 'carrying toy'], ['ap_shake', 'ぶるぶるふるう', '体をぶるぶるふるっている', 'shaking water off its body', 'shaking off water']])
+
+# ---- 乗り物 ----
+_ext('veh', [
+  ['vh_mono', 'モノレール', 'モノレール', 'monorail', 'monorail'], ['vh_sleeper', '寝台列車', '寝台列車', 'sleeper train', 'sleeper train'], ['vh_trolley', 'トロッコ列車', 'トロッコ列車', 'open-air sightseeing train', 'scenic train'],
+  ['vh_rope', 'ロープウェイ', 'ロープウェイ', 'aerial cable car', 'ropeway'], ['vh_rick', '人力車', '人力車', 'rickshaw', 'rickshaw'], ['vh_carriage', '馬車', '馬車', 'horse-drawn carriage', 'horse carriage'],
+  ['vh_yakata', '屋形船', '屋形船', 'traditional Japanese pleasure boat', 'yakatabune'], ['vh_food', 'キッチンカー', 'キッチンカー', 'food truck', 'food truck'], ['vh_kick', '電動キックボード', '電動キックボード', 'electric kick scooter', 'electric scooter'],
+  ['vh_drone', 'ドローン', 'ドローン', 'drone', 'drone'], ['vh_canoe', 'カヌー', 'カヌー', 'canoe', 'canoe'], ['vh_sub', '小さな潜水艇', '小さな潜水艇', 'small submersible', 'submersible'], ['vh_tractor', 'トラクター', 'トラクター', 'tractor', 'tractor']])
+_order('veh', [('車', ['vh_sedan', 'vh_suv', 'vh_sports', 'vh_kei', 'vh_wagon', 'vh_camper', 'vh_pickup', 'vh_taxi', 'vh_food']),
+  ('働く車', ['vh_truck', 'vh_bus', 'vh_coach', 'vh_fire', 'vh_amb', 'vh_exc', 'vh_fork', 'vh_tractor']),
+  ('鉄道', ['vh_train', 'vh_hsr', 'vh_tram', 'vh_mono', 'vh_sleeper', 'vh_trolley', 'vh_steam', 'vh_rope']),
+  ('空・海', ['vh_plane', 'vh_prop', 'vh_heli', 'vh_drone', 'vh_balloon', 'vh_cruise', 'vh_fboat', 'vh_yacht', 'vh_yakata', 'vh_canoe', 'vh_sub']),
+  ('小さな乗り物', ['vh_bike', 'vh_road', 'vh_moto', 'vh_scoot', 'vh_kick', 'vh_rick', 'vh_carriage']),
+  ('宇宙・空想', ['vh_rocket', 'vh_ship'])])
+
+# ---- 料理 ----
+for o in _G['fdish']['opts']:
+    if o[0] == 'fd_soba': o[1] = 'そば'
+_ext('fdish', [
+  ['fd_udon', 'うどん', 'うどん', 'a bowl of udon noodles', 'udon'], ['fd_takoyaki', 'たこ焼き', 'たこ焼き', 'takoyaki', 'takoyaki'], ['fd_okono', 'お好み焼き', 'お好み焼き', 'okonomiyaki', 'okonomiyaki'],
+  ['fd_yakitori', '焼き鳥', '焼き鳥', 'yakitori skewers', 'yakitori'], ['fd_gyoza', '餃子', '焼き餃子', 'pan-fried gyoza', 'gyoza'], ['fd_karaage', 'からあげ', 'からあげ', 'Japanese fried chicken', 'karaage'],
+  ['fd_omurice', 'オムライス', 'オムライス', 'omurice', 'omurice'], ['fd_hamburg', 'ハンバーグ', 'ハンバーグ', 'a Japanese hamburg steak', 'hamburg steak'], ['fd_tonkatsu', 'とんかつ', 'とんかつ', 'tonkatsu', 'tonkatsu'],
+  ['fd_temaki', '手巻き寿司', '手巻き寿司', 'hand-rolled sushi', 'temaki'], ['fd_osechi', 'おせち料理', '重箱に詰めたおせち料理', 'osechi New Year dishes in a lacquered box', 'osechi'], ['fd_bbq', 'バーベキュー', 'バーベキューの肉と野菜', 'barbecue meat and vegetables', 'barbecue'],
+  ['fd_breakfast', '洋風の朝ごはん', 'トーストと目玉焼きの朝ごはん', 'a breakfast of toast and fried eggs', 'breakfast'], ['fd_pancake', 'パンケーキ', 'パンケーキ', 'fluffy pancakes', 'pancakes'], ['fd_crepe', 'クレープ', 'クレープ', 'a crepe', 'crepe'],
+  ['fd_donut', 'ドーナツ', 'ドーナツ', 'donuts', 'donuts'], ['fd_ice', 'アイスクリーム', 'アイスクリーム', 'ice cream', 'ice cream'], ['fd_kakigori', 'かき氷', 'かき氷', 'shaved ice', 'kakigori'],
+  ['fd_dango', 'だんご', 'だんご', 'dango on skewers', 'dango'], ['fd_taiyaki', 'たい焼き', 'たい焼き', 'taiyaki', 'taiyaki'], ['fd_choco', 'チョコレート', 'チョコレート', 'chocolates', 'chocolate'],
+  ['fd_bdaycake', 'バースデーケーキ', 'ろうそくを立てたバースデーケーキ', 'a birthday cake with candles', 'birthday cake'], ['fd_xmascake', 'クリスマスケーキ', 'いちごのクリスマスケーキ', 'a strawberry Christmas cake', 'christmas cake'],
+  ['fd_matcha', '抹茶', '抹茶', 'a bowl of matcha', 'matcha'], ['fd_smoothie', 'スムージー', 'スムージー', 'a smoothie', 'smoothie'], ['fd_wine', 'ワイン', 'ワイン', 'a glass of wine', 'wine'], ['fd_sake', '日本酒', '日本酒', 'Japanese sake', 'sake']])
+_order('fdish', [('和食', ['fd_teishoku', 'fd_sushi', 'fd_temaki', 'fd_ramen', 'fd_soba', 'fd_udon', 'fd_tempura', 'fd_fish', 'fd_nabe', 'fd_onigiri', 'fd_bento', 'fd_osechi', 'fd_curry']),
+  ('軽食・家庭の味', ['fd_takoyaki', 'fd_okono', 'fd_yakitori', 'fd_gyoza', 'fd_karaage', 'fd_omurice', 'fd_hamburg', 'fd_tonkatsu', 'fd_bbq']),
+  ('洋食', ['fd_pasta', 'fd_pizza', 'fd_burger', 'fd_steak', 'fd_salad', 'fd_soup', 'fd_bread', 'fd_breakfast']),
+  ('甘いもの', ['fd_cake', 'fd_bdaycake', 'fd_xmascake', 'fd_pancake', 'fd_crepe', 'fd_donut', 'fd_parfait', 'fd_ice', 'fd_kakigori', 'fd_choco', 'fd_wagashi', 'fd_dango', 'fd_taiyaki', 'fd_fruit']),
+  ('飲み物', ['fd_coffee', 'fd_tea', 'fd_matcha', 'fd_juice', 'fd_smoothie', 'fd_cocktail', 'fd_wine', 'fd_sake'])])
+_ext('fware', [['fw_slate', '石のプレート', '黒い石のプレート', 'a black slate plate', 'slate plate'], ['fw_lacquer', '漆の器', '漆の器', 'a lacquerware bowl', 'lacquerware'], ['fw_basket', 'かご', '編んだかご', 'a woven basket', 'woven basket']])
+_ext('fprops', [['fo_flower', '花をそえる', '小さな花をそえる', 'a small flower placed alongside', 'flowers'], ['fo_candle', 'キャンドル', 'キャンドルを灯す', 'a lit candle nearby', 'candle']])
+
+# ---- 物・植物・風景・建物・空想・図解 ----
+_ext('otype', [
+  ['ob_cosme', '化粧品を並べる', '並べた化粧品', 'an arrangement of cosmetics', 'cosmetics flat lay'], ['ob_hand', 'ハンドメイドのアクセサリー', 'ハンドメイドのアクセサリー', 'handmade jewelry', 'handmade accessories'],
+  ['ob_candle', 'キャンドル', 'キャンドル', 'a candle', 'candle'], ['ob_pen', '万年筆', '万年筆', 'a fountain pen', 'fountain pen'], ['ob_note', 'ノート', 'ノート', 'a notebook', 'notebook'], ['ob_camera', 'カメラ', 'カメラ', 'a camera', 'camera'],
+  ['ob_guitar', 'ギター', 'ギター', 'a guitar', 'guitar'], ['ob_desk', '机の上（デスクまわり）', '机の上の道具', 'items on a desk', 'desk setup'], ['ob_gift', 'ギフトボックス', 'リボンをかけたギフトボックス', 'a ribboned gift box', 'gift box'],
+  ['ob_letter', '手紙と封筒', '手紙と封筒', 'a letter and envelope', 'letter and envelope'], ['ob_plush', 'ぬいぐるみ', 'ぬいぐるみ', 'a plush toy', 'plush toy'], ['ob_vase', '花びん', '花びん', 'a vase', 'vase'],
+  ['ob_teaset', '茶器', '急須と湯のみの茶器', 'a teapot and teacups', 'tea set'], ['ob_hat', '帽子', '帽子', 'a hat', 'hat'], ['ob_umb', '傘', '傘', 'an umbrella', 'umbrella']])
+_ext('plant', [
+  ['pl_cosmos', 'コスモス', 'コスモス', 'cosmos flowers', 'cosmos'], ['pl_wis', '藤', '藤の花', 'wisteria', 'wisteria'], ['pl_higan', '彼岸花', '彼岸花', 'red spider lilies', 'red spider lily'],
+  ['pl_nemo', 'ネモフィラ', 'ネモフィラ', 'nemophila', 'nemophila'], ['pl_shibaz', '芝桜', '芝桜', 'moss phlox', 'moss phlox'], ['pl_daff', '水仙', '水仙', 'daffodils', 'daffodils'],
+  ['pl_lily', 'ユリ', 'ユリ', 'lilies', 'lilies'], ['pl_carn', 'カーネーション', 'カーネーション', 'carnations', 'carnations'], ['pl_ginkgo', 'イチョウ', '黄色いイチョウ', 'yellow ginkgo leaves', 'ginkgo'],
+  ['pl_xtree', 'もみの木（クリスマスツリー）', '飾りつけたもみの木', 'a decorated fir tree', 'christmas tree'], ['pl_succ', '多肉植物', '多肉植物', 'succulents', 'succulents'], ['pl_herb', 'ハーブ', 'ハーブの鉢', 'potted herbs', 'herbs'],
+  ['pl_veg', '家庭菜園の野菜', '家庭菜園の野菜', 'home-grown vegetables', 'vegetable garden']])
+_ext('terrain', [
+  ['tr_fuji', '富士山', '雪をかぶった富士山', 'snow-capped Mount Fuji', 'mount fuji'], ['tr_marsh', '湿原', '広い湿原', 'a wide marshland', 'wetland'], ['tr_cave', '鍾乳洞', '鍾乳洞', 'a limestone cave', 'limestone cave'],
+  ['tr_savanna', 'サバンナ', 'サバンナ', 'the savanna', 'savanna'], ['tr_jungle', 'ジャングル', 'ジャングル', 'a jungle', 'jungle'], ['tr_arctic', '北極の氷原', '北極の氷原', 'arctic ice fields', 'arctic ice'],
+  ['tr_coral', 'サンゴ礁', 'サンゴ礁の海', 'a coral reef', 'coral reef'], ['tr_wheat', '麦畑', '一面の麦畑', 'golden wheat fields', 'wheat field'], ['tr_cliff', '断崖', '海に面した断崖', 'sea cliffs', 'sea cliffs']])
+_ext('btype', [
+  ['bt_amuse', '遊園地', '遊園地', 'an amusement park', 'amusement park'], ['bt_aqua', '水族館', '水族館の大水槽', 'a large aquarium tank', 'aquarium'], ['bt_shrine', '神社', '神社', 'a Shinto shrine', 'shinto shrine'],
+  ['bt_castle', '日本の城', '日本の城', 'a Japanese castle', 'japanese castle'], ['bt_western', '洋館', 'れんがの洋館', 'a Western-style brick mansion', 'western mansion'], ['bt_euro', 'ヨーロッパの古城', 'ヨーロッパの古城', 'an old European castle', 'european castle'],
+  ['bt_sento', '銭湯', '昔ながらの銭湯', 'a traditional public bathhouse', 'sento bathhouse'], ['bt_ryokan', '温泉旅館', '温泉旅館', 'a hot-spring inn', 'ryokan'], ['bt_yatai', '屋台の並ぶ通り', '屋台の並ぶ通り', 'a street lined with food stalls', 'food stalls street'],
+  ['bt_night', '夜の繁華街', 'ネオンの夜の繁華街', 'a neon-lit nightlife district', 'neon night street'], ['bt_subway', '地下鉄の駅', '地下鉄の駅', 'a subway station', 'subway station'], ['bt_books', '書店', '書店', 'a bookstore', 'bookstore'],
+  ['bt_bakery', 'パン屋', 'パン屋', 'a bakery', 'bakery'], ['bt_florist', '花屋', '花屋', 'a flower shop', 'flower shop'], ['bt_kominka', '古民家', '古民家', 'an old Japanese farmhouse', 'kominka'],
+  ['bt_log', 'ログハウス', 'ログハウス', 'a log cabin', 'log cabin'], ['bt_treeh', 'ツリーハウス', 'ツリーハウス', 'a treehouse', 'treehouse'], ['bt_harbor', '港町', '港町', 'a harbor town', 'harbor town'],
+  ['bt_bridge', '大きな橋', '大きな橋', 'a large bridge', 'bridge'], ['bt_spacebase', '宇宙基地', '宇宙基地', 'a space base', 'space base']])
+_order('btype', [('仕事', ['bt_office', 'bt_meet', 'bt_class', 'bt_factory', 'bt_ware', 'bt_lab']),
+  ('暮らし', ['bt_house', 'bt_living', 'bt_kitchen', 'bt_wa', 'bt_kominka', 'bt_log', 'bt_treeh']),
+  ('お店・施設', ['bt_shop', 'bt_cafe', 'bt_rest', 'bt_bakery', 'bt_florist', 'bt_books', 'bt_lobby', 'bt_lib', 'bt_museum', 'bt_aqua', 'bt_amuse', 'bt_sento', 'bt_ryokan']),
+  ('街・乗り場', ['bt_tower', 'bt_arcade', 'bt_yatai', 'bt_night', 'bt_town', 'bt_harbor', 'bt_bridge', 'bt_station', 'bt_subway', 'bt_airport']),
+  ('歴史・空想', ['bt_temple', 'bt_shrine', 'bt_castle', 'bt_western', 'bt_euro', 'bt_future', 'bt_spacebase'])])
+_ext('crtype', [
+  ['cr_eastd', '東洋の龍', '空をかける東洋の龍', 'Eastern dragon', 'eastern dragon'], ['cr_kitsune', '九つの尾のきつね', '九つの尾をもつきつね', 'nine-tailed fox spirit', 'nine-tailed fox'],
+  ['cr_houou', '鳳凰', '鳳凰', 'Fenghuang phoenix', 'fenghuang'], ['cr_kappa', 'かっぱ', 'かっぱ', 'kappa', 'kappa'], ['cr_famil', '魔法使いの使い魔', '黒猫のような小さな使い魔', 'small cat-like familiar', 'familiar'],
+  ['cr_plushlive', '動き出したぬいぐるみ', '動き出したぬいぐるみ', 'plush toy come to life', 'living plush toy'], ['cr_cloud', '雲の生き物', '雲でできた生き物', 'creature made of clouds', 'cloud creature'],
+  ['cr_crystal', '水晶の生き物', '水晶でできた生き物', 'crystal creature', 'crystal creature'], ['cr_dinobot', '恐竜ロボット', '恐竜の形のロボット', 'dinosaur robot', 'dinosaur robot'],
+  ['cr_ghost', 'かわいいおばけ', 'かわいいおばけ', 'cute little ghost', 'cute ghost'], ['cr_kaiju', 'やさしい大きな怪獣', 'やさしい大きな怪獣', 'gentle giant monster', 'friendly kaiju']])
+_ext('dtype', [
+  ['dt_mind', 'マインドマップ', 'マインドマップ', 'a mind map', 'mind map'], ['dt_pyr', 'ピラミッドの図', 'ピラミッドの図', 'a pyramid diagram', 'pyramid diagram'], ['dt_venn', 'ベン図', 'ベン図', 'a Venn diagram', 'venn diagram'],
+  ['dt_road', 'ロードマップ', 'ロードマップ', 'a roadmap diagram', 'roadmap'], ['dt_floor', '間取り図', '間取り図', 'a floor plan', 'floor plan'], ['dt_manual', '手順のイラスト（1・2・3）', '番号つきの手順のイラスト', 'a numbered step-by-step illustration', 'step by step illustration'],
+  ['dt_info', 'インフォグラフィック', 'インフォグラフィック', 'an infographic', 'infographic'], ['dt_chart', 'グラフ風（数字は入れない）', '数字を入れないグラフ風の図', 'a chart-style graphic without numbers', 'chart graphic'],
+  ['dt_comic4', '4コマ漫画', '4コマ漫画', 'a four-panel comic strip', '4koma comic'], ['dt_comicp', '漫画の1ページ（コマ割り）', 'コマ割りした漫画の1ページ', 'a single comic page with panels', 'comic page']])
+
+# ---------- おすすめセット（分類つき） ----------
+IMG_PRESET_CATS = [('work', '仕事・学び'), ('life', '暮らし・SNS'), ('season', '季節・お祝い'), ('create', '創作・趣味'), ('thing', '動物・物・場所')]
+_PC = {'pr_kenshu': 'work', 'pr_profile': 'work', 'pr_team': 'work', 'pr_site': 'work', 'pr_ware': 'work', 'pr_product': 'work', 'pr_office': 'work', 'pr_icons': 'work',
+       'pr_anime': 'create', 'pr_robot': 'create', 'pr_kimono': 'life', 'pr_night': 'life', 'pr_shiba': 'thing', 'pr_cat': 'life', 'pr_tram': 'thing', 'pr_food': 'thing', 'pr_poster': 'season'}
+for _p in IMG_PRESETS: _p['c'] = _PC[_p['id']]
+IMG_PRESETS += [
+  # 仕事・学び
+  dict(id='pr_recruit', c='work', name='採用ページの職場風景', s=dict(kind='kp', purpose='pu_recruit', ar='a169', style='s_photo', shoot='sp_snap', num='n3', rel='rl_team', age='g20b', region='rg_mix', wtheme='wt_office', expr='e_laugh', pose='p_talk', bg='b_cowork', time='t_after', light='l_win', shot='c_waist', lens='z_35', dof='d_bokeh', tone='o_nat', mood=['m_bright', 'm_warm'], real=['re_skin', 're_hand', 're_life'], avoid=['v_text', 'v_extra'])),
+  dict(id='pr_meeting', c='work', name='会議で話し合う2人', s=dict(kind='kp', purpose='pu_slide', ar='a169', style='s_photo', num='n2', rel='rl_boss', age='g40', region='rg_jp', wtheme='wt_bc', scene='sc_meet', expr='e_focus', gaze='gz_other', pose='p_talk', bg='b_meet', light='l_soft', shot='c_waist', angle='v_eye', lens='z_50', dof='d_bokeh', pos='ps_side', tone='o_nat', mood=['m_pro'], real=['re_hand', 're_skin'], avoid=['v_text', 'v_extra'])),
+  dict(id='pr_newhire', c='work', name='研修を受ける新入社員', s=dict(kind='kf', purpose='pu_slide', ar='a169', style='s_photo', num='n1', age='g20a', region='rg_jp', hlen='hl_m', harr='ha_low', hcol='hc_bk', wtheme='wt_suit', acc=['ac_badge'], scene='sc_train', expr='e_focus', gaze='gz_hand', pose='p_write', bg='b_class', time='t_morn', light='l_win', shot='c_waist', lens='z_50', dof='d_bokeh', tone='o_nat', mood=['m_fresh'], real=['re_skin', 're_hand'], avoid=['v_text'])),
+  dict(id='pr_remote', c='work', name='在宅で仕事', s=dict(kind='km', purpose='pu_news', ar='a32', style='s_photo', shoot='sp_snap', num='n1', age='g30', region='rg_jp', wtheme='wt_casual', top=['tp_knit'], scene='sc_remote', expr='e_focus', pose='p_pc', item=['i_cup'], bg='b_homeoffice', time='t_morn', light='l_win', shot='c_waist', lens='z_35', dof='d_bokeh', tone='o_warm', mood=['m_calm'], real=['re_life', 're_hand'])),
+  dict(id='pr_onlinebg', c='work', name='オンライン会議の背景', s=dict(kind='karch', purpose='pu_onlinebg', ar='a169', style='s_photo', shoot='sp_arch', btype='bt_office', istyle='is_nat', aview='av_empty', time='t_after', light='l_win', lens='z_24', dof='d_bokeh', tone='o_nat', mood=['m_clean'], real=['re_light'], avoid=['v_text'])),
+  dict(id='pr_manual', c='work', name='手順書のイラスト', s=dict(kind='kdiag', purpose='pu_doc', ar='a169', style='s_flat', dtype='dt_manual', dcol='dc_3', dline='dl_round', dtext='dx_none', tone='o_nat', mood=['m_clean']), f=dict(what='在庫を数える3つの手順')),
+  dict(id='pr_infog', c='work', name='インフォグラフィック', s=dict(kind='kdiag', purpose='pu_report', ar='a34', style='s_flat', dtype='dt_info', dcol='dc_brand', dline='dl_thin', dtext='dx_head', tone='o_nat', mood=['m_pro']), f=dict(what='生成 AI を仕事で安全に使う5つのポイント', extra='色は紺と水色')),
+  dict(id='pr_banner', c='work', name='商品の広告バナー', s=dict(kind='kobj', purpose='pu_ad', ar='a169', style='s_photo', shoot='sp_prod', otype='ob_hp', oplace='op_float', obg='og_paper', oshadow='os_soft', pos='ps_side', light='l_studio', ldir='ld_45', lens='z_85', dof='d_deep', tone='o_vivid', mood=['m_energy'], qual=['q_detail'], avoid=['v_text'])),
+  dict(id='pr_webhero', c='work', name='Web サイトのメイン画像', s=dict(kind='kp', purpose='pu_web', ar='a219', style='s_photo', num='n2', rel='rl_cow', age='g30', region='rg_jp', wtheme='wt_smart', expr='e_smile', pose='p_walk', bg='b_city', time='t_morn', light='l_soft', shot='c_full', pos='ps_r', lens='z_50', dof='d_bokeh', tone='o_cool', mood=['m_fresh', 'm_pro'], avoid=['v_text'])),
+  # 暮らし・SNS
+  dict(id='pr_icon_w', c='life', name='SNS のアイコン（水彩の女性）', s=dict(kind='kf', purpose='pu_icon', ar='a11', style='s_water', num='n1', age='g20b', hlen='hl_bob', bang='bg_see', hcol='hc_br', expr='e_soft', gaze='gz_cam', bg='b_plain', light='l_soft', shot='c_bust', pos='ps_c', tone='o_pastel', mood=['m_warm'], avoid=['v_text'])),
+  dict(id='pr_icon_m', c='life', name='SNS のアイコン（イラストの男性）', s=dict(kind='km', purpose='pu_icon', ar='a11', style='s_flat', num='n1', age='g30', hlen='hl_s', hstyle=['hs_mash'], hcol='hc_bk', glasses='gl_round', expr='e_smile', bg='b_plain', shot='c_bust', pos='ps_c', tone='o_earth', mood=['m_cozy'], avoid=['v_text'])),
+  dict(id='pr_selfie', c='life', name='旅先の自撮り風', s=dict(kind='kf', purpose='pu_memory', ar='a916', style='s_selfie', num='n1', age='g20b', region='rg_jp', hlen='hl_l', hcol='hc_dbr', acc=['ac_straw'], wtheme='wt_resort', scene='sc_travel', expr='e_laugh', pose='p_selfie', bg='b_euro', time='t_after', weather='we_clear', light='l_soft', real=['re_phone', 're_skin', 're_glam'])),
+  dict(id='pr_cafe', c='life', name='カフェの1杯（SNS）', s=dict(kind='kfood', purpose='pu_post', ar='a45', style='s_photo', shoot='sp_food', fdish='fd_coffee', fware='fw_mug', fstate=['fs_steam'], fprops=['fo_table', 'fo_window'], bg='b_cafe', time='t_morn', light='l_win', angle='v_high', lens='z_50', dof='d_f14', tone='o_film', mood=['m_cozy'], real=['re_cam'])),
+  dict(id='pr_wall', c='life', name='スマホの壁紙（星空）', s=dict(kind='kland', purpose='pu_wall', ar='a916', style='s_photo', terrain='tr_mount', sky='sk_milky', time='t_night', weather='we_clear', lens='z_14', dof='d_deep', motion='mo_long', tone='o_cool', mood=['m_quiet', 'm_epic'], qual=['q_noise', 'q_grad'])),
+  dict(id='pr_desk', c='life', name='デスクまわり（真上から）', s=dict(kind='kobj', purpose='pu_blog', ar='a169', style='s_photo', otype='ob_desk', oplace='op_row', obg='og_wood', oshadow='os_soft', angle='v_top', light='l_win', lens='z_35', dof='d_deep', tone='o_nat', mood=['m_clean'], real=['re_life'])),
+  dict(id='pr_camp', c='life', name='キャンプの夜', s=dict(kind='kp', purpose='pu_memory', ar='a32', style='s_photo', shoot='sp_snap', num='n2', rel='rl_friend', age='g30', wtheme='wt_outdoor', scene='sc_camp', expr='e_laugh', pose='p_floor', bg='b_camp', time='t_night', light='l_bonfire', shot='c_full', lens='z_35', dof='d_bokeh', tone='o_warm', mood=['m_cozy'], real=['re_light', 're_cam'])),
+  dict(id='pr_run', c='life', name='朝のランニング', s=dict(kind='km', purpose='pu_post', ar='a45', style='s_photo', shoot='sp_sport', num='n1', age='g30', region='rg_jp', build='bd_ath', wtheme='wt_sport', shoes='sh_sneak', acc=['ac_swatch'], scene='sc_run', expr='e_focus', pose='p_run', bg='b_park', time='t_dawn', light='l_back', shot='c_full', angle='v_low', lens='z_85', dof='d_bokeh', motion='mo_freeze', tone='o_warm', mood=['m_fresh'], real=['re_cam'])),
+  dict(id='pr_home', c='life', name='部屋でくつろぐ', s=dict(kind='kf', purpose='pu_post', ar='a45', style='s_film', num='n1', age='g30', region='rg_jp', hlen='hl_semi', hcol='hc_dbr', wtheme='wt_room', scene='sc_read', expr='e_calm', gaze='gz_hand', pose='p_relax', item=['i_book', 'i_cup'], bg='b_home', time='t_after', light='l_win', shot='c_full', lens='z_35', dof='d_bokeh', tone='o_warm', mood=['m_cozy'], real=['re_life', 're_cam'])),
+  # 季節・お祝い
+  dict(id='pr_nenga', c='season', name='年賀状（2027 ひつじ年）', s=dict(kind='ka', purpose='pu_nenga', ar='a23', style='s_water', anum='an1', ani='an_sheep', aage='aa_young', afur='af_fluffy', aexpr='ae_happy', anthro=['ah_hat'], event='ev_newyear', bg='b_plain', pos='ps_top', tone='o_jp', mood=['m_festive', 'm_cute'], font='ft_brush'), f=dict(text='謹賀新年 2027')),
+  dict(id='pr_summer', c='season', name='暑中見舞い', s=dict(kind='kfood', purpose='pu_summer', ar='a23', style='s_water', fdish='fd_kakigori', fware='fw_glass', fstate=['fs_drop'], fprops=['fo_window'], season='se_sum', light='l_soft', pos='ps_top', tone='o_cool', mood=['m_fresh'], font='ft_min'), f=dict(text='暑中お見舞い申し上げます')),
+  dict(id='pr_xmas', c='season', name='クリスマスカード', s=dict(kind='karch', purpose='pu_xmas', ar='a23', style='s_book', btype='bt_town', event='ev_xmas', season='se_win', time='t_blue', weather='we_snow', light='l_illumi', tone='o_warm', mood=['m_cozy', 'm_festive'], font='ft_script'), f=dict(text='Merry Christmas')),
+  dict(id='pr_bday', c='season', name='誕生日カード', s=dict(kind='kfood', purpose='pu_bday', ar='a11', style='s_photo', fdish='fd_bdaycake', fplate='fp_color', fprops=['fo_table'], event='ev_bday', light='l_candle', dof='d_bokeh', tone='o_warm', mood=['m_festive', 'm_warm'], font='ft_pop'), f=dict(text='Happy Birthday')),
+  dict(id='pr_welcome', c='season', name='結婚式のウェルカムボード', s=dict(kind='kpl', purpose='pu_wed', ar='a34', style='s_water', plant='pl_rose', pstate='ps_bouq', event='ev_wedding', bg='b_plain', pos='ps_top', tone='o_pastel', mood=['m_romance'], font='ft_script'), f=dict(text='Welcome to our wedding')),
+  dict(id='pr_hanami', c='season', name='桜の下の花見', s=dict(kind='kp', purpose='pu_memory', ar='a32', style='s_photo', shoot='sp_snap', num='n3', rel='rl_friend', age='g20b', region='rg_jp', wtheme='wt_casual', scene='sc_hanami', expr='e_laugh', pose='p_floor', bg='b_sakura', event='ev_hanami', season='se_spr', weather='we_petal', light='l_komore', shot='c_full', lens='z_35', dof='d_bokeh', tone='o_pastel', mood=['m_bright'], real=['re_skin', 're_hand', 're_life'], avoid=['v_extra'])),
+  dict(id='pr_yukata', c='season', name='花火大会と浴衣', s=dict(kind='kf', purpose='pu_memory', ar='a23', style='s_cine', num='n1', age='g20b', region='rg_jp', hlen='hl_l', harr='ha_updo', hacc=['hk_kan'], hcol='hc_bk', wtheme='wt_yukata', wpat='wp_wa', item=['i_uchiwa'], scene='sc_fire', expr='e_awe', gaze='gz_up', facing='fc_34', bg='b_hanabi', event='ev_hanabi', time='t_night', light='l_fire', shot='c_waist', lens='z_50', dof='d_f14', tone='o_teal', mood=['m_romance'], real=['re_skin', 're_light'])),
+  dict(id='pr_halloween', c='season', name='ハロウィンのおばけ', s=dict(kind='kcr', purpose='pu_post', ar='a11', style='s_3d', crtype='cr_ghost', crmood='cm_cute', crsize='cs_palm', bg='b_plain', event='ev_halloween', time='t_night', light='l_candle', tone='o_warm', mood=['m_cute', 'm_fun'])),
+  dict(id='pr_valentine', c='season', name='バレンタインのチョコ', s=dict(kind='kfood', purpose='pu_thanks', ar='a45', style='s_photo', shoot='sp_food', fdish='fd_choco', fplate='fp_small', fware='fw_slate', fprops=['fo_flower'], event='ev_valentine', light='l_win', angle='v_high', lens='z_macro', dof='d_bokeh', tone='o_warm', mood=['m_romance'])),
+  dict(id='pr_thanks', c='season', name='お礼のカード（花）', s=dict(kind='kpl', purpose='pu_thanks', ar='a23', style='s_water', plant='pl_carn', pstate='ps_bouq', event='ev_thanks', bg='b_plain', pos='ps_top', tone='o_pastel', mood=['m_warm'], font='ft_cute'), f=dict(text='ありがとう')),
+  # 創作・趣味
+  dict(id='pr_cover_f', c='create', name='小説の表紙（ファンタジー）', s=dict(kind='kcr', purpose='pu_cover', ar='a23', style='s_oil', crtype='cr_eastd', crmood='cm_myst', crsize='cs_giant', bg='b_clouds', time='t_blue', weather='we_fog', light='l_back', pos='ps_c', tone='o_jp', mood=['m_epic', 'm_myst'], qual=['q_detail'], avoid=['v_text'])),
+  dict(id='pr_cover_m', c='create', name='小説の表紙（ミステリー）', s=dict(kind='karch', purpose='pu_cover', ar='a23', style='s_film', btype='bt_western', aview='av_empty', time='t_night', weather='we_fog', light='l_moon', pos='ps_c', tone='o_low', mood=['m_tense', 'm_myst'], avoid=['v_text'])),
+  dict(id='pr_cover_e', c='create', name='エッセイの表紙（やさしい絵）', s=dict(kind='kobj', purpose='pu_cover', ar='a23', style='s_gouache', otype='ob_teaset', oplace='op_stand', obg='og_cloth', light='l_win', pos='ps_c', tone='o_earth', mood=['m_quiet', 'm_cozy'], avoid=['v_text'])),
+  dict(id='pr_illust', c='create', name='小説の挿絵（白黒）', s=dict(kind='km', purpose='pu_illust', ar='a34', style='s_pencil', num='n1', age='g20b', hlen='hl_m', hcol='hc_bk', wtheme='wt_edo', expr='e_serious', gaze='gz_far', pose='p_walk', bg='b_forest', weather='we_fog', light='l_komore', shot='c_full', tone='o_mono', mood=['m_tense'])),
+  dict(id='pr_char_m', c='create', name='男性キャラクターの設定画', s=dict(kind='km', purpose='pu_chara', ar='a169', style='s_anime', num='n1', age='g20b', prop='pr7', build='bd_toned', eye='ey_almond', eyecol='ec_gy', hlen='hl_s', hstyle=['hs_wolf'], hcol='hc_sv', wtheme='wt_fantasy', outer='ot_cape', shoes='sh_boots', wcol=['wc_nv', 'wc_wh'], expr='e_conf', pose='p_stand', bg='b_plain', light='l_soft', sheet='sh_turn', qual=['q_line'], avoid=['v_text'])),
+  dict(id='pr_char_o', c='create', name='キャラクターの服の設定画', s=dict(kind='kf', purpose='pu_chara', ar='a169', style='s_anime', num='n1', age='g20a', prop='pr7', eye='ey_round', hlen='hl_l', harr='ha_pony', hcol='hc_dbr', expr='e_smile', pose='p_stand', bg='b_plain', light='l_soft', sheet='sh_outfit', qual=['q_line'], avoid=['v_text'])),
+  dict(id='pr_picbook', c='create', name='絵本の1ページ', s=dict(kind='ka', purpose='pu_book', ar='a43', style='s_book', anum='an2', ani='an_rab', aage='aa_young', apose='ap_play', anthro=['ah_cloth', 'ah_stand'], bg='b_forest', season='se_aut', light='l_komore', tone='o_warm', mood=['m_cozy', 'm_fun'])),
+  dict(id='pr_sticker', c='create', name='ステッカー（ねこ）', s=dict(kind='ka', purpose='pu_sticker', ar='a11', style='s_sticker', anum='an1', ani='an_cat', catb='cb_hachi', apose='ap_wait', aexpr='ae_curious', bg='b_studio', pos='ps_c', tone='o_vivid', mood=['m_cute'], qual=['q_line'], avoid=['v_text'])),
+  dict(id='pr_goods', c='create', name='T シャツの柄', s=dict(kind='kpl', purpose='pu_goods', ar='a11', style='s_lino', plant='pl_ginkgo', bg='b_studio', pos='ps_c', tone='o_jp', mood=['m_cool'], qual=['q_line'], avoid=['v_text'])),
+  dict(id='pr_pixel', c='create', name='ゲームの素材（ドット絵）', s=dict(kind='kcr', purpose='pu_game', ar='a11', style='s_pixel', crtype='cr_slime', crmood='cm_cute', crsize='cs_palm', bg='b_studio', tone='o_vivid', mood=['m_fun'])),
+  dict(id='pr_logo', c='create', name='ロゴの案', s=dict(kind='kdiag', purpose='pu_logo', ar='a11', style='s_flat', dtype='dt_picto', dcol='dc_2', dline='dl_round', dtext='dx_none', tone='o_nat', mood=['m_clean']), f=dict(what='「学び」と「AI」を組み合わせたマーク')),
+  dict(id='pr_comic4', c='create', name='4コマ漫画', s=dict(kind='kdiag', purpose='pu_post', ar='a916', style='s_manga', dtype='dt_comic4', dline='dl_thick', dtext='dx_none', mood=['m_fun']), f=dict(what='新人が AI に質問して、答えを確かめるまで')),
+  dict(id='pr_figure', c='create', name='自分のキャラクターをフィギュアに', s=dict(kind='kf', purpose='pu_chara', ar='a45', style='s_fig', num='n1', prop='pr3', hlen='hl_bob', hcol='hc_pink', wtheme='wt_street', expr='e_smile', pose='p_stand', bg='b_window', light='l_win', lens='z_macro', dof='d_bokeh', tone='o_nat', mood=['m_cute'])),
+  dict(id='pr_town', c='create', name='水彩の街並みスケッチ', s=dict(kind='karch', purpose='pu_room', ar='a32', style='s_water', btype='bt_town', aview='av_busy', season='se_esu', time='t_morn', light='l_soft', tone='o_pastel', mood=['m_calm'])),
+  # 動物・物・場所
+  dict(id='pr_petoil', c='thing', name='ペットの肖像画（油絵）', s=dict(kind='ka', purpose='pu_petmemo', ar='a34', style='s_oil', anum='an1', ani='an_dog', dogb='db_golden', aage='aa_adult', apose='ap_sit', aexpr='ae_proud', bg='b_plain', light='l_win', ldir='ld_45', shot='c_close', pos='ps_c', tone='o_warm', mood=['m_calm'])),
+  dict(id='pr_catbox', c='thing', name='箱から顔を出す猫', s=dict(kind='ka', purpose='pu_post', ar='a45', style='s_photo', anum='an1', ani='an_cat', catb='cb_shirokuro', aage='aa_young', apose='ap_peek', aexpr='ae_curious', bg='b_home', time='t_after', light='l_win', shot='c_close', lens='z_50', dof='d_f14', tone='o_warm', real=['re_cam', 're_life'])),
+  dict(id='pr_jelly', c='thing', name='水族館のクラゲ', s=dict(kind='ka', purpose='pu_wall', ar='a916', style='s_photo', anum='anm', ani='an_jelly', bg='b_aqua', light='l_spot', lens='z_50', dof='d_bokeh', tone='o_cool', mood=['m_dreamy', 'm_quiet'], qual=['q_noise'])),
+  dict(id='pr_car', c='thing', name='車の広告写真', s=dict(kind='kv', purpose='pu_ad', ar='a219', style='s_photo', vera='ve_mod', veh='vh_suv', vcol=['vc_sv'], vfin='vf_metal', vhmove='vm_fast', vview='vw_34', bg='b_road', time='t_gold', light='l_back', lens='z_50', motion='mo_pan', tone='o_warm', mood=['m_energy'], avoid=['v_text'])),
+  dict(id='pr_trainsnow', c='thing', name='雪の中を走る列車', s=dict(kind='kv', purpose='pu_pcwall', ar='a169', style='s_photo', vera='ve_mod', veh='vh_trolley', vcol=['vc_rd'], vstate=['vs_snow', 'vs_light'], vhmove='vm_slow', vview='vw_side', bg='b_snow', weather='we_snow', time='t_blue', lens='z_200', tone='o_cool', mood=['m_quiet'])),
+  dict(id='pr_ramen', c='thing', name='湯気の立つラーメン', s=dict(kind='kfood', purpose='pu_post', ar='a45', style='s_photo', shoot='sp_food', fdish='fd_ramen', fplate='fp_home', fstate=['fs_steam', 'fs_gloss'], fprops=['fo_chop'], bg='b_shop', light='l_warm', ldir='ld_back', angle='v_high', lens='z_50', dof='d_bokeh', tone='o_warm', real=['re_cam'])),
+  dict(id='pr_sweets', c='thing', name='カフェのパンケーキ', s=dict(kind='kfood', purpose='pu_post', ar='a45', style='s_photo', shoot='sp_food', fdish='fd_pancake', fplate='fp_fine', fware='fw_white', fstate=['fs_sauce'], fprops=['fo_flower'], bg='b_cafe', light='l_win', angle='v_high', lens='z_85', dof='d_f14', tone='o_pastel', mood=['m_cute'])),
+  dict(id='pr_flower', c='thing', name='朝露の花（接写）', s=dict(kind='kpl', purpose='pu_pcwall', ar='a169', style='s_photo', shoot='sp_macro', plant='pl_rose', pstate='ps_dew', bg='b_yard', time='t_morn', light='l_back', lens='z_macro', dof='d_f14', tone='o_nat', mood=['m_fresh'], qual=['q_detail'])),
+  dict(id='pr_fuji', c='thing', name='富士山と桜', s=dict(kind='kland', purpose='pu_pcwall', ar='a169', style='s_photo', terrain='tr_fuji', sky='sk_blue', season='se_spr', time='t_morn', weather='we_clear', light='l_soft', lens='z_35', dof='d_deep', pos='ps_lead', tone='o_nat', mood=['m_fresh']), f=dict(extra='手前に満開の桜の枝')),
+  dict(id='pr_ryokan', c='thing', name='温泉旅館の和室', s=dict(kind='karch', purpose='pu_post', ar='a32', style='s_photo', shoot='sp_arch', btype='bt_ryokan', istyle='is_wamod', aview='av_window', season='se_aut', time='t_gold', light='l_win', lens='z_24', dof='d_deep', tone='o_warm', mood=['m_calm'], real=['re_light'])),
+]
+
+# ================= 動画の拡充 =================
+_V = {g['k']: g for g in VID}
+def _vext(k, opts):
+    ids = {o[0] for o in _V[k]['opts']}
+    for o in opts:
+        assert o[0] not in ids, (k, o[0]); ids.add(o[0])
+    _V[k]['opts'] += opts
+VID.insert(0, dict(k='vpurpose', t='用途', one=True, opts=[
+  ['vu_open', '研修・発表のオープニング', '研修や発表のはじめに流す動画', 'An opening clip for a training session or presentation.'],
+  ['vu_intro', '会社・仕事の紹介', '会社や仕事を紹介する動画', 'A video introducing a company or a job.'],
+  ['vu_product', '商品の紹介', '商品の魅力を伝える紹介動画', 'A product showcase video.'],
+  ['vu_howto', '手順の説明', '手順を分かりやすく説明する動画', 'A clear how-to explainer video.'],
+  ['vu_ad', '広告', '短い広告の動画', 'A short advertising spot.'],
+  ['vu_sns', 'SNS の縦動画', 'SNS に投稿する縦長の短い動画', 'A short vertical social media video.'],
+  ['vu_memory', '思い出の動画', '旅行や休日の思い出の動画', 'A video capturing memories from a trip or a day off.'],
+  ['vu_pet', 'ペットの動画', 'ペットのかわいい瞬間の動画', 'A video of a pet’s adorable moment.'],
+  ['vu_greet', '季節のあいさつ', '新年やクリスマスなど、季節のあいさつの動画', 'A seasonal greeting video, such as for New Year or Christmas.'],
+  ['vu_celebrate', 'お祝い（誕生日・結婚式）', '誕生日や結婚式を祝う動画', 'A celebration video for a birthday or wedding.'],
+  ['vu_mv', '音楽に合わせた映像', '音楽に合わせて流す映像', 'Visuals to accompany music.'],
+  ['vu_story', '物語のワンシーン', '小説やゲームの世界を見せる物語のワンシーン', 'A cinematic story scene from a novel or game world.'],
+  ['vu_bg', '動く背景・壁紙', 'くり返し流せる、動く背景の映像', 'A calm moving background that can loop.']]))
+_V = {g['k']: g for g in VID}
+_vext('vstyle', [
+  ['vs_trailer', '映画の予告編風', '映画の予告編のような映像', 'A movie-trailer-style video'], ['vs_wed', '結婚式のムービー風', '結婚式のムービーのような、やわらかな映像', 'A soft, romantic wedding-film-style video'],
+  ['vs_cook', '料理動画（手元を真上から）', '手元を真上から撮った料理動画', 'An overhead hands-only cooking video'], ['vs_room', 'ルームツアー', '部屋を案内するルームツアーの映像', 'A room-tour video'],
+  ['vs_slow', 'ていねいな暮らし', 'ていねいな暮らしを映した、しずかな映像', 'A calm slow-living lifestyle video'], ['vs_asmr', '音を楽しむ（ASMR）', '小さな音まで楽しめる ASMR のような映像', 'An ASMR-style video focused on gentle sounds'],
+  ['vs_dance', 'ダンス動画', 'ダンス動画', 'A dance video'], ['vs_drone', '空撮の風景', 'ドローンで撮った空撮の風景映像', 'An aerial drone landscape video']])
+_vext('mvp', [
+  ['mp_selfie', '自撮りしながら話す', 'スマホで自撮りしながら話す', 'talks while filming a selfie'], ['mp_toast', '乾杯する', 'グラスで乾杯する', 'raises a glass in a toast'],
+  ['mp_candle', 'ろうそくを吹き消す', 'ケーキのろうそくを吹き消す', 'blows out the candles on a cake'], ['mp_hug', 'ハグする', 'やさしくハグする', 'shares a warm hug'],
+  ['mp_jump', 'ジャンプする', '元気にジャンプする', 'jumps for joy'], ['mp_spin', 'くるりと回る', 'くるりと回る', 'twirls around'], ['mp_lookup', '空を見上げる', '空を見上げる', 'looks up at the sky'],
+  ['mp_eat', '食べる', 'おいしそうに食べる', 'takes a delicious bite'], ['mp_page', 'ページをめくる', '本のページをめくる', 'turns the page of a book'], ['mp_umb', '傘を開く', '傘を開く', 'opens an umbrella'],
+  ['mp_bow', 'おじぎする', 'ていねいにおじぎする', 'bows politely'], ['mp_point', '指さす', '何かを指さす', 'points at something']])
+_vext('mva', [['ma_peek', '箱から顔を出す', '箱からひょっこり顔を出す', 'peeks out of a box'], ['ma_shake', 'ぶるぶるふるう', '体をぶるぶるふるう', 'shakes off water'],
+  ['ma_roll', 'ごろんと転がる', 'ごろんと転がる', 'rolls over'], ['ma_chase', '追いかけっこ', '追いかけっこをする', 'plays chase'], ['ma_stretch', 'のびをする', 'ぐっとのびをする', 'stretches']])
+_vext('vamb', [['va_fes', '祭りのにぎわい', '祭りのにぎわい', 'festival crowd'], ['va_hanabi', '花火の音', '花火の音', 'fireworks booming'], ['va_bonfire', 'たき火', 'たき火のはぜる音', 'a crackling campfire'],
+  ['va_snow', '雪を踏む音', '雪を踏む音', 'footsteps crunching on snow'], ['va_furin', '風鈴', '風鈴の音', 'wind chimes'], ['va_cicada', 'セミの声', 'セミの声', 'cicadas'],
+  ['va_bellt', '鐘の音', '鐘の音', 'temple bells'], ['va_clap', '拍手', '拍手', 'applause'], ['va_cafe', 'カフェのざわめき', 'カフェのざわめき', 'cafe chatter'], ['va_kitchen', '料理の音', 'じゅうじゅうと焼く料理の音', 'sizzling cooking sounds']])
+_vext('vmusic', [['vu_cel', '祝福の明るい曲', '祝福の明るい曲', 'joyful celebratory music'], ['vu_xmas', 'クリスマスの曲', '鈴の鳴るクリスマスの曲', 'festive Christmas music with sleigh bells'],
+  ['vu_bayashi', '祭りばやし', '祭りばやし', 'Japanese festival music with flutes and drums'], ['vu_rock', 'ロック', 'ロック', 'energetic rock music'], ['vu_hiphop', 'ヒップホップ', 'ヒップホップのビート', 'a hip-hop beat'],
+  ['vu_bossa', 'ボサノバ', 'ボサノバ', 'relaxed bossa nova'], ['vu_chip', 'ゲーム風（チップチューン）', 'ゲーム風のピコピコ音', 'retro chiptune music'], ['vu_trailer', '予告編のような曲', '予告編のような盛り上がる曲', 'a building cinematic trailer score']])
+VID_STEPS[0][2].insert(0, 'vpurpose')
+VID_STEPS[3][2].insert(VID_STEPS[3][2].index('season'), 'event')
+
+VID_PRESET_CATS = IMG_PRESET_CATS
+VID_PRESETS = [
+  dict(id='vp_open', c='work', name='研修のオープニング', s=dict(kind='kp', vpurpose='vu_open', vstyle='vs_cine', bg='b_class', vshot='vh_wide', vmove='vm_dolly', vcamspd='vc_slow', light='l_win', time='t_morn', mood=['m_pro', 'm_fresh'], vaudio=['vo_narr', 'vo_music'], vmusic='vu_piano', vvoice='vv_calm', vratio='vr_169', vlen='vd_8', vreal=['vr_phys', 'vr_flick'], vavoid=['vx_text']), f=dict(vnarr='ようこそ。今日から、いっしょに学びましょう。')),
+  dict(id='vp_intro', c='work', name='オフィスの1日（会社の紹介）', s=dict(kind='kp', vpurpose='vu_intro', vstyle='vs_doc', num='n3', wtheme='wt_office', mvp=['mp_talk', 'mp_laugh'], bg='b_office', vshot='vh_med', vmove='vm_hand', vcut='ct_three', light='l_soft', mood=['m_bright', 'm_warm'], vaudio=['vo_amb', 'vo_music'], vamb=['va_office'], vmusic='vu_guitar', vratio='vr_169', vlen='vd_15', vreal=['vr_same', 'vr_phys'], vavoid=['vx_text'])),
+  dict(id='vp_factory', c='work', name='工場の工程の紹介', s=dict(kind='km', vpurpose='vu_intro', vstyle='vs_doc', job='jb_factory', mvp=['mp_check'], bg='b_factory', vshot='vh_med', vmove='vm_truck', vcamspd='vc_slow', vlens='vl_bokeh', light='l_soft', tone='o_cool', vaudio=['vo_amb'], vamb=['va_factory'], vratio='vr_169', vlen='vd_8', vreal=['vr_hand', 'vr_phys'])),
+  dict(id='vp_product', c='work', name='商品の紹介（ゆっくり回る）', s=dict(kind='kobj', vpurpose='vu_product', vstyle='vs_cm', otype='ob_watch', mvobj=['mo_rot', 'mo_light'], vshot='vh_ecu', vmove='vm_orbit', vcamspd='vc_slow', vlens='vl_macro', light='l_studio', mood=['m_lux'], vaudio=['vo_music'], vmusic='vu_amb', vratio='vr_169', vlen='vd_8', vreal=['vr_flick', 'vr_light'], vavoid=['vx_text', 'vx_logo'])),
+  dict(id='vp_howto', c='work', name='手順の説明アニメ', s=dict(kind='kdiag', vpurpose='vu_howto', vstyle='vs_explain', dtype='dt_flow', mvdiag=['md_appear', 'md_arrow'], vmove='vm_static', vcut='ct_one', vaudio=['vo_narr', 'vo_music'], vmusic='vu_lofi', vvoice='vv_crisp', vratio='vr_169', vlen='vd_10', vreal=['vr_text']), f=dict(vsubj='注文から出荷までの4つの手順', vnarr='注文を受けたら、在庫を確かめて、出荷します。')),
+  dict(id='vp_ad', c='work', name='短い広告（料理）', s=dict(kind='kfood', vpurpose='vu_ad', vstyle='vs_cm', fdish='fd_burger', mvfood=['mf_melt'], vshot='vh_ecu', vmove='vm_dolly', vcamspd='vc_slow', vlens='vl_bokeh', light='l_studio', tone='o_warm', vpace='vp_slowmo', vaudio=['vo_sfx', 'vo_music'], vmusic='vu_pop', vratio='vr_916', vlen='vd_6', vreal=['vr_phys'], vavoid=['vx_text', 'vx_logo'])),
+  dict(id='vp_cafe', c='life', name='SNS のカフェ縦動画', s=dict(kind='kfood', vpurpose='vu_sns', vstyle='vs_sns', fdish='fd_coffee', mvfood=['mf_pour', 'mf_steam'], bg='b_cafe', vshot='vh_ecu', vmove='vm_hand', vlens='vl_bokeh', light='l_win', tone='o_film', mood=['m_cozy'], vaudio=['vo_amb', 'vo_music'], vamb=['va_cafe'], vmusic='vu_lofi', vratio='vr_916', vlen='vd_8', vreal=['vr_phys', 'vr_cam'])),
+  dict(id='vp_travel', c='life', name='旅行の思い出（vlog）', s=dict(kind='kf', vpurpose='vu_memory', vstyle='vs_vlog', age='g20b', region='rg_jp', wtheme='wt_resort', mvp=['mp_selfie', 'mp_laugh'], bg='b_euro', time='t_after', weather='we_clear', vshot='vh_med', vmove='vm_hand', vcut='ct_two', light='l_soft', mood=['m_bright'], vaudio=['vo_line', 'vo_amb'], vamb=['va_city'], vvoice='vv_bright', vratio='vr_916', vlen='vd_10', vreal=['vr_same', 'vr_lip', 'vr_cam']), f=dict(vline='見て、この街並み！')),
+  dict(id='vp_pet', c='life', name='ペットのかわいい瞬間', s=dict(kind='ka', vpurpose='vu_pet', vstyle='vs_real', ani='an_dog', dogb='db_shiba', mva=['ma_tilt', 'ma_tail'], bg='b_home', vshot='vh_med', vangle='va_ground', vmove='vm_static', vlens='vl_bokeh', light='l_win', mood=['m_cute'], vaudio=['vo_amb'], vratio='vr_916', vlen='vd_6', vreal=['vr_phys', 'vr_blur'])),
+  dict(id='vp_cook', c='life', name='料理の手元動画', s=dict(kind='kfood', vpurpose='vu_howto', vstyle='vs_cook', fdish='fd_omurice', mvfood=['mf_sauce', 'mf_steam'], vshot='vh_ecu', vangle='va_top', vmove='vm_static', light='l_soft', tone='o_warm', vaudio=['vo_amb', 'vo_music'], vamb=['va_kitchen'], vmusic='vu_bossa', vratio='vr_916', vlen='vd_10', vreal=['vr_hand', 'vr_phys'])),
+  dict(id='vp_morning', c='life', name='朝のルーティン', s=dict(kind='kf', vpurpose='vu_sns', vstyle='vs_slow', age='g30', wtheme='wt_room', mvp=['mp_drink', 'mp_look'], bg='b_window', time='t_morn', vshot='vh_med', vmove='vm_dolly', vcamspd='vc_slow', vlens='vl_bokeh', light='l_win', tone='o_film', mood=['m_quiet'], vpace='vp_slow', vaudio=['vo_amb', 'vo_music'], vamb=['va_bird'], vmusic='vu_piano', vratio='vr_916', vlen='vd_10', vreal=['vr_same', 'vr_cam'])),
+  dict(id='vp_camp', c='life', name='キャンプのたき火', s=dict(kind='kp', vpurpose='vu_memory', vstyle='vs_cine', num='n2', mvp=['mp_laugh', 'mp_drink'], bg='b_camp', time='t_night', vshot='vh_two', vmove='vm_arc', vcamspd='vc_slow', light='l_bonfire', tone='o_warm', mood=['m_cozy'], vaudio=['vo_amb'], vamb=['va_bonfire', 'va_bug'], vratio='vr_169', vlen='vd_8', vreal=['vr_light', 'vr_phys'])),
+  dict(id='vp_bday', c='season', name='誕生日のお祝い', s=dict(kind='kp', vpurpose='vu_celebrate', vstyle='vs_real', num='n3', mvp=['mp_candle', 'mp_clap'], bg='b_dining', event='ev_bday', time='t_night', vshot='vh_med', vmove='vm_dolly', light='l_candle', tone='o_warm', mood=['m_festive', 'm_warm'], vaudio=['vo_amb', 'vo_music'], vamb=['va_clap'], vmusic='vu_cel', vratio='vr_169', vlen='vd_8', vreal=['vr_same', 'vr_light'])),
+  dict(id='vp_wedding', c='season', name='結婚式のオープニング', s=dict(kind='kpl', vpurpose='vu_celebrate', vstyle='vs_wed', plant='pl_rose', mvpl=['mpl_fall'], bg='b_chapel', event='ev_wedding', vshot='vh_ecu', vmove='vm_crane', vcamspd='vc_slow', vlens='vl_bokeh', light='l_back', tone='o_pastel', mood=['m_romance'], vpace='vp_slowmo', vaudio=['vo_music'], vmusic='vu_orch', vratio='vr_169', vlen='vd_10', vreal=['vr_flick']), f=dict(vextra='最後の2秒は、ふたりの名前を入れる余白のために静止')),
+  dict(id='vp_newyear', c='season', name='新年のあいさつ', s=dict(kind='ka', vpurpose='vu_greet', vstyle='vs_3d', ani='an_sheep', aage='aa_young', mva=['ma_jump'], bg='b_plain', event='ev_newyear', vshot='vh_full', vmove='vm_static', light='l_soft', tone='o_jp', mood=['m_festive', 'm_cute'], vaudio=['vo_music'], vmusic='vu_bayashi', vratio='vr_916', vlen='vd_6', vreal=['vr_flick'], vavoid=['vx_text'])),
+  dict(id='vp_xmas', c='season', name='クリスマスの街', s=dict(kind='karch', vpurpose='vu_greet', vstyle='vs_cine', btype='bt_town', mvarch=['mar_people', 'mar_light'], event='ev_xmas', weather='we_snow', time='t_blue', vshot='vh_wide', vmove='vm_crane', vcamspd='vc_slow', light='l_illumi', tone='o_warm', mood=['m_cozy', 'm_festive'], vaudio=['vo_amb', 'vo_music'], vamb=['va_bellt'], vmusic='vu_xmas', vratio='vr_169', vlen='vd_10', vreal=['vr_flick', 'vr_light'])),
+  dict(id='vp_hanabi', c='season', name='花火大会', s=dict(kind='kland', vpurpose='vu_memory', vstyle='vs_real', terrain='tr_river', event='ev_hanabi', time='t_night', vshot='vh_wide', vmove='vm_static', light='l_fire', tone='o_vivid', mood=['m_festive'], vaudio=['vo_amb'], vamb=['va_hanabi', 'va_fes'], vratio='vr_169', vlen='vd_8', vreal=['vr_flick'])),
+  dict(id='vp_dragon', c='create', name='物語のワンシーン（ドラゴン）', s=dict(kind='kcr', vpurpose='vu_story', vstyle='vs_cine', crtype='cr_eastd', mvcr=['mc_wing', 'mc_glow'], bg='b_clouds', weather='we_fog', time='t_blue', vshot='vh_wide', vangle='va_low', vmove='vm_crane', vcamspd='vc_slow', vlens='vl_ana', light='l_back', tone='o_teal', mood=['m_epic', 'm_myst'], vaudio=['vo_sfx', 'vo_music'], vmusic='vu_trailer', vratio='vr_169', vlen='vd_10', vreal=['vr_phys', 'vr_flick'], vavoid=['vx_text'])),
+  dict(id='vp_trailer', c='create', name='予告編風（ミステリー）', s=dict(kind='karch', vpurpose='vu_story', vstyle='vs_trailer', btype='bt_western', mvarch=['mar_light'], weather='we_fog', time='t_night', vshot='vh_wide', vmove='vm_dolly', vcamspd='vc_slow', vcut='ct_three', light='l_moon', tone='o_low', mood=['m_tense'], vaudio=['vo_sfx', 'vo_music', 'vo_narr'], vmusic='vu_trailer', vvoice='vv_whisper', vratio='vr_169', vlen='vd_15', vreal=['vr_flick']), f=dict(vnarr='その夜、屋敷の明かりが、ひとつずつ消えていった。')),
+  dict(id='vp_mv', c='create', name='ミュージックビデオ風（夜の街）', s=dict(kind='km', vpurpose='vu_mv', vstyle='vs_mv', age='g20b', wtheme='wt_mode', mvp=['mp_walk', 'mp_turn'], bg='b_city', time='t_night', weather='we_after', vshot='vh_med', vmove='vm_lead', vlens='vl_ana', light='l_neon', tone='o_teal', mood=['m_cool'], vpace='vp_slowmo', vaudio=['vo_music'], vmusic='vu_elec', vratio='vr_916', vlen='vd_10', vreal=['vr_same', 'vr_blur'])),
+  dict(id='vp_anime', c='create', name='アニメのワンシーン', s=dict(kind='kf', vpurpose='vu_story', vstyle='vs_anime', age='g20a', hlen='hl_l', hcol='hc_dbr', mvp=['mp_turn', 'mp_laugh'], bg='b_sakura', weather='we_petal', season='se_spr', vshot='vh_med', vmove='vm_arc', vcamspd='vc_slow', light='l_back', tone='o_pastel', mood=['m_fresh'], vaudio=['vo_amb', 'vo_music'], vamb=['va_wind'], vmusic='vu_piano', vratio='vr_169', vlen='vd_8', vreal=['vr_same'])),
+  dict(id='vp_lapse', c='thing', name='風景のタイムラプス', s=dict(kind='kland', vpurpose='vu_bg', vstyle='vs_real', terrain='tr_cloud', mvland=['ml_cloud', 'ml_sun'], vshot='vh_wide', vmove='vm_static', tone='o_warm', mood=['m_epic'], vpace='vp_lapse', vaudio=['vo_music'], vmusic='vu_amb', vratio='vr_169', vlen='vd_10', vreal=['vr_flick'], vavoid=['vx_text'])),
+  dict(id='vp_drone', c='thing', name='空撮（海辺の町）', s=dict(kind='karch', vpurpose='vu_intro', vstyle='vs_drone', btype='bt_harbor', mvarch=['mar_people'], time='t_gold', vshot='vh_wide', vangle='va_high', vmove='vm_drone', vcamspd='vc_slow', light='l_sunset', tone='o_warm', mood=['m_calm'], vaudio=['vo_music'], vmusic='vu_orch', vratio='vr_169', vlen='vd_10', vreal=['vr_flick', 'vr_phys'])),
+  dict(id='vp_train', c='thing', name='雪の中を走る列車', s=dict(kind='kv', vpurpose='vu_bg', vstyle='vs_cine', veh='vh_trolley', vcol=['vc_rd'], mvv=['mv_pass'], bg='b_snow', weather='we_snow', vshot='vh_wide', vmove='vm_truck', vcamspd='vc_slow', vlens='vl_tele', tone='o_cool', mood=['m_quiet'], vaudio=['vo_amb'], vamb=['va_train', 'va_wind'], vratio='vr_169', vlen='vd_8', vreal=['vr_phys'])),
+  dict(id='vp_photo', c='thing', name='写真を動かす（風景）', how='i2v', s=dict(kind='kland', vpurpose='vu_memory', mvland=['ml_cloud', 'ml_tree', 'ml_water'], vmove='vm_dolly', vcamspd='vc_slow', vaudio=['vo_amb'], vamb=['va_bird', 'va_wind'], vratio='vr_169', vlen='vd_6', vreal=['vr_phys', 'vr_flick'])),
+]
