@@ -1254,6 +1254,13 @@
 },
 {
 "d": "2026-12-08",
+"t": "AI safety can’t wait—We need bold action now to protect the public",
+"u": "https://blogs.microsoft.com/blog/2026/12/08/ai-safety-cant-wait/",
+"s": "microsoft",
+"k": "co"
+},
+{
+"d": "2026-12-08",
 "t": "Post-quantum SSH on the Hub",
 "u": "https://huggingface.co/blog/ssh-post-quantum",
 "s": "hf",
@@ -1492,6 +1499,20 @@
 },
 {
 "d": "2026-11-13",
+"t": "From AI ambition to business impact",
+"u": "https://blogs.microsoft.com/blog/2026/11/12/from-ai-ambition-to-business-impact/",
+"s": "microsoft",
+"k": "co"
+},
+{
+"d": "2026-11-13",
+"t": "Scaling AI value without losing control: Lessons from Frontier Firms",
+"u": "https://blogs.microsoft.com/blog/2026/11/12/scaling-ai-value-without-losing-control-lessons-from-frontier-firms/",
+"s": "microsoft",
+"k": "co"
+},
+{
+"d": "2026-11-13",
 "t": "Introducing Gemini 4 Hydrogen",
 "u": "https://deepmind.google/blog/introducing-gemini-4-hydrogen/",
 "s": "deepmind",
@@ -1583,6 +1604,13 @@
 },
 {
 "d": "2026-10-29",
+"t": "Introducing the Microsoft Copilot harness: Unlocking the potential of truly multi-model agentic work",
+"u": "https://blogs.microsoft.com/blog/2026/10/28/introducing-the-microsoft-copilot-harness-unlocking-the-potential-of-truly-multi-model-agentic-work/",
+"s": "microsoft",
+"k": "co"
+},
+{
+"d": "2026-10-29",
 "t": "Gemini 4 Carbon: Our next frontier model",
 "u": "https://deepmind.google/blog/gemini-4-carbon-our-next-frontier-model/",
 "s": "deepmind",
@@ -1593,6 +1621,20 @@
 "t": "Genie 4: A new generation of world simulation",
 "u": "https://deepmind.google/blog/genie-4-a-new-generation-of-world-simulation/",
 "s": "deepmind",
+"k": "co"
+},
+{
+"d": "2026-10-20",
+"t": "Advancing digital sovereignty with greater control and choice",
+"u": "https://blogs.microsoft.com/blog/2026/10/20/advancing-digital-sovereignty-with-greater-control-and-choice/",
+"s": "microsoft",
+"k": "co"
+},
+{
+"d": "2026-10-19",
+"t": "Securing the agentic insider",
+"u": "https://blogs.microsoft.com/blog/2026/10/19/securing-the-agentic-insider/",
+"s": "microsoft",
 "k": "co"
 },
 {
