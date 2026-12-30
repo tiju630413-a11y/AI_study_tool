@@ -4,7 +4,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from src import S
 from cards import CATS, CARDS
-from prompt import ROLES, TASKS, READERS, FORMATS, LENS, TONES, CHECKS, TPL, TPL_SCENES, IMG, IMG_MODES, IMG_PRESETS, IMG_STEPS, VID, VID_STEPS, VID_MODES
+from prompt import ROLES, TASKS, READERS, FORMATS, LENS, TONES, CHECKS, TPL, TPL_SCENES
+from imgdata import (IMG, IMG_MODES, IMG_PRESETS, IMG_STEPS, IMG_SECS, IMG_EDIT_PARTS, IMG_EDIT_KEEP, IMG_REF_IMGS, IMG_REF_KEEP, IMG_UP_FIX, IMG_UP_KEEP, IMG_UP_SIZE,
+                     VID, VID_STEPS, VID_MODES, VID_HOW, VID_REF, VID_EDIT_PARTS)
 from world import TL, TL_AREAS, CASES, TOOLS, TOOLS_AT, TOOLS_PICK, SAFE, HOWTO
 from learn import MCQ, SKILLS, GLOSS
 from system import LEVELS, DOMAINS, FW_DSS, FW_AIL, FW_UN_DIM, FW_UN_LV, GK, GP, FW_SRC, GOALS, EX, CASES2, PROJ, KATA, COURSE2, OLD_COURSE
@@ -66,35 +68,60 @@ for x in SKILLS:
     if x['day'] not in DAYIDS: err.append(('skill day', x['id']))
     if len(x['lv']) != 4: err.append(('skill lv', x['id']))
 for g in GLOSS: chk_cards('gloss', [g[3]])
+IGK = {g['k']: g for g in IMG}
+KINDS = [o[0] for o in IGK['kind']['opts']]
+SECK = {x[0] for x in IMG_SECS} | {'-'}
+KPK = {x[0] for x in IMG_REF_KEEP} | {x[4] for x in IMG_REF_IMGS} | {'bgp'}
+if len(IGK) != len(IMG): err.append(('img dup key',))
 for g in IMG:
+    k = g['k']
+    if ('opts' in g) == ('free' in g): err.append(('img opts/free', k))
+    for kd in g.get('on', []):
+        if kd not in KINDS: err.append(('img on', k, kd))
+    if g.get('kp') and g['kp'] not in KPK: err.append(('img kp', k, g['kp']))
+    if k != 'kind' and not g.get('subj') and g.get('sec') not in SECK: err.append(('img sec', k, g.get('sec')))
     if 'opts' in g:
         oids = [o[0] for o in g['opts']]
-        if len(set(oids)) != len(oids): err.append(('img dup', g['k']))
+        if len(set(oids)) != len(oids): err.append(('img dup', k))
         for o in g['opts']:
-            if len(o) < 5: err.append(('img opt', o[0]))
-IGK = {g['k']: g for g in IMG}
+            if len(o) < 5 or not o[1]: err.append(('img opt', k, o[0]))
+        for x in g.get('fo', []) + g.get('mo', []):
+            if x not in oids: err.append(('img fo/mo', k, x))
+    for wk, ids in g.get('when', {}).items():
+        if wk not in IGK: err.append(('img when', k, wk)); continue
+        for x in ids:
+            if x not in [o[0] for o in IGK[wk].get('opts', [])]: err.append(('img when id', k, x))
 for p in IMG_PRESETS:
+    kd = p['s'].get('kind')
+    if kd not in KINDS: err.append(('preset kind', p['id']))
     for k, v in p['s'].items():
         g = IGK.get(k)
         if not g or 'opts' not in g: err.append(('preset key', p['id'], k)); continue
+        if g.get('on') and kd not in g['on']: err.append(('preset hidden', p['id'], k))
         oids = {o[0] for o in g['opts']}
         for x in (v if isinstance(v, list) else [v]):
             if x not in oids: err.append(('preset val', p['id'], k, x))
+            if kd == 'km' and x in g.get('fo', []): err.append(('preset fo', p['id'], x))
+            if kd == 'kf' and x in g.get('mo', []): err.append(('preset mo', p['id'], x))
         if g.get('one') and isinstance(v, list): err.append(('preset one', p['id'], k))
+        if not g.get('one') and not isinstance(v, list): err.append(('preset multi', p['id'], k))
     for k in p.get('f', {}):
         if k not in IGK or 'free' not in IGK[k]: err.append(('preset free', p['id'], k))
 stepk = [k for _, _, ks in IMG_STEPS for k in ks]
-if sorted(stepk) != sorted(IGK): err.append(('img steps', sorted(set(IGK) ^ set(stepk))))
+if sorted(stepk) != sorted(k for k in IGK if k != 'kind'): err.append(('img steps', sorted(set(IGK) ^ set(stepk))))
 VGK = {g['k']: g for g in VID}
+if set(VGK) & set(IGK): err.append(('vid key clash', sorted(set(VGK) & set(IGK))))
 for g in VID:
     if 'opts' in g:
         oids = [o[0] for o in g['opts']]
         if len(set(oids)) != len(oids): err.append(('vid dup', g['k']))
         for o in g['opts']:
             if len(o) != 4: err.append(('vid opt', o[0]))
+    for kd in g.get('on', []):
+        if kd not in KINDS: err.append(('vid on', g['k'], kd))
 vstep = [k for _, _, ks in VID_STEPS for k in ks]
 for k in vstep:
-    if k not in VGK and k not in ('bg', 'time'): err.append(('vid step', k))
+    if k not in VGK and k not in IGK: err.append(('vid step', k))
 if sorted(k for k in vstep if k in VGK) != sorted(VGK): err.append(('vid steps', sorted(set(VGK) ^ set(vstep))))
 for x in TPL:
     if x['task'] not in [t[0] for t in TASKS]: err.append(('tpl task2', x['id']))
@@ -181,6 +208,7 @@ used |= set(FW_SRC)
 for g in SAFE:
     for it in g['items']: used.add(it[2])
 used |= {'jp_dss', 'jp_dss2', 'jp_dss12', 'g_ws', 'a_pbp', 'o_pe', 'g_ps', 'g_img', 'jp_ppc', 'jp_cr2', 'jp_gl', 'owasp'}
+used |= {'o_img', 'o_img15', 'mj_ver', 'mj_edit', 'mj_param', 'mj_sty', 'sai_35', 'g_omni', 'g_omni12'}  # 画像・動画の道具（imgvid.js）
 unused = set(S) - used
 if unused: err.append(('unused src', sorted(unused)))
 if err:
@@ -194,7 +222,8 @@ _cid = {c['id'] for c in CARDS}
 _xbad = [k for k in XV['kata'] for c in k[2] if c not in _cid]
 assert not _xbad, ('ex_vocab kata cards', _xbad)
 D = dict(ver=VER, checked=CHECKED, cats=CATS, cards=CARDS, src=S, roles=ROLES, tasks=TASKS, readers=READERS, formats=FORMATS, lens=LENS, tones=TONES,
-         checks=CHECKS, tpl=TPL, scenes=TPL_SCENES, img=IMG, imgmodes=IMG_MODES, presets=IMG_PRESETS, imgsteps=IMG_STEPS, vid=VID, vidsteps=VID_STEPS, vidmodes=VID_MODES, tl=TL, tlareas=TL_AREAS, cases=CASES, tools=TOOLS, toolsat=TOOLS_AT,
+         checks=CHECKS, tpl=TPL, scenes=TPL_SCENES, img=IMG, imgmodes=IMG_MODES, presets=IMG_PRESETS, imgsteps=IMG_STEPS, imgsecs=IMG_SECS, imgedit=[IMG_EDIT_PARTS, IMG_EDIT_KEEP], imgref=[IMG_REF_IMGS, IMG_REF_KEEP], imgup=[IMG_UP_FIX, IMG_UP_KEEP, IMG_UP_SIZE],
+         vid=VID, vidsteps=VID_STEPS, vidmodes=VID_MODES, vidhow=VID_HOW, vidref=VID_REF, videdit=VID_EDIT_PARTS, tl=TL, tlareas=TL_AREAS, cases=CASES, tools=TOOLS, toolsat=TOOLS_AT,
          pick=TOOLS_PICK, safe=SAFE, howto=HOWTO, course=COURSE, mcq=MCQ, skills=SKILLS, gloss=GLOSS,
          levels=LEVELS, domains=DOMAINS, fw=dict(dss=FW_DSS, ail=FW_AIL, undim=FW_UN_DIM, unlv=FW_UN_LV, gk=GK, gp=GP, src=FW_SRC),
          goals=[dict(dom=k[0], lv=k[1], **v) for k, v in GOALS.items()], ex=EX, cs=CASES2, pj=PROJ, kata=KATA, oldcourse=OLD_COURSE, xv=XV)
@@ -203,7 +232,9 @@ t = open(os.path.join(HERE, 'template.html'), encoding='utf-8').read()
 assert t.count('__DATA__') == 1 and t.count('__FEEDN__') == 1
 art = open(os.path.join(HERE, 'art.js'), encoding='utf-8').read()
 assert t.count('/*__ART__*/') == 1
-t = t.replace('__DATA__', js).replace('__FEEDN__', json.dumps(FEEDN, ensure_ascii=False)).replace('/*__ART__*/', art)
+iv = open(os.path.join(HERE, 'imgvid.js'), encoding='utf-8').read()
+assert t.count('/*__IMGVID__*/') == 1
+t = t.replace('__DATA__', js).replace('__FEEDN__', json.dumps(FEEDN, ensure_ascii=False)).replace('/*__ART__*/', art).replace('/*__IMGVID__*/', iv)
 os.makedirs(OUT, exist_ok=True)
 open(os.path.join(OUT, 'index.html'), 'w', encoding='utf-8').write(t)
 sw = open(os.path.join(HERE, 'sw.template.js'), encoding='utf-8').read().replace('__VER__', VER)

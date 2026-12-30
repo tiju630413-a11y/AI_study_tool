@@ -1,9 +1,11 @@
-# 画像のプロンプト（細かい項目・固定・4案・設定コード・履歴）のスモークテスト：python3 tools/smoke_image.py 390
-import asyncio, sys, os
+# 画像・動画のプロンプト（文字だけで選ぶ）のスモークテスト：python3 tools/smoke_image.py 390
+# 種類ごとに全部の段を開いて選び、5つの出力の形を組み立てて、おかしな文がないか・はみ出しがないかを見る。
+import asyncio, sys, os, json, re
 from playwright.async_api import async_playwright
 URL = os.environ.get('URL', 'http://127.0.0.1:8770/index.html')
 OUTD = os.environ.get('SHOTS', '/tmp/imshots'); os.makedirs(OUTD, exist_ok=True)
 W = int(sys.argv[1])
+BADPAT = re.compile(r'undefined|null|NaN|\[object|（）|、。|。、|が、。|、、|。。|\(\)|  +[a-z]|^\s*,|, ,|\.\.(?!\.)')
 async def main():
     async with async_playwright() as p:
         b = await p.chromium.launch(executable_path='/usr/bin/google-chrome')
@@ -13,74 +15,126 @@ async def main():
         pg.on('console', lambda m: errs.append('console ' + m.text) if m.type == 'error' else None)
         await pg.goto(URL); await pg.wait_for_timeout(800)
         await pg.evaluate("localStorage.clear()"); await pg.reload(); await pg.wait_for_timeout(1000)
-        ovf = "(()=>{const W=document.documentElement.clientWidth;const bad=[];document.querySelectorAll('#v *').forEach(e=>{const r=e.getBoundingClientRect();if(r.width&&r.right>W+1&&!e.closest('.hs,.seg,.out,pre,.chips.hs,.vt,.pst,.ipv'))bad.push(e.tagName+'.'+e.className+':'+Math.round(r.right))});return bad.slice(0,5)})()"
-        bad = {}
+        ovf = "(()=>{const W=document.documentElement.clientWidth;const bad=[];document.querySelectorAll('#v *').forEach(e=>{const r=e.getBoundingClientRect();if(r.width&&r.right>W+1&&!e.closest('.hs,.seg,.out,pre,.chips.hs'))bad.push(e.tagName+'.'+e.className+':'+Math.round(r.right))});return bad.slice(0,5)})()"
+        bad, odd, outs = {}, [], {}
+        def chk(name, t):
+            for line in t.split('\n'):
+                m = BADPAT.search(line)
+                if m: odd.append((name, m.group(0), line[:160]))
         async def shot(n): await pg.screenshot(path=f'{OUTD}/{W}_{n}.png')
         await pg.click('[data-go="prompt:image"]'); await pg.wait_for_timeout(300)
-        await pg.click('[data-imtxt]'); await pg.wait_for_timeout(200)
-        print('txt mode', await pg.evaluate("IM.txt"), 'thumbs', await pg.evaluate("document.querySelectorAll('#istep .vt').length"))
-        bad['use'] = await pg.evaluate(ovf); await shot('use_txt')
-        await pg.click('[data-im="shoot:sp_id"]'); await pg.wait_for_timeout(100)
-        # 各段をまわる
-        steps = await pg.evaluate("imSteps().map(s=>s[0])"); print('steps', steps)
-        sel = {'who': ['eye:ey_almond', 'brow:br_nat', 'eyecol:ec_dbr'], 'hair': ['bang:bg_side'], 'look': ['makeup:mk_nat', 'skin:sk_pore'], 'act': ['inten:in_low', 'wear:w_suit' , 'wcol:wc_nv', 'wpat:wp_stripe', 'acc:ac_badge'], 'place': ['season:se_spr'], 'cam': ['pos:ps_top'], 'fin': ['mat:mt_wood', 'sheet:sh_turn']}
-        for st in steps:
-            await pg.evaluate(f"(()=>{{IM.step='{st}';render(true)}})()"); await pg.wait_for_timeout(120)
-            for k in sel.get(st, []):
-                el = await pg.query_selector(f'[data-im="{k}"]')
-                if el: await el.click(); await pg.wait_for_timeout(60)
-                else: print('missing', k)
-            o = await pg.evaluate(ovf)
-            if o: bad[st] = o
-            await shot('step_' + st)
-        await pg.fill('[data-imf="ldir"]', '左前からのやわらかい光') if await pg.query_selector('[data-imf="ldir"]') else None
-        await pg.evaluate("(()=>{IM.step='place';render(true)})()"); await pg.wait_for_timeout(100)
-        await pg.fill('[data-imf="ldir"]', '左前からのやわらかい光'); await pg.wait_for_timeout(100)
+        print('svg in image view', await pg.evaluate("document.querySelectorAll('#v svg, #v .art').length"))
+        await shot('img_top')
+        kinds = await pg.evaluate("D.img[0].opts.map(o=>o[0])")
+        for kd in kinds:
+            await pg.click(f'[data-imkind="{kd}"]'); await pg.wait_for_timeout(150)
+            steps = await pg.evaluate("imSteps().map(s=>s[0])")
+            for st in steps:
+                await pg.evaluate(f"(()=>{{IM.step='{st}';render(true)}})()"); await pg.wait_for_timeout(60)
+                # 各項目の最初の選択肢（2つめもあれば）を押す
+                gs = await pg.evaluate("[...document.querySelectorAll('#istep .imgsel')].map(e=>e.dataset.g).filter(Boolean)")
+                for g in gs:
+                    btns = await pg.query_selector_all(f'#istep .imgsel[data-g="{g}"] [data-im]')
+                    if btns:
+                        await btns[min(1, len(btns) - 1)].click(); await pg.wait_for_timeout(25)
+                    inp = await pg.query_selector(f'#istep .imgsel[data-g="{g}"] input[data-imf]')
+                    if inp: await inp.fill({'what': 'テスト', 'text': '研修 2027', 'extra': '窓の外に桜', 'lnote': '顔の左に影', 'act': '新人を案内している'}.get(g, 'テスト')); await pg.wait_for_timeout(25)
+                o = await pg.evaluate(ovf)
+                if o: bad[kd + ':' + st] = o
+                if kd in ('kf', 'ka', 'kv'): await shot(f'{kd}_{st}')
+            for m in ['gem', 'gemen', 'head', 'sd', 'mj']:
+                t = await pg.evaluate(f"(()=>{{IM.mode='{m}';return buildImage()}})()")
+                outs[f'{kd}:{m}'] = t; chk(f'{kd}:{m}', t)
+            n = await pg.evaluate("imCount()"); print(kd, 'steps', len(steps), 'count', n)
+            await pg.evaluate("(()=>{IM.s={kind:IM.s.kind};IM.f={};saveIM();render(true)})()")
+        # 女性・男性で選択肢が分かれる
+        await pg.click('[data-imkind="km"]'); await pg.evaluate("(()=>{IM.step='wear';render(true)})()"); await pg.wait_for_timeout(100)
+        print('male: blouse', await pg.evaluate("!!document.querySelector('[data-im=\"top:tp_blouse\"]')"), 'dress', await pg.evaluate("!!document.querySelector('[data-g=\"dress\"]')"), 'skirt', await pg.evaluate("!!document.querySelector('[data-im=\"bottom:bt_tight\"]')"))
+        await pg.evaluate("(()=>{IM.step='hair';render(true)})()")
+        print('male: twoblock', await pg.evaluate("!!document.querySelector('[data-im=\"hstyle:hs_two\"]')"), 'ponytail', await pg.evaluate("!!document.querySelector('[data-im=\"harr:ha_pony\"]')"))
+        await pg.click('[data-imkind="kf"]'); await pg.evaluate("(()=>{IM.step='hair';render(true)})()"); await pg.wait_for_timeout(100)
+        print('female: twoblock', await pg.evaluate("!!document.querySelector('[data-im=\"hstyle:hs_two\"]')"), 'ponytail', await pg.evaluate("!!document.querySelector('[data-im=\"harr:ha_pony\"]')"))
+        await pg.click('[data-imkind="ka"]'); await pg.evaluate("(()=>{IM.step='ani';render(true)})()"); await pg.wait_for_timeout(100)
+        print('dog breed before', await pg.evaluate("!!document.querySelector('[data-g=\"dogb\"]')")); await pg.click('[data-im="ani:an_dog"]'); await pg.wait_for_timeout(100)
+        print('dog breed after', await pg.evaluate("!!document.querySelector('[data-g=\"dogb\"]')"))
+        # おまかせセット
+        pres = await pg.evaluate("D.presets.map(p=>p.id)")
+        for pid in pres:
+            await pg.evaluate("(()=>{IM.step='use';IM.md='new';render(true)})()"); await pg.wait_for_timeout(50)
+            await pg.click(f'[data-impre="{pid}"]'); await pg.wait_for_timeout(60)
+            for m in ['gem', 'gemen', 'head', 'sd', 'mj']:
+                t = await pg.evaluate(f"(()=>{{IM.mode='{m}';return buildImage()}})()"); chk(f'{pid}:{m}', t); outs[f'{pid}:{m}'] = t
+        await pg.evaluate("(()=>{IM.mode='gem';IM.step='out';render(true)})()"); await shot('preset_out')
+        # 添付画像をもとに作る
+        await pg.evaluate("(()=>{IM.step='use';render(true)})()"); await pg.click('[data-impre="pr_kenshu"]'); await pg.click('[data-immd="ref"]'); await pg.wait_for_timeout(100)
+        await pg.click('[data-imrimg="o"]'); await pg.click('[data-imrimg="ps"]'); await pg.wait_for_timeout(100)
+        print('ref steps', await pg.evaluate("imSteps().map(s=>s[0])"), 'wear hidden', await pg.evaluate("!gShown(IG('wtheme'))"), 'face hidden', await pg.evaluate("!gShown(IG('eye'))"))
+        bad['ref'] = await pg.evaluate(ovf); await shot('ref_top')
         for m in ['gem', 'gemen', 'head', 'sd', 'mj']:
-            t = await pg.evaluate(f"(()=>{{IM.mode='{m}';return buildImage()}})()")
-            keys = {'gem': ['プロフィール用', '切れ長', '横に流した前髪', 'ナチュラルなメイク', '紺', 'ストライプ', '名札', '春', '上に文字', '木の質感', '設定画', '左前から'],
-                    'gemen': ['profile photo', 'almond', 'side-swept', 'natural makeup', 'navy', 'striped', 'ID badge', 'spring', 'top for text', 'wood', 'turnaround', '左前から'],
-                    'head': ['撮影の種類', '目：', '前髪', 'メイク', '紺', '身につけるもの', '春', '上に文字', '素材', '設定画', '左前から'],
-                    'sd': ['profile photo', 'narrow eyes', 'side-swept', 'natural makeup', 'navy clothes', 'striped', 'id badge', 'spring', 'copy space', 'wood', 'turnaround'],
-                    'mj': ['profile photo', 'almond', 'navy', 'spring', 'wood']}[m]
-            miss = [k for k in keys if k not in t]
-            print(m, 'len', len(t), 'missing', miss)
-        await pg.evaluate("IM.mode='gem'")
-        # 固定と全部おまかせ
-        await pg.evaluate("(()=>{IM.step='who';render(true)})()"); await pg.wait_for_timeout(100)
-        await pg.click('[data-imlock="eye"]'); await pg.wait_for_timeout(100)
-        await pg.click('[data-imrandall]'); await pg.wait_for_timeout(200)
-        print('locked eye kept', await pg.evaluate("IM.s.eye"), 'lock', await pg.evaluate("JSON.stringify(IM.lock)"))
-        # できあがり：4案・コード・履歴
-        await pg.evaluate("(()=>{IM.step='out';render(true)})()"); await pg.wait_for_timeout(150)
-        await pg.click('[data-imvar]'); await pg.wait_for_timeout(200)
-        print('variants', await pg.evaluate("IMV.length"), 'eye in all', await pg.evaluate("IMV.every(v=>v.eye===IM.s.eye)"))
-        await pg.click('details:has([data-imvcopy="0"]) summary'); await pg.wait_for_timeout(100)
-        await pg.click('[data-imvcopy="0"]'); await pg.wait_for_timeout(100)
-        await pg.click('details:has([data-imvuse="1"]) summary'); await pg.wait_for_timeout(100)
-        await shot('variants')
-        await pg.click('[data-imvuse="1"]'); await pg.wait_for_timeout(150)
-        code = await pg.evaluate("imCode()"); print('code', code[:20], len(code))
-        before = await pg.evaluate("buildImage()")
-        await pg.evaluate("(()=>{IM.s={};render(true)})()"); await pg.wait_for_timeout(100)
-        await pg.click('details:has(#imcodein) summary'); await pg.wait_for_timeout(100)
-        await pg.fill('#imcodein', code); await pg.click('[data-imcodeload]'); await pg.wait_for_timeout(200)
+            t = await pg.evaluate(f"(()=>{{IM.mode='{m}';return buildImage()}})()"); chk(f'ref:{m}', t); outs[f'ref:{m}'] = t
+        print('ref gem has 2枚目', '2枚目' in outs['ref:gem'], 'mj --edit', '--edit' in outs['ref:mj'])
+        # 直す・高画質に
+        await pg.click('[data-immd="edit"]'); await pg.wait_for_timeout(100); await pg.click('[data-impart="背景"]'); await pg.fill('#ed_nw', '夕方の海辺'); await pg.click('[data-imkeep="顔立ち"]')
+        for m in ['gem', 'gemen', 'head', 'sd', 'mj']:
+            t = await pg.evaluate(f"(()=>{{IM.mode='{m}';return buildImage()}})()"); chk(f'edit:{m}', t); outs[f'edit:{m}'] = t
+        bad['edit'] = await pg.evaluate(ovf); await shot('edit')
+        await pg.click('[data-immd="up"]'); await pg.wait_for_timeout(100); await pg.click('[data-imupf="up_ai"]'); await pg.click('[data-imupf="up_noise"]')
+        for m in ['gem', 'gemen', 'head', 'sd', 'mj']:
+            t = await pg.evaluate(f"(()=>{{IM.mode='{m}';return buildImage()}})()"); chk(f'up:{m}', t); outs[f'up:{m}'] = t
+        await pg.evaluate("(()=>{IM.mode='gem';render(true)})()"); bad['up'] = await pg.evaluate(ovf); await shot('up')
+        # おまかせ・4案・コード・履歴
+        await pg.click('[data-immd="new"]'); await pg.click('[data-imkind="kf"]'); await pg.wait_for_timeout(100)
+        await pg.evaluate("(()=>{IM.step='who';render(true)})()"); await pg.click('[data-imlock="age"]'); await pg.click('[data-im="age:g40"]')
+        await pg.click('[data-imrandall="1"]'); await pg.wait_for_timeout(100)
+        print('lock kept', await pg.evaluate("IM.s.age"))
+        await pg.evaluate("(()=>{IM.step='out';render(true)})()"); await pg.click('[data-imvar="1"]'); await pg.wait_for_timeout(150)
+        print('variants', await pg.evaluate("IMV.length"), 'age in all', await pg.evaluate("IMV.every(v=>v.age==='g40')"))
+        await pg.click('details.box:has(#imcode) summary'); await pg.wait_for_timeout(100)
+        before = await pg.evaluate("buildImage()"); code = await pg.evaluate("imCode()")
+        await pg.evaluate("(()=>{IM.s={kind:'ka'};render(true)})()"); await pg.evaluate("c=>{document.querySelector('#imcodein').value=c;document.querySelector('[data-imcodeload]').click()}", code); await pg.wait_for_timeout(100)
         print('code roundtrip', (await pg.evaluate("buildImage()")) == before)
-        await pg.click('[data-copy="image"] >> nth=0'); await pg.wait_for_timeout(100)
-        print('hist', await pg.evaluate("ST.imh.length"))
-        await pg.click('details:has([data-imhcopy]) summary'); await pg.wait_for_timeout(100)
-        await pg.click('details:has(ul.srcl) summary >> nth=0'); await pg.wait_for_timeout(100)
-        bad['out'] = await pg.evaluate(ovf); await shot('out')
-        await pg.evaluate("document.querySelector('#app').scrollTop=99999"); await pg.wait_for_timeout(100); await shot('out_bottom')
-        bad_code = await pg.evaluate("imLoadCode('AIP1.@@@')"); print('bad code rejected', bad_code is False)
-        # 絵に戻す
-        await pg.evaluate("(()=>{IM.step='who';render(true)})()"); await pg.click('[data-imtxt]'); await pg.wait_for_timeout(200)
-        print('pic mode thumbs', await pg.evaluate("document.querySelectorAll('#istep .vt').length"), 'txt groups chips', await pg.evaluate("document.querySelectorAll('#istep .imgsel .chips').length"))
-        bad['who_pic'] = await pg.evaluate(ovf); await shot('who_pic')
-        # 人以外
-        await pg.evaluate("(()=>{IM.s.subj='u_food';IM.step='use';render(true)})()"); await pg.wait_for_timeout(100)
-        print('food steps', await pg.evaluate("imSteps().map(s=>s[0]).join(',')"))
+        await pg.click('.sticky [data-copy="image"]'); await pg.wait_for_timeout(100); print('history', await pg.evaluate("ST.imh.length"))
+        for m in ['gemen', 'mj', 'sd']:
+            await pg.evaluate(f"(()=>{{IM.mode='{m}';render(true)}})()"); await pg.wait_for_timeout(50)
+        print('translate helper (mj, with ja)', await pg.evaluate("(()=>{IM.mode='mj';IM.f.what='テスト';render(true);return !!document.querySelector('[data-imtr]')})()"))
+        await pg.evaluate("(()=>{IM.mode='mj';render(true)})()"); await shot('out_mj'); bad['out'] = await pg.evaluate(ovf)
+        # 前の版の保存からの引っ越し
+        await pg.evaluate("""(()=>{const k=Object.keys(localStorage).find(x=>x.startsWith('ai-study'));const st=JSON.parse(localStorage.getItem(k));st.im={s:{subj:'u_person',sex:'x_f',face:['f_oval','f_glass','f_freck'],wear:'w_suit',hlen:'h_l',hstyle:['hs_wave','hs_pony'],age:'g20',bogus:'x'},f:{ldir:'左から',what:'講師'},mode:'gemen',edit:false,same:true,txt:true,lock:['age','nope']};localStorage.setItem(k,JSON.stringify(st));})()""")
+        await pg.reload(); await pg.wait_for_timeout(900)
+        print('migrated', await pg.evaluate("JSON.stringify([IM.md,IM.s,IM.f,IM.lock])"))
+        # 動画
+        await pg.click('[data-go="prompt:video"]'); await pg.wait_for_timeout(300)
+        print('svg in video view', await pg.evaluate("document.querySelectorAll('#v svg, #v .art').length"))
+        await shot('vid_top')
+        for kd in kinds:
+            await pg.click(f'[data-vkind="{kd}"]'); await pg.wait_for_timeout(100)
+            steps = await pg.evaluate("vSteps().map(s=>s[0])")
+            for st in steps:
+                await pg.evaluate(f"(()=>{{VD.step='{st}';render(true)}})()"); await pg.wait_for_timeout(50)
+                btns = await pg.evaluate("[...document.querySelectorAll('#vstep .imgsel')].map((e,i)=>i)")
+                for i in btns:
+                    bs = await pg.query_selector_all(f'#vstep .imgsel:nth-of-type({i + 1}) [data-vm]')
+                    if bs: await bs[min(2, len(bs) - 1)].click(); await pg.wait_for_timeout(20)
+                    inp = await pg.query_selector(f'#vstep .imgsel:nth-of-type({i + 1}) input[data-vf]')
+                    if inp: await inp.fill('テスト'); await pg.wait_for_timeout(20)
+                o = await pg.evaluate(ovf)
+                if o: bad['v' + kd + ':' + st] = o
+                if kd == 'kf': await shot(f'v_{st}')
+            for m in ['gem', 'en', 'head']:
+                t = await pg.evaluate(f"(()=>{{VD.mode='{m}';return buildVideo()}})()"); chk(f'v{kd}:{m}', t); outs[f'v{kd}:{m}'] = t
+            await pg.evaluate("(()=>{VD.s={kind:VD.s.kind};VD.f={};saveVD();})()")
+        for how in ['i2v', 'fl', 'ref', 'edit']:
+            await pg.click(f'[data-vhow="{how}"]'); await pg.wait_for_timeout(100)
+            if how == 'ref': await pg.click('[data-vref="s"]')
+            if how == 'edit': await pg.click('[data-vpart="背景"]'); await pg.fill('#ved_nw', '夜の街にする')
+            for m in ['gem', 'en', 'head']:
+                t = await pg.evaluate(f"(()=>{{VD.mode='{m}';return buildVideo()}})()"); chk(f'v{how}:{m}', t); outs[f'v{how}:{m}'] = t
+            o = await pg.evaluate(ovf)
+            if o: bad['vhow:' + how] = o
+        await pg.evaluate("(()=>{VD.mode='gem';VD.how='text';VD.step='out';render(true)})()"); await shot('v_out')
+        json.dump(outs, open(f'{OUTD}/outs_{W}.json', 'w'), ensure_ascii=False, indent=1)
+        print('odd', len(odd)); [print('  ', x) for x in odd[:40]]
         print('bad', {k: v for k, v in bad.items() if v})
-        print('errors', errs)
+        print('errors', errs[:8])
         await b.close()
 asyncio.run(main())

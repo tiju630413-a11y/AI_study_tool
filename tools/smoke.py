@@ -113,50 +113,34 @@ async def main():
         await click('[data-savep="1"]')
         await click('[data-pt="tpl"]'); await chk('tpl', True)
         await click('[data-tpl="t_minutes"]'); out = await pg.evaluate("document.querySelector('#pout').textContent"); print('--- tpl minutes\n' + out[:300])
-        # 画像
+        # 画像（くわしくは tools/smoke_image.py）
         await click('[data-pt="image"]'); await chk('pimage0', True)
-        steps = await pg.evaluate("D.imgsteps.map(x=>[x[0],x[2]])")
-        stepof = {k: st for st, ks in steps for k in ks}
-        for st, _ in steps:
+        for st in await pg.evaluate("imSteps().map(x=>x[0])"):
             await click(f'[data-ist="{st}"]'); await chk('istep_' + st, True)
         for pid in await pg.evaluate("D.presets.map(p=>p.id)"):
-            await click('[data-ist="use"]'); await click(f'[data-impre="{pid}"]'); await chk('preset ' + pid, pid in ('pr_kenshu', 'pr_food'))
-        await click('[data-imreset="1"]') if await pg.query_selector('[data-imreset="1"]') else None
-        await pg.evaluate("(()=>{IM.s={};IM.f={};IM.step='use';saveIM();render();})()")
-        for sel in ['style:s_photo', 'num:n1', 'age:g30', 'sex:x_f', 'face:f_oval', 'face:f_glass', 'hlen:h_bob', 'hstyle:hs_str', 'hstyle:hs_bang', 'hcol:hc_dbr', 'expr:e_smile', 'pose:p_explain', 'wear:w_bc', 'item:i_tab', 'bg:b_class', 'time:t_morn', 'light:l_win', 'shot:c_waist', 'angle:v_eye', 'lens:z_50', 'dof:d_bokeh', 'tone:o_warm', 'mood:m_bright', 'mood:m_pro', 'avoid:v_text', 'avoid:v_hand', 'ar:a169']:
-            k = sel.split(':')[0]
-            cur = await pg.evaluate("IM.step")
-            if cur != stepof[k]: await click(f'[data-ist="{stepof[k]}"]')
-            await click(f'[data-im="{sel}"]')
-        await click('[data-imrand="1"]'); await click('[data-imundo="1"]')
-        await click('[data-imbig="1"]'); await chk('pimage_big', True); await click('[data-imbig="1"]')
+            await pg.evaluate("(()=>{IM.step='use';render(true)})()"); await click(f'[data-impre="{pid}"]'); await chk('preset ' + pid, pid in ('pr_kenshu', 'pr_food'))
         await click('[data-ist="out"]')
         for md in ['gem', 'gemen', 'head', 'sd', 'mj']:
-            await click(f'[data-immode="{md}"]'); out = await pg.evaluate("document.querySelector('#iout').textContent"); print('===', md, '\n' + out)
+            await click(f'[data-immode="{md}"]'); out = await pg.evaluate("document.querySelector('#iout').textContent"); print('===', md, '\n' + out[:400])
         await chk('pimage1', True)
-        await click('[data-ist="use"]'); await click('[data-im="subj:u_object"]'); await pg.fill('[data-imf="what"]', '白い陶器のマグカップ'); await click('[data-ist="out"]'); await click('[data-immode="gem"]')
-        out = await pg.evaluate("document.querySelector('#iout').textContent"); print('=== object\n' + out)
-        await click('[data-imedit="1"]'); await pg.fill('#ed_part', '背景'); await pg.fill('#ed_nw', '夕方の海辺'); await click('[data-imkeep="顔立ち"]')
+        await click('[data-immd="ref"]'); await chk('pimage_ref', True)
+        await click('[data-immd="edit"]'); await pg.fill('#ed_part', '背景'); await pg.fill('#ed_nw', '夕方の海辺'); await click('[data-imkeep="顔立ち"]')
         out = await pg.evaluate("document.querySelector('#iout').textContent"); print('=== edit\n' + out); await chk('pedit', True)
-        await click('[data-imedit="0"]')
+        await click('[data-immd="up"]'); await chk('pup', True)
+        await click('[data-immd="new"]')
         # 動画
         await click('[data-pt="video"]'); await chk('video0', True)
-        vsteps = await pg.evaluate("D.vidsteps.map(x=>x[0])")
-        await pg.fill('[data-vf="vsubj"]', '30代の女性の講師'); await pg.fill('[data-vf="vact"]', 'ホワイトボードの前で、笑顔で説明を始める')
-        for sel in ['vstyle:vs_real', 'bg:b_class', 'time:t_morn']: await click(f'[data-vm="{sel}"]')
+        await click('[data-vkind="kf"]')
+        await pg.evaluate("(()=>{VD.step='act';render(true)})()"); await pg.fill('[data-vf="vact"]', 'ホワイトボードの前で、笑顔で説明を始める')
         await click('[data-vst="cam"]'); await chk('video_cam', True)
         for sel in ['vshot:vh_med', 'vangle:va_eye', 'vmove:vm_dolly', 'vlens:vl_bokeh']: await click(f'[data-vm="{sel}"]')
-        await click('[data-vst="feel"]')
-        for sel in ['vlight:vg_soft', 'vpace:vp_slow']: await click(f'[data-vm="{sel}"]')
         await click('[data-vst="snd"]'); await chk('video_snd', True)
-        for sel in ['vaudio:vo_line', 'vaudio:vo_amb', 'vaudio:vo_music', 'vratio:vr_169', 'vavoid:vx_text']: await click(f'[data-vm="{sel}"]')
+        for sel in ['vaudio:vo_line', 'vaudio:vo_amb', 'vaudio:vo_music']: await click(f'[data-vm="{sel}"]')
         await pg.fill('[data-vf="vline"]', 'ようこそ、2027年の研修へ。')
         await click('[data-vst="out"]')
         for md in ['gem', 'en', 'head']:
             await click(f'[data-vmode="{md}"]'); out = await pg.evaluate("document.querySelector('#vout').textContent"); print('=== video', md, '\n' + out)
         await chk('video_out', True); await click('[data-savev="1"]')
-        for mv in ['vm_pan', 'vm_zoom', 'vm_arc']:
-            await click('[data-vst="cam"]'); await click(f'[data-vm="vmove:{mv}"]')
         await click('[data-pt="saved"]'); await chk('saved')
         # ニュース
         await click('#nav [data-tab="news"]'); await pg.wait_for_timeout(600); await chk('news_digest', True)
