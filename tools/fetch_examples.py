@@ -1,5 +1,5 @@
 # AI の活用例・プロンプト例の「候補」を、Qiita・Zenn・Bluesky の公開の投稿から集める
-# 保存するのは 投稿元・投稿者・日付・リンク・題名（記事のみ）・タグ・反応の数・当てはまった言葉 だけ。
+# 保存するのは 投稿元・投稿者・日付・リンク・題名（記事のみ）・タグ・反応の数・当てはまった言葉・用途の分類 だけ。
 # 本文は保存しない（読むのは毎朝の整理のときに、リンク先で）。
 # 使い方：python3 tools/fetch_examples.py   → examples/cands.json と examples/status.json を更新する
 import json, os, re, sys, time, urllib.request, urllib.parse, urllib.error, datetime as dt
@@ -14,6 +14,7 @@ JST = dt.timezone(dt.timedelta(hours=9)); NOW = dt.datetime.now(JST)
 KEEP_DAYS = 45; MAX_ITEMS = 1500
 UA = 'AI_study_tool/1.0 (+https://github.com/tiju630413-a11y/AI_study_tool; personal study; candidates only)'
 KW = CFG['kw']; DROP = [d.lower() for d in CFG['drop']]
+AUTO = json.load(open(os.path.join(ROOT, 'tools', 'ex_vocab.json'), encoding='utf-8')).get('auto', {})
 SINCE = (NOW - dt.timedelta(days=CFG.get('days', 10))).date()
 
 def get(url, headers=None, tries=2):
@@ -35,6 +36,11 @@ def get(url, headers=None, tries=2):
 def kws(text):
     t = (text or '')
     return [k for k in KW if k.lower() in t.lower()][:8]
+
+def cats(*texts):
+    # 用途の分類（tools/ex_vocab.json の auto）。当てはまるものを3つまで
+    t = ' '.join(x or '' for x in texts).lower()
+    return [k for k, ws in AUTO.items() if any(w.lower() in t for w in ws)][:3]
 
 def dropped(*texts):
     t = ' '.join(x or '' for x in texts).lower()
@@ -58,13 +64,15 @@ def qiita():
     hd = {'Authorization': 'Bearer ' + tok} if tok else {}
     core = set(CFG['qiita']['core'])
     for tag in CFG['qiita']['tags']:
-        q = f'tag:{tag} created:>{(SINCE - dt.timedelta(days=1)).isoformat()}'
-        url = 'https://qiita.com/api/v2/items?' + urllib.parse.urlencode({'page': 1, 'per_page': 100, 'query': q})
+      q = f'tag:{tag} created:>{(SINCE - dt.timedelta(days=1)).isoformat()}'
+      for page in range(1, CFG['qiita'].get('pages', 1) + 1):
+        url = 'https://qiita.com/api/v2/items?' + urllib.parse.urlencode({'page': page, 'per_page': 100, 'query': q})
         try:
             arr = json.loads(get(url, hd))
         except Exception as e:
-            err.append(f'{tag}: {e}'); continue
-        for it in arr if isinstance(arr, list) else []:
+            err.append(f'{tag}: {e}'); break
+        if not isinstance(arr, list): break
+        for it in arr:
             if it.get('private'): continue
             title = it.get('title') or ''; tags = [t.get('name', '') for t in (it.get('tags') or [])]
             k = kws(title + ' ' + ' '.join(tags))
@@ -74,8 +82,9 @@ def qiita():
             if not d or not re.match(r'^https://qiita\.com/', it.get('url') or ''): continue
             lk, sk = int(it.get('likes_count') or 0), int(it.get('stocks_count') or 0)
             out.append({'id': 'q:' + it['id'], 's': 'qiita', 'u': it['url'], 't': title[:120], 'a': (u.get('name') or u.get('id') or '')[:40], 'au': u.get('id', '')[:40],
-                        'd': d.date().isoformat(), 'tg': tags[:6], 'n': {'lk': lk, 'sk': sk}, 'pop': lk + 2 * sk, 'kw': k})
+                        'd': d.date().isoformat(), 'tg': tags[:6], 'n': {'lk': lk, 'sk': sk}, 'pop': lk + 2 * sk, 'kw': k, 'c': cats(title, ' '.join(tags))})
         time.sleep(1.2)
+        if len(arr) < 100: break
     return out, err
 
 # ---- Zenn（公式のトピックごとの RSS） ----
@@ -99,7 +108,7 @@ def zenn():
             d = jdate(it.findtext('pubDate'))
             if not d or d.date() < SINCE: continue
             out.append({'id': f'z:{m[1]}/{m[2]}/{m[3]}', 's': 'zenn', 'u': link, 't': title[:120], 'a': (it.findtext('dc:creator', namespaces=NS) or '').strip()[:40], 'au': m[1][:40],
-                        'd': d.date().isoformat(), 'tg': [tp], 'n': {}, 'pop': 0, 'kw': k})
+                        'd': d.date().isoformat(), 'tg': [tp], 'n': {}, 'pop': 0, 'kw': k, 'c': cats(title, tp)})
         time.sleep(1)
     return out, err
 
@@ -140,9 +149,17 @@ def bsky():
             d = jdate(rec.get('createdAt'))
             if not d: continue
             out.append({'id': f'b:{m[1]}/{m[2]}', 's': 'bsky', 'u': f'https://bsky.app/profile/{h}/post/{m[2]}', 't': '', 'a': (au.get('displayName') or h)[:40], 'au': h[:60],
-                        'd': d.date().isoformat(), 'tg': tags[:6], 'n': {'lk': lk, 'rp': rp}, 'pop': lk + 3 * rp + 2 * qt + 2 * bm, 'kw': k})
+                        'd': d.date().isoformat(), 'tg': tags[:6], 'n': {'lk': lk, 'rp': rp}, 'pop': lk + 3 * rp + 2 * qt + 2 * bm, 'kw': k, 'c': cats(text, ' '.join(tags))})
         time.sleep(1)
-    return out, err
+    # 同じ人の投稿が並びすぎないように、1人あたり per_author 件まで（反応の多い順）
+    lim, seen, byau = CFG['bsky'].get('per_author', 3), set(), {}
+    keep = []
+    for x in sorted(out, key=lambda y: -y['pop']):
+        if x['id'] in seen: continue
+        seen.add(x['id'])
+        if byau.get(x['au'], 0) >= lim: continue
+        byau[x['au']] = byau.get(x['au'], 0) + 1; keep.append(x)
+    return keep, err
 
 # ---- 整理した例のうち、元の投稿が消えたものを調べる（作者が消した投稿は出さないため） ----
 def gone_check(prev_gone):

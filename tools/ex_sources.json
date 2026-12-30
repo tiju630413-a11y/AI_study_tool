@@ -1,5 +1,5 @@
 {
-  "_": "活用例の候補を集める先。保存するのは投稿元・投稿者・日付・リンク・題名（記事のみ）・タグ・反応の数・当てはまった言葉だけ。",
+  "_": "活用例の候補を集める先。保存するのは投稿元・投稿者・日付・リンク・題名（記事のみ）・タグ・反応の数・当てはまった言葉・用途の分類だけ。",
   "days": 10,
   "qiita": {
     "tags": [
@@ -11,12 +11,32 @@
       "ClaudeCode",
       "Gemini",
       "Copilot",
-      "業務効率化"
+      "業務効率化",
+      "業務改善",
+      "AI活用",
+      "生成AI活用",
+      "画像生成AI",
+      "画像生成",
+      "StableDiffusion",
+      "Midjourney",
+      "NanoBanana",
+      "動画生成AI"
     ],
     "core": [
       "プロンプトエンジニアリング",
-      "プロンプト"
-    ]
+      "プロンプト",
+      "業務効率化",
+      "業務改善",
+      "AI活用",
+      "生成AI活用",
+      "画像生成AI",
+      "画像生成",
+      "StableDiffusion",
+      "Midjourney",
+      "NanoBanana",
+      "動画生成AI"
+    ],
+    "pages": 2
   },
   "zenn": {
     "topics": [
@@ -26,11 +46,25 @@
       "chatgpt",
       "claude",
       "gemini",
-      "claudecode"
+      "claudecode",
+      "業務効率化",
+      "業務改善",
+      "画像生成",
+      "画像生成ai",
+      "stablediffusion",
+      "midjourney",
+      "nanobanana"
     ],
     "core": [
       "prompt",
-      "promptengineering"
+      "promptengineering",
+      "業務効率化",
+      "業務改善",
+      "画像生成",
+      "画像生成ai",
+      "stablediffusion",
+      "midjourney",
+      "nanobanana"
     ]
   },
   "bsky": {
@@ -42,9 +76,16 @@
       "Claude 使い方",
       "Gemini 使い方",
       "生成AI 活用",
-      "AI 仕事 効率"
+      "AI 仕事 効率",
+      "業務効率化 AI",
+      "画像生成 プロンプト",
+      "Nano Banana プロンプト",
+      "Midjourney プロンプト",
+      "Gemini 画像 プロンプト",
+      "動画生成 プロンプト"
     ],
-    "min_like": 3
+    "min_like": 3,
+    "per_author": 3
   },
   "kw": [
     "プロンプト",
@@ -104,24 +145,55 @@
     "Gems",
     "スライド",
     "文字起こし",
-    "プレゼン"
+    "プレゼン",
+    "画像生成",
+    "生成画像",
+    "動画生成",
+    "画像",
+    "動画",
+    "イラスト",
+    "写真",
+    "Nano Banana",
+    "NanoBanana",
+    "Midjourney",
+    "Stable Diffusion",
+    "StableDiffusion",
+    "ComfyUI",
+    "Imagen",
+    "Firefly",
+    "Veo",
+    "Sora",
+    "業務改善",
+    "効率化",
+    "DX",
+    "定型",
+    "事務",
+    "生産性",
+    "工数"
   ],
   "drop": [
-    "AIイラスト",
-    "AIart",
+    "NSFW",
+    "R18",
+    "R-18",
     "AIグラビア",
     "AI美女",
     "AI美少女",
-    "NSFW",
-    "R18",
-    "ComfyUI",
-    "NovelAI",
-    "StableDiffusion",
-    "Stable Diffusion",
-    "SDXL",
-    "LoRA",
-    "Midjourney",
-    "にじジャーニー",
+    "美少女",
+    "美女",
+    "グラビア",
+    "水着",
+    "バニー",
+    "セクシー",
+    "下着",
+    "ランジェリー",
+    "裸",
+    "ヌード",
+    "エロ",
+    "えっち",
+    "巨乳",
+    "爆乳",
+    "谷間",
+    "太もも",
     "投資",
     "副業",
     "稼ぐ",
@@ -132,12 +204,6 @@
     "アフィリ",
     "プレゼント企画",
     "フォロバ",
-    "相互",
-    "バニー",
-    "水着",
-    "セクシー",
-    "美少女",
-    "美女",
-    "グラビア"
+    "相互フォロー"
   ]
 }
