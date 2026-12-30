@@ -85,6 +85,8 @@ def main():
         except Exception as e:
             s.update(err=f'{type(e).__name__}: {str(e)[:120]}', at=NOW.strftime('%Y-%m-%d %H:%M'))
         status[f['id']] = s
+    ids = {f['id'] for f in FEEDS}
+    status = {k: v for k, v in status.items() if k in ids}
     lim = (NOW - dt.timedelta(days=KEEP_DAYS)).strftime('%Y-%m-%d')
     items = [i for i in items if i['d'] >= lim]
     items.sort(key=lambda i: (i['d'], i['s']), reverse=True)
