@@ -185,7 +185,7 @@ function subjJa() {
   const nm = R ? `1枚目の画像の${KN2[kd]}` : kd === 'kfood' ? (one('fdish', 2) || w || '料理') : kd === 'kobj' ? (one('otype', 2) || w || '商品') : `${one('pstate', 2)}${one('plant', 2) || w || '植物'}`;
   return `主題は${nm}${nm.includes(w) ? '' : wp}。${bg ? `場所は${bg}。` : ''}`;
 }
-function bgAt(bg) { return /^(under|above|by|inside|in |in front|on |at |among|near|beside|along|underwater)/.test(bg) ? ' ' + bg : ` ${/background$/.test(bg) ? 'against' : 'in'} ${bg}`; }
+function bgAt(bg) { return /^(under|above|by|inside|in |in front|on |at |among|near|beside|along|across|through|underwater)/.test(bg) ? ' ' + bg : ` ${/background$/.test(bg) ? 'against' : 'in'} ${bg}`; }
 function plural(base, n) { const pl = { woman: 'women', man: 'men', person: 'people' }[base] || base + 's'; return { n2: 'two ' + pl, n3: 'a small group of three or four ' + pl, n5: 'a large group of ' + pl }[n] || base; }
 function subjEn() {
   const kd = kindOf(), w = fr('what'), bg = one('bg', 3), R = IM.md === 'ref';
@@ -488,7 +488,7 @@ function upHTML() {
 const YOMI = [['笑顔', 'えがお'], ['着物', 'きもの'], ['浴衣', 'ゆかた'], ['和服', 'わふく'], ['眼鏡', 'めがね'], ['猫', 'ねこ'], ['犬', 'いぬ'], ['鳥', 'とり'], ['魚', 'さかな'], ['花', 'はな'], ['桜', 'さくら'], ['雪', 'ゆき'], ['雨', 'あめ'], ['海', 'うみ'], ['山', 'やま'], ['空', 'そら'], ['星', 'ほし'], ['月', 'つき'], ['夜', 'よる'], ['朝', 'あさ'], ['春', 'はる'], ['夏', 'なつ'], ['秋', 'あき'], ['冬', 'ふゆ'], ['車', 'くるま'], ['服', 'ふく'], ['髪', 'かみ'], ['顔', 'かお'], ['祭', 'まつり'], ['傘', 'かさ'], ['靴', 'くつ'], ['帽子', 'ぼうし']];
 const toHira = t => YOMI.reduce((a, [k, y]) => a.split(k).join(y), String(t || '').normalize('NFKC')).replace(/[\u30a1-\u30f6]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0x60)).toLowerCase().replace(/[\s　・（）()「」]/g, '');
 function hit(text, q) { const T = toHira(text); return String(q || '').trim().split(/[\s　]+/).filter(Boolean).every(w => T.includes(toHira(w))); }
-const GCAT = [['g_f', '女性', p => p.s.kind === 'kf'], ['g_m', '男性', p => p.s.kind === 'km']];
+const GCAT = [['g_f', '女性', p => p.s.kind === 'kf'], ['g_m', '男性', p => p.s.kind === 'km'], ['g_food', '料理・飲み物', p => p.s.kind === 'kfood'], ['g_veh', '乗り物', p => p.s.kind === 'kv'], ['g_ani', '動物', p => p.s.kind === 'ka']];
 function myList(ns) { const L = arr(ns === 'v' ? ST.myvd : ST.myim); return L.filter(x => x && x.id && x.s && typeof x.s === 'object'); }
 function presetCats(list, ns) { return [['my', 'マイセット', myList(ns)]].concat(GCAT.map(([k, l, f]) => [k, l, list.filter(f)]).filter(x => x[2].length), D.presetcats.map(([k, l]) => [k, l, list.filter(p => p.c === k)]).filter(x => x[2].length)); }
 const PTXT = {};
