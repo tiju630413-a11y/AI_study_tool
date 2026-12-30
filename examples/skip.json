@@ -24,6 +24,21 @@
    "id": "b:did:plc:2ld5533celpgrbhzrqzlkaqz/3n5hpxt7qus2o",
    "r": "thin",
    "at": "2026-12-30"
+  },
+  {
+   "id": "z:codefashiondev/articles/806dbdb20db7ac",
+   "r": "thin",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "b:did:plc:4ud4t5ct4qafogys5nqlohkg/3n5rgy3ebjs2a",
+   "r": "thin",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "z:yuyat/articles/gas-form-grid-seikyu-485-to-80",
+   "r": "other",
+   "at": "2026-12-31"
   }
  ]
 }
