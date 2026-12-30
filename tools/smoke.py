@@ -118,7 +118,7 @@ async def main():
         for st in await pg.evaluate("imSteps().map(x=>x[0])"):
             await click(f'[data-ist="{st}"]'); await chk('istep_' + st, True)
         for pid in await pg.evaluate("D.presets.map(p=>p.id)"):
-            await pg.evaluate(f"(()=>{{IM.prc=D.presets.find(x=>x.id==='{pid}').c;IM.step='use';render(true)}})()"); await click(f'[data-impre="{pid}"]'); await chk('preset ' + pid, pid in ('pr_kenshu', 'pr_nenga'))
+            await pg.evaluate(f"(()=>{{IM.prc=D.presets.find(x=>x.id==='{pid}').c;PREXP['i'+IM.prc]=true;IM.step='use';render(true)}})()"); await click(f'[data-impre="{pid}"]'); await chk('preset ' + pid, pid in ('pr_kenshu', 'pr_nenga'))
         await click('[data-ist="out"]')
         for md in ['gem', 'gemen', 'head', 'sd', 'mj']:
             await click(f'[data-immode="{md}"]'); out = await pg.evaluate("document.querySelector('#iout').textContent"); print('===', md, '\n' + out[:400])

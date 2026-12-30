@@ -61,7 +61,7 @@ async def main():
         pres = await pg.evaluate("D.presets.map(p=>p.id)")
         print('image preset cats', await pg.evaluate("(()=>{IM.step='use';IM.md='new';render(true);return [...document.querySelectorAll('[data-imprc]')].map(b=>b.textContent).join(' ')})()"))
         for pid in pres:
-            await pg.evaluate(f"(()=>{{const p=D.presets.find(x=>x.id==='{pid}');IM.prc=p.c;IM.step='use';IM.md='new';render(true)}})()"); await pg.wait_for_timeout(40)
+            await pg.evaluate(f"(()=>{{const p=D.presets.find(x=>x.id==='{pid}');IM.prc=p.c;PREXP['i'+p.c]=true;IM.step='use';IM.md='new';render(true)}})()"); await pg.wait_for_timeout(40)
             await pg.click(f'[data-impre="{pid}"]'); await pg.wait_for_timeout(60)
             hid = await pg.evaluate("Object.keys(IM.s).filter(k=>k!=='kind'&&!gShown(IG(k)))")
             if hid: odd.append((pid, 'hidden', str(hid)))
@@ -71,7 +71,7 @@ async def main():
         await pg.evaluate("(()=>{IM.step='out';render(true)})()"); await shot('preset_out')
         print('div labels', await pg.evaluate("(()=>{IM.s={kind:'kf'};IM.step='use';render(true);return document.querySelectorAll('#istep .cdiv').length})()"))
         # 女性・男性のタブ、セットの検索、選択肢の検索
-        await pg.evaluate("(()=>{IM.step='use';IM.md='new';IM.prc='g_f';render(true)})()"); await pg.wait_for_timeout(100)
+        await pg.evaluate("(()=>{IM.step='use';IM.md='new';IM.prc='g_f';PREXP['ig_f']=true;PREXP['ig_m']=true;PREXP['ig_cos']=true;render(true)})()"); await pg.wait_for_timeout(100)
         nf = await pg.evaluate("document.querySelectorAll('#iprl [data-impre]').length"); kf = await pg.evaluate("D.presets.filter(p=>p.s.kind==='kf').length")
         await pg.click('[data-imprc="g_m"]'); await pg.wait_for_timeout(100)
         nm = await pg.evaluate("document.querySelectorAll('#iprl [data-impre]').length"); km = await pg.evaluate("D.presets.filter(p=>p.s.kind==='km').length")
@@ -129,7 +129,7 @@ async def main():
         print('text gem', await pg.evaluate("buildImage()"))
         print('text gemen', (await pg.evaluate("(()=>{IM.mode='gemen';return buildImage()})()"))[:300]); print('text sd', (await pg.evaluate("(()=>{IM.mode='sd';return buildImage()})()"))[:300]); print('text head', (await pg.evaluate("(()=>{IM.mode='head';return buildImage()})()"))[:300])
         # 添付画像をもとに作る
-        await pg.evaluate("(()=>{IM.step='use';IM.prc='work';render(true)})()"); await pg.click('[data-impre="pr_kenshu"]'); await pg.click('[data-immd="ref"]'); await pg.wait_for_timeout(100)
+        await pg.evaluate("(()=>{IM.step='use';IM.prc='work';PREXP['iwork']=true;render(true)})()"); await pg.click('[data-impre="pr_kenshu"]'); await pg.click('[data-immd="ref"]'); await pg.wait_for_timeout(100)
         await pg.click('[data-imrimg="o"]'); await pg.click('[data-imrimg="ps"]'); await pg.wait_for_timeout(100)
         print('ref steps', await pg.evaluate("imSteps().map(s=>s[0])"), 'wear hidden', await pg.evaluate("!gShown(IG('wtheme'))"), 'face hidden', await pg.evaluate("!gShown(IG('eye'))"))
         bad['ref'] = await pg.evaluate(ovf); await shot('ref_top')
@@ -190,7 +190,7 @@ async def main():
         await pg.evaluate("(()=>{VD.how='text';VD.step='what';render(true)})()"); await pg.wait_for_timeout(100)
         print('video preset cats', await pg.evaluate("[...document.querySelectorAll('[data-vprc]')].map(b=>b.textContent).join(' ')"))
         for pid in await pg.evaluate("D.vidpresets.map(p=>p.id)"):
-            await pg.evaluate(f"(()=>{{const p=D.vidpresets.find(x=>x.id==='{pid}');VD.prc=p.c;VD.step='what';render(true)}})()"); await pg.wait_for_timeout(40)
+            await pg.evaluate(f"(()=>{{const p=D.vidpresets.find(x=>x.id==='{pid}');VD.prc=p.c;PREXP['v'+p.c]=true;VD.step='what';render(true)}})()"); await pg.wait_for_timeout(40)
             await pg.click(f'[data-vpre="{pid}"]'); await pg.wait_for_timeout(50)
             hid = await pg.evaluate("Object.keys(VD.s).filter(k=>k!=='kind'&&!vShown(VG(k)))")
             if hid: odd.append((pid, 'hidden', str(hid)))
@@ -201,7 +201,7 @@ async def main():
         await pg.click('[data-vkind="kp"]'); await pg.fill('#vq', 'ドローン'); await pg.wait_for_timeout(150)
         print('video search ドローン', await pg.evaluate("[...document.querySelectorAll('#vstep [data-vm]')].map(b=>b.dataset.vm).join(' ')"))
         await pg.click('[data-vqclr="1"]'); await pg.wait_for_timeout(100)
-        await pg.evaluate("(()=>{VD.prc='g_m';render(true)})()"); print('video male tab', await pg.evaluate("document.querySelectorAll('#vprl [data-vpre]').length"), await pg.evaluate("D.vidpresets.filter(p=>p.s.kind==='km').length"))
+        await pg.evaluate("(()=>{VD.prc='g_m';PREXP['vg_m']=true;render(true)})()"); print('video male tab', await pg.evaluate("document.querySelectorAll('#vprl [data-vpre]').length"), await pg.evaluate("D.vidpresets.filter(p=>p.s.kind==='km').length"))
         await pg.evaluate("(()=>{VD.how='text';VD.s={kind:'kf'};VD.step='what';render(true)})()"); await pg.wait_for_timeout(120)
         nb = await pg.evaluate("document.querySelectorAll('[data-vpset]').length")
         await pg.click('[data-vpset="fw_bikini"]'); await pg.wait_for_timeout(120)

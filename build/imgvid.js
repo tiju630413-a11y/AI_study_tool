@@ -429,18 +429,18 @@ function imConflicts(S0) {
 IM.step = IM.step || 'use';
 function viewImage() {
   let h = `<h2>画像のプロンプト</h2><p class="lead">項目をタップして選ぶと、プロンプトになります。選ばなかった所は AI にまかせます。「固定」にした項目は、おまかせでも変わりません。</p>`;
-  h += `<label class="f">作り方</label><div class="chips">${[['new', '新しく作る'], ['ref', '添付画像をもとに作る'], ['edit', 'いまある画像を直す'], ['up', '高画質にする']].map(([k, l]) => `<button class="chip sm" data-immd="${k}" aria-pressed="${IM.md === k}">${l}</button>`).join('')}</div>`;
+  h += `<label class="f">作り方</label><div class="seg mode hs" role="group" aria-label="作り方">${[['new', '新しく作る'], ['ref', '添付画像をもとに作る'], ['edit', 'いまある画像を直す'], ['up', '高画質にする']].map(([k, l]) => `<button data-immd="${k}" aria-pressed="${IM.md === k}">${l}</button>`).join('')}</div>`;
   if (IM.md === 'edit') return h + editHTML() + imOut();
   if (IM.md === 'up') return h + upHTML() + imOut();
-  h += `<label class="f">何を作る</label><div class="chips">${IG('kind').opts.map(o => `<button class="chip sm" data-imkind="${o[0]}" aria-pressed="${kindOf() === o[0]}">${esc(o[1])}</button>`).join('')}</div>`;
+  h += `<label class="f">何を作る</label><div class="seg mode hs" role="group" aria-label="何を作る">${IG('kind').opts.map(o => `<button data-imkind="${o[0]}" aria-pressed="${kindOf() === o[0]}">${esc(o[1])}</button>`).join('')}</div>`;
   if (IM.md === 'ref') h += refHTML();
-  h += imBar() + `<div class="xbar osearch"><input type="search" id="imq" value="${esc(IM.q || '')}" placeholder="選択肢をさがす（例：ポニーテール）" aria-label="選択肢をさがす"></div>`;
   const steps = imSteps(); if (IM.step !== 'out' && !steps.some(x => x[0] === IM.step)) IM.step = steps[0][0];
-  h += `<div class="seg ist" role="group" id="isteps">${stepTabs('i')}</div>`;
+  h += imBar() + `<div class="xbar osearch"><input type="search" id="imq" value="${esc(IM.q || '')}" placeholder="選択肢をさがす（例：ポニーテール）" aria-label="選択肢をさがす"></div>`;
   h += `<div id="istep">${imStepHTML()}</div>`;
+  setTimeout(() => { tabsCenter('i'); showApplied(); }, 0);
   return h;
 }
-function imBar() { const [n, all] = imCount(); return `<div class="ipv" id="ipv"><div class="ipvside"><b id="icnt">決めた ${n} / ${all}</b><div class="row" style="flex-wrap:wrap;gap:6px"><button class="btn sm" data-copy="image">コピー</button><button class="btn sm ghost" data-imundo="1" ${IMH.length ? '' : 'disabled'}>もどす</button><button class="btn sm ghost" data-imrandall="1">全部おまかせ</button><button class="btn sm ghost" data-selshow="i" aria-expanded="${!!SELOPEN.i}" id="iselb">選んだもの</button></div></div></div><div id="isel">${selHTML('i')}</div>`; }
+function imBar() { const [n] = imCount(); return `<div class="ipv" id="ipv"><div class="ipvrow"><button class="btn sm" data-copy="image">コピー</button><button class="btn sm ghost" data-imundo="1" ${IMH.length ? '' : 'disabled'}>もどす</button><button class="btn sm ghost" data-imrandall="1">全部おまかせ</button><button class="btn sm ghost" data-selshow="i" aria-expanded="${!!SELOPEN.i}" id="iselb">選んだもの<b class="cntb" id="icnt">${n}</b></button></div><div class="seg ist hs" role="group" aria-label="段" id="isteps">${stepTabs('i')}</div></div><div id="isel">${selHTML('i')}</div>`; }
 const SELOPEN = { i: false, v: false };
 function selItems(ns) {
   const V = ns === 'v', S = V ? VD.s : IM.s, F = V ? VD.f : IM.f, out = [];
@@ -511,11 +511,25 @@ function presetList(list, ns, cur) {
   const first = cats.find(x => x[0] !== 'my' || x[2].length) || cats[0];
   const c = cats.some(x => x[0] === cur) ? cur : first[0], pre = ns === 'v' ? 'vpre' : 'impre', ca = ns === 'v' ? 'vprc' : 'imprc', mya = ns === 'v' ? 'vmy' : 'immy';
   const L = q ? my.concat(list).filter(p => hit(presetText(p, ns), q)) : c === 'my' ? my : cats.find(x => x[0] === c)[2];
-  const btn = p => p.my ? `<button class="chip sm" data-${mya}="${esc(p.id)}">★ ${esc(p.name)}</button>` : `<button class="chip sm" data-${pre}="${p.id}">${esc(p.name)}</button>`;
+  const btn = p => setCard(p, ns, p.my ? mya : pre);
   let body;
-  if (!q && c === 'my') body = my.length ? `<div class="mylist">${my.map(p => `<div class="row myrow">${btn(p)}<span class="mut" style="flex:1;font-size:calc(12px*var(--z))">${esc(p.d || '')}</span><button class="chip sm" data-${mya}del="${esc(p.id)}" aria-label="「${esc(p.name)}」を消す">消す</button></div>`).join('')}</div>` : '<p class="mut">まだありません。「できあがり」の画面で、いまの選び方に名前をつけて保存できます。</p>';
-  else body = L.length ? `<div class="chips">${L.map(btn).join('')}</div>` : '<p class="mut">見つかりませんでした。分類のボタンから選ぶこともできます。</p>';
-  return `<div class="chips hs" style="margin-top:6px">${cats.map(([k, l, CL]) => `<button class="chip sm" data-${ca}="${k}" aria-pressed="${!q && k === c}">${esc(l)}（${CL.length}）</button>`).join('')}</div>` + (q ? `<p class="note" style="margin:4px 0">「${esc(q)}」のセット：${L.length}件</p>` : '') + body;
+  if (!q && c === 'my') body = my.length ? `<div class="setgrid">${my.map(p => `<div class="setw">${btn(p)}<button class="gbtn" data-${mya}del="${esc(p.id)}" aria-label="「${esc(p.name)}」を消す">消す</button></div>`).join('')}</div>` : '<p class="mut" style="margin:8px 0 0">まだありません。「できあがり」の画面で、いまの選び方に名前をつけて保存できます。</p>';
+  else if (!L.length) body = '<p class="mut" style="margin:8px 0 0">見つかりませんでした。上の分類から選ぶこともできます。</p>';
+  else { const all = q || PREXP[ns + c] || L.length <= 6; body = `<div class="setgrid">${(all ? L : L.slice(0, 6)).map(btn).join('')}</div>` + (all ? '' : `<button class="gbtn more" data-prexp="${ns + c}">すべて見る（${L.length}）</button>`); }
+  return `<div class="ptabs hs" role="tablist" aria-label="セットの分類">${cats.map(([k, l, CL]) => `<button role="tab" data-${ca}="${k}" aria-selected="${!q && k === c}">${esc(l)}<span class="tn">${CL.length}</span></button>`).join('')}</div>` + (q ? `<p class="note" style="margin:6px 0 0">「${esc(q)}」のセット：${L.length}件</p>` : '') + body;
+}
+const SUMK = ['wtheme', 'job', 'fdish', 'veh', 'ani', 'otype', 'plant', 'terrain', 'btype', 'crtype', 'dtype', 'phone', 'scene', 'mvp', 'mvfood', 'mvv', 'bg', 'vstyle', 'style'];
+const PREXP = {};
+function setSum(p, ns) {
+  const G = ns === 'v' ? VG : IG, labs = [];
+  SUMK.forEach(k => { if (labs.length >= 3) return; const v = arr(p.s[k])[0]; const g = v && G(k); const o = g && g.opts && g.opts.find(x => x[0] === v); if (!o) return; const l = o[1].replace(/（[^）]*）/g, ''); if (!labs.some(x => x.includes(l) || l.includes(x)) && !p.name.includes(l)) labs.push(l); });
+  const n = Object.keys(p.s).filter(k => k !== 'kind').length + Object.keys(p.f || {}).filter(k => (p.f[k] || '').trim()).length;
+  return [n, labs.join('・')];
+}
+function setOn(p, ns) { const S = ns === 'v' ? VD.s : IM.s; return Object.entries(p.s).every(([k, v]) => JSON.stringify(arr(S[k]).slice().sort()) === JSON.stringify(arr(v).slice().sort())); }
+function setCard(p, ns, attr, name) {
+  const [n, sum] = setSum(p, ns);
+  return `<button class="setb" data-${attr}="${esc(p.id)}" aria-pressed="${setOn(p, ns)}"><span class="setn">${p.my ? '★ ' : ''}${esc(name || p.name)}</span><span class="sets">${n}項目${sum ? '・' + esc(sum) : ''}</span></button>`;
 }
 function mySaveHTML(ns) {
   const n = myList(ns).length;
@@ -523,7 +537,7 @@ function mySaveHTML(ns) {
 }
 function presetBox(list, cur, catAttr, preAttr, title, ns) {
   const q = (ns === 'v' ? VD.prq : IM.prq) || '';
-  return `<div class="imgsel pbox"><div class="row gh"><h4>${title}<span class="cnt">（${list.length}・タップでまとめて入る）</span></h4></div><input type="search" data-prq="${ns}" value="${esc(q)}" placeholder="セットをさがす（例：年賀状）" aria-label="おすすめセットをさがす"><div id="${ns}prl">${presetList(list, ns, cur)}</div></div>`;
+  return `<section class="imgsel pbox setbox" aria-label="${title}"><div class="sethead"><b>${title}</b><span class="setpill">まとめて入る</span></div><p class="note" style="margin:2px 0 8px">1回のタップで、いくつもの項目がまとめて入ります（${list.length}）。入れたあとで1つずつ変えられます。</p><input type="search" data-prq="${ns}" value="${esc(q)}" placeholder="セットをさがす（例：年賀状）" aria-label="おすすめセットをさがす"><div id="${ns}prl">${presetList(list, ns, cur)}</div></section>`;
 }
 const PARTT = { face: '人気の顔立ちのセット', hair: '人気の髪型のセット', wear: '人気のファッションのセット' };
 function vPartKeys(step) { const st = D.imgsteps.find(x => x[0] === step), vk = vSteps().flatMap(x => x[2]); return st ? st[2].filter(k => vk.includes(k)) : []; }
@@ -534,10 +548,11 @@ function partList(step, ns) {
   return (D.partsets || []).filter(p => p.step === step && (!p.g || (p.g === 'f' && kd !== 'km') || (p.g === 'm' && kd !== 'kf')) && (!V || Object.keys(p.s).some(k => vk.includes(k))));
 }
 function partOn(p, ns) { const V = ns === 'v', S = V ? VD.s : IM.s, vk = V ? vPartKeys(p.step) : null; const E = Object.entries(p.s).filter(([k]) => !V || vk.includes(k)); return E.length > 0 && E.every(([k, v]) => JSON.stringify(arr(S[k]).slice().sort()) === JSON.stringify(arr(v).slice().sort())); }
+function partSum(p, ns) { const V = ns === 'v', vk = V ? vPartKeys(p.step) : null, labs = []; Object.entries(p.s).forEach(([k, v]) => { if ((V && !vk.includes(k)) || labs.length >= 3) return; const g = IG(k), o = g && g.opts.find(x => x[0] === arr(v)[0]); if (o) labs.push(o[1].replace(/（[^）]*）/g, '')); }); return labs.join('・'); }
 function partHTML(step, ns) {
   const L = partList(step, ns); if (!L.length) return '';
   const kp = kindOf(ns === 'v' ? VD.s : IM.s) === 'kp', lab = p => p.name + (kp && p.g ? (p.g === 'f' ? '（女性）' : '（男性）') : '');
-  return `<div class="imgsel pbox"><div class="row gh"><h4>${PARTT[step]}<span class="cnt">（${L.length}・タップで${ns === 'v' ? (step === 'wear' ? '服と色' : '髪の長さと色') + 'に' : 'この段に'}まとめて入る）</span></h4></div><div class="chips">${L.map(p => `<button class="chip sm" data-${ns === 'v' ? 'vpset' : 'impset'}="${p.id}" aria-pressed="${partOn(p, ns)}">${esc(lab(p))}</button>`).join('')}</div><p class="note gnote" style="margin-top:6px">実在の人に似せるものではなく、よくある雰囲気の組み合わせです。入れたあとで1つずつ変えられます。</p></div>`;
+  return `<section class="imgsel setbox mini" aria-label="${PARTT[step]}"><div class="sethead"><b>${PARTT[step]}</b><span class="setpill">まとめて入る</span></div><p class="note" style="margin:2px 0 6px">${ns === 'v' ? (step === 'wear' ? '服と色' : '髪の長さと色') + 'だけ' : 'この段の項目だけ'}に、まとめて入ります（${L.length}・横にすべらせて選ぶ）。よくある雰囲気の組み合わせで、実在の人に似せるものではありません。</p><div class="setgrid hrow hs">${L.map(p => `<button class="setb" data-${ns === 'v' ? 'vpset' : 'impset'}="${p.id}" aria-pressed="${partOn(p, ns)}"><span class="setn">${esc(lab(p))}</span><span class="sets">${esc(partSum(p, ns))}</span></button>`).join('')}</div></section>`;
 }
 function presetsHTML() { return presetBox(D.presets, IM.prc, 'imprc', 'impre', 'おすすめセット', 'i'); }
 function optSearchHTML(ns) {
@@ -555,13 +570,13 @@ function optSearchHTML(ns) {
 function groupHTML(g) {
   const sel = arr(IM.s[g.k]);
   let h = `<div class="imgsel" data-g="${g.k}"><div class="row gh"><h4>${esc(g.t)}${g.one || g.free !== undefined ? '' : '<span class="cnt">（いくつでも）</span>'}</h4>`;
-  if (g.opts && sel.length) h += `<button class="chip sm" data-imclr="${g.k}">選ばない</button>`;
-  if (g.opts && g.rnd !== false) { const lk = arr(IM.lock).includes(g.k); h += `<button class="chip sm lk" data-imlock="${g.k}" aria-pressed="${lk}" aria-label="おまかせで変えない">${lk ? '🔒 固定' : '固定'}</button>`; }
+  if (g.opts && sel.length) h += `<button class="gbtn" data-imclr="${g.k}" aria-label="${esc(g.t)}を選ばない">選ばない</button>`;
+  if (g.opts && g.rnd !== false) { const lk = arr(IM.lock).includes(g.k); h += `<button class="gbtn lk" data-imlock="${g.k}" aria-pressed="${lk}" aria-label="${esc(g.t)}を、おまかせで変えない" title="おまかせのときに変えない">${lk ? '🔒 固定中' : '固定'}</button>`; }
   h += `</div>`;
   if (g.note) h += `<p class="note gnote">${esc(g.note)}</p>`;
   if (g.k === 'wtheme' && careNG(IM.s)) h += `<p class="note gnote">水着や一部の衣装は、デフォルメ（ちびキャラ）や2〜3頭身では選べません。画風や頭身を変えると出ます。</p>`;
   if (g.free !== undefined) h += `<input type="text" data-imf="${g.k}" value="${esc(IM.f[g.k] || '')}" placeholder="${esc(g.free)}" aria-label="${esc(g.t)}">`;
-  else { const [dh, os, f] = divChips(g, gOpts(g), 'i', sel); h += dh + `<div class="chips">${os.map(o => (f ? '' : divLab(g, o[0], os)) + `<button class="chip sm" data-im="${g.k}:${o[0]}" aria-pressed="${sel.includes(o[0])}">${esc(o[1])}</button>`).join('')}</div>`; }
+  else { const [dh, os, f] = divChips(g, gOpts(g), 'i', sel); h += dh + `<div class="chips">${os.map(o => (f ? '' : divLab(g, o[0], os)) + `<button class="chip sm opt" data-im="${g.k}:${o[0]}" aria-pressed="${sel.includes(o[0])}">${esc(o[1])}</button>`).join('')}</div>`; }
   return h + `</div>`;
 }
 const DIVF = {};
@@ -572,7 +587,7 @@ function divChips(g, opts, ns, sel) {
   if (labs.length < 3) return ['', opts, ''];
   const key = ns + ':' + g.k, f = labs.includes(DIVF[key]) ? DIVF[key] : '';
   const on = l => tg.some(x => x[1] === l && sel.includes(x[0][0]));
-  const h = `<div class="chips hs dvf" role="group" aria-label="${esc(g.t)}をしぼる">${[['', 'すべて（' + opts.length + '）']].concat(labs.map(l => [l, l])).map(([v, l]) => `<button class="chip sm" data-divf="${esc(key)}|${esc(v)}" aria-pressed="${f === v}">${esc(l)}${v && on(v) ? '<span class="dot" aria-label="選んでいる"></span>' : ''}</button>`).join('')}</div>`;
+  const h = `<div class="ptabs hs dvf" role="tablist" aria-label="${esc(g.t)}をしぼる">${[['', 'すべて', opts.length]].concat(labs.map(l => [l, l, tg.filter(x => x[1] === l).length])).map(([v, l, c]) => `<button role="tab" data-divf="${esc(key)}|${esc(v)}" aria-selected="${f === v}">${esc(l)}<span class="tn">${c}</span>${v && on(v) ? '<span class="dot" aria-label="選んでいる"></span>' : ''}</button>`).join('')}</div>`;
   return [h, f ? tg.filter(x => x[1] === f).map(x => x[0]) : opts, f];
 }
 const DIVM = {};
@@ -585,13 +600,24 @@ function divLab(g, id, list) {
   const i = list ? list.findIndex(o => o[0] === id) : -1, prev = i > 0 ? m[list[i - 1][0]] : null;
   return (list ? prev !== m[id] : g.div[id]) ? `<span class="cdiv">${esc(m[id])}</span>` : '';
 }
+let APPLIED = null;
+function appliedHTML(ns) {
+  if (!APPLIED || APPLIED.ns !== ns) return ''; const V = ns === 'v';
+  return `<div class="applied" role="status"><span class="apt">✓「${esc(APPLIED.name)}」を入れました（${APPLIED.n}項目）</span><span class="row" style="gap:6px;flex-wrap:nowrap"><button class="btn sm" data-${V ? 'vst' : 'ist'}="out">できあがりを見る</button><button class="btn sm ghost" data-${V ? 'vundo' : 'imundo'}="1">もどす</button></span></div>`;
+}
+function jumpHTML(groups, ns) {
+  if (groups.length < 5) return ''; const V = ns === 'v', F = V ? VD.f : IM.f;
+  return `<nav class="jump hs" aria-label="この段の項目へ移る"><span class="jl">この段の項目</span>${groups.map(g => { const c = g.free !== undefined ? ((F[g.k] || '').trim() ? 1 : 0) : (V ? vSel(g.k).length : selO(g.k).length); return `<button data-jump="${g.k}">↓ ${esc((V && g.k === 'bg' ? '場所' : g.t).replace(/（[^）]*）/g, ''))}${c ? `<b>${c}</b>` : ''}</button>`; }).join('')}</nav>`;
+}
 function imStepHTML() {
   if ((IM.q || '').trim()) return optSearchHTML('i');
-  if (IM.step === 'out') return imOut();
-  const st = D.imgsteps.find(x => x[0] === IM.step); let h = '';
+  if (IM.step === 'out') return appliedHTML('i') + imOut();
+  const st = D.imgsteps.find(x => x[0] === IM.step); let h = appliedHTML('i');
   if (IM.step === 'use' && IM.md === 'new') h += presetsHTML();
   h += partHTML(IM.step);
-  st[2].forEach(k => { const g = IG(k); if (gShown(g)) h += groupHTML(g); });
+  const gs = st[2].map(IG).filter(g => gShown(g));
+  h += jumpHTML(gs, 'i');
+  gs.forEach(g => { h += groupHTML(g); });
   const steps = imSteps(), i = steps.findIndex(x => x[0] === IM.step);
   h += `<div class="row stepnav"><button class="btn ghost sm" data-imrand="1">この段をおまかせ</button><span style="flex:1"></span>${i > 0 ? `<button class="btn ghost sm" data-ist="${steps[i - 1][0]}">← 前へ</button>` : ''}<button class="btn sm" data-ist="${i < steps.length - 1 ? steps[i + 1][0] : 'out'}">${i < steps.length - 1 ? '次へ →' : 'できあがりへ →'}</button></div>`;
   h += `<div class="box mini"><div class="row"><b style="flex:1">いまのプロンプト</b><button class="chip sm" data-ist="out">全部を見る</button></div><div class="out clamp" id="iout">${esc(buildImage())}</div></div>`;
@@ -643,7 +669,7 @@ function trPrompt(t) { return '次のプロンプトの中の日本語を、意�
 function refreshIm() {
   const app = $('#app'), y = app.scrollTop;
   const st = $('#istep'); if (st) st.innerHTML = imStepHTML();
-  const c = $('#icnt'); if (c) { const [n, a] = imCount(); c.textContent = `決めた ${n} / ${a}`; }
+  const c = $('#icnt'); if (c) c.textContent = imCount()[0];
   const u = document.querySelector('[data-imundo]'); if (u) u.disabled = !IMH.length;
   updTabs('i');
   app.scrollTop = y;
@@ -652,16 +678,24 @@ function refreshImage() {
   const o = $('#iout'); if (o) o.textContent = buildImage();
   const c = $('#ichk'); if (c) c.innerHTML = checkImage();
   const tr = $('#itr'); if (tr) tr.innerHTML = trHTML('image');
-  const n = $('#icnt'); if (n) { const [a, b] = imCount(); n.textContent = `決めた ${a} / ${b}`; }
+  const n = $('#icnt'); if (n) n.textContent = imCount()[0];
   updTabs('i');
 }
 function goStep(k, ns) {
   if (ns === 'v') VD.step = k; else IM.step = k;
   ns === 'v' ? saveVD() : saveIM();
   render(true);
-  const app = $('#app'), t = $(ns === 'v' ? '#vsteps' : '#isteps'), pv = $(ns === 'v' ? '#vpv' : '#ipv');
-  if (t) { const top = t.getBoundingClientRect().top - app.getBoundingClientRect().top + app.scrollTop - (pv ? pv.offsetHeight : 0) - 4; if (app.scrollTop > top) app.scrollTop = Math.max(0, top); const a = t.querySelector('[aria-pressed="true"]'); if (a) a.scrollIntoView({ block: 'nearest', inline: 'center' }); }
+  const app = $('#app'), t = $(ns === 'v' ? '#vstep' : '#istep'), pv = $(ns === 'v' ? '#vpv' : '#ipv');
+  if (t) { const top = t.getBoundingClientRect().top - app.getBoundingClientRect().top + app.scrollTop - (pv ? pv.offsetHeight : 0) - 6; if (app.scrollTop > top) app.scrollTop = Math.max(0, top); }
+  tabsCenter(ns);
 }
+function showApplied() {
+  const a = document.querySelector('.applied'), app = $('#app'); if (!a || !app || showApplied.done === APPLIED) return; showApplied.done = APPLIED;
+  const pv = $('#ipv') || $('#vpv'), top = a.getBoundingClientRect().top - app.getBoundingClientRect().top + app.scrollTop - (pv ? pv.offsetHeight : 0) - 8;
+  const vis = a.getBoundingClientRect().top - (pv ? pv.getBoundingClientRect().bottom : 0);
+  if (vis < 0 || a.getBoundingClientRect().bottom > innerHeight - 70) app.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+}
+function tabsCenter(ns) { const t = $(ns === 'v' ? '#vsteps' : '#isteps'); if (!t) return; const a = t.querySelector('[aria-pressed="true"]'); if (a) t.scrollLeft = a.offsetLeft - (t.clientWidth - a.offsetWidth) / 2; }
 function imSummary(S0) { return imWith(S0, () => { const L = []; imAllGroups().forEach(g => { if (!g.opts) return; const ls = selO(g.k).map(o => o[1]); if (ls.length) L.push(ls.join('・')); }); return L.join(' / '); }); }
 function imWith(S0, fn) { const keep = IM.s; IM.s = S0; try { return fn(); } finally { IM.s = keep; } }
 let IMV = [];
@@ -709,7 +743,7 @@ function vCount() { let n = 0, all = 0; vSteps().forEach(([, , ks]) => ks.forEac
 const MVK = ['mvp', 'mva', 'mvv', 'mvfood', 'mvobj', 'mvpl', 'mvland', 'mvarch', 'mvcr', 'mvdiag'];
 function viewVideo() {
   let h = `<h2>動画のプロンプト</h2><p class="lead">項目をタップして選ぶと、動画の生成（Gemini の動画・Gemini Omni など）に使える文になります。選ばなかった所は AI にまかせます。</p>`;
-  h += `<label class="f">作り方</label><div class="chips">${D.vidhow.map(([k, l]) => `<button class="chip sm" data-vhow="${k}" aria-pressed="${VD.how === k}">${esc(l)}</button>`).join('')}</div>`;
+  h += `<label class="f">作り方</label><div class="seg mode hs" role="group" aria-label="作り方">${D.vidhow.map(([k, l]) => `<button data-vhow="${k}" aria-pressed="${VD.how === k}">${esc(l)}</button>`).join('')}</div>`;
   if (VD.how === 'edit') {
     h += `<label class="f" for="ved_part">変えたい所</label><div class="chips" style="margin-bottom:6px">${D.videdit.map(k => `<button class="chip sm" data-vpart="${esc(k)}" aria-pressed="${VD.ed.part === k}">${esc(k)}</button>`).join('')}</div><input type="text" id="ved_part" value="${esc(VD.ed.part)}" placeholder="例：背景の車">`;
     h += `<label class="f" for="ved_nw">どう変えるか</label><input type="text" id="ved_nw" value="${esc(VD.ed.nw)}" placeholder="例：消す／青い自転車に替える">`;
@@ -718,32 +752,35 @@ function viewVideo() {
   if (VD.how === 'i2v') h += `<p class="note">添付した画像を最初のコマにして動かします。画像に写っているものは、下の段で選ばなくてかまいません。動きとカメラを中心に選びます。</p>`;
   if (VD.how === 'fl') h += `<p class="note">1枚目を最初のコマ、2枚目を最後のコマにして、そのあいだを動画にします。あいだの動きとカメラを選びます。</p>`;
   if (VD.how === 'ref') h += `<label class="f">参照に使うもの</label><div class="chips">${D.vidref.map(r => `<button class="chip sm" data-vref="${r[0]}" aria-pressed="${arr(VD.ref).includes(r[0])}">${esc(r[1])}</button>`).join('')}</div>`;
-  h += `<label class="f">何を写す</label><div class="chips">${IG('kind').opts.map(o => `<button class="chip sm" data-vkind="${o[0]}" aria-pressed="${kindOf(VD.s) === o[0]}">${esc(o[1])}</button>`).join('')}</div>`;
+  h += `<label class="f">何を写す</label><div class="seg mode hs" role="group" aria-label="何を写す">${IG('kind').opts.map(o => `<button data-vkind="${o[0]}" aria-pressed="${kindOf(VD.s) === o[0]}">${esc(o[1])}</button>`).join('')}</div>`;
   const [n, all] = vCount();
-  h += `<div class="ipv" id="vpv"><div class="ipvside"><b id="vcnt">決めた ${n} / ${all}</b><div class="row" style="flex-wrap:wrap;gap:6px"><button class="btn sm" data-copy="video">コピー</button><button class="btn sm ghost" data-vundo="1" ${VDH.length ? '' : 'disabled'}>もどす</button><button class="btn sm ghost" data-vrandall="1">全部おまかせ</button><button class="btn sm ghost" data-selshow="v" aria-expanded="${!!SELOPEN.v}" id="vselb">選んだもの</button></div></div></div><div id="vsel">${selHTML('v')}</div>`;
-  h += `<div class="xbar osearch"><input type="search" id="vq" value="${esc(VD.q || '')}" placeholder="選択肢をさがす（例：ドローン）" aria-label="選択肢をさがす"></div>`;
   const steps = vSteps(); if (VD.step !== 'out' && !steps.some(x => x[0] === VD.step)) VD.step = steps[0][0];
-  h += `<div class="seg ist" role="group" id="vsteps">${stepTabs('v')}</div>`;
+  h += `<div class="ipv" id="vpv"><div class="ipvrow"><button class="btn sm" data-copy="video">コピー</button><button class="btn sm ghost" data-vundo="1" ${VDH.length ? '' : 'disabled'}>もどす</button><button class="btn sm ghost" data-vrandall="1">全部おまかせ</button><button class="btn sm ghost" data-selshow="v" aria-expanded="${!!SELOPEN.v}" id="vselb">選んだもの<b class="cntb" id="vcnt">${n}</b></button></div><div class="seg ist hs" role="group" aria-label="段" id="vsteps">${stepTabs('v')}</div></div><div id="vsel">${selHTML('v')}</div>`;
+  h += `<div class="xbar osearch"><input type="search" id="vq" value="${esc(VD.q || '')}" placeholder="選択肢をさがす（例：ドローン）" aria-label="選択肢をさがす"></div>`;
+
   h += `<div id="vstep">${vStepHTML()}</div>`;
+  setTimeout(() => { tabsCenter('v'); showApplied(); }, 0);
   return h;
 }
 function vGroupHTML(g) {
   const sel = arr(VD.s[g.k]);
-  let h = `<div class="imgsel"><div class="row gh"><h4>${esc(g.k === 'bg' ? '場所' : g.t)}${g.one || g.free !== undefined ? '' : '<span class="cnt">（いくつでも）</span>'}</h4>`;
-  if (g.opts && sel.length) h += `<button class="chip sm" data-vclr="${g.k}">選ばない</button>`;
+  let h = `<div class="imgsel" data-g="${g.k}"><div class="row gh"><h4>${esc(g.k === 'bg' ? '場所' : g.t)}${g.one || g.free !== undefined ? '' : '<span class="cnt">（いくつでも）</span>'}</h4>`;
+  if (g.opts && sel.length) h += `<button class="gbtn" data-vclr="${g.k}" aria-label="${esc(g.t)}を選ばない">選ばない</button>`;
   h += `</div>`;
   if (g.note) h += `<p class="note gnote">${esc(g.note)}</p>`;
   if (g.k === 'wtheme' && careNG(VD.s)) h += `<p class="note gnote">水着や一部の衣装は、デフォルメ（ちびキャラ）の画風では選べません。画風を変えると出ます。</p>`;
   if (g.free !== undefined) h += `<input type="text" data-vf="${g.k}" value="${esc(VD.f[g.k] || '')}" placeholder="${esc(g.free)}" aria-label="${esc(g.t)}">`;
-  else { const [dh, os, f] = divChips(g, g.opts.filter(o => optOK(g, o[0], kindOf(VD.s), VD.s)), 'v', sel); h += dh + `<div class="chips">${os.map(o => (f ? '' : divLab(g, o[0], os)) + `<button class="chip sm" data-vm="${g.k}:${o[0]}" aria-pressed="${sel.includes(o[0])}">${esc(o[1])}</button>`).join('')}</div>`; }
+  else { const [dh, os, f] = divChips(g, g.opts.filter(o => optOK(g, o[0], kindOf(VD.s), VD.s)), 'v', sel); h += dh + `<div class="chips">${os.map(o => (f ? '' : divLab(g, o[0], os)) + `<button class="chip sm opt" data-vm="${g.k}:${o[0]}" aria-pressed="${sel.includes(o[0])}">${esc(o[1])}</button>`).join('')}</div>`; }
   return h + `</div>`;
 }
 function vStepHTML() {
   if ((VD.q || '').trim()) return optSearchHTML('v');
-  if (VD.step === 'out') return vOut();
-  const st = D.vidsteps.find(x => x[0] === VD.step); let h = '';
+  if (VD.step === 'out') return appliedHTML('v') + vOut();
+  const st = D.vidsteps.find(x => x[0] === VD.step); let h = appliedHTML('v');
   if (VD.step === 'what') h += presetBox(D.vidpresets, VD.prc, 'vprc', 'vpre', 'おすすめセット', 'v') + partHTML('wear', 'v') + partHTML('hair', 'v');
-  st[2].forEach(k => { const g = VG(k); if (vShown(g)) h += vGroupHTML(g); });
+  const gs = st[2].map(VG).filter(g => vShown(g));
+  h += jumpHTML(gs, 'v');
+  gs.forEach(g => { h += vGroupHTML(g); });
   const steps = vSteps(), i = steps.findIndex(x => x[0] === VD.step), L = steps.length;
   h += `<div class="row stepnav"><button class="btn ghost sm" data-vrand="1">この段をおまかせ</button><span style="flex:1"></span>${i > 0 ? `<button class="btn ghost sm" data-vst="${steps[i - 1][0]}">← 前へ</button>` : ''}<button class="btn sm" data-vst="${i < L - 1 ? steps[i + 1][0] : 'out'}">${i < L - 1 ? '次へ →' : 'できあがりへ →'}</button></div>`;
   h += `<div class="box mini"><div class="row"><b style="flex:1">いまのプロンプト</b><button class="chip sm" data-vst="out">全部を見る</button></div><div class="out clamp" id="vout">${esc(buildVideo())}</div></div>`;
@@ -907,7 +944,7 @@ function checkVideo() {
 function refreshVid() {
   const app = $('#app'), y = app.scrollTop;
   const st = $('#vstep'); if (st) st.innerHTML = vStepHTML();
-  const c = $('#vcnt'); if (c) { const [a, b] = vCount(); c.textContent = `決めた ${a} / ${b}`; }
+  const c = $('#vcnt'); if (c) c.textContent = vCount()[0];
   const u = document.querySelector('[data-vundo]'); if (u) u.disabled = !VDH.length;
   updTabs('v');
   app.scrollTop = y;
@@ -916,7 +953,7 @@ function refreshVideoText() {
   const o = $('#vout'); if (o) o.textContent = buildVideo();
   const c = $('#vchk'); if (c) c.innerHTML = checkVideo();
   const tr = $('#vtr'); if (tr) tr.innerHTML = trHTML('v');
-  const n = $('#vcnt'); if (n) { const [a, b] = vCount(); n.textContent = `決めた ${a} / ${b}`; }
+  const n = $('#vcnt'); if (n) n.textContent = vCount()[0];
   updTabs('v');
 }
 function vPush() { VDH.push(JSON.stringify({ s: VD.s, f: VD.f })); if (VDH.length > 40) VDH.shift(); }
@@ -924,6 +961,8 @@ function vPush() { VDH.push(JSON.stringify({ s: VD.s, f: VD.f })); if (VDH.lengt
 /* ---------- 操作 ---------- */
 function toggleIn(list, v) { const a = arr(list); return a.includes(v) ? a.filter(x => x !== v) : a.concat(v); }
 function imgClick(d, b) {
+  if (!(d.impre || d.immy || d.impset || d.vpre || d.vmy || d.vpset || d.imprc || d.vprc || d.prexp || d.selshow || d.divf || d.jump || d.ist === 'out' || d.vst === 'out')) APPLIED = null;
+  if (d.jump) { const el = document.querySelector('[data-g="' + d.jump + '"]'), app = $('#app'), pv = $('#ipv') || $('#vpv'); if (el && app) app.scrollTo({ top: el.getBoundingClientRect().top - app.getBoundingClientRect().top + app.scrollTop - (pv ? pv.offsetHeight : 0) - 8, behavior: 'smooth' }); return true; }
   if (d.copy === 'image') { const t = buildImage(); imHist(t); copy(t); return true; }
   if (d.copy === 'video') { copy(buildVideo()); return true; }
   if (d.savei || d.savev) {
@@ -947,15 +986,16 @@ function imgClick(d, b) {
     imPush(); const st = D.imgsteps.find(x => x[0] === p.step), lock = arr(IM.lock);
     st[2].forEach(k => { const g = IG(k); if (g && g.opts && !lock.includes(k)) delete IM.s[k]; });
     Object.entries(p.s).forEach(([k, v]) => { if (!lock.includes(k)) IM.s[k] = Array.isArray(v) ? v.slice() : v; });
-    IMV = []; saveIM(); toast('「' + p.name + '」を入れました（「もどす」で戻せます）'); refreshIm(); return true;
+    IMV = []; saveIM(); APPLIED = { ns: 'i', name: p.name, n: Object.keys(p.s).length }; refreshIm(); showApplied(); return true;
   }
   if (d.vpset) {
     const p = (D.partsets || []).find(x => x.id === d.vpset); if (!p) return true;
     vPush(); const keys = vPartKeys(p.step);
     keys.forEach(k => { delete VD.s[k]; });
     Object.entries(p.s).forEach(([k, v]) => { if (keys.includes(k)) VD.s[k] = Array.isArray(v) ? v.slice() : v; });
-    saveVD(); toast('「' + p.name + '」を入れました（「もどす」で戻せます）'); refreshVid(); return true;
+    saveVD(); APPLIED = { ns: 'v', name: p.name, n: Object.keys(p.s).filter(k => keys.includes(k)).length }; refreshVid(); showApplied(); return true;
   }
+  if (d.prexp) { PREXP[d.prexp] = true; const ns = d.prexp[0]; const el = $('#' + ns + 'prl'); if (el) el.innerHTML = presetList(ns === 'v' ? D.vidpresets : D.presets, ns, ns === 'v' ? VD.prc : IM.prc); return true; }
   if (d.selshow) { const ns = d.selshow; SELOPEN[ns] = !SELOPEN[ns]; b.setAttribute('aria-expanded', SELOPEN[ns]); const p = $('#' + ns + 'sel'); if (p) p.innerHTML = selHTML(ns); return true; }
   if (d.imfclr) { imPush(); delete IM.f[d.imfclr]; saveIM(); render(true); return true; }
   if (d.vfclr) { vPush(); delete VD.f[d.vfclr]; saveVD(); render(true); return true; }
@@ -973,7 +1013,7 @@ function imgClick(d, b) {
     const V = !!d.vmy, x = myList(V ? 'v' : 'i').find(y => y.id === (d.immy || d.vmy)); if (!x) return true;
     if (V) { vPush(); VD.s = cleanS(x.s, VG); VD.s.kind = x.s.kind || 'kp'; VD.f = Object.assign({}, x.f || {}); if (x.how && D.vidhow.some(h => h[0] === x.how)) VD.how = x.how; saveVD(); }
     else { imPush(); IM.s = migS(x.s); IM.f = migF(x.f || {}); IM.md = x.md === 'ref' ? 'ref' : 'new'; IMV = []; saveIM(); }
-    toast('「' + x.name + '」を入れました'); render(true); return true;
+    APPLIED = { ns: V ? 'v' : 'i', name: x.name, n: setSum(x, V ? 'v' : 'i')[0] }; render(true); return true;
   }
   if (d.immydel || d.vmydel) {
     const V = !!d.vmydel, id = d.immydel || d.vmydel, x = myList(V ? 'v' : 'i').find(y => y.id === id); if (!x) return true;
@@ -983,8 +1023,8 @@ function imgClick(d, b) {
   }
   if (d.imprc) { IM.prc = d.imprc; IM.prq = ''; saveIM(); refreshIm(); return true; }
   if (d.vprc) { VD.prc = d.vprc; VD.prq = ''; saveVD(); refreshVid(); return true; }
-  if (d.vpre) { const pr = D.vidpresets.find(x => x.id === d.vpre); if (!pr) return true; vPush(); VD.s = JSON.parse(JSON.stringify(pr.s)); VD.f = Object.assign({}, pr.f || {}); VD.how = pr.how || 'text'; saveVD(); toast('「' + pr.name + '」を入れました'); render(true); return true; }
-  if (d.impre) { const pr = D.presets.find(x => x.id === d.impre); if (!pr) return true; imPush(); IM.s = JSON.parse(JSON.stringify(pr.s)); IM.f = Object.assign({}, pr.f || {}); IM.md = 'new'; IMV = []; saveIM(); toast('「' + pr.name + '」を入れました'); render(true); return true; }
+  if (d.vpre) { const pr = D.vidpresets.find(x => x.id === d.vpre); if (!pr) return true; vPush(); VD.s = JSON.parse(JSON.stringify(pr.s)); VD.f = Object.assign({}, pr.f || {}); VD.how = pr.how || 'text'; saveVD(); APPLIED = { ns: 'v', name: pr.name, n: setSum(pr, 'v')[0] }; render(true); return true; }
+  if (d.impre) { const pr = D.presets.find(x => x.id === d.impre); if (!pr) return true; imPush(); IM.s = JSON.parse(JSON.stringify(pr.s)); IM.f = Object.assign({}, pr.f || {}); IM.md = 'new'; IMV = []; saveIM(); APPLIED = { ns: 'i', name: pr.name, n: setSum(pr, 'i')[0] }; render(true); return true; }
   if (d.imlock) { IM.lock = toggleIn(IM.lock, d.imlock); saveIM(); refreshIm(); return true; }
   if (d.imrandall) { imPush(); randomStep(imAllGroups(), IM.s, IM.lock); randomStep(imAllGroups().filter(g => !arr(IM.s[g.k]).length && g.when), IM.s, IM.lock); saveIM(); toast(arr(IM.lock).length ? '固定した項目のほかを、おまかせにしました' : '全部おまかせにしました'); render(true); return true; }
   if (d.imrand) { imPush(); const st = D.imgsteps.find(x => x[0] === IM.step); if (st) randomStep(st[2].map(IG).filter(g => gShown(g)), IM.s, IM.lock); saveIM(); refreshIm(); return true; }
