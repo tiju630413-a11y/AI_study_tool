@@ -1,5 +1,26 @@
 [
 {
+"d": "2026-12-31",
+"t": "Coding agents, automation, and Git under the hood: Top blog posts of 2026",
+"u": "https://blog.github.com/ai-and-ml/generative-ai/coding-agents-automation-and-git-under-the-hood-top-blog-posts-of-2026/",
+"s": "github",
+"k": "co"
+},
+{
+"d": "2026-12-31",
+"t": "Dropbox transforms product launch process with AWS Quick",
+"u": "https://aws.amazon.com/blogs/machine-learning/dropbox-transforms-product-launch-process-with-aws-quick/",
+"s": "aws",
+"k": "co"
+},
+{
+"d": "2026-12-31",
+"t": "From first sign-in to working app: AWS Quick User Group – Bengaluru",
+"u": "https://aws.amazon.com/blogs/machine-learning/from-first-sign-in-to-working-app-aws-quick-user-group-bengaluru/",
+"s": "aws",
+"k": "co"
+},
+{
 "d": "2026-12-30",
 "t": "米Google、「Gemini 4」の2モデルでコード流出 クラウドテスト環境への不正侵入で",
 "u": "https://kn.itmedia.co.jp/kn/article/2612/30/2000004478/",
