@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI 学習ツール</title>
+<meta name="description" content="AI・LLM のしくみ、プロンプトの作り方（文章と画像）、毎日の AI ニュースと要約、動向と事例、安全に使うチェック、ツールの比較、エージェント・RAG・MCP の作り方を、公式の情報と日付つきで学べる非公式のツール。">
+<meta name="theme-color" content="#1d1b3a">
+<script>try{var j=JSON.parse(localStorage.getItem('ai-study-v1')||'null');if(j&&j.th==='d'){document.documentElement.setAttribute('data-theme','dark')}if(j&&j.fz){document.documentElement.style.setProperty('--z',j.fz);document.documentElement.setAttribute('data-fz',j.fz)}}catch(e){}</script>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="AI学習">
+<style>
+:root{--z:1;--ink:#1d1b3a;--ink2:#45436a;--mut:#6a6886;--line:#e0deea;--bg:#f5f4f9;--card:#fff;--acc:#5a3fd6;--acc2:#ece8fb;--acc3:#3b2a9c;
+--ok:#18753a;--okb:#e6f4ea;--warn:#a85a00;--warnb:#fdf1e1;--bad:#b3261e;--badb:#fbe9e7;--blue:#1f5fbf;--blueb:#e7effb;--chip:#efedf6;--r:12px;
+--k1:#18753a;--k2:#1f5fbf;--k3:#666483;--k4:#b3361f}
+html[data-theme="dark"]{--ink:#ecebf6;--ink2:#c5c3dc;--mut:#a3a1bd;--line:#35334f;--bg:#13121f;--card:#1d1c2e;--acc:#a996ff;--acc2:#2c2652;--acc3:#c9bdff;
+--ok:#7fd69a;--okb:#16301f;--warn:#f0b766;--warnb:#33270f;--bad:#ff9d93;--badb:#3a1916;--blue:#8fb6ff;--blueb:#17243d;--chip:#28263d;
+--k1:#7fd69a;--k2:#8fb6ff;--k3:#b2b0cc;--k4:#ff9d93}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Noto Sans CJK JP","Yu Gothic",Meiryo,sans-serif;color:var(--ink);background:var(--bg);font-size:calc(16px*var(--z));line-height:1.7;-webkit-text-size-adjust:100%}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:var(--blue)}
+#top{position:fixed;top:0;left:0;right:0;z-index:5;background:#1d1b3a;color:#fff;padding:calc(env(safe-area-inset-top) + 8px) 12px 8px 14px;display:flex;align-items:center;gap:8px}
+#top h1{margin:0;font-size:calc(16px*var(--z));line-height:1.35;font-weight:700;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#top h1 small{font-weight:400;opacity:.75;font-size:calc(11px*var(--z));margin-left:6px}
+.tb{border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:#fff;border-radius:999px;padding:3px 10px;font-size:calc(12.5px*var(--z));cursor:pointer;white-space:nowrap}
+#app{position:fixed;left:0;right:0;top:calc(env(safe-area-inset-top) + 48px);bottom:calc(env(safe-area-inset-bottom) + 60px);overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch}
+.wrap{max-width:720px;margin:0 auto;padding:14px 14px 32px}
+#nav{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--card);border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom)}
+#nav button{flex:1;border:0;background:none;padding:7px 0 6px;display:flex;flex-direction:column;align-items:center;gap:1px;font-size:calc(11.5px*var(--z));color:var(--mut);cursor:pointer;min-width:0}
+#nav svg{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#nav button[aria-current="page"]{color:var(--acc);font-weight:700}
+h2{font-size:calc(19px*var(--z));margin:4px 0 10px;line-height:1.45}
+h3{font-size:calc(15.5px*var(--z));margin:18px 0 6px;color:var(--ink2);line-height:1.5}
+h4{font-size:calc(14.5px*var(--z));margin:12px 0 4px}
+p{margin:6px 0}
+.lead{color:var(--ink2);font-size:calc(14px*var(--z))}
+.mut{color:var(--mut);font-size:calc(13px*var(--z))}
+.seg{display:flex;background:var(--chip);border-radius:10px;padding:3px;gap:3px;margin:0 0 12px;overflow-x:auto;scrollbar-width:none}
+.seg::-webkit-scrollbar{display:none}
+.seg button{flex:1 0 auto;border:0;background:none;border-radius:8px;padding:8px 10px;font-size:calc(14px*var(--z));cursor:pointer;color:var(--ink2);white-space:nowrap}
+.seg button[aria-pressed="true"]{background:var(--card);color:var(--ink);font-weight:700;box-shadow:0 1px 2px rgba(0,0,0,.14)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px 13px;margin:0 0 10px}
+.box.acc{border-color:var(--acc);background:var(--acc2)}
+.box.warn{border-color:var(--warn);background:var(--warnb)}
+.row{display:flex;gap:8px;align-items:center}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tile{display:block;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:var(--r);padding:11px 12px;cursor:pointer;min-width:0}
+.tile b{display:block;font-size:calc(15px*var(--z));line-height:1.4}
+.tile span{display:block;color:var(--mut);font-size:calc(12.5px*var(--z));line-height:1.5;margin-top:2px}
+.li{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;padding:10px 2px;cursor:pointer}
+.li:last-child{border-bottom:0}
+.li b{display:block;font-size:calc(15px*var(--z));line-height:1.45}
+.li span{display:block;color:var(--mut);font-size:calc(13px*var(--z));line-height:1.55}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.chips.hs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.chips.hs::-webkit-scrollbar{display:none}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:4px 11px;font-size:calc(13.5px*var(--z));cursor:pointer;line-height:1.5;max-width:100%;text-align:left}
+.hs .chip,.seg .chip{white-space:nowrap}
+.chip[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:700}
+html[data-theme="dark"] .chip[aria-pressed="true"]{color:#15122b}
+.chip.sm{font-size:calc(12.5px*var(--z));padding:2px 9px}
+.tag{display:inline-block;border-radius:6px;padding:0 7px;font-size:calc(11.5px*var(--z));line-height:1.75;background:var(--chip);color:var(--ink2);margin-right:4px;white-space:nowrap}
+.tag.k1{background:var(--okb);color:var(--k1)}.tag.k2{background:var(--blueb);color:var(--k2)}.tag.k3{background:var(--chip);color:var(--k3)}.tag.k4{background:var(--badb);color:var(--k4)}
+.tag.acc{background:var(--acc2);color:var(--acc3)}
+.btn{border:1px solid var(--acc);background:var(--acc);color:#fff;border-radius:10px;padding:8px 14px;font-weight:700;cursor:pointer;font-size:calc(14.5px*var(--z))}
+html[data-theme="dark"] .btn{color:#15122b}
+.btn.ghost{background:var(--card);color:var(--acc)}
+.btn.sm{padding:5px 10px;font-size:calc(13px*var(--z))}
+.back{border:0;background:none;color:var(--acc);padding:2px 0;margin:0 0 6px;cursor:pointer;font-size:calc(14px*var(--z))}
+label.f{display:block;font-size:calc(13px*var(--z));color:var(--ink2);margin:10px 0 3px;font-weight:700}
+input[type=text],input[type=search],select,textarea{width:100%;border:1px solid var(--line);background:var(--card);border-radius:9px;padding:8px 10px;font-size:calc(15px*var(--z))}
+textarea{min-height:76px;resize:vertical;line-height:1.6}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+.out{white-space:pre-wrap;word-break:break-word;background:var(--chip);border-radius:10px;padding:10px 11px;font-size:calc(14px*var(--z));line-height:1.65;margin:6px 0;border:1px solid var(--line)}
+.sec{margin:14px 0}
+.sec h4{color:var(--acc3);margin:0 0 3px;font-size:calc(13.5px*var(--z))}
+.sec p{margin:0;font-size:calc(15px*var(--z))}
+.one{font-size:calc(16px*var(--z));font-weight:700;line-height:1.6;margin:8px 0 4px}
+.srcl{margin:4px 0;padding:0;list-style:none}
+.srcl li{font-size:calc(13px*var(--z));line-height:1.55;margin:0 0 7px;padding-left:10px;border-left:3px solid var(--line);word-break:break-word}
+.ks li{border-left-color:var(--acc2)}
+.news{border-bottom:1px solid var(--line);padding:9px 0}
+.news:last-child{border-bottom:0}
+.news a{font-weight:700;text-decoration:none;color:var(--ink);font-size:calc(14.5px*var(--z));line-height:1.5;word-break:break-word}
+.news a:hover{text-decoration:underline}
+.news .mut{margin-top:2px}
+.dg{border-left:4px solid var(--acc);padding:2px 0 2px 10px;margin:10px 0}
+.dg b{display:block;font-size:calc(15px*var(--z));line-height:1.5}
+.dg p{margin:2px 0;font-size:calc(14px*var(--z))}
+.dg .w{color:var(--ink2);font-size:calc(13px*var(--z))}
+.tl{border-left:2px solid var(--line);margin-left:6px;padding-left:14px}
+.tli{position:relative;padding:4px 0 10px}
+.tli:before{content:"";position:absolute;left:-20px;top:11px;width:10px;height:10px;border-radius:50%;background:var(--acc)}
+.tli.fut:before{background:var(--card);border:2px solid var(--acc)}
+.tli b{display:block;font-size:calc(14.5px*var(--z));line-height:1.5}
+.tli .d{font-size:calc(12.5px*var(--z));color:var(--acc3);font-weight:700}
+.q{margin:12px 0}
+.qa{display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:9px 11px;margin:6px 0;cursor:pointer;font-size:calc(14.5px*var(--z));line-height:1.55}
+.qa.ok{border-color:var(--ok);background:var(--okb)}
+.qa.ng{border-color:var(--bad);background:var(--badb)}
+.bar{height:9px;border-radius:5px;background:var(--chip);overflow:hidden;margin:3px 0 8px}
+.bar i{display:block;height:100%;background:var(--acc)}
+.ck{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line)}
+.ck:last-child{border-bottom:0}
+.ck input{width:20px;height:20px;margin-top:3px;flex:0 0 auto;accent-color:var(--acc)}
+.ck div{flex:1;min-width:0}
+.ck .mut{margin-top:1px}
+table.t{width:100%;border-collapse:collapse;font-size:calc(13.5px*var(--z));table-layout:fixed}
+table.t th,table.t td{border-bottom:1px solid var(--line);padding:6px 4px;text-align:left;vertical-align:top;line-height:1.5}
+table.t th{color:var(--ink2);font-weight:700;width:36%;word-break:break-word}
+table.t td{word-break:break-word}
+ol.st{padding-left:22px;margin:6px 0}
+ol.st li{margin:0 0 7px;line-height:1.65}
+.score{font-size:calc(28px*var(--z));font-weight:800;color:var(--acc)}
+.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 74px);transform:translateX(-50%);background:#1d1b3a;color:#fff;padding:7px 14px;border-radius:999px;font-size:calc(13.5px*var(--z));z-index:9;opacity:0;transition:.2s;pointer-events:none}
+.toast.on{opacity:1}
+.star{border:0;background:none;font-size:calc(20px*var(--z));cursor:pointer;color:var(--mut);padding:0 4px;line-height:1}
+.star[aria-pressed="true"]{color:#e0a100}
+.lv{display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:9px;padding:7px 10px;margin:5px 0;cursor:pointer;font-size:calc(13.5px*var(--z));line-height:1.5}
+.lv[aria-pressed="true"]{border-color:var(--acc);background:var(--acc2);font-weight:700}
+.note{font-size:calc(12.5px*var(--z));color:var(--mut);line-height:1.6}
+.hr{border:0;border-top:1px solid var(--line);margin:14px 0}
+.cnt{font-size:calc(12px*var(--z));color:var(--mut);margin-left:3px}
+.imgsel{margin:4px 0 2px}
+.imgsel h4{margin:10px 0 2px;font-size:calc(13.5px*var(--z));color:var(--ink2)}
+.sticky{position:sticky;bottom:-1px;background:var(--bg);padding:8px 0 4px;border-top:1px solid var(--line);z-index:2}
+</style>
+</head>
+<body>
+<header id="top"><h1>AI 学習ツール<small id="subv"></small></h1><button class="tb" id="thb" aria-label="明るさを切りかえる">ダーク</button></header>
+<main id="app"><div class="wrap" id="v"></div></main>
+<nav id="nav" aria-label="画面の切りかえ">
+<button data-tab="home"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>ホーム</button>
+<button data-tab="learn"><svg viewBox="0 0 24 24"><path d="M2 6l10-3 10 3-10 3z"/><path d="M6 8v5c0 2 3 3 6 3s6-1 6-3V8"/></svg>学ぶ</button>
+<button data-tab="prompt"><svg viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/></svg>プロンプト</button>
+<button data-tab="news"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h10M7 16h6"/></svg>ニュース</button>
+<button data-tab="more"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>もっと</button>
+</nav>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+const D = __DATA__;
+const KEY = 'ai-study-v1';
+const PAGES = 'https://tiju630413-a11y.github.io/AI_study_tool/';
+let ST = {};
+try { ST = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { ST = {}; }
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(ST)); } catch (e) {} };
+ST.bm = ST.bm || []; ST.rc = ST.rc || []; ST.done = ST.done || []; ST.sk = ST.sk || {}; ST.ck = ST.ck || {}; ST.qz = ST.qz || {}; ST.saved = ST.saved || [];
+const V = { tab: 'home', lt: 'course', pt: 'text', nt: 'digest', mt: 'safe', card: null, day: null, how: null, tool: null, q: '', cat: 'all', gq: '', sq: '', nd: null, nk: 'all', ns: 'all', nq: '', tla: 'all', sk: 'before', quiz: null, tplsc: 'all', back: [] };
+const C = {}; D.cards.forEach(c => C[c.id] = c);
+const CATN = {}; D.cats.forEach(([k, n]) => CATN[k] = n);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+const safeUrl = u => /^https?:\/\//i.test(u || '') ? u : '#';
+const $ = s => document.querySelector(s);
+const KN = { k1: '公式の資料', k2: '公的な資料・標準・報道', k3: '作成者の説明', k4: '変わりやすい' };
+const GN = { doc: '公式の資料', gov: '官公庁・法令', co: '会社の発表', std: '標準・団体', media: '報道・解説' };
+const LVN = { 1: '基礎', 2: '中級', 3: '発展' };
+function toast(m) { const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove('on'), 1600); }
+async function copy(txt) {
+  try { await navigator.clipboard.writeText(txt); toast('コピーしました'); }
+  catch (e) { const ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); toast('コピーしました'); } catch (e2) { toast('コピーできませんでした'); } ta.remove(); }
+}
+function srcList(keys) {
+  return '<ul class="srcl">' + (keys || []).map(k => { const s = D.src[k]; if (!s) return ''; return `<li><span class="tag">${esc(GN[s[0]] || '')}</span><a href="${esc(safeUrl(s[2]))}" target="_blank" rel="noopener">${esc(s[1])}</a>${s[3] ? `<span class="mut">（${esc(s[3])}）</span>` : ''}</li>`; }).join('') + '</ul>';
+}
+function cardChip(id) { const c = C[id]; return c ? `<button class="chip sm" data-card="${esc(id)}">${esc(c.name)}</button>` : ''; }
+function seg(name, cur, opts) { return `<div class="seg" role="group">${opts.map(([k, l]) => `<button data-${name}="${esc(k)}" aria-pressed="${k === cur}">${esc(l)}</button>`).join('')}</div>`; }
+function pushRecent(id) { ST.rc = [id].concat(ST.rc.filter(x => x !== id)).slice(0, 8); save(); }
+
+/* ================= ホーム ================= */
+function viewHome() {
+  const day = nextDay();
+  const dg = NEWS.dg && NEWS.dg.days && NEWS.dg.days[0];
+  let h = `<h2>AI を、公式の情報で学ぶ</h2><p class="lead">AI と LLM のしくみ、プロンプトの作り方、毎日のニュース、安全な使い方を、出典と日付つきでまとめています。</p>`;
+  h += `<input type="search" id="hq" placeholder="ことばをさがす（例：RAG、トークン、著作権）" value="${esc(V.q)}" aria-label="ことばをさがす">`;
+  if (V.q) { h += searchResults(V.q); }
+  h += `<div class="box acc" style="margin-top:12px"><b>今日の一歩</b><p style="margin:4px 0 8px">${day ? `学習コース ${day.n}日目「${esc(day.t)}」` : '学習コースはすべて終わりました。'}</p>${day ? `<button class="btn sm" data-day="${day.n - 1}">始める</button>` : ''}</div>`;
+  h += `<div class="box"><div class="row"><b style="flex:1">AI のニュース</b><button class="chip sm" data-go="news:digest">ひらく</button></div>`;
+  if (dg) h += `<p class="mut" style="margin:4px 0 0">${esc(dg.d)} の要約</p><p style="margin:2px 0 0">${esc(dg.sum || '')}</p>`;
+  else if (NEWS.state === 'load') h += `<p class="mut">読みこみ中…</p>`;
+  else h += `<p class="mut">毎朝の要約は、準備ができしだい、ここに出ます。</p>`;
+  h += `</div>`;
+  h += `<div class="grid2">
+   <button class="tile" data-go="prompt:text"><b>プロンプトを作る</b><span>役割・作業・背景・形で組み立てる</span></button>
+   <button class="tile" data-go="prompt:image"><b>画像のプロンプト</b><span>顔・髪型・ポーズ・服・背景・光・カメラ</span></button>
+   <button class="tile" data-go="more:safe"><b>安全チェック</b><span>入れる前・出た後・公開前</span></button>
+   <button class="tile" data-go="learn:skill"><b>スキル診断</b><span>2027年に向けた8つの力</span></button>
+   <button class="tile" data-go="prompt:tpl"><b>仕事での使い方</b><span>研修・議事録・メール・設計書…</span></button>
+   <button class="tile" data-go="more:how"><b>作り方</b><span>Gem・RAG・MCP・エージェント</span></button></div>`;
+  if (ST.bm.length) h += `<h3>お気に入り</h3><div class="chips">${ST.bm.map(cardChip).join('')}</div>`;
+  if (ST.rc.length) h += `<h3>最近見たカード</h3><div class="chips">${ST.rc.map(cardChip).join('')}</div>`;
+  h += `<p class="note" style="margin-top:16px">出典の確認日：${esc(D.checked)}。AI の分野は変わるのが速いので、使う前に公式のページで確かめてください。</p>`;
+  return h;
+}
+function nextDay() { for (let i = 0; i < D.course.length; i++) if (!ST.done.includes(i)) return { n: i + 1, t: D.course[i].t }; return null; }
+function norm(s) { return String(s || '').toLowerCase().normalize('NFKC'); }
+function searchResults(q) {
+  const n = norm(q).trim(); if (!n) return '';
+  const hit = s => norm(s).includes(n);
+  const cs = D.cards.filter(c => hit(c.name) || hit(c.en) || hit(c.one) || hit(c.df));
+  const gs = D.gloss.filter(g => hit(g[0]) || hit(g[1]) || hit(g[2]));
+  const ts = D.tpl.filter(t => hit(t.name) || hit(t.ctx));
+  const hs = D.howto.filter(t => hit(t.name) || t.steps.some(hit));
+  const tl = D.tl.filter(t => hit(t.t) || hit(t.b));
+  let h = `<div class="box" style="margin-top:8px">`;
+  if (!cs.length && !gs.length && !ts.length && !hs.length && !tl.length) h += `<p class="mut">見つかりませんでした。ことばを短くしてみてください。</p>`;
+  if (cs.length) h += `<h4>カード<span class="cnt">${cs.length}</span></h4>` + cs.map(c => `<button class="li" data-card="${c.id}"><b>${esc(c.name)}</b><span>${esc(c.one)}</span></button>`).join('');
+  if (gs.length) h += `<h4>用語</h4>` + gs.map(g => `<button class="li" data-card="${esc(g[3])}"><b>${esc(g[0])}（${esc(g[1])}）</b><span>${esc(g[2])}</span></button>`).join('');
+  if (ts.length) h += `<h4>仕事での使い方</h4>` + ts.map(t => `<button class="li" data-tpl="${t.id}"><b>${esc(t.name)}</b><span>${esc(t.scene)}</span></button>`).join('');
+  if (hs.length) h += `<h4>作り方</h4>` + hs.map(t => `<button class="li" data-how="${t.id}"><b>${esc(t.name)}</b></button>`).join('');
+  if (tl.length) h += `<h4>動向</h4>` + tl.map(t => `<div class="news"><span class="mut">${esc(t.d)}</span><div><b>${esc(t.t)}</b></div></div>`).join('');
+  return h + `</div>`;
+}
+
+/* ================= 学ぶ ================= */
+function viewLearn() {
+  if (V.card) return viewCard();
+  if (V.day != null) return viewDay();
+  let h = seg('lt', V.lt, [['course', 'コース'], ['cards', 'カード'], ['gloss', '用語'], ['quiz', 'クイズ'], ['skill', 'スキル診断']]);
+  if (V.lt === 'course') h += viewCourse();
+  if (V.lt === 'cards') h += viewCards();
+  if (V.lt === 'gloss') h += viewGloss();
+  if (V.lt === 'quiz') h += viewQuiz();
+  if (V.lt === 'skill') h += viewSkill();
+  return h;
+}
+function viewCourse() {
+  const n = ST.done.length, all = D.course.length;
+  let h = `<h2>学習コース（${all}日）</h2><p class="lead">1日1つ、カードを読んで、やってみることを試します。基礎から2027年に向けた力まで。</p><div class="bar" aria-label="進み具合"><i style="width:${Math.round(n / all * 100)}%"></i></div><p class="mut">${n} / ${all} 日</p>`;
+  h += D.course.map((d, i) => `<button class="li" data-day="${i}"><b>${ST.done.includes(i) ? '✓ ' : ''}${i + 1}日目　${esc(d.t)}</b><span>${esc(d.goal)}</span></button>`).join('');
+  return h;
+}
+function viewDay() {
+  const i = V.day, d = D.course[i];
+  let h = `<button class="back" data-back="1">← コース</button><h2>${i + 1}日目　${esc(d.t)}</h2><p class="lead">${esc(d.goal)}</p><h3>読むカード</h3>`;
+  h += d.cards.map(id => { const c = C[id]; return `<button class="li" data-card="${id}"><b>${esc(c.name)}</b><span>${esc(c.one)}</span></button>`; }).join('');
+  h += `<h3>やってみること</h3><div class="box">${esc(d.act)}</div>`;
+  const qs = D.mcq.filter(q => d.cards.includes(q.card));
+  if (qs.length) h += `<button class="btn ghost" data-quizday="${i}">この日のクイズ（${qs.length}問）</button> `;
+  h += `<button class="btn" data-doneday="${i}">${ST.done.includes(i) ? 'まだにもどす' : 'この日を終える'}</button>`;
+  return h;
+}
+function viewCards() {
+  const q = norm(V.sq).trim();
+  let list = D.cards.filter(c => (V.cat === 'all' || c.cat === V.cat) && (!q || norm(c.name + c.en + c.one).includes(q)));
+  let h = `<h2>カード（${D.cards.length}枚）</h2><input type="search" id="sq" placeholder="カードをさがす" value="${esc(V.sq)}" aria-label="カードをさがす">`;
+  h += `<div class="chips hs" style="margin-top:8px">${[['all', 'すべて']].concat(D.cats).map(([k, n]) => `<button class="chip" data-cat="${k}" aria-pressed="${V.cat === k}">${esc(n)}</button>`).join('')}</div>`;
+  h += `<p class="mut">${list.length} 枚</p>` + list.map(c => `<button class="li" data-card="${c.id}"><b>${ST.bm.includes(c.id) ? '★ ' : ''}${esc(c.name)} <span class="tag">${esc(LVN[c.lv])}</span></b><span>${esc(c.one)}</span></button>`).join('');
+  return h;
+}
+function viewCard() {
+  const c = C[V.card]; if (!c) { V.card = null; return viewLearn(); }
+  pushRecent(c.id);
+  const on = ST.bm.includes(c.id);
+  let h = `<button class="back" data-back="1">← もどる</button><div class="row" style="align-items:flex-start"><h2 style="flex:1">${esc(c.name)}</h2><button class="star" data-bm="${c.id}" aria-pressed="${on}" aria-label="お気に入り">${on ? '★' : '☆'}</button></div>`;
+  h += `<p class="mut" style="margin-top:-6px">${esc(c.en)}　<span class="tag acc">${esc(CATN[c.cat])}</span><span class="tag">${esc(LVN[c.lv])}</span></p>`;
+  h += `<p class="one">${esc(c.one)}</p>`;
+  [['くわしく', c.df], ['やさしく言うと', c.easy], ['たとえ', c.ana], ['仕事では', c.field], ['なぜ大事か', c.why]].forEach(([t, v]) => { if (v) h += `<div class="sec"><h4>${t}</h4><p>${esc(v)}</p></div>`; });
+  if (c.rel && c.rel.length) h += `<h3>つながるカード</h3><div class="chips">${c.rel.map(cardChip).join('')}</div>`;
+  const tl = D.tl.filter(t => (t.c || []).includes(c.id));
+  if (tl.length) h += `<h3>関係する動向</h3>` + tl.map(t => `<div class="news"><span class="mut">${esc(t.d)}</span><div><b>${esc(t.t)}</b></div></div>`).join('');
+  const hw = D.howto.filter(t => (t.c || []).includes(c.id));
+  const tp = D.tpl.filter(t => (t.cards || []).includes(c.id));
+  if (hw.length || tp.length) h += `<h3>試してみる</h3><div class="chips">${hw.map(t => `<button class="chip sm" data-how="${t.id}">${esc(t.name)}</button>`).join('')}${tp.map(t => `<button class="chip sm" data-tpl="${t.id}">${esc(t.name)}</button>`).join('')}</div>`;
+  h += `<h3>確度</h3><ul class="srcl ks">${c.ks.map(k => `<li><span class="tag ${esc(k[0])}">${esc(KN[k[0]] || '')}</span>${esc(k[1])}</li>`).join('')}</ul>`;
+  h += `<h3>出典</h3>${srcList(c.src)}`;
+  return h;
+}
+function viewGloss() {
+  const q = norm(V.gq).trim();
+  const list = D.gloss.filter(g => !q || norm(g.join(' ')).includes(q));
+  return `<h2>用語の早見</h2><input type="search" id="gq" placeholder="用語をさがす" value="${esc(V.gq)}" aria-label="用語をさがす"><p class="mut">${list.length} 語</p>` +
+    list.map(g => `<button class="li" data-card="${esc(g[3])}"><b>${esc(g[0])} <span class="mut" style="display:inline">${esc(g[1])}</span></b><span>${esc(g[2])}</span></button>`).join('');
+}
+function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function newQuiz(pool) { V.quiz = { qs: shuffle(pool).slice(0, Math.min(5, pool.length)).map(q => ({ q, ord: shuffle([0, 1, 2, 3]), ans: null })), i: 0 }; }
+function viewQuiz() {
+  if (!V.quiz) return `<h2>クイズ</h2><p class="lead">カードの内容から5問。答えると、説明とカードへのつながりが出ます。</p><button class="btn" data-quiz="all">始める</button><p class="mut" style="margin-top:10px">これまで：${ST.qz.n || 0} 問中 ${ST.qz.ok || 0} 問正解</p>`;
+  const Z = V.quiz;
+  if (Z.i >= Z.qs.length) { const ok = Z.qs.filter(x => x.ans === 0).length; return `<h2>結果</h2><p class="score">${ok} / ${Z.qs.length}</p><p class="lead">まちがえた問題のカードを読み直しましょう。</p><div class="chips">${Z.qs.filter(x => x.ans !== 0).map(x => cardChip(x.q.card)).join('')}</div><button class="btn" data-quiz="all">もう一度</button>`; }
+  const x = Z.qs[Z.i];
+  let h = `<p class="mut">${Z.i + 1} / ${Z.qs.length}</p><div class="q"><b>${esc(x.q.q)}</b>`;
+  h += x.ord.map(k => { let cls = ''; if (x.ans != null) { if (k === 0) cls = ' ok'; else if (k === x.ans) cls = ' ng'; } return `<button class="qa${cls}" data-qa="${k}" ${x.ans != null ? 'disabled' : ''}>${esc(x.q.a[k])}</button>`; }).join('');
+  if (x.ans != null) h += `<div class="box ${x.ans === 0 ? '' : 'warn'}"><b>${x.ans === 0 ? '正解' : '正解は「' + esc(x.q.a[0]) + '」'}</b><p>${esc(x.q.exp)}</p><div class="chips">${cardChip(x.q.card)}</div>${srcList(x.q.src)}</div><button class="btn" data-qnext="1">${Z.i + 1 < Z.qs.length ? '次へ' : '結果を見る'}</button>`;
+  return h + `</div>`;
+}
+function viewSkill() {
+  let h = `<h2>スキル診断</h2><p class="lead">2027年に向けて、AI を仕事で使う力を8つに分けました。いちばん近いものを選んでください（経済産業省と IPA のデジタルスキル標準の考え方を下じきに、作成者が整理）。</p>`;
+  let tot = 0;
+  D.skills.forEach(s => { const v = ST.sk[s.id] || 0; tot += v;
+    h += `<div class="box"><b>${esc(s.t)}</b><div class="bar"><i style="width:${v * 25}%"></i></div>` +
+      [`まだ`].concat(s.lv).map((t, i) => `<button class="lv" data-sk="${s.id}:${i}" aria-pressed="${v === i}">${i}　${esc(t)}</button>`).join('') + `</div>`; });
+  const done = D.skills.filter(s => ST.sk[s.id] != null).length;
+  if (done) {
+    const low = D.skills.slice().sort((a, b) => (ST.sk[a.id] || 0) - (ST.sk[b.id] || 0)).slice(0, 2);
+    h += `<div class="box acc"><b>合計 ${tot} / ${D.skills.length * 4}</b><p>次に伸ばすとよい領域：</p>` + low.map(s => `<p style="margin:6px 0 2px"><b>${esc(s.t)}</b></p><div class="chips"><button class="chip sm" data-day="${s.day - 1}">コース ${s.day}日目</button>${s.cards.map(cardChip).join('')}</div>`).join('') + `</div>`;
+  }
+  h += `<h3>根拠</h3>${srcList(['jp_dss', 'jp_dss2', 'jp_dss12'])}`;
+  return h;
+}
+
+/* ================= プロンプト ================= */
+const PT = ST.pt || { role: '', task: '', reader: '', ctx: '', mat: '', fmt: 'bul', len: 'm', tone: 'ていねい', chk: [], ex: '', st: 'nat' };
+const IM = ST.im || { s: {}, f: {}, mode: 'gem', edit: false, same: false, ed: { part: '', nw: '', keep: [] } };
+function viewPrompt() {
+  let h = seg('pt', V.pt, [['text', '文章'], ['image', '画像'], ['tpl', '仕事での使い方'], ['saved', '保存']]);
+  if (V.pt === 'text') h += viewText();
+  if (V.pt === 'image') h += viewImage();
+  if (V.pt === 'tpl') h += viewTpl();
+  if (V.pt === 'saved') h += viewSaved();
+  return h;
+}
+function opt(list, cur, ph) { return `<option value="">${esc(ph || '選ぶ')}</option>` + list.map(v => { const [val, lab] = Array.isArray(v) ? v : [v, v]; return `<option value="${esc(val)}" ${val === cur ? 'selected' : ''}>${esc(lab)}</option>`; }).join(''); }
+function viewText() {
+  let h = `<h2>文章のプロンプト</h2><p class="lead">「役割・作業・背景・形」を埋めると、どの AI でも使える指示になります。下にできあがりと点検が出ます。</p>`;
+  h += `<label class="f" for="p_role">役割（だれとして）</label><input type="text" id="p_role" list="dl_role" value="${esc(PT.role)}" placeholder="例：研修の講師"><datalist id="dl_role">${D.roles.map(r => `<option value="${esc(r)}">`).join('')}</datalist>`;
+  h += `<label class="f" for="p_task">作業（何をしてほしいか）</label><select id="p_task">${opt(D.tasks.map(t => [t[0], t[0]]), PT.task)}</select>`;
+  h += `<label class="f" for="p_ctx">背景・目的（事情と、ねらい）</label><textarea id="p_ctx" placeholder="例：新入社員向けの研修で使う。ねらいは〜">${esc(PT.ctx)}</textarea>`;
+  h += `<label class="f" for="p_reader">読み手</label><select id="p_reader">${opt(D.readers, PT.reader)}</select>`;
+  h += `<div class="grid2"><div><label class="f" for="p_fmt">出力の形</label><select id="p_fmt">${opt(D.formats, PT.fmt)}</select></div><div><label class="f" for="p_len">長さ</label><select id="p_len">${opt(D.lens, PT.len)}</select></div></div>`;
+  h += `<label class="f" for="p_tone">口調</label><select id="p_tone">${opt(D.tones, PT.tone)}</select>`;
+  h += `<label class="f">守ってほしいこと</label><div class="chips">${D.checks.map(c => `<button class="chip sm" data-chk="${c[0]}" aria-pressed="${PT.chk.includes(c[0])}">${esc(c[2])}</button>`).join('')}</div>`;
+  h += `<label class="f" for="p_mat">資料（貼りつける。個人情報・社外秘は入れない）</label><textarea id="p_mat" placeholder="資料がなければ空のまま">${esc(PT.mat)}</textarea>`;
+  h += `<label class="f" for="p_ex">例（こんな感じ、の見本。任意）</label><textarea id="p_ex" style="min-height:56px">${esc(PT.ex)}</textarea>`;
+  h += `<label class="f">書き方</label>${seg('pst', PT.st, [['nat', '自然な文'], ['md', '見出しつき'], ['xml', 'タグ（Claude 向け）']])}`;
+  h += `<div class="sticky"><div class="row"><b style="flex:1">できあがり</b><button class="btn sm" data-copy="text">コピー</button><button class="btn sm ghost" data-savep="1">保存</button></div></div><div class="out" id="pout">${esc(buildText())}</div>`;
+  h += `<h3>点検</h3><div id="pchk">${checkText()}</div>`;
+  h += `<h3>なぜこの形か</h3><p class="mut">役割・作業・背景・形の4つは Google の Workspace のガイド、ルールに理由を書く・同僚に見せて試す・例をタグで包む・資料を先に質問を最後に、は Anthropic、役割→指示→例→文脈の順は OpenAI の資料にもとづきます。</p><div class="chips">${['prompt', 'fewshot', 'longdoc', 'eval'].map(cardChip).join('')}</div>${srcList(['g_ws', 'a_pbp', 'o_pe', 'g_ps'])}`;
+  return h;
+}
+function lab(list, v) { const x = list.find(a => (Array.isArray(a) ? a[0] : a) === v); return x ? (Array.isArray(x) ? x[1] : x) : ''; }
+function buildText() {
+  const P = PT, role = P.role.trim(), task = P.task, ctx = P.ctx.trim(), mat = P.mat.trim(), ex = P.ex.trim();
+  const fmt = lab(D.formats, P.fmt), len = lab(D.lens, P.len), reader = P.reader;
+  const rules = D.checks.filter(c => P.chk.includes(c[0])).map(c => c[1]);
+  const what = task ? task.replace(/て$/, 'てください。') : '（作業を選んでください）';
+  const TONEP = { 'ていねい': 'ていねいな口調で', 'やさしく': 'やさしい言葉で', '簡潔に': '簡潔に', '説得力のある': '説得力のある書き方で' };
+  const shape = [fmt && `${fmt}で`, len && len.replace(/（.*/, '') + (len.startsWith('ふつう') ? 'の長さで' : ''), P.tone && (TONEP[P.tone] || P.tone)].filter(Boolean).join('、');
+  if (P.st === 'xml') {
+    let t = '';
+    if (role) t += `<role>あなたは${role}です。</role>\n`;
+    t += `<task>${reader ? reader + 'に向けて、' : ''}${mat ? '<documents> の資料をもとに、' : ''}${what.replace(/。$/, '')}</task>\n`;
+    if (ctx) t += `<context>\n${ctx}\n</context>\n`;
+    if (shape) t += `<format>${shape}書いてください。</format>\n`;
+    if (rules.length) t += `<rules>\n${rules.map(r => '- ' + r).join('\n')}\n</rules>\n`;
+    if (ex) t += `<examples>\n<example>\n${ex}\n</example>\n</examples>\n`;
+    if (mat) t += `<documents>\n<document index="1">\n${mat}\n</document>\n</documents>\n`;
+    if (mat) t += `\n上の資料をもとに、<task> の作業をしてください。`;
+    return t.trim();
+  }
+  if (P.st === 'md') {
+    let t = '';
+    if (role) t += `# 役割\nあなたは${role}です。\n\n`;
+    t += `# 作業\n${reader ? reader + 'に向けて、' : ''}${mat ? '下の「資料」をもとに、' : ''}${what}\n\n`;
+    if (ctx) t += `# 背景・目的\n${ctx}\n\n`;
+    if (shape) t += `# 出力の形\n${shape}書いてください。\n\n`;
+    if (rules.length) t += `# 守ること\n${rules.map(r => '- ' + r).join('\n')}\n\n`;
+    if (ex) t += `# 例\n${ex}\n\n`;
+    if (mat) t += `# 資料\n${mat}\n\n# 依頼（くり返し）\n上の資料をもとに、「作業」のとおりにお願いします。`;
+    return t.trim();
+  }
+  let t = '';
+  if (role) t += `あなたは${role}です。`;
+  t += `${reader ? reader + 'に向けて、' : ''}${mat ? '下の資料をもとに、' : ''}${what}\n`;
+  if (ctx) t += `\n【背景・目的】\n${ctx}\n`;
+  if (shape) t += `\n【出力の形】\n${shape}書いてください。\n`;
+  if (rules.length) t += `\n【守ること】\n${rules.map(r => '・' + r).join('\n')}\n`;
+  if (ex) t += `\n【例】\n${ex}\n`;
+  if (mat) t += `\n【資料】\n${mat}\n\n以上の資料をもとに、お願いします。`;
+  return t.trim();
+}
+function checkText() {
+  const P = PT;
+  const it = [
+    [!!P.role.trim(), '役割', '「あなたは〇〇です」の1文で、口調と視点がしぼられます。', 'sysprompt'],
+    [!!P.task, '作業（動詞）', '何をしてほしいかを動詞で。いちばん大事な要素です。', 'prompt'],
+    [P.ctx.trim().length >= 15, '背景・目的', '事情とねらいを書くと、知らない人にも伝わる指示になります。', 'prompt'],
+    [!!P.reader, '読み手', 'だれが読むかで、ことばのレベルが決まります。', 'prompt'],
+    [!!P.fmt && !!P.len, '形と長さ', '「〜しないで」より「〜の形で」と書きます。', 'prompt'],
+    [P.chk.some(k => ['cite', 'idk', 'guess', 'num'].includes(k)), '確かめ方', '根拠・わからないこと・推測の扱いを決めると、まちがいを見つけやすくなります。', 'halluc'],
+    [!!P.ex.trim(), '例（任意）', '決まった形があるなら、見本を1〜3個。', 'fewshot'],
+  ];
+  const n = it.filter(x => x[0]).length;
+  return `<p><b>${n} / ${it.length}</b> そろっています</p>` + it.map(x => `<div class="ck"><span aria-hidden="true">${x[0] ? '✓' : '・'}</span><div><b>${esc(x[1])}</b><div class="mut">${esc(x[2])}</div></div><button class="chip sm" data-card="${x[3]}">カード</button></div>`).join('');
+}
+function viewTpl() {
+  const list = D.tpl.filter(t => V.tplsc === 'all' || t.scene === V.tplsc);
+  let h = `<h2>仕事での使い方の例</h2><p class="lead">場面ごとのひな形です。選ぶと「文章」に入るので、自分の事情に直して使います。</p>`;
+  h += `<div class="chips hs">${[['all', 'すべて']].concat(D.scenes.map(s => [s, s])).map(([k, n]) => `<button class="chip" data-tplsc="${esc(k)}" aria-pressed="${V.tplsc === k}">${esc(n)}</button>`).join('')}</div>`;
+  h += list.map(t => `<div class="box"><b>${esc(t.name)}</b> <span class="tag">${esc(t.scene)}</span><p class="mut" style="margin:4px 0">${esc(t.ctx)}</p><p style="font-size:calc(13.5px*var(--z))"><b>コツ：</b>${esc(t.why)}</p><p style="font-size:calc(13.5px*var(--z))"><b>注意：</b>${esc(t.care)}</p><div class="row" style="flex-wrap:wrap"><button class="btn sm" data-tpl="${t.id}">これを使う</button>${(t.cards || []).map(cardChip).join('')}</div></div>`).join('');
+  return h;
+}
+function viewSaved() {
+  let h = `<h2>保存したプロンプト</h2><p class="lead">この端末のブラウザにだけ保存されます。</p>`;
+  if (!ST.saved.length) return h + `<p class="mut">まだありません。「文章」や「画像」の「保存」で残せます。</p>`;
+  return h + ST.saved.map((s, i) => `<div class="box"><div class="row"><b style="flex:1">${esc(s.n)}</b><span class="mut">${esc(s.d)}</span></div><div class="out" style="max-height:160px;overflow:auto">${esc(s.t)}</div><div class="row"><button class="btn sm" data-copysaved="${i}">コピー</button><button class="btn sm ghost" data-delsaved="${i}">消す</button></div></div>`).join('');
+}
+/* ---- 画像 ---- */
+function IG(k) { return D.img.find(g => g.k === k); }
+function sel(k) { const g = IG(k); const v = IM.s[k]; if (!g || !g.opts) return []; const ids = Array.isArray(v) ? v : (v ? [v] : []); return ids.map(id => g.opts.find(o => o[0] === id)).filter(Boolean); }
+function one(k, i) { const s = sel(k)[0]; return s ? s[i] : ''; }
+function many(k, i) { return sel(k).map(o => o[i]); }
+function isPerson() { return (IM.s.subj || 'u_person') === 'u_person'; }
+function viewImage() {
+  let h = `<h2>画像のプロンプト</h2><p class="lead">要素を選ぶと、Gemini を中心に、ほかの AI でも使える形で組み立てます。選ばなかった所は AI にまかせます。</p>`;
+  h += `<div class="box warn"><p class="note" style="margin:0">実在の人（有名人・知り合い）に似せる指定、子どもの指定、作家名・作品名・キャラクター名で似せる指定は入れていません。各サービスの規約と、会社のルールに従ってください。</p></div>`;
+  h += `<div class="chips"><button class="chip" data-imedit="0" aria-pressed="${!IM.edit}">新しく作る</button><button class="chip" data-imedit="1" aria-pressed="${IM.edit}">いまある画像を直す</button><button class="chip" data-imsame="1" aria-pressed="${IM.same}">同じ人物・物で別の場面</button></div>`;
+  if (IM.edit) {
+    h += `<label class="f" for="ed_part">変えたい所</label><input type="text" id="ed_part" value="${esc(IM.ed.part)}" placeholder="例：背景">`;
+    h += `<label class="f" for="ed_nw">どう変えるか</label><input type="text" id="ed_nw" value="${esc(IM.ed.nw)}" placeholder="例：夕方の海辺">`;
+    h += `<label class="f">そのまま残すもの</label><div class="chips">${['顔立ち', '髪型', '服装', '表情', 'ポーズ', '背景', '光の向き', '構図', '画風'].map(k => `<button class="chip sm" data-imkeep="${k}" aria-pressed="${IM.ed.keep.includes(k)}">${k}</button>`).join('')}</div>`;
+  } else {
+    D.img.forEach(g => {
+      if (g.who && !isPerson()) return;
+      if (g.k === 'font' && !(IM.f.text || '').trim()) return;
+      h += `<div class="imgsel"><h4>${esc(g.t)}${g.one || g.free !== undefined ? '' : '<span class="cnt">（いくつでも）</span>'}</h4>`;
+      if (g.free !== undefined) { h += `<input type="text" data-imf="${g.k}" value="${esc(IM.f[g.k] || '')}" placeholder="${esc(g.free)}">`; }
+      else { const cur = IM.s[g.k]; h += `<div class="chips">${g.opts.map(o => { const on = Array.isArray(cur) ? cur.includes(o[0]) : cur === o[0]; return `<button class="chip sm" data-im="${g.k}:${o[0]}" aria-pressed="${on}">${esc(o[1])}</button>`; }).join('')}</div>`; }
+      h += `</div>`;
+    });
+  }
+  h += `<label class="f">出力の形</label><div class="chips">${D.imgmodes.map(([k, l]) => `<button class="chip sm" data-immode="${k}" aria-pressed="${IM.mode === k}">${esc(l)}</button>`).join('')}</div>`;
+  h += `<div class="sticky"><div class="row"><b style="flex:1">できあがり</b><button class="btn sm" data-copy="image">コピー</button><button class="btn sm ghost" data-savei="1">保存</button><button class="btn sm ghost" data-imreset="1">リセット</button></div></div><div class="out" id="iout">${esc(buildImage())}</div>`;
+  h += `<div id="ichk">${checkImage()}</div>`;
+  h += `<h3>書き方のコツ（Gemini の公式の資料から）</h3><ul class="srcl ks"><li>場面を文章で具体的に。材質・模様・形まで書き、画像の目的も書く。</li><li>カメラは写真や映画の用語で（角度・レンズ・ピント）。</li><li>入れたくないものより、見たいものを書く。</li><li>一度で完成させず、小さな直しを重ねる。直すときは「〇〇だけ変えて、ほかはそのまま」。</li><li>同じ人物を保つには、前に作った画像を参考に入れ、角度ごとに作る。</li><li>文字は、先に文を決めてから、正確な文・書体・配置を書く。</li></ul><div class="chips">${['imgprompt', 'diffusion', 'copyright', 'synthid'].map(cardChip).join('')}</div>${srcList(['g_img'])}`;
+  return h;
+}
+function ratio() { const s = sel('ar')[0]; return s ? s[5] : ''; }
+function arLabel() { const s = sel('ar')[0]; return s ? s[1].replace(/（.*/, '') : ''; }
+function plural(sexEn, n) { if (n === 'one') return { woman: 'a woman', man: 'a man', person: 'a person' }[sexEn] || 'a person'; return n + ' ' + ({ woman: 'women', man: 'men', person: 'people' }[sexEn] || 'people'); }
+function buildImage() {
+  const mode = IM.mode;
+  if (IM.edit) {
+    const part = IM.ed.part.trim() || '〔変えたい所〕', nw = IM.ed.nw.trim() || '〔新しい内容〕', keep = IM.ed.keep;
+    if (mode === 'gemen' || mode === 'mj' || mode === 'sd') return `Edit this image: change the ${part} to ${nw}.${keep.length ? ' Keep the following exactly as in the original: ' + keep.join(', ') + '.' : ''} Match the original lighting direction and perspective so the change blends in naturally.\n（日本語の欄はそのまま英語に直してから使ってください）`;
+    return `この画像の${part}を、${nw}に変えてください。${keep.length ? keep.join('・') + 'は、元の画像のまま変えないでください。' : ''}光の向きと遠近を元の画像に合わせて、自然になじむようにしてください。`;
+  }
+  const f = k => (IM.f[k] || '').trim();
+  const P = isPerson();
+  if (mode === 'sd') {
+    const pos = [], neg = many('avoid', 4);
+    pos.push(...[one('style', 4), P ? one('num', 4) : one('subj', 4), f('what')].filter(Boolean));
+    if (P) pos.push(...[one('age', 4), one('sex', 4), ...many('face', 4), one('hlen', 4), ...many('hstyle', 4), one('hcol', 4), one('expr', 4), one('pose', 4), one('wear', 4), ...many('item', 4)].filter(Boolean));
+    pos.push(...[one('bg', 4), one('time', 4), one('light', 4), one('shot', 4), one('angle', 4), one('lens', 4), one('dof', 4), one('tone', 4), ...many('mood', 4), f('extra')].filter(Boolean));
+    if (f('text')) pos.push(`text "${f('text')}"`, one('font', 4));
+    pos.push('high quality', 'detailed');
+    return `Prompt:\n${pos.filter(Boolean).join(', ')}\n\nNegative prompt:\n${(neg.length ? neg : ['lowres', 'blurry']).concat(['bad anatomy']).join(', ')}${ratio() ? `\n\n（比 ${ratio()} は、生成の設定の幅と高さで指定）` : ''}\n（自由な欄は英語で書くと確実です）`;
+  }
+  if (mode === 'gemen' || mode === 'mj') {
+    const s = [];
+    const st = one('style', 3) || 'An image';
+    let subj;
+    if (P) { const n = one('num', 3) || 'one'; subj = plural(one('sex', 3) || 'person', n) + (one('age', 3) ? ' ' + one('age', 3) : ''); }
+    else subj = f('what') || one('subj', 3) || 'a subject';
+    let first = `${st[0].toUpperCase() + st.slice(1)} of ${subj}`;
+    if (P && f('what')) first += ` (${f('what')})`;
+    if (P && one('pose', 3)) first += `, ${one('pose', 3)}`;
+    if (one('bg', 3)) first += ` in ${one('bg', 3)}`;
+    if (one('time', 3)) first += ` ${one('time', 3)}`;
+    s.push(first + '.');
+    if (P) {
+      const feat = many('face', 3); if (feat.length) s.push(`Features: ${feat.join(', ')}.`);
+      const hair = [one('hcol', 3), one('hlen', 3), ...many('hstyle', 3)].filter(Boolean);
+      if (hair.length) s.push(`Hair: ${hair.join(', ')}.`);
+      if (one('expr', 3)) s.push(`Expression: ${one('expr', 3)}.`);
+      if (one('wear', 3)) s.push(`Wearing ${one('wear', 3)}.`);
+      if (many('item', 3).length) s.push(`With ${many('item', 3).join(' and ')} nearby.`);
+    }
+    if (one('light', 3)) s.push(`Lighting: ${one('light', 3)}.`);
+    const cam = [one('shot', 3), one('angle', 3), one('lens', 3), one('dof', 3)].filter(Boolean); if (cam.length) s.push(`Camera: ${cam.join(', ')}.`);
+    const mo = many('mood', 3), col = [one('tone', 3), mo.length ? mo.join(', ') + ' mood' : ''].filter(Boolean); if (col.length) s.push(`Color and mood: ${col.join('; ')}.`);
+    if (f('text')) s.push(`Include the exact text "${f('text')}" ${one('font', 3) ? 'in ' + one('font', 3) : ''}, clearly legible.`);
+    if (f('extra')) s.push(f('extra') + '.');
+    if (mode === 'gemen') { const av = many('avoid', 3); if (av.length) s.push(`Details: ${av.join('; ')}.`); if (IM.same) s.unshift('Use the same person (or object) as in the reference image, keeping the face, hairstyle and clothing consistent.'); if (ratio()) s.push(`Aspect ratio ${ratio()} (for ${one('ar', 3)}).`); return s.join(' ') + '\n（日本語の欄はそのまま英語に直すと確実です）'; }
+    const no = many('avoid', 4).filter(x => !/hands|fingers|distorted|quality|blurry/.test(x));
+    return s.join(' ') + (ratio() ? ` --ar ${ratio()}` : '') + (no.length ? ` --no ${no.join(', ')}` : '') + (IM.same ? '\n（同じ人物を保つには、参考画像の機能を使う）' : '');
+  }
+  if (mode === 'head') {
+    const L = [];
+    L.push(`【画風】${one('style', 2) || 'おまかせ'}`);
+    if (P) { L.push(`【人物】${[one('num', 2), one('age', 2), one('sex', 2)].filter(Boolean).join('') || 'おまかせ'}${f('what') ? '（' + f('what') + '）' : ''}`);
+      const hairJ = [one('hcol', 2), one('hlen', 2), ...many('hstyle', 2)].filter(Boolean);
+      [['顔', many('face', 2).join('、')], ['髪', hairJ.join('・')], ['表情', one('expr', 2)], ['ポーズ', one('pose', 2)], ['服装', one('wear', 2)], ['小物', many('item', 2).join('、')]].forEach(([k, v]) => { if (v) L.push(`　${k}：${v}`); }); }
+    else L.push(`【主題】${f('what') || one('subj', 2) || 'おまかせ'}`);
+    if (one('bg', 2) || one('time', 2)) L.push(`【場所と時間】${[one('bg', 2), one('time', 2)].filter(Boolean).join('、')}`);
+    if (one('light', 2)) L.push(`【光】${one('light', 2)}`);
+    const cam = [one('shot', 2), one('angle', 2), one('lens', 2).replace(/で$/, ''), one('dof', 2).replace(/て$/, '')].filter(Boolean); if (cam.length) L.push(`【構図とカメラ】${cam.join('、')}`);
+    const col = [one('tone', 2), ...many('mood', 2)].filter(Boolean); if (col.length) L.push(`【色と雰囲気】${col.join('、')}`);
+    if (f('text')) L.push(`【入れる文字】「${f('text')}」${one('font', 2) ? '（' + one('font', 2) + '）' : ''}`);
+    if (f('extra')) L.push(`【付け足し】${f('extra')}`);
+    const av = many('avoid', 2); if (av.length) L.push(`【仕上がり】${av.join('、')}`);
+    if (ratio()) L.push(`【用途と比】${arLabel()}・${ratio()}`);
+    if (IM.same) L.unshift('【同じ人物・物】参考の画像と同じ顔立ち・髪型・服装（物なら形と色）で');
+    return '次の内容で画像を作ってください。\n' + L.join('\n');
+  }
+  // gem：自然な文・日本語
+  const s = [];
+  if (IM.same) s.push('参考の画像と同じ人物（物なら同じ形と色）で、顔立ち・髪型・服装を変えずに、新しい場面を描いてください。');
+  s.push(`${one('style', 2) || '画像'}。`);
+  if (P) {
+    const who = `${one('num', 2) || '1人の'}${one('age', 2)}${one('sex', 2) || '人'}`;
+    s.push(`${who}${f('what') ? '（' + f('what') + '）' : ''}が${one('pose', 2) ? (one('bg', 2) ? '、' + one('bg', 2) + 'で' : '') + '、' + one('pose', 2) : (one('bg', 2) ? '、' + one('bg', 2) + 'にいる' : 'いる')}。`);
+    const feat = many('face', 2); if (feat.length) s.push(`${feat.join('、')}。`);
+    const hlen = one('hlen', 2), hcol = one('hcol', 2), hs = many('hstyle', 2);
+    if (hlen || hcol || hs.length) s.push(`髪は${hcol}${hcol && hlen ? 'の' : ''}${hlen}${(hcol || hlen) && hs.length ? 'で、' : ''}${hs.join('・')}。`);
+    const ex = one('expr', 2), wr = one('wear', 2);
+    if (ex || wr) s.push(`${ex ? ex + 'を浮かべ' : ''}${ex && wr ? '、' : ''}${wr ? wr + 'を身につけている' : ''}。`);
+    const it = many('item', 2); if (it.length) s.push(`手元に${it.join('と')}がある。`);
+  } else {
+    s.push(`主題は${f('what') || one('subj', 2) || 'おまかせ'}。${one('bg', 2) ? '場所は' + one('bg', 2) + '。' : ''}`);
+  }
+  const tl = [one('time', 2), one('light', 2)].filter(Boolean); if (tl.length) s.push(tl.join('、') + '。');
+  const cam = [one('shot', 2) && one('shot', 2) + 'を', one('angle', 2), one('lens', 2) && one('lens', 2) + '撮影'].filter(Boolean);
+  if (cam.length) s.push(cam.join('、') + (one('lens', 2) ? '' : '撮影') + '。');
+  if (one('dof', 2)) s.push(one('dof', 2).replace(/て$/, 'て') + '。');
+  const col = one('tone', 2), md = many('mood', 2);
+  if (col || md.length) s.push(`${col}${col && md.length ? 'で、' : ''}${md.length ? md.join('・') + '雰囲気' : ''}。`);
+  if (f('text')) s.push(`画像の中に「${f('text')}」という文字を、${one('font', 2) || '読みやすい書体'}で、はっきり読めるように入れる。`);
+  const av = many('avoid', 2); if (av.length) s.push(av.join('。') + '。');
+  if (f('extra')) s.push(f('extra') + '。');
+  if (ratio()) s.push(`${arLabel()}に使うので、画像の比は ${ratio()} で。`);
+  return s.join('').replace(/。。/g, '。').replace(/、、/g, '、');
+}
+function checkImage() {
+  if (IM.edit) return `<p class="mut">直すときは、変える所を1つにしぼり、残すものをはっきり書くと、思わぬ所が変わりにくくなります。</p>`;
+  const it = [[!!IM.s.style, '画風'], [isPerson() ? !!(IM.s.pose || IM.s.expr) : !!(IM.f.what || '').trim(), '主題'], [!!IM.s.bg, '場所'], [!!IM.s.light, '光'], [!!(IM.s.shot || IM.s.angle || IM.s.lens), 'カメラ'], [!!IM.s.ar, '用途と比']];
+  const n = it.filter(x => x[0]).length;
+  return `<p class="mut">決めた項目 ${n} / ${it.length}：${it.map(x => (x[0] ? '✓' : '・') + x[1]).join('　')}</p>`;
+}
+
+/* ================= ニュース ================= */
+const NEWS = { state: 'init', items: [], dg: null, st: null };
+async function getJSON(path) {
+  const tries = [path, PAGES + path];
+  for (const u of tries) { try { const r = await fetch(u, { cache: 'no-cache' }); if (r.ok) return await r.json(); } catch (e) {} }
+  return null;
+}
+async function loadNews() {
+  if (NEWS.state !== 'init') return; NEWS.state = 'load';
+  const [it, dg, st] = await Promise.all([getJSON('news/items.json'), getJSON('news/digest.json'), getJSON('news/status.json')]);
+  NEWS.items = Array.isArray(it) ? it.filter(x => x && typeof x.t === 'string' && /^https?:\/\//.test(x.u || '') && /^\d{4}-\d{2}-\d{2}$/.test(x.d || '')) : [];
+  NEWS.dg = dg && Array.isArray(dg.days) ? dg : { days: [] };
+  NEWS.st = st || {};
+  NEWS.state = (it || dg) ? 'ok' : 'ng';
+  if (V.tab === 'news' || V.tab === 'home') render();
+}
+const FEEDN = __FEEDN__;
+const KINDN = { co: '会社', gov: '官公庁', media: 'メディア' };
+function newsDates() { const s = new Set(NEWS.items.map(x => x.d)); (NEWS.dg.days || []).forEach(d => s.add(d.d)); return [...s].sort().reverse(); }
+function viewNews() {
+  let h = seg('nt', V.nt, [['digest', '今日の要約'], ['list', '一覧'], ['tl', '動向'], ['case', '事例']]);
+  if (V.nt === 'tl') return h + viewTL();
+  if (V.nt === 'case') return h + viewCases();
+  if (NEWS.state === 'init' || NEWS.state === 'load') { loadNews(); return h + `<p class="mut">読みこみ中…</p>`; }
+  if (NEWS.state === 'ng') return h + `<div class="box warn">ニュースを読みこめませんでした。電波のある所で開き直すか、GitHub Pages の版（${esc(PAGES)}）で見てください。</div>`;
+  const ds = newsDates();
+  if (!V.nd || !ds.includes(V.nd)) V.nd = V.nt === 'digest' ? ((NEWS.dg.days[0] || {}).d || ds[0]) : ds[0];
+  h += `<div class="chips hs" id="dchips">${ds.slice(0, 21).map(d => { const n = NEWS.items.filter(x => x.d === d).length, dg = (NEWS.dg.days || []).some(x => x.d === d); return `<button class="chip sm" data-nd="${d}" aria-pressed="${V.nd === d}">${d.slice(5).replace('-', '/')}${dg ? '・要約' : ''}<span class="cnt">${n}</span></button>`; }).join('')}</div>`;
+  if (V.nt === 'digest') {
+    const day = (NEWS.dg.days || []).find(x => x.d === V.nd);
+    h += `<h2>${esc(V.nd)} の要約</h2>`;
+    if (!day) h += `<p class="mut">この日の要約はありません。毎朝7時半ごろに、その日の要約が加わります。</p>`;
+    else {
+      h += `<p class="lead">${esc(day.sum || '')}</p>`;
+      h += (day.items || []).map(x => `<div class="dg"><b>${esc(x.t)}</b><p>${esc(x.b)}</p>${x.w ? `<p class="w">なぜ大事：${esc(x.w)}</p>` : ''}<div>${(x.tag || []).map(t => `<span class="tag acc">${esc(t)}</span>`).join('')}</div><div class="mut">${(x.src || []).map(s => `<a href="${esc(safeUrl(s.u))}" target="_blank" rel="noopener">${esc(s.n)}</a>`).join('　')}</div></div>`).join('');
+      h += `<p class="note">要約は AI（Claude）が公式の発表などを読んで、自分の言葉で書いたものです（${esc(day.at || '')}）。まちがいがありうるので、大事なことはリンク先の元の発表で確かめてください。</p>`;
+    }
+    const n = NEWS.items.filter(x => x.d === V.nd).length;
+    if (n) h += `<button class="btn ghost sm" data-nt="list">この日の一覧（${n}件）</button>`;
+    return h;
+  }
+  // 一覧
+  const q = norm(V.nq).trim();
+  let list = q ? NEWS.items.filter(x => norm(x.t).includes(q)) : NEWS.items.filter(x => x.d === V.nd);
+  if (V.nk !== 'all') list = list.filter(x => x.k === V.nk);
+  h += `<input type="search" id="nq" placeholder="題名でさがす（全部の日から）" value="${esc(V.nq)}" aria-label="ニュースをさがす" style="margin-top:6px">`;
+  h += `<div class="chips">${[['all', 'すべて'], ['co', '会社'], ['gov', '官公庁'], ['media', 'メディア']].map(([k, l]) => `<button class="chip sm" data-nk="${k}" aria-pressed="${V.nk === k}">${l}</button>`).join('')}</div>`;
+  h += `<p class="mut">${q ? 'さがした結果' : esc(V.nd)}：${list.length} 件</p>`;
+  h += `<div class="box">${list.slice(0, 200).map(x => `<div class="news"><a href="${esc(safeUrl(x.u))}" target="_blank" rel="noopener">${esc(x.t)}</a><div class="mut">${esc(FEEDN[x.s] || x.s)}・${esc(KINDN[x.k] || '')}${q ? '・' + esc(x.d) : ''}</div></div>`).join('') || '<p class="mut">ありません。</p>'}</div>`;
+  h += `<p class="note">題名・日付・リンクは、各社・官公庁などの公式の RSS から毎日2回（6時17分・18時17分ごろ）自動で集めています（本文は保存していません）。メディアの題名は各社のものです。</p>`;
+  const st = NEWS.st || {}, run = st._run;
+  h += `<details class="box"><summary>集めている先と状態</summary>${run ? `<p class="mut">最後に集めた時刻：${esc(run.at)}（全部で ${esc(run.total)} 件）</p>` : ''}<table class="t">${Object.keys(FEEDN).map(k => { const s = st[k] || {}; return `<tr><th>${esc(FEEDN[k])}</th><td>${s.err ? '<span style="color:var(--bad)">取れない（' + esc(s.err).slice(0, 60) + '）</span>' : (s.ok ? '取れた ' + esc(s.ok) : 'まだ')}</td></tr>`; }).join('')}</table></details>`;
+  return h;
+}
+function viewTL() {
+  const list = D.tl.filter(t => V.tla === 'all' || t.a === V.tla);
+  let h = `<h2>動向（日付つき）</h2><p class="lead">2024〜2026年の大きな出来事と、これからの予定。くわしくは出典で。</p>`;
+  h += `<div class="chips hs">${[['all', 'すべて']].concat(D.tlareas.map(a => [a, a])).map(([k, l]) => `<button class="chip sm" data-tla="${esc(k)}" aria-pressed="${V.tla === k}">${esc(l)}</button>`).join('')}</div>`;
+  let y = '', today = D.checked;
+  h += `<div class="tl">`;
+  list.forEach(t => { const yy = t.d.slice(0, 4); if (yy !== y) { y = yy; h += `<h3 style="margin-left:-14px">${yy}年</h3>`; }
+    h += `<div class="tli ${t.d > today ? 'fut' : ''}"><span class="d">${esc(t.d)}　<span class="tag">${esc(t.a)}</span></span><b>${esc(t.t)}</b><p class="mut" style="margin:1px 0 3px">${esc(t.b)}</p><div class="chips">${(t.c || []).map(cardChip).join('')}</div><details><summary class="mut">出典</summary>${srcList(t.src)}</details></div>`; });
+  return h + `</div>`;
+}
+function viewCases() {
+  let h = `<h2>事例</h2><p class="lead">公式の発表や公的な資料で数字や経緯を確かめられた例です。</p>`;
+  h += D.cases.map(c => `<div class="box"><b>${esc(c.name)}</b><p class="mut">${esc(c.who)}・${esc(c.when)}</p><p>${esc(c.what)}</p><table class="t">${c.num.map(r => `<tr><th>${esc(r[0])}</th><td>${esc(r[1])}</td></tr>`).join('')}</table><h4>学べること</h4><ul style="margin:4px 0;padding-left:20px">${c.learn.map(l => `<li>${esc(l)}</li>`).join('')}</ul><div class="chips">${c.c.map(cardChip).join('')}</div><details><summary class="mut">出典</summary>${srcList(c.src)}</details></div>`).join('');
+  return h + `<p class="note">ニュースの一覧にも、各社の導入事例（customer stories など）が毎日入ります。</p>`;
+}
+
+/* ================= もっと ================= */
+function viewMore() {
+  if (V.how) return viewHow();
+  let h = seg('mt', V.mt, [['safe', '安全チェック'], ['tools', 'ツール比較'], ['how', '作り方'], ['src', '出典'], ['about', 'このツール']]);
+  if (V.mt === 'safe') h += viewSafe();
+  if (V.mt === 'tools') h += viewTools();
+  if (V.mt === 'how') h += viewHowList();
+  if (V.mt === 'src') h += viewSrc();
+  if (V.mt === 'about') h += viewAbout();
+  return h;
+}
+function viewSafe() {
+  const g = D.safe.find(x => x.k === V.sk) || D.safe[0];
+  const all = D.safe.reduce((n, x) => n + x.items.length, 0), on = D.safe.reduce((n, x) => n + x.items.filter((_, i) => ST.ck[x.k + i]).length, 0);
+  let h = `<h2>安全に使うチェック</h2><p class="lead">仕事で AI を使うときの点検表です。チェックはこの端末に残ります。</p><div class="bar"><i style="width:${Math.round(on / all * 100)}%"></i></div><p class="mut">${on} / ${all}</p>`;
+  h += seg('sk', g.k, D.safe.map(x => [x.k, x.t]));
+  h += `<div class="box">${g.items.map((it, i) => `<label class="ck"><input type="checkbox" data-ck="${g.k + i}" ${ST.ck[g.k + i] ? 'checked' : ''}><div><b style="font-weight:400">${esc(it[0])}</b><div class="mut"><button class="chip sm" data-card="${it[1]}">${esc((C[it[1]] || {}).name || '')}</button></div></div></label>`).join('')}</div>`;
+  h += `<button class="btn ghost sm" data-ckreset="1">チェックを消す</button>`;
+  h += `<h3>よりどころ</h3>${srcList(['jp_ppc', 'jp_cr2', 'jp_gl', 'owasp'])}`;
+  return h;
+}
+function viewTools() {
+  let h = `<h2>ツールの比較</h2><div class="box warn"><p class="note" style="margin:0">確認日 ${esc(D.toolsat)}。料金・プラン・モデル名は月ごとに変わります。契約の前に、必ず公式のページで確かめてください。会社で使うときは、会社が認めたサービスかを先に確かめます。</p></div>`;
+  h += `<h3>こんなときは</h3><table class="t">${D.pick.map(p => `<tr><th>${esc(p[0])}</th><td>${esc(p[1])}</td></tr>`).join('')}</table>`;
+  h += D.tools.map(t => `<div class="box"><b style="font-size:calc(16px*var(--z))">${esc(t.name)}</b> <span class="mut">${esc(t.co)}</span><table class="t" style="margin-top:6px">${t.plans.map(p => `<tr><th>${esc(p[0])}</th><td>${esc(p[1])}</td></tr>`).join('')}</table><h4>特徴</h4><ul style="margin:2px 0;padding-left:20px">${t.feat.map(x => `<li>${esc(x)}</li>`).join('')}</ul><p class="mut">モデル：${esc(t.models)}</p><p class="note">${esc(t.note)}</p><details><summary class="mut">出典</summary>${srcList(t.src)}</details></div>`).join('');
+  return h;
+}
+function viewHowList() {
+  return `<h2>作り方</h2><p class="lead">自分専用の AI、RAG、MCP、エージェント、毎日の自動化を、小さく作って試す手順です。</p>` + D.howto.map(t => `<button class="li" data-how="${t.id}"><b>${esc(t.name)}</b><span>${esc(t.lv)}・${esc(t.time)}・${esc(t.need)}</span></button>`).join('');
+}
+function viewHow() {
+  const t = D.howto.find(x => x.id === V.how);
+  return `<button class="back" data-back="1">← もどる</button><h2>${esc(t.name)}</h2><p class="mut">${esc(t.lv)}・${esc(t.time)}</p><p class="lead">要るもの：${esc(t.need)}</p><h3>手順</h3><ol class="st">${t.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol><h3>コツ・注意</h3><ul style="padding-left:20px">${t.tips.map(s => `<li>${esc(s)}</li>`).join('')}</ul><div class="chips">${t.c.map(cardChip).join('')}</div><h3>出典</h3>${srcList(t.src)}`;
+}
+function viewSrc() {
+  const keys = Object.keys(D.src);
+  let h = `<h2>出典（${keys.length}）</h2><p class="lead">確認日 ${esc(D.checked)}。公式の資料・官公庁・会社の発表を中心にしています。</p>`;
+  Object.keys(GN).forEach(g => { const ks = keys.filter(k => D.src[k][0] === g); if (ks.length) h += `<h3>${esc(GN[g])}（${ks.length}）</h3>${srcList(ks)}`; });
+  return h;
+}
+function viewAbout() {
+  return `<h2>このツールについて</h2><div class="box"><ul style="margin:0;padding-left:20px">
+<li>AI と LLM のしくみ、プロンプトの作り方、最新の動向、安全な使い方を学ぶための、個人が作った非公式のツールです。各社・官公庁とは関係ありません。</li>
+<li>内容は、各社の公式の資料、官公庁の資料、標準の団体の資料を中心に、出典と確認日をつけています。確度は「公式の資料」「公的な資料・標準・報道」「作成者の説明」「変わりやすい」で示しています。</li>
+<li>ニュースの一覧は、公式の RSS などから題名・日付・リンクだけを自動で集めています。毎朝の要約は AI（Claude）が書いたものなので、元の発表で確かめてください。</li>
+<li>法令・制度の説明は一般的なもので、法的な助言ではありません。仕事で使うときは、会社のルールと担当の部署に確かめてください。</li>
+<li>入力した内容・チェック・保存したプロンプトは、この端末のブラウザにだけ保存され、外には送りません。</li>
+<li>出典の確認日：${esc(D.checked)}（版 ${esc(D.ver)}）</li></ul></div>
+<h3>表示</h3><div class="chips"><button class="chip" data-fz="1" aria-pressed="${(ST.fz || '1') === '1'}">ふつうの文字</button><button class="chip" data-fz="1.15" aria-pressed="${ST.fz === '1.15'}">大きい文字</button><button class="chip" data-fz="1.3" aria-pressed="${ST.fz === '1.3'}">とても大きい文字</button></div>
+<h3>この端末のデータ</h3><button class="btn ghost sm" data-wipe="1">学びの記録をすべて消す</button>`;
+}
+
+/* ================= 描画と操作 ================= */
+function render(keepScroll) {
+  const app = $('#app'), top = app.scrollTop;
+  document.querySelectorAll('#nav button').forEach(b => b.setAttribute('aria-current', b.dataset.tab === V.tab ? 'page' : 'false'));
+  let h = '';
+  if (V.tab === 'home') h = viewHome();
+  if (V.tab === 'learn') h = viewLearn();
+  if (V.tab === 'prompt') h = viewPrompt();
+  if (V.tab === 'news') h = viewNews();
+  if (V.tab === 'more') h = viewMore();
+  $('#v').innerHTML = h;
+  app.scrollTop = keepScroll ? top : 0;
+  $('#thb').textContent = document.documentElement.getAttribute('data-theme') === 'dark' ? 'ライト' : 'ダーク';
+  const a = document.querySelector('#dchips [aria-pressed="true"]'); if (a) a.scrollIntoView({ block: 'nearest', inline: 'center' });
+}
+function go(tab, sub) { V.back = []; V.card = null; V.day = null; V.how = null; V.tab = tab; if (sub) { if (tab === 'learn') V.lt = sub; if (tab === 'prompt') V.pt = sub; if (tab === 'news') V.nt = sub; if (tab === 'more') V.mt = sub; } render(); }
+function openCard(id) { if (!C[id]) return; V.back.push({ tab: V.tab, card: V.card, day: V.day, how: V.how }); V.tab = 'learn'; V.card = id; V.how = null; render(); }
+function goBack() { const b = V.back.pop(); if (b) { V.tab = b.tab; V.card = b.card; V.day = b.day; V.how = b.how; } else { V.card = null; V.day = null; V.how = null; } render(); }
+function savePT() { ST.pt = PT; save(); }
+function saveIM() { ST.im = IM; save(); }
+function refreshText() { const o = $('#pout'); if (o) o.textContent = buildText(); const c = $('#pchk'); if (c) c.innerHTML = checkText(); }
+function refreshImage() { const o = $('#iout'); if (o) o.textContent = buildImage(); const c = $('#ichk'); if (c) c.innerHTML = checkImage(); }
+document.addEventListener('click', e => {
+  const b = e.target.closest('button, [data-ck]'); if (!b) return;
+  const d = b.dataset;
+  if (d.tab) return go(d.tab);
+  if (d.go) { const [t, s] = d.go.split(':'); return go(t, s); }
+  if (d.card) return openCard(d.card);
+  if (d.back) return goBack();
+  if (d.bm) { ST.bm = ST.bm.includes(d.bm) ? ST.bm.filter(x => x !== d.bm) : ST.bm.concat(d.bm); save(); return render(true); }
+  if (d.lt) { V.lt = d.lt; V.card = null; V.day = null; return render(); }
+  if (d.day !== undefined) { V.back.push({ tab: V.tab, card: V.card, day: V.day, how: V.how }); V.tab = 'learn'; V.card = null; V.day = +d.day; return render(); }
+  if (d.doneday !== undefined) { const i = +d.doneday; ST.done = ST.done.includes(i) ? ST.done.filter(x => x !== i) : ST.done.concat(i); save(); toast(ST.done.includes(i) ? 'おつかれさまでした' : 'もどしました'); return render(true); }
+  if (d.quizday !== undefined) { const day = D.course[+d.quizday]; newQuiz(D.mcq.filter(q => day.cards.includes(q.card))); V.day = null; V.lt = 'quiz'; return render(); }
+  if (d.quiz) { newQuiz(D.mcq); return render(); }
+  if (d.qa !== undefined) { const x = V.quiz.qs[V.quiz.i]; if (x.ans != null) return; x.ans = +d.qa; ST.qz.n = (ST.qz.n || 0) + 1; if (x.ans === 0) ST.qz.ok = (ST.qz.ok || 0) + 1; save(); return render(true); }
+  if (d.qnext) { V.quiz.i++; return render(); }
+  if (d.cat) { V.cat = d.cat; return render(true); }
+  if (d.sk && d.sk.includes(':')) { const [id, lv] = d.sk.split(':'); ST.sk[id] = +lv; save(); return render(true); }
+  if (d.sk) { V.sk = d.sk; return render(true); }
+  if (d.pt) { V.pt = d.pt; return render(); }
+  if (d.pst) { PT.st = d.pst; savePT(); return render(true); }
+  if (d.chk) { PT.chk = PT.chk.includes(d.chk) ? PT.chk.filter(x => x !== d.chk) : PT.chk.concat(d.chk); savePT(); b.setAttribute('aria-pressed', PT.chk.includes(d.chk)); return refreshText(); }
+  if (d.copy) return copy(d.copy === 'text' ? buildText() : buildImage());
+  if (d.savep || d.savei) { const t = d.savep ? buildText() : buildImage(); ST.saved.unshift({ n: d.savep ? (PT.task || '文章') + (PT.role ? '（' + PT.role + '）' : '') : '画像：' + (one('style', 1) || '') + (IM.f.what ? '・' + IM.f.what : ''), t, d: new Date().toISOString().slice(0, 10) }); ST.saved = ST.saved.slice(0, 50); save(); return toast('保存しました'); }
+  if (d.copysaved !== undefined) return copy(ST.saved[+d.copysaved].t);
+  if (d.delsaved !== undefined) { ST.saved.splice(+d.delsaved, 1); save(); return render(true); }
+  if (d.tplsc) { V.tplsc = d.tplsc; return render(true); }
+  if (d.tpl) { const t = D.tpl.find(x => x.id === d.tpl); Object.assign(PT, { role: t.role, task: t.task, reader: t.reader, ctx: t.ctx, mat: t.mat, fmt: t.fmt, len: t.len, tone: t.tone, chk: t.chk.slice(), ex: t.ex }); savePT(); V.back = []; V.card = null; V.tab = 'prompt'; V.pt = 'text'; toast('「' + t.name + '」を入れました'); return render(); }
+  if (d.im) { const [k, id] = d.im.split(':'); const g = IG(k); if (g.one) IM.s[k] = IM.s[k] === id ? '' : id; else { const a = Array.isArray(IM.s[k]) ? IM.s[k] : []; IM.s[k] = a.includes(id) ? a.filter(x => x !== id) : a.concat(id); } saveIM(); return (k === 'subj') ? render(true) : (b.parentElement.querySelectorAll('[data-im]').forEach(x => { const [kk, ii] = x.dataset.im.split(':'); const cur = IM.s[kk]; x.setAttribute('aria-pressed', Array.isArray(cur) ? cur.includes(ii) : cur === ii); }), refreshImage()); }
+  if (d.immode) { IM.mode = d.immode; saveIM(); document.querySelectorAll('[data-immode]').forEach(x => x.setAttribute('aria-pressed', x.dataset.immode === IM.mode)); return refreshImage(); }
+  if (d.imedit !== undefined) { IM.edit = d.imedit === '1'; saveIM(); return render(true); }
+  if (d.imsame) { IM.same = !IM.same; saveIM(); b.setAttribute('aria-pressed', IM.same); return refreshImage(); }
+  if (d.imkeep) { const k = d.imkeep; IM.ed.keep = IM.ed.keep.includes(k) ? IM.ed.keep.filter(x => x !== k) : IM.ed.keep.concat(k); saveIM(); b.setAttribute('aria-pressed', IM.ed.keep.includes(k)); return refreshImage(); }
+  if (d.imreset) { IM.s = {}; IM.f = {}; IM.same = false; IM.ed = { part: '', nw: '', keep: [] }; saveIM(); return render(true); }
+  if (d.nt) { V.nt = d.nt; return render(); }
+  if (d.nd) { V.nd = d.nd; V.nq = ''; return render(true); }
+  if (d.nk) { V.nk = d.nk; return render(true); }
+  if (d.tla) { V.tla = d.tla; return render(true); }
+  if (d.mt) { V.mt = d.mt; return render(); }
+  if (d.how) { V.back.push({ tab: V.tab, card: V.card, day: V.day, how: V.how }); V.tab = 'more'; V.card = null; V.how = d.how; return render(); }
+  if (d.ckreset) { ST.ck = {}; save(); return render(true); }
+  if (d.fz) { ST.fz = d.fz; save(); document.documentElement.style.setProperty('--z', d.fz); document.documentElement.setAttribute('data-fz', d.fz); return render(true); }
+  if (d.wipe) { if (confirm('学びの記録（コース・お気に入り・チェック・保存したプロンプト）をすべて消しますか？')) { const th = ST.th; ST = { th, bm: [], rc: [], done: [], sk: {}, ck: {}, qz: {}, saved: [] }; save(); toast('消しました'); render(); } return; }
+});
+document.addEventListener('change', e => { const t = e.target; if (t.dataset && t.dataset.ck !== undefined) { ST.ck[t.dataset.ck] = t.checked; save(); render(true); } });
+document.addEventListener('input', e => {
+  const t = e.target, id = t.id;
+  if (id === 'hq') { V.q = t.value; const pos = t.selectionStart; render(true); const n = $('#hq'); n.focus(); try { n.setSelectionRange(pos, pos); } catch (er) {} return; }
+  if (id === 'sq' || id === 'gq' || id === 'nq') { V[id] = t.value; const pos = t.selectionStart; render(true); const n = $('#' + id); n.focus(); try { n.setSelectionRange(pos, pos); } catch (er) {} return; }
+  const m = { p_role: 'role', p_task: 'task', p_ctx: 'ctx', p_reader: 'reader', p_fmt: 'fmt', p_len: 'len', p_tone: 'tone', p_mat: 'mat', p_ex: 'ex' };
+  if (m[id]) { PT[m[id]] = t.value; savePT(); return refreshText(); }
+  if (t.dataset && t.dataset.imf) { IM.f[t.dataset.imf] = t.value; saveIM(); if (t.dataset.imf === 'text') { const had = !!document.querySelector('[data-im^="font:"]'); if (had !== !!t.value.trim()) { const pos = t.selectionStart; render(true); const n = document.querySelector('[data-imf="text"]'); n.focus(); try { n.setSelectionRange(pos, pos); } catch (er) {} return; } } return refreshImage(); }
+  if (id === 'ed_part') { IM.ed.part = t.value; saveIM(); return refreshImage(); }
+  if (id === 'ed_nw') { IM.ed.nw = t.value; saveIM(); return refreshImage(); }
+});
+$('#thb').addEventListener('click', () => { const dk = document.documentElement.getAttribute('data-theme') === 'dark'; if (dk) document.documentElement.removeAttribute('data-theme'); else document.documentElement.setAttribute('data-theme', 'dark'); ST.th = dk ? 'l' : 'd'; save(); render(true); });
+$('#subv').textContent = '版 ' + D.ver;
+render();
+loadNews();
+if ('serviceWorker' in navigator && location.protocol === 'https:') { navigator.serviceWorker.register('sw.js').catch(() => {}); }
+</script>
+</body>
+</html>

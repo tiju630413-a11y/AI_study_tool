@@ -1,0 +1,176 @@
+# プロンプト作成の道具のデータ
+# ---------- 文章 ----------
+ROLES = ['研修の講師', '新人にやさしい先輩', 'SAP のコンサルタント', '編集者', '校閲者', '法務の確認役', 'データの分析者', '翻訳者', '企画の担当', '情報システムの担当']
+TASKS = [('要約して', 'まとめる'), ('下書きを作って', '作る'), ('わかりやすく説明して', '説明'), ('比べて', '比べる'), ('案をたくさん出して', '案'), ('誤りと分かりにくい所を直して', '直す'), ('表にまとめて', '表'), ('理解を確かめる問題を作って', '問題'), ('翻訳して', '翻訳'), ('手順書にして', '手順'), ('抜けと矛盾を指摘して', 'レビュー')]
+READERS = ['新入社員', '同じ部署の人', '上司・経営層', 'お客さま', '専門家', '一般の人']
+FORMATS = [('bul', '箇条書き'), ('tbl', '表'), ('par', '文章（段落）'), ('head', '見出しつき'), ('mail', 'メールの形'), ('step', '番号つきの手順'), ('json', 'JSON')]
+LENS = [('s', '短く（3〜5行）'), ('m', 'ふつう'), ('l', 'くわしく')]
+TONES = ['ていねい', 'やさしく', '簡潔に', '説得力のある']
+CHECKS = [
+  ('cite', '答えの根拠は、渡した資料のどこかを示して', '根拠を資料から示させる'),
+  ('idk', 'わからないこと・資料にないことは「わかりません」と書いて', 'わからないときは言わせる'),
+  ('guess', '推測で書く所は「推測」と明記して', '推測を区別させる'),
+  ('term', '専門用語には短い説明をつけて', '用語に説明'),
+  ('num', '数字・日付・固有名詞は資料のとおりにして、変えないで', '数字を変えさせない'),
+  ('anon', '個人名・会社名は出さないで', '個人名を出さない'),
+  ('ask', '足りない情報があれば、作る前に質問して', '先に質問させる'),
+]
+# 仕事での使い方の例（テンプレート）
+TPL = [
+  dict(id='t_kenshu', name='研修の目次を作る', scene='研修・教育', role='研修の講師', task='下書きを作って', reader='新入社員', fmt='head', len='m', tone='やさしく',
+       ctx='新入社員向けの「SAP の基本操作」研修（2時間）の目次を作りたい。ねらいは、画面の見方と、まちがえたときに自分で調べられること。', mat='', ex='', chk=['ask', 'term'],
+       why='役割・読み手・ねらいを書くと、レベルの合った目次になる。いきなり本文でなく、目次→確認→章ごとの本文（プロンプトの連鎖）にすると直しやすい。', care='社内の固有の手順は、あとで必ず人が確かめる。', cards=['prompt', 'agentpat']),
+  dict(id='t_quiz', name='研修の確認クイズを作る', scene='研修・教育', role='研修の講師', task='理解を確かめる問題を作って', reader='新入社員', fmt='tbl', len='m', tone='やさしく',
+       ctx='研修のあとに、理解を確かめる4択の問題を5問作りたい。答えと、なぜその答えかの説明もほしい。', mat='（ここに研修の資料の本文を貼る）', ex='問題：〜　選択肢：A〜D　答え：B　説明：〜', chk=['cite', 'num'],
+       why='資料を渡して「資料のどこから出したか」を示させると、資料にないことを問題にしにくい。例の形を見せると表の形がそろう。', care='まちがった答えが「正解」になっていないか、必ず人が解いて確かめる。', cards=['fewshot', 'halluc']),
+  dict(id='t_minutes', name='議事録をまとめる', scene='会議', role='編集者', task='要約して', reader='同じ部署の人', fmt='head', len='m', tone='簡潔に',
+       ctx='会議のメモから議事録を作りたい。「決まったこと」「宿題（だれが・いつまで）」「次回までに確かめること」に分けてほしい。', mat='（ここに会議のメモを貼る）', ex='', chk=['num', 'idk', 'anon'],
+       why='分けたい見出しを先に書くと、抜けが減る。メモにない宿題を作らないよう「わからないは、わからない」と書かせる。', care='社外の人の名前や未公開の情報は、社内の認められた AI だけで扱う。', cards=['prompt', 'leak']),
+  dict(id='t_mail', name='メールの返信の下書き', scene='連絡', role='新人にやさしい先輩', task='下書きを作って', reader='お客さま', fmt='mail', len='s', tone='ていねい',
+       ctx='お客さまから納期の問い合わせが来た。今は確認中で、明日の15時までに回答すると伝えたい。', mat='（ここに相手のメールを貼る。名前や社名は A社・Bさん に置きかえる）', ex='', chk=['anon'],
+       why='伝えたいこと（確認中・回答の期限）を自分で決めてから頼むと、AI が約束を作り出さない。', care='送る前に、日付・名前・約束の内容を人が確かめる。', cards=['prompt', 'leak']),
+  dict(id='t_review', name='設計書・仕様書のレビュー', scene='開発・導入', role='SAP のコンサルタント', task='抜けと矛盾を指摘して', reader='専門家', fmt='tbl', len='l', tone='簡潔に',
+       ctx='追加開発の機能の設計書をレビューしてほしい。観点は、例外のときの動き、権限、移送、テストのしかた、性能。', mat='（ここに設計書を貼る）', ex='', chk=['cite', 'guess', 'ask'],
+       why='観点を並べると、見落としが減る。指摘ごとに「設計書のどこか」を示させると、確かめやすい。', care='AI の指摘は「候補」。採るかどうかは担当者が決める。', cards=['longdoc', 'factcheck']),
+  dict(id='t_sap', name='SAP の調べもの', scene='開発・導入', role='SAP のコンサルタント', task='わかりやすく説明して', reader='新入社員', fmt='step', len='m', tone='やさしく',
+       ctx='S/4HANA で、購買依頼から発注を作る流れを、新人向けに手順で説明したい。トランザクションやアプリの名前もつけてほしい。', mat='', ex='', chk=['idk', 'guess', 'term'],
+       why='版や画面は会社でちがうので、推測を区別させる。手順の形を指定すると、そのまま研修に使いやすい。', care='トランザクションやアプリの名前は、SAP の公式のヘルプと自社の環境で必ず確かめる。', cards=['halluc', 'factcheck', 'ground']),
+  dict(id='t_sum', name='長い資料を要約する（根拠つき）', scene='読む', role='データの分析者', task='要約して', reader='上司・経営層', fmt='bul', len='s', tone='簡潔に',
+       ctx='長い報告書を、上司が1分で読める要点にしたい。要点ごとに、元の資料のどこに書いてあるかも示してほしい。', mat='（ここに資料を貼る。いくつかなら「資料1」「資料2」と区切る）', ex='', chk=['cite', 'num'],
+       why='長い資料は先に、質問は最後に。根拠の場所を示させると、まちがいを見つけやすい。', care='数字は元の資料と照らす。', cards=['longdoc', 'ground']),
+  dict(id='t_excel', name='表計算の式を作る', scene='データ', role='データの分析者', task='わかりやすく説明して', reader='同じ部署の人', fmt='step', len='m', tone='簡潔に',
+       ctx='Excel で、A列の日付ごとに、C列の金額の合計を出す式がほしい。式の意味も1行で説明して。', mat='（列の名前と、データの例を2〜3行。本物の金額や顧客名は入れない）', ex='', chk=['ask'],
+       why='列の名前と例を見せると、式がそのまま使える形になる。', care='小さなデータで、答えが合うか必ず試す。', cards=['fewshot', 'factcheck']),
+  dict(id='t_proof', name='文章を校正する', scene='書く', role='校閲者', task='誤りと分かりにくい所を直して', reader='一般の人', fmt='tbl', len='m', tone='ていねい',
+       ctx='社内報の記事を校正してほしい。誤字・脱字、意味が二通りに読める所、長すぎる文を、直す前と直した後の表で示して。', mat='（ここに文章を貼る）', ex='', chk=['num'],
+       why='「直す前と後の表」と形を指定すると、どこを直したかが一目でわかる。', care='固有名詞や数字は、AI に直させない（変えないで、と書く）。', cards=['prompt']),
+  dict(id='t_trans', name='英語のメールを訳す・書く', scene='連絡', role='翻訳者', task='翻訳して', reader='専門家', fmt='par', len='m', tone='ていねい',
+       ctx='海外のパートナーからの英語のメールを日本語に訳し、そのあと、ていねいな英語の返信の下書きを作って。返信では、来週の会議の日程を2案出したい。', mat='（ここにメールを貼る）', ex='', chk=['num', 'term'],
+       why='訳と返信を分けて頼むと、それぞれの品質が上がる。日程などは自分で決めた案を書く。', care='契約や金額にかかわる内容は、訳を人が確かめる。', cards=['prompt', 'agentpat']),
+  dict(id='t_idea', name='アイデアを出してしぼる', scene='企画', role='企画の担当', task='案をたくさん出して', reader='同じ部署の人', fmt='tbl', len='m', tone='簡潔に',
+       ctx='部署の業務で AI を試す候補を20個出し、そのあと「効果」「始めやすさ」「リスク」の3つで点をつけて、上位5つを選んで。', mat='（部署の主な業務を箇条書きで）', ex='', chk=['guess'],
+       why='まず広げて、次に基準でしぼる、の2段階にすると、偏りの少ない案になる。基準を先に書くのが評価の考え方。', care='点数は AI の目安。最後は人が話し合って決める。', cards=['eval', 'agentpat']),
+  dict(id='t_manual', name='手順書（マニュアル）を作る', scene='書く', role='情報システムの担当', task='手順書にして', reader='新入社員', fmt='step', len='l', tone='やさしく',
+       ctx='新しく入った人向けに、パソコンの初期設定の手順書を作りたい。つまずきやすい所には「注意」をつけて。', mat='（ここに作業のメモを貼る）', ex='', chk=['ask', 'idk'],
+       why='読み手と目的を書くと、レベルの合った手順になる。メモにない手順を作らせないのが大事。', care='実際に手順どおりにやってみて確かめる。', cards=['prompt', 'factcheck']),
+  dict(id='t_easy', name='専門の話をやさしく説明する', scene='研修・教育', role='新人にやさしい先輩', task='わかりやすく説明して', reader='新入社員', fmt='par', len='m', tone='やさしく',
+       ctx='「RAG」を、IT にくわしくない新入社員に、身近なたとえを1つ使って説明したい。最後に、理解を確かめる質問を1つつけて。', mat='', ex='', chk=['term'],
+       why='読み手と、たとえ・確かめの質問という形を指定すると、研修でそのまま使える説明になる。', care='たとえは正確さが落ちることがある。大事な所はくわしい説明と合わせる。', cards=['prompt', 'rag']),
+  dict(id='t_compare', name='ツールや案を比べて表にする', scene='企画', role='データの分析者', task='比べて', reader='上司・経営層', fmt='tbl', len='m', tone='簡潔に',
+       ctx='社内で使う生成 AI のサービスを3つ比べたい。観点は、料金、データが学習に使われるか、管理の機能、日本語の質。わからない所は「要確認」と書いて。', mat='（ここに各社の公式のページの内容を貼る）', ex='', chk=['cite', 'idk', 'num'],
+       why='資料を渡して、わからない所は「要確認」にさせると、AI の古い知識で表が埋まるのを防げる。', care='料金と条件はすぐ変わる。公式のページの日付を残す。', cards=['ground', 'factcheck']),
+]
+TPL_SCENES = ['研修・教育', '会議', '連絡', '開発・導入', '読む', '書く', 'データ', '企画']
+
+# ---------- 画像 ----------
+# 各選択肢：[id, 表示, 日本語の言い方, 英語の言い方, タグ（Stable Diffusion 系）]
+IMG = [
+ dict(k='ar', t='用途と比', one=True, opts=[
+   ['a11', 'アイコン（1:1）', '', 'an icon', '', '1:1'], ['a45', 'SNS の投稿（4:5）', '', 'a social media post', '', '4:5'], ['a169', 'スライド・サムネ（16:9）', '', 'a slide or thumbnail', '', '16:9'],
+   ['a916', '縦の壁紙・ストーリー（9:16）', '', 'a vertical wallpaper or story', '', '9:16'], ['a32', '写真（3:2）', '', 'a photo print', '', '3:2'], ['a23', 'ポスター（2:3）', '', 'a poster', '', '2:3']]),
+ dict(k='style', t='画風', one=True, opts=[
+   ['s_photo', '写真のよう', '写真のようにリアルな画像', 'a photorealistic photograph', 'photorealistic, photo'],
+   ['s_cine', '映画のワンシーン', '映画のワンシーンのような画像', 'a cinematic film still', 'cinematic still, film grain'],
+   ['s_water', '水彩のイラスト', 'やさしい水彩のイラスト', 'a soft watercolor illustration', 'watercolor illustration'],
+   ['s_anime', 'アニメ風', 'アニメ風のイラスト', 'an anime-style illustration', 'anime style, cel shading'],
+   ['s_3d', '3D の CG', 'やわらかい 3D の CG', 'a soft 3D render', '3d render, soft lighting'],
+   ['s_flat', 'フラットなデザイン', 'シンプルなフラットデザインのイラスト', 'a simple flat-design illustration', 'flat design, vector, minimal'],
+   ['s_sketch', '鉛筆のスケッチ', '鉛筆のスケッチ', 'a pencil sketch', 'pencil sketch, graphite'],
+   ['s_oil', '油絵', '油絵', 'an oil painting', 'oil painting, brush strokes'],
+   ['s_pixel', 'ピクセルアート', 'ピクセルアート', 'pixel art', 'pixel art, 16-bit'],
+   ['s_icon', '図解・アイコン', '説明用のシンプルな図解', 'a clean explanatory diagram-style illustration', 'infographic, clean icon style']]),
+ dict(k='subj', t='主題', one=True, opts=[
+   ['u_person', '人物', '', '', ''], ['u_animal', '動物', '動物', 'an animal', 'animal'], ['u_object', '物・商品', '商品', 'a product', 'product shot'],
+   ['u_land', '風景', '風景', 'a landscape', 'landscape'], ['u_room', '建物・部屋', '室内', 'an interior space', 'interior'], ['u_food', '料理', '料理', 'a dish of food', 'food photography']]),
+ dict(k='what', t='主題をくわしく（自由に）', free='例：白い陶器のマグカップ／柴犬／海辺の灯台'),
+ # 人物
+ dict(k='age', t='年代', one=True, who=True, opts=[
+   ['g20', '20代', '20代の', 'in their twenties', '20s'], ['g30', '30代', '30代の', 'in their thirties', '30s'], ['g40', '40代', '40代の', 'in their forties', '40s'],
+   ['g50', '50代', '50代の', 'in their fifties', '50s'], ['g60', '60代以上', '60代以上の', 'in their sixties or older', 'senior']]),
+ dict(k='sex', t='性別の表現', one=True, who=True, opts=[
+   ['x_f', '女性', '女性', 'woman', 'woman'], ['x_m', '男性', '男性', 'man', 'man'], ['x_n', '決めない', '人', 'person', 'person']]),
+ dict(k='num', t='人数', one=True, who=True, opts=[
+   ['n1', '1人', '1人の', 'one', 'solo, 1person'], ['n2', '2人', '2人の', 'two', '2people'], ['n3', '少人数（3〜4人）', '3〜4人の', 'a small group of three or four', 'small group']]),
+ dict(k='face', t='顔', who=True, opts=[
+   ['f_oval', '卵形の輪郭', '卵形の輪郭', 'an oval face', 'oval face'], ['f_round', '丸顔', '丸顔', 'a round face', 'round face'], ['f_long', '面長', '面長の顔', 'a long face', 'long face'],
+   ['f_almond', '切れ長の目', '切れ長の目', 'almond-shaped eyes', 'almond eyes'], ['f_bigeye', '丸く大きな目', '丸く大きな目', 'large round eyes', 'large round eyes'],
+   ['f_freck', 'そばかす', 'うすいそばかす', 'light freckles', 'freckles'], ['f_beard', '短いひげ', '短く整えたひげ', 'a short neat beard', 'short beard'],
+   ['f_glass', '細いフレームのめがね', '細いフレームのめがね', 'thin-framed glasses', 'thin glasses'], ['f_round_g', '丸いめがね', '丸いフレームのめがね', 'round glasses', 'round glasses'],
+   ['f_skin', '自然な肌の質感', '自然な肌の質感', 'natural skin texture', 'natural skin texture']]),
+ dict(k='hlen', t='髪の長さ', one=True, who=True, opts=[
+   ['h_vs', 'ベリーショート', 'ベリーショート', 'very short', 'very short hair'], ['h_s', 'ショート', 'ショート', 'short', 'short hair'],
+   ['h_bob', 'ボブ', 'ボブ', 'bob-length', 'bob cut'], ['h_m', 'ミディアム', '肩までの長さ', 'shoulder-length', 'medium hair'], ['h_l', 'ロング', 'ロング', 'long', 'long hair']]),
+ dict(k='hstyle', t='髪の形', who=True, opts=[
+   ['hs_str', 'ストレート', 'まっすぐ', 'straight', 'straight hair'], ['hs_wave', 'ゆるいウェーブ', 'ゆるいウェーブ', 'softly wavy', 'wavy hair'],
+   ['hs_curl', 'くせ毛・パーマ', 'くせ毛', 'curly', 'curly hair'], ['hs_up', 'まとめ髪', '後ろでまとめている', 'tied back', 'hair tied back'],
+   ['hs_pony', 'ポニーテール', 'ポニーテール', 'in a ponytail', 'ponytail'], ['hs_bun', 'お団子', 'お団子', 'in a bun', 'hair bun'], ['hs_fade', '刈り上げ', '横を短く刈り上げている', 'with short faded sides', 'fade haircut'],
+   ['hs_bang', '前髪あり', '前髪がある', 'with bangs', 'bangs'], ['hs_side', '前髪を横に流す', '前髪を横に流している', 'with side-swept bangs', 'side-swept bangs']]),
+ dict(k='hcol', t='髪の色', one=True, who=True, opts=[
+   ['hc_bk', '黒', '黒', 'black', 'black hair'], ['hc_dbr', 'こげ茶', 'こげ茶色', 'dark brown', 'dark brown hair'], ['hc_br', '明るい茶', '明るい茶色', 'light brown', 'light brown hair'],
+   ['hc_gr', 'グレー', 'グレー', 'gray', 'gray hair'], ['hc_sv', '銀色', '銀色', 'silver', 'silver hair']]),
+ dict(k='expr', t='表情', one=True, who=True, opts=[
+   ['e_smile', '自然な笑顔', '自然な笑顔', 'a natural smile', 'gentle smile'], ['e_laugh', '大きな笑顔', '歯を見せた明るい笑顔', 'a big bright smile', 'laughing'],
+   ['e_calm', 'おだやか', 'おだやかな表情', 'a calm expression', 'calm expression'], ['e_serious', 'まじめ', '真剣な表情', 'a serious expression', 'serious expression'],
+   ['e_think', '考えている', '考えこんだ表情', 'a thoughtful expression', 'thoughtful'], ['e_conf', '自信がある', '自信のある表情', 'a confident expression', 'confident'],
+   ['e_surp', 'おどろき', 'おどろいた表情', 'a surprised expression', 'surprised']]),
+ dict(k='pose', t='ポーズ・動作', one=True, who=True, opts=[
+   ['p_stand', '正面に立つ', 'カメラに向かって立っている', 'standing and facing the camera', 'standing, facing viewer'],
+   ['p_arms', '腕を組む', '腕を組んで立っている', 'standing with arms crossed', 'arms crossed'],
+   ['p_wave', '手を振る', '片手を上げて手を振っている', 'waving one hand', 'waving'],
+   ['p_pc', '座って PC 作業', '机でノートパソコンを使っている', 'sitting at a desk working on a laptop', 'sitting, using laptop'],
+   ['p_walk', '歩いている', '前を向いて歩いている', 'walking forward', 'walking'],
+   ['p_explain', '説明している', 'ホワイトボードの前で説明している', 'explaining in front of a whiteboard', 'presenting, whiteboard'],
+   ['p_look', 'ふり返る', '肩ごしにふり返っている', 'looking back over the shoulder', 'looking back'],
+   ['p_cup', 'カップを持つ', '両手でカップを持っている', 'holding a cup with both hands', 'holding cup'],
+   ['p_talk', '2人で話す', '向かい合って話している', 'talking face to face', 'conversation']]),
+ dict(k='wear', t='服装', one=True, who=True, opts=[
+   ['w_suit', 'スーツ', '紺色のスーツ', 'a navy suit', 'navy suit'], ['w_bc', 'ビジネスカジュアル', 'ジャケットとシャツのビジネスカジュアル', 'business casual with a blazer', 'business casual, blazer'],
+   ['w_work', '作業着', '作業着とヘルメット', 'work clothes and a hard hat', 'workwear, hard hat'], ['w_lab', '白衣', '白衣', 'a white lab coat', 'lab coat'],
+   ['w_tee', 'T シャツ', '無地の T シャツ', 'a plain T-shirt', 'plain t-shirt'], ['w_knit', 'ニット', 'やわらかなニットのセーター', 'a soft knit sweater', 'knit sweater'],
+   ['w_coat', 'コート', 'ベージュのトレンチコート', 'a beige trench coat', 'trench coat'], ['w_kimono', '着物', '落ち着いた色の着物', 'a kimono in muted colors', 'kimono']]),
+ dict(k='item', t='小物', who=True, opts=[
+   ['i_pc', 'ノート PC', 'ノートパソコン', 'a laptop', 'laptop'], ['i_tab', 'タブレット', 'タブレット', 'a tablet', 'tablet'], ['i_cup', 'コーヒー', 'コーヒーカップ', 'a coffee cup', 'coffee cup'],
+   ['i_book', '本', '本', 'a book', 'book'], ['i_doc', '書類', '書類のファイル', 'a document folder', 'documents']]),
+ # 場面
+ dict(k='bg', t='背景・場所', one=True, opts=[
+   ['b_office', 'オフィス', '明るいオフィス', 'a bright modern office', 'modern office'], ['b_meet', '会議室', 'ガラス張りの会議室', 'a glass-walled meeting room', 'meeting room'],
+   ['b_factory', '工場', '清潔な工場の中', 'a clean factory floor', 'factory'], ['b_ware', '倉庫', '棚が並ぶ倉庫', 'a warehouse with tall shelves', 'warehouse'],
+   ['b_class', '研修室', '研修室', 'a training room', 'classroom'], ['b_cafe', 'カフェ', '木のぬくもりのあるカフェ', 'a cozy wooden cafe', 'cafe'],
+   ['b_city', '街', '都会の通り', 'a city street', 'city street'], ['b_park', '公園', '緑の多い公園', 'a green park', 'park'], ['b_sea', '海辺', '海辺', 'a seaside', 'seaside'],
+   ['b_mount', '山', '山の景色', 'a mountain landscape', 'mountains'], ['b_studio', '白いスタジオ', '白いスタジオの背景', 'a plain white studio background', 'white background, studio'],
+   ['b_plain', '単色の背景', '淡い単色の背景', 'a soft solid-color background', 'simple background']]),
+ dict(k='time', t='時間・天気', one=True, opts=[
+   ['t_morn', '朝', '朝', 'in the morning', 'morning'], ['t_noon', '昼', '昼', 'at midday', 'daytime'], ['t_gold', '夕方（ゴールデンアワー）', '夕方のゴールデンアワー', 'during golden hour', 'golden hour'],
+   ['t_night', '夜', '夜', 'at night', 'night'], ['t_rain', '雨', '雨の日', 'on a rainy day', 'rain'], ['t_snow', '雪', '雪の日', 'on a snowy day', 'snow'], ['t_cloud', 'くもり', 'くもりの日', 'on an overcast day', 'overcast']]),
+ dict(k='light', t='光', one=True, opts=[
+   ['l_soft', 'やわらかい自然光', 'やわらかい自然光', 'soft natural light', 'soft natural lighting'], ['l_win', '窓からの光', '窓から入る光', 'light coming through a window', 'window light'],
+   ['l_studio', 'スタジオの3点の光', 'スタジオの3点照明', 'three-point studio lighting', 'studio lighting'], ['l_back', '逆光', '逆光で輪郭が光る', 'backlighting with a glowing rim', 'backlit, rim light'],
+   ['l_neon', 'ネオン', 'ネオンの光', 'neon lighting', 'neon lights'], ['l_drama', '明暗が強い', '明暗の強いドラマチックな光', 'dramatic high-contrast lighting', 'dramatic lighting']]),
+ dict(k='shot', t='構図（写る範囲）', one=True, opts=[
+   ['c_close', '顔のアップ', '顔のアップ', 'a close-up of the face', 'close-up'], ['c_bust', '胸から上', '胸から上', 'a chest-up shot', 'upper body'], ['c_waist', '腰から上', '腰から上', 'a waist-up shot', 'cowboy shot'],
+   ['c_full', '全身', '全身', 'a full-body shot', 'full body'], ['c_wide', '引き（人は小さく）', '引きで、人は小さく', 'a wide shot with the subject small in frame', 'wide shot']]),
+ dict(k='angle', t='カメラの角度', one=True, opts=[
+   ['v_eye', '目の高さ', '目の高さから', 'from eye level', 'eye level'], ['v_low', '下から（あおり）', '低い位置から見上げて', 'from a low angle looking up', 'low angle'],
+   ['v_high', '上から', '少し上から見下ろして', 'from a slightly high angle', 'high angle'], ['v_top', '真上から', '真上から', 'from directly overhead', 'top-down view'], ['v_side', '横から', '横から', 'from the side', 'side view']]),
+ dict(k='lens', t='レンズ', one=True, opts=[
+   ['z_24', '広角（24mm）', '24mm の広角レンズで', 'shot on a 24mm wide-angle lens', '24mm, wide angle'], ['z_35', '35mm', '35mm のレンズで', 'shot on a 35mm lens', '35mm'],
+   ['z_50', '50mm', '50mm のレンズで', 'shot on a 50mm lens', '50mm'], ['z_85', 'ポートレート（85mm）', '85mm のポートレートレンズで', 'shot on an 85mm portrait lens', '85mm, portrait'],
+   ['z_200', '望遠（200mm）', '200mm の望遠レンズで', 'shot on a 200mm telephoto lens', 'telephoto'], ['z_macro', 'マクロ', 'マクロレンズで細部まで', 'shot with a macro lens', 'macro']]),
+ dict(k='dof', t='ピント', one=True, opts=[
+   ['d_bokeh', '背景をぼかす', '背景はやわらかくぼかして', 'with a softly blurred background', 'bokeh, shallow depth of field'], ['d_deep', '全体にピント', '全体にピントを合わせて', 'with everything in sharp focus', 'deep focus']]),
+ dict(k='tone', t='色調', one=True, opts=[
+   ['o_nat', '自然な色', '自然な色合い', 'natural colors', 'natural colors'], ['o_warm', 'あたたかい', 'あたたかみのある色', 'warm tones', 'warm tones'], ['o_cool', 'すずしい', 'すずしげな青みの色', 'cool bluish tones', 'cool tones'],
+   ['o_pastel', 'パステル', 'やさしいパステルカラー', 'soft pastel colors', 'pastel colors'], ['o_mono', 'モノクロ', 'モノクロ', 'black and white', 'monochrome'], ['o_vivid', '鮮やか', '鮮やかな色', 'vivid saturated colors', 'vivid colors']]),
+ dict(k='mood', t='雰囲気', opts=[
+   ['m_bright', '明るい', '明るい', 'bright', 'cheerful'], ['m_calm', '落ち着いた', '落ち着いた', 'calm', 'calm'], ['m_pro', 'プロらしい', '信頼感のある', 'professional and trustworthy', 'professional'],
+   ['m_fun', '楽しい', '楽しげな', 'playful', 'playful'], ['m_future', '未来的', '未来的な', 'futuristic', 'futuristic'], ['m_retro', 'なつかしい', 'なつかしい', 'nostalgic', 'nostalgic']]),
+ dict(k='text', t='画像に入れる文字（入れないなら空のまま）', free='例：新入社員研修 2027'),
+ dict(k='font', t='文字の書体', one=True, opts=[
+   ['ft_goth', 'ゴシック体', '太いゴシック体', 'a bold sans-serif typeface', 'bold sans-serif text'], ['ft_min', '明朝体', '上品な明朝体', 'an elegant serif typeface', 'serif text'], ['ft_hand', '手書き風', '手書き風の文字', 'a hand-lettered style', 'hand-lettering']]),
+ dict(k='avoid', t='入れたくないもの', opts=[
+   ['v_text', '文字・ロゴ', '文字やロゴのない、すっきりした画面にする', 'no text or logos', 'text, logo, watermark'], ['v_hand', '不自然な手', '手は自然な5本の指にする', 'natural hands with five fingers', 'extra fingers, deformed hands'],
+   ['v_extra', '人の数が増える', '人数は指定どおりにする', 'exactly the requested number of people', 'extra people, duplicate'], ['v_blur', 'ぼやけ', 'くっきりと鮮明に仕上げる', 'sharp and crisp', 'blurry, low quality'],
+   ['v_dist', '顔のゆがみ', '顔立ちは自然で整った形にする', 'natural, well-proportioned facial features', 'distorted face']]),
+ dict(k='extra', t='付け足し（自由に）', free='例：窓の外に桜が見える'),
+]
+IMG_MODES = [('gem', 'Gemini（自然な文・日本語）'), ('gemen', 'Gemini・ChatGPT（英語）'), ('head', '見出しつき（どの AI でも）'), ('sd', 'Stable Diffusion 系（タグ）'), ('mj', 'Midjourney')]

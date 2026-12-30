@@ -1,0 +1,29 @@
+{
+ "name": "AI 学習ツール",
+ "short_name": "AI学習",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#f5f4f9",
+ "theme_color": "#1d1b3a",
+ "lang": "ja",
+ "description": "AI のしくみ・プロンプト・毎日のニュース・安全な使い方を、公式の情報と日付つきで学ぶ非公式のツール",
+ "icons": [
+  {
+   "src": "icons/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icons/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icons/maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

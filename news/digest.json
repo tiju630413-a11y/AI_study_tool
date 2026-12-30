@@ -1,1 +1,108 @@
-{"days": []}
+{
+ "days": [
+  {
+   "d": "2026-12-30",
+   "sum": "Gemini 4 のコード流出、Google の1年のまとめ、エージェントの道具の更新。",
+   "at": "2026-12-30 11:12",
+   "items": [
+    {
+     "t": "Gemini 4 の2モデルのコードが流出",
+     "b": "Google は12月29日（米国時間）、Gemini を置いた独立したテスト環境に12月24・25日に不正な侵入があり、Gemini 4 Hydrogen と Carbon のコードの複製が持ち出されたと発表した。従業員の認証情報にかかわる弱点が使われた。",
+     "w": "顧客のデータへの影響はないとしているが、モデルそのものが攻撃の的になることを示した。",
+     "tag": [
+      "安全とセキュリティ",
+      "モデル"
+     ],
+     "src": [
+      {
+       "n": "Impress Watch",
+       "u": "https://www.watch.impress.co.jp/docs/news/2168741.html"
+      },
+      {
+       "n": "ITmedia NEWS",
+       "u": "https://www.itmedia.co.jp/news/article/2612/30/2000004477/"
+      }
+     ]
+    },
+    {
+     "t": "Google が2026年の60の発表をまとめる",
+     "b": "Gemini 3.1 から 3.8、Gemini 4 の Argon・Carbon・Neon・Hydrogen・Titanium・Helium、画像の Nano Banana 2・3、公開モデルの Gemma 4 など、1年の主な発表を月ごとに整理した。",
+     "w": "1年の流れを、公式の一覧で振り返れる。",
+     "tag": [
+      "モデル",
+      "製品"
+     ],
+     "src": [
+      {
+       "n": "Google",
+       "u": "https://blog.google/innovation-and-ai/technology/ai/google-announcements-recap-2026/"
+      }
+     ]
+    },
+    {
+     "t": "Claude のアプリの端末情報の部品を削除",
+     "b": "Claude のアプリに、公表されていなかった端末の情報を集める部品があったと ITmedia が報じた。Anthropic はその部品を削除し、経緯を説明したという。",
+     "w": "AI のアプリが端末で何をしているかを確かめる目が強まっている。",
+     "tag": [
+      "安全とセキュリティ",
+      "製品"
+     ],
+     "src": [
+      {
+       "n": "ITmedia NEWS",
+       "u": "https://www.itmedia.co.jp/news/article/2612/29/2000004472/"
+      }
+     ]
+    },
+    {
+     "t": "源内の基盤モデルの使用権を公募",
+     "b": "デジタル庁は12月28日、ガバメント AI「源内」で使う基盤モデルの使用権を買うための公募を出した。目的として、AI ソブリンティ（自国で AI を確保・管理できること）をあげている。",
+     "w": "政府が、自分で管理できる AI の土台を持とうとしている。",
+     "tag": [
+      "日本",
+      "政策と法令"
+     ],
+     "src": [
+      {
+       "n": "デジタル庁",
+       "u": "https://www.digital.go.jp/policies/genai/cf9e35b6-77e5-4379-ba20-adcdba5bbb5b"
+      }
+     ]
+    },
+    {
+     "t": "Google、エージェントの道具 ADK 2.0 と A2A の例",
+     "b": "Google は、エージェントを作る道具 ADK の Java 版と Kotlin 版の 2.0 を出し、ワークフローをグラフの形で組めるようにした。別の記事で、A2A の決まりで Gemini Enterprise のエージェントを呼び出す方法も紹介した。",
+     "w": "エージェントどうしをつなぐ決まりが、実務の道具に入ってきている。",
+     "tag": [
+      "エージェント"
+     ],
+     "src": [
+      {
+       "n": "Google for Developers",
+       "u": "https://developers.googleblog.com/announcing-adk-for-java-20-graph-based-workflows-for-production-jvm-agents/"
+      },
+      {
+       "n": "Google for Developers",
+       "u": "https://developers.googleblog.com/beyond-the-chat-window-calling-gemini-enterprise-agents-with-a2a/"
+      }
+     ]
+    },
+    {
+     "t": "AWS、Bedrock で OpenAI のエージェントをプレビュー",
+     "b": "AWS は、Amazon Bedrock Managed Agents for OpenAI をプレビューとして紹介した。",
+     "w": "クラウドの中で、ほかの会社のエージェントを使う選択肢が広がっている。",
+     "tag": [
+      "エージェント",
+      "製品"
+     ],
+     "src": [
+      {
+       "n": "AWS Machine Learning Blog",
+       "u": "https://aws.amazon.com/blogs/machine-learning/introducing-amazon-bedrock-managed-agents-for-openai-preview/"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
