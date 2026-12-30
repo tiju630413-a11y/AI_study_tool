@@ -1,0 +1,48 @@
+{
+  "_": "活用例の分け方。tools/check_examples.py・build/build.py・毎朝の整理で使う。id は変えない。",
+  "src": [
+    ["qiita", "Qiita"],
+    ["zenn", "Zenn"],
+    ["bsky", "Bluesky"]
+  ],
+  "use": [
+    ["write", "文章・メール"],
+    ["sum", "要約・議事録"],
+    ["res", "調べもの"],
+    ["idea", "企画・アイデア"],
+    ["doc", "資料・設計書"],
+    ["data", "データ・表"],
+    ["learn", "学び・研修"],
+    ["code", "コード・開発"],
+    ["auto", "自動化・エージェント"],
+    ["media", "画像・動画"],
+    ["review", "見直し・評価"],
+    ["life", "暮らし・個人"]
+  ],
+  "kata": [
+    ["role", "役割と読み手を決める", ["prompt"]],
+    ["ctx", "背景と材料を渡す", ["prompt", "longdoc"]],
+    ["ex", "例を見せる", ["fewshot"]],
+    ["fmt", "形を決める（表・字数・JSON）", ["struct"]],
+    ["split", "分けて頼む", ["chain"]],
+    ["think", "考えてから答えさせる", ["cot", "reason"]],
+    ["ask", "先に質問させる", ["prompt"]],
+    ["critic", "批評役・反対役を置く", ["eval"]],
+    ["ground", "根拠を示させ、確かめる", ["ground", "factcheck"]],
+    ["rubric", "採点の基準を渡す", ["eval"]],
+    ["neg", "やらないことを書く", ["prompt"]],
+    ["reuse", "ひな形・専用の AI にして使い回す", ["sysprompt", "gem", "skill"]],
+    ["meta", "AI に頼み方を直させる", ["metap"]],
+    ["guard", "任せる範囲と承認を決める", ["excess", "guard"]]
+  ],
+  "tool": ["ChatGPT", "Claude", "Gemini", "Copilot", "どの AI でも", "その他"],
+  "skip": [
+    ["thin", "中身が薄い・具体的な頼み方がない"],
+    ["dev", "開発の内部の話で、頼み方の例ではない"],
+    ["ad", "宣伝・販売が中心"],
+    ["dup", "ほかの例と同じ内容"],
+    ["unsafe", "安全でない・不適切"],
+    ["unread", "本文を読めなかった"],
+    ["other", "その他"]
+  ]
+}
