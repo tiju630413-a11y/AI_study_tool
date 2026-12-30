@@ -1,5 +1,5 @@
 // AI 学習ツール：一度ひらいたページをこのブラウザに残し、電波がなくても開けるようにする
-const V = 'ai-202612302253';
+const V = 'ai-202612310552';
 const CORE = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(V).then(c => c.addAll(CORE)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('ai-') && k !== V).map(k => caches.delete(k)))).then(() => self.clients.claim())); });

@@ -112,6 +112,18 @@ async def main():
         await pg.evaluate("(()=>{IM.step='use';IM.prc='my';render(true)})()"); await pg.wait_for_timeout(120)
         await pg.click('#iprl [data-immydel]'); await pg.wait_for_timeout(250)
         print('myset deleted', await pg.evaluate("ST.myim.length===0"))
+        # 人気のパーツのセット（顔立ち・髪型・ファッション）、さがすことば、コスチューム・水着のタブ
+        r = await pg.evaluate("""(()=>{const out=[];D.partsets.forEach(p=>{const kd=p.g==='m'?'km':p.g==='f'?'kf':'kp';IM.md='new';IM.s={kind:kd};IM.f={};IM.step=p.step;render(true);
+          const b=document.querySelector('[data-impset="'+p.id+'"]'); if(!b){out.push('nobtn '+p.id);return;} b.click(); if(!partOn(p))out.push('notapplied '+p.id); const c=imConflicts(); if(c.length)out.push('cf '+p.id);
+          ['gem','gemen','sd','mj','head'].forEach(m=>{IM.mode=m;const t=buildImage();if(/undefined|null|NaN|（）|、。|。、|、、|。。/.test(t))out.push('bad '+p.id+' '+m)});});IM.mode='gem';return [D.partsets.length,out]})()""")
+        print('partsets', r)
+        await pg.evaluate("(()=>{IM.md='new';IM.s={kind:'kf'};IM.step='face';render(true)})()"); await pg.wait_for_timeout(120); await shot('partset_face'); bad['partset'] = await pg.evaluate(ovf)
+        await pg.evaluate("(()=>{IM.s={kind:'kf'};IM.step='use';render(true)})()")
+        hits = {}
+        for q in ['バニーガール', 'チアガール', 'ビキニ', 'ナース']:
+            await pg.fill('#imq', q); await pg.wait_for_timeout(120); hits[q] = await pg.evaluate("document.querySelectorAll('#istep [data-im]').length")
+        await pg.fill('#imq', ''); print('alias search', hits)
+        await pg.evaluate("(()=>{IM.prc='g_cos';render(true)})()"); print('cos tab', await pg.evaluate("document.querySelectorAll('#iprl [data-impre]').length"))
         # 文字の色と位置
         await pg.evaluate("(()=>{IM.s={kind:'kland',terrain:'tr_fuji',textcol:'tc_gold',textpos:'tp_top',font:'ft_brush'};IM.f={text:'謹賀新年'};IM.mode='gem';render(true)})()")
         print('text gem', await pg.evaluate("buildImage()"))
@@ -190,6 +202,10 @@ async def main():
         print('video search ドローン', await pg.evaluate("[...document.querySelectorAll('#vstep [data-vm]')].map(b=>b.dataset.vm).join(' ')"))
         await pg.click('[data-vqclr="1"]'); await pg.wait_for_timeout(100)
         await pg.evaluate("(()=>{VD.prc='g_m';render(true)})()"); print('video male tab', await pg.evaluate("document.querySelectorAll('#vprl [data-vpre]').length"), await pg.evaluate("D.vidpresets.filter(p=>p.s.kind==='km').length"))
+        await pg.evaluate("(()=>{VD.how='text';VD.s={kind:'kf'};VD.step='what';render(true)})()"); await pg.wait_for_timeout(120)
+        nb = await pg.evaluate("document.querySelectorAll('[data-vpset]').length")
+        await pg.click('[data-vpset="fw_bikini"]'); await pg.wait_for_timeout(120)
+        print('video partsets', nb, await pg.evaluate("VD.s.wtheme"), 'care', await pg.evaluate("(()=>{VD.mode='gem';return buildVideo().includes('成人として')})()"))
         for how in ['i2v', 'fl', 'ref', 'edit']:
             await pg.click(f'[data-vhow="{how}"]'); await pg.wait_for_timeout(100)
             if how == 'ref': await pg.click('[data-vref="s"]')

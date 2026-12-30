@@ -2417,3 +2417,170 @@ _order('bg', [('仕事', ['b_office', 'b_meet', 'b_class', 'b_cowork', 'b_homeof
   ('海・水辺', ['b_resort', 'b_sea', 'b_beach', 'b_beachhouse', 'b_pool', 'b_nightpool', 'b_lake', 'b_waterfall', 'b_undersea']),
   ('自然', ['b_forest', 'b_jungle', 'b_sakura', 'b_momiji', 'b_fflower', 'b_mount', 'b_snow', 'b_desert']),
   ('空想・背景だけ', ['b_clouds', 'b_fantasy', 'b_castle', 'b_maglib', 'b_future', 'b_space', 'b_station2', 'b_dream', 'b_studio', 'b_plain', 'b_grad', 'b_bokeh'])])
+
+# =====================================================================
+# 第6版：水着・衣装を見つけやすく（並び・検索のことば・セットのタブ）、水着と衣装の種類を足す、
+# 人気の顔立ち・髪型・ファッションの「パーツのセット」を足す
+# =====================================================================
+_ext('wtheme', [
+  ['wt_sw_frill', 'フリルの水着', 'フリルのついたワンピースの水着', 'a one-piece swimsuit with frills', 'frilled swimsuit'],
+  ['wt_sw_halter', 'ホルターネックの水着', 'ホルターネックの水着', 'a halter-neck swimsuit', 'halter neck swimsuit'],
+  ['wt_sw_hw', 'ハイウエストのビキニ', 'ハイウエストのビキニ', 'a high-waisted bikini', 'high waisted bikini'],
+  ['wt_sw_tankini', 'タンキニ', 'タンクトップ型の水着（タンキニ）', 'a tankini swimsuit', 'tankini'],
+  ['wt_sw_offsh', 'オフショルダーの水着', 'オフショルダーのフリルの水着', 'an off-the-shoulder ruffled swimsuit', 'off shoulder swimsuit'],
+  ['wt_sw_tee', '水着と T シャツ', '水着の上に大きめの T シャツ', 'a swimsuit with an oversized T-shirt over it', 'swimsuit, oversized t-shirt'],
+  ['wt_sw_leg', 'スイムレギンス', 'ラッシュガードとスイムレギンス', 'a rash guard with swim leggings', 'swim leggings, rash guard'],
+  ['wt_sw_shorts', '海パン（短め）', '短めの海パン（男性の水着）', 'short swim trunks (men’s swimwear)', 'swim trunks'],
+  ['wt_bunny2', 'バニーの衣装（パンツスタイル）', 'バニーの衣装をパンツスタイルにしたもの（うさぎ耳、ベスト、蝶ネクタイ）', 'a pantsuit-style bunny costume with bunny ears, a vest and a bow tie', 'bunny costume, pantsuit style'],
+  ['wt_maidmini', 'メイド服（ひざ丈）', 'メイド服（ひざ丈のワンピース、フリルのエプロン、ヘッドドレス）', 'a maid outfit with a knee-length dress, a frilled apron and a headdress', 'maid outfit, knee length'],
+  ['wt_alice', 'エプロンドレス（童話風）', '青いワンピースと白いエプロンの童話風の服（ひざ下丈）', 'a fairy-tale style blue dress with a white apron, below the knee', 'fairy tale apron dress'],
+  ['wt_waitress', 'レトロな喫茶店の制服', 'レトロな喫茶店の制服（ひざ下丈のワンピースとエプロン）', 'a retro diner waitress uniform with a below-the-knee dress and apron', 'retro waitress uniform'],
+  ['wt_cafeuni', 'カフェの制服', '白いシャツと黒いエプロンのカフェの制服', 'a cafe uniform with a white shirt and a black apron', 'cafe uniform'],
+  ['wt_santaf', 'サンタの衣装（ワンピース）', 'ひざ丈の赤いワンピースのサンタの衣装', 'a knee-length red Santa dress costume', 'santa dress'],
+  ['wt_blackcat', '黒猫の仮装', 'ねこ耳と黒い服の黒猫の仮装', 'a black cat costume with cat ears and black clothes', 'black cat costume'],
+  ['wt_racing', 'レースのキャンペーン衣装', 'モータースポーツのキャンペーンの衣装（ジャケットとパンツ）', 'a motorsport promotional team outfit with a jacket and trousers', 'motorsport team outfit'],
+  ['wt_dancecos', 'ダンスの衣装（きらめき）', 'きらめく生地のダンスの衣装（ひざ丈）', 'a sparkling dance costume, knee-length', 'sparkly dance costume'],
+  ['wt_band', 'バンドのステージ衣装', 'バンドのステージ衣装（レザーと黒）', 'a band stage outfit in leather and black', 'band stage outfit'],
+])
+_fo('wtheme', ['wt_sw_frill', 'wt_sw_halter', 'wt_sw_hw', 'wt_sw_tankini', 'wt_sw_offsh', 'wt_maidmini', 'wt_alice', 'wt_waitress', 'wt_santaf'])
+_mo('wtheme', ['wt_sw_shorts'])
+_order('wtheme', [('仕事', ['wt_suit', 'wt_bc', 'wt_office', 'wt_work']),
+  ('ふだん', ['wt_casual', 'wt_smart', 'wt_fem', 'wt_natural', 'wt_trad', 'wt_amekaji', 'wt_used', 'wt_minimal', 'wt_room', 'wt_pajama']),
+  ('水着・ビーチ', ['wt_sw_one', 'wt_sw_bikini', 'wt_sw_hw', 'wt_sw_halter', 'wt_sw_frill', 'wt_sw_offsh', 'wt_sw_tankini', 'wt_sw_pareo', 'wt_sw_cover', 'wt_sw_tee', 'wt_sw_rash', 'wt_sw_leg', 'wt_sw_trunks', 'wt_sw_shorts', 'wt_sw_comp', 'wt_sw_wet']),
+  ('ステージ・衣装', ['wt_bunny', 'wt_bunny2', 'wt_maid', 'wt_maidmini', 'wt_cheer', 'wt_cheerm', 'wt_idol', 'wt_kpop', 'wt_stage', 'wt_dancecos', 'wt_band', 'wt_butler', 'wt_alice', 'wt_waitress', 'wt_cafeuni', 'wt_racing', 'wt_magician', 'wt_pirate', 'wt_cowboy', 'wt_prince', 'wt_princess', 'wt_detective', 'wt_onesie']),
+  ('ファッションの系統', ['wt_street', 'wt_sportmix', 'wt_tech', 'wt_mode', 'wt_boho', 'wt_vintage', 'wt_punk', 'wt_gothic', 'wt_artist', 'wt_jirai', 'wt_jiraim', 'wt_ryosan', 'wt_gal', 'wt_harajuku', 'wt_korean', 'wt_y2k', 'wt_cityboy', 'wt_visual', 'wt_hiphop', 'wt_skate', 'wt_ivy', 'wt_mori', 'wt_classic', 'wt_marine', 'wt_rock', 'wt_genderless']),
+  ('おでかけ・式', ['wt_outdoor', 'wt_resort', 'wt_formal', 'wt_guest', 'wt_wdress', 'wt_tux']),
+  ('スポーツ', ['wt_sport', 'wt_sp_tennis', 'wt_sp_golf', 'wt_sp_base', 'wt_sp_soccer', 'wt_sp_basket', 'wt_sp_run', 'wt_sp_cycle', 'wt_sp_ski', 'wt_sp_climb', 'wt_sp_dance', 'wt_sp_ballet', 'wt_sp_figure', 'wt_sp_judo', 'wt_sp_karate', 'wt_sp_kendo', 'wt_sp_kyudo', 'wt_sp_box', 'wt_sp_horse', 'wt_sp_race']),
+  ('和装・時代', ['wt_kimono', 'wt_furisode', 'wt_yukata', 'wt_hakama', 'wt_jinbei', 'wt_happi', 'wt_miko', 'wt_ryuso', 'wt_wamod', 'wt_taisho', 'wt_showa', 'wt_edo', 'wt_victoria']),
+  ('世界の民族衣装', ['wt_hanbok', 'wt_china', 'wt_aodai', 'wt_sari', 'wt_dirndl', 'wt_kilt', 'wt_flamenco', 'wt_muumuu']),
+  ('行事・空想', ['wt_halloween', 'wt_vampire', 'wt_blackcat', 'wt_angel', 'wt_santa', 'wt_santaf', 'wt_fantasy', 'wt_sf', 'wt_steam', 'wt_ninja', 'wt_samurai', 'wt_hero'])])
+IMG_CARE += ['wt_sw_frill', 'wt_sw_halter', 'wt_sw_hw', 'wt_sw_tankini', 'wt_sw_offsh', 'wt_sw_tee', 'wt_sw_leg', 'wt_sw_shorts', 'wt_bunny2', 'wt_maidmini', 'wt_dancecos']
+_ext('acc', [['ac_hearing', '補聴器', '耳にかけた補聴器', 'a behind-the-ear hearing aid', 'hearing aid'], ['ac_hijab', 'ヘッドスカーフ（ヒジャブ）', '髪をおおうヘッドスカーフ（ヒジャブ）', 'a hijab headscarf', 'hijab']])
+_ext('item', [['i_cane', '白杖', '白杖', 'a white cane', 'white cane'], ['i_cocktail', 'カクテルグラス', 'カクテルグラス', 'a cocktail glass', 'cocktail glass'], ['i_fanmini', 'うちわ（応援用）', '応援用のうちわ', 'a fan-made cheering hand fan', 'cheering fan']])
+
+# セットのタブ「コスチューム・水着」に入る服（水着・ビーチ と ステージ・衣装 の小見出しのもの）
+def _div_ids(k, labs):
+    g = _G[k]; cur = ''; out = []
+    for o in g['opts']:
+        if o[0] in g['div']: cur = g['div'][o[0]]
+        if cur in labs: out.append(o[0])
+    return out
+IMG_COS = _div_ids('wtheme', ['水着・ビーチ', 'ステージ・衣装'])
+
+# さがすときのことば（ラベルに無い言い方でも見つかるように）
+IMG_ALIAS = {
+  'wt_bunny': 'バニーガール バニー うさぎ', 'wt_bunny2': 'バニーガール バニー うさぎ', 'wt_maid': 'メイドさん メイドカフェ', 'wt_maidmini': 'メイドさん メイドカフェ',
+  'wt_cheer': 'チアガール チア 応援', 'wt_cheerm': 'チアガール チア 応援', 'wt_idol': 'アイドル衣装', 'wt_china': 'チャイナ服 チャイナ',
+  'wt_sw_one': '水着 スイムウェア 海 プール', 'wt_sw_bikini': '水着 スイムウェア 海 プール', 'wt_sw_hw': '水着 ビキニ', 'wt_sw_halter': '水着', 'wt_sw_frill': '水着',
+  'wt_sw_offsh': '水着', 'wt_sw_tankini': '水着', 'wt_sw_pareo': '水着 ビーチ', 'wt_sw_cover': '水着 ラッシュ', 'wt_sw_tee': '水着', 'wt_sw_rash': '水着 ラッシュ',
+  'wt_sw_leg': '水着', 'wt_sw_trunks': '水着 海パン', 'wt_sw_shorts': '水着 サーフパンツ', 'wt_sw_comp': '水着 スクール 水泳', 'wt_sw_wet': 'サーフィン ダイビング',
+  'wt_wdress': 'ウェディングドレス 花嫁 結婚式', 'wt_tux': '新郎 結婚式', 'wt_office': 'OL オフィスカジュアル', 'wt_suit': 'スーツ ビジネス リクルート',
+  'wt_jirai': 'じらい 地雷', 'wt_gal': 'ギャル', 'wt_onesie': '着ぐるみ パジャマ', 'wt_kimono': 'きもの 和服', 'wt_yukata': 'ゆかた 夏祭り',
+  'jb_nurse': 'ナース', 'jb_ca': 'CA キャビンアテンダント', 'jb_doctor': 'ドクター 医者', 'jb_chef': 'シェフ コック', 'jb_recept': '受付嬢', 'jb_hair': '美容師 ヘアメイク',
+  'jb_eng': 'エンジニア プログラマー SE', 'jb_teacher': '先生 講師', 'jb_pilot': 'パイロット', 'jb_police': '', 'jb_fire': '消防士',
+  'vh_hsr': '新幹線 しんかんせん', 'vh_kei': '軽自動車 軽トラ', 'vh_exc': 'ショベルカー パワーショベル', 'vh_amb': '救急車', 'vh_fire': '消防車',
+}
+IMG_ALIAS = {k: v for k, v in IMG_ALIAS.items() if v}
+
+# 人気のパーツのセット（その段の項目だけにまとめて入る。g='f' は女性、'm' は男性、'' はどちらも）
+IMG_PARTSETS = [
+  # 顔立ち（女性）
+  dict(id='fz_tanuki', step='face', g='f', name='たぬき顔（やわらかくかわいい）', s=dict(fshape='fs_round', eye='ey_round', brow='br_nat', nose='ns_small', lips='lp_up', makeup=['mk_cheek', 'mk_coral'])),
+  dict(id='fz_kitsune', step='face', g='f', name='きつね顔（すっきりクール）', s=dict(fshape='fs_oval', eye='ey_up', brow='br_thin', nose='ns_high', lips='lp_thin', makeup=['mk_line', 'mk_brown'])),
+  dict(id='fz_neko', step='face', g='f', name='ねこ顔（小顔でつり目）', s=dict(fshape='fs_heart', eye='ey_up', brow='br_arch', nose='ns_small', lips='lp_small', makeup=['mk_line', 'mk_pinkt'])),
+  dict(id='fz_usagi', step='face', g='f', name='うさぎ顔（丸い目でやさしい）', s=dict(fshape='fs_round', eye='ey_big', brow='br_arch', nose='ns_round', lips='lp_small', makeup=['mk_pinkt', 'mk_cheek'])),
+  dict(id='fz_korean', step='face', g='f', name='韓国風（ツヤ肌とまっすぐ眉）', s=dict(fshape='fs_oval', eye='ey_hood', brow='br_str', nose='ns_high', lips='lp_full', makeup=['mk_dewy', 'mk_gloss', 'mk_coral'], skin=['sk_glow'])),
+  dict(id='fz_natural', step='face', g='f', name='ナチュラル美人', s=dict(fshape='fs_oval', eye='ey_almond', brow='br_nat', nose='ns_high', lips='lp_up', makeup=['mk_nat'], skin=['sk_pore'])),
+  dict(id='fz_mature', step='face', g='f', name='大人っぽく上品', s=dict(fshape='fs_long', eye='ey_almond', brow='br_arch', nose='ns_high', lips='lp_thin', makeup=['mk_brown', 'mk_nude', 'mk_mattebase'])),
+  dict(id='fz_coolbeauty', step='face', g='f', name='クールビューティー', s=dict(fshape='fs_dia', eye='ey_up', brow='br_bold', nose='ns_high', lips='lp_full', makeup=['mk_line', 'mk_red'], fmark=['fm_cheek'])),
+  dict(id='fz_wafu', step='face', g='f', name='和風美人', s=dict(fshape='fs_oval', eye='ey_mono', brow='br_thin', nose='ns_small', lips='lp_small', skint='st_fair', makeup=['mk_wa'])),
+  dict(id='fz_healthy', step='face', g='f', name='健康的（日焼け肌）', s=dict(fshape='fs_oval', eye='ey_big', brow='br_str', skint='st_tan', lips='lp_wide', makeup=['mk_orange'], skin=['sk_tan'], fmark=['fm_freck'])),
+  dict(id='fz_galf', step='face', g='f', name='ギャル風（はっきりメイク）', s=dict(fshape='fs_heart', eye='ey_dbl', brow='br_arch', lips='lp_full', makeup=['mk_bold', 'mk_shine', 'mk_line', 'mk_gloss'])),
+  dict(id='fz_cutef', step='face', g='f', name='笑顔がかわいい（えくぼ）', s=dict(fshape='fs_round', eye='ey_down', brow='br_nat', lips='lp_up', fmark=['fm_dimple'], makeup=['mk_light', 'mk_cheek'])),
+  # 顔立ち（男性）
+  dict(id='fz_shio', step='face', g='m', name='塩顔（あっさり）', s=dict(fshape='fs_oval', eye='ey_mono', brow='br_nat', nose='ns_small', lips='lp_thin', beard='be_none')),
+  dict(id='fz_shoyu', step='face', g='m', name='しょうゆ顔（すっきり和風）', s=dict(fshape='fs_long', eye='ey_hood', brow='br_str', nose='ns_high', lips='lp_thin', beard='be_none')),
+  dict(id='fz_sauce', step='face', g='m', name='ソース顔（ほりが深い）', s=dict(fshape='fs_square', eye='ey_dbl', brow='br_bold', nose='ns_high', lips='lp_full', fmark=['fm_jaw'])),
+  dict(id='fz_sawayaka', step='face', g='m', name='さわやか', s=dict(fshape='fs_oval', eye='ey_almond', brow='br_str', nose='ns_high', lips='lp_up', beard='be_none', skin=['sk_matte'])),
+  dict(id='fz_kpopm', step='face', g='m', name='韓国風（つるんとした肌）', s=dict(fshape='fs_heart', eye='ey_hood', brow='br_str', nose='ns_high', lips='lp_full', beard='be_none', skin=['sk_glow'])),
+  dict(id='fz_wild', step='face', g='m', name='ワイルド', s=dict(fshape='fs_square', eye='ey_almond', brow='br_bold', nose='ns_wide', beard='be_stub', skint='st_tan', fmark=['fm_jaw'])),
+  dict(id='fz_gentle', step='face', g='m', name='やさしい（たれ目）', s=dict(fshape='fs_round', eye='ey_down', brow='br_arch', nose='ns_round', lips='lp_up', fmark=['fm_line'])),
+  dict(id='fz_intel', step='face', g='m', name='知的（めがね）', s=dict(fshape='fs_long', eye='ey_almond', brow='br_nat', nose='ns_high', glasses='gl_thin', beard='be_none')),
+  dict(id='fz_dandy', step='face', g='m', name='ダンディ（大人）', s=dict(fshape='fs_square', eye='ey_almond', brow='br_bold', nose='ns_aqui', beard='be_short', skin=['sk_age'], fmark=['fm_line'])),
+  dict(id='fz_silver', step='face', g='', name='年齢を重ねた魅力（笑いじわ）', s=dict(fshape='fs_oval', eye='ey_down', brow='br_nat', fmark=['fm_line'], skin=['sk_age', 'sk_real'])),
+  # 髪型
+  dict(id='hz_kbob', step='hair', g='f', name='切りっぱなしボブ', s=dict(hlen='hl_bob', hstyle=['hs_tassel'], bang='bg_see', htex='tx_silk', hcol='hc_dbr')),
+  dict(id='hz_klong', step='hair', g='f', name='韓国風のゆる巻きロング', s=dict(hlen='hl_l', hstyle=['hs_yoshin'], bang='bg_side', htex='tx_soft', hcol='hc_br')),
+  dict(id='hz_kubire', step='hair', g='f', name='くびれミディアム', s=dict(hlen='hl_m', hstyle=['hs_kubire'], bang='bg_see', htex='tx_shine', hcol='hc_br')),
+  dict(id='hz_wolff', step='hair', g='f', name='ウルフカット', s=dict(hlen='hl_m', hstyle=['hs_wolf'], bang='bg_short', htex='tx_matte', hcol='hc_ash')),
+  dict(id='hz_hime', step='hair', g='f', name='姫カットの黒髪ロング', s=dict(hlen='hl_vl', hstyle=['hs_hime'], bang='bg_full', htex='tx_silk', hcol='hc_bk')),
+  dict(id='hz_ponyf', step='hair', g='f', name='高めのポニーテール', s=dict(hlen='hl_l', harr='ha_pony', bang='bg_see', htex='tx_shine', hacc=['hk_scr'])),
+  dict(id='hz_bunf', step='hair', g='f', name='ゆるいお団子', s=dict(hlen='hl_m', harr='ha_bun', bang='bg_side', htex='tx_soft')),
+  dict(id='hz_pixie', step='hair', g='f', name='ハンサムショート', s=dict(hlen='hl_s', hstyle=['hs_handsome'], bang='bg_side', htex='tx_matte', hcol='hc_bk')),
+  dict(id='hz_mash', step='hair', g='m', name='マッシュ', s=dict(hlen='hl_s', hstyle=['hs_mash'], bang='bg_long', htex='tx_soft', hcol='hc_dbr')),
+  dict(id='hz_centerm', step='hair', g='m', name='センターパート', s=dict(hlen='hl_m', hstyle=['hs_center'], bang='bg_cen', htex='tx_silk', hcol='hc_bk')),
+  dict(id='hz_twoblock', step='hair', g='m', name='ツーブロックのさっぱりショート', s=dict(hlen='hl_s', hstyle=['hs_two'], bang='bg_short', htex='tx_matte', hcol='hc_bk')),
+  dict(id='hz_perm', step='hair', g='m', name='ゆるいパーマ', s=dict(hlen='hl_m', hstyle=['hs_perm'], bang='bg_long', htex='tx_soft', hcol='hc_br')),
+  dict(id='hz_back', step='hair', g='m', name='オールバック', s=dict(hlen='hl_s', hstyle=['hs_back'], bang='bg_back', htex='tx_shine', hcol='hc_bk')),
+  dict(id='hz_wolfm', step='hair', g='m', name='ウルフ（メンズ）', s=dict(hlen='hl_m', hstyle=['hs_wolf'], bang='bg_short', htex='tx_matte', hcol='hc_ash')),
+  dict(id='hz_buzz', step='hair', g='m', name='短い刈り上げ', s=dict(hlen='hl_buzz', htex='tx_matte', hcol='hc_bk')),
+  dict(id='hz_gray', step='hair', g='', name='グレイヘアのショート', s=dict(hlen='hl_s', hstyle=['hs_grayshort'], htex='tx_silk', hcol='hc_gr')),
+  # ファッション（女性）
+  dict(id='fw_korean', step='wear', g='f', name='韓国風きれいめ', s=dict(wtheme='wt_korean', top=['tp_knit'], bottom='bt_wide', shoes='sh_loafer', wcol=['wc_cr', 'wc_bg'], acc=['ac_shoulder', 'ac_ear'])),
+  dict(id='fw_otona', step='wear', g='f', name='大人カジュアル（トレンチ）', s=dict(wtheme='wt_smart', top=['tp_blouse'], outer='ot_trench', bottom='bt_tuck', shoes='sh_loafer', wcol=['wc_bg', 'wc_wh'], acc=['ac_watch'])),
+  dict(id='fw_office', step='wear', g='f', name='オフィスカジュアル', s=dict(wtheme='wt_office', top=['tp_bow'], outer='ot_nocollar', bottom='bt_tight', shoes='sh_pumps', wcol=['wc_nv', 'wc_wh'], acc=['ac_watch', 'ac_pearl'])),
+  dict(id='fw_french', step='wear', g='f', name='フレンチカジュアル', s=dict(wtheme='wt_marine', top=['tp_border'], bottom='bt_jeans', shoes='sh_ballet', acc=['ac_beret', 'ac_basket'], wcol=['wc_nv', 'wc_wh'])),
+  dict(id='fw_y2k', step='wear', g='f', name='Y2K', s=dict(wtheme='wt_y2k', top=['tp_graphic'], bottom='bt_cargo', shoes='sh_platform', acc=['ac_sunglass', 'ac_pochette'], wcol=['wc_pk', 'wc_bl'])),
+  dict(id='fw_jirai', step='wear', g='f', name='地雷系', s=dict(wtheme='wt_jirai', legw='lw_lace', shoes='sh_platform', acc=['ac_choker', 'ac_heartbag'], wcol=['wc_bk', 'wc_pk'])),
+  dict(id='fw_ryosan', step='wear', g='f', name='量産型', s=dict(wtheme='wt_ryosan', legw='lw_lace', shoes='sh_strap', acc=['ac_heartbag'], wcol=['wc_pk', 'wc_wh'])),
+  dict(id='fw_streetf', step='wear', g='f', name='ストリート', s=dict(wtheme='wt_street', top=['tp_hood'], bottom='bt_cargo', shoes='sh_dad', acc=['ac_cap'], fit=['fi_over'], wcol=['wc_bk', 'wc_kh'])),
+  dict(id='fw_athleisure', step='wear', g='f', name='アスレジャー', s=dict(wtheme='wt_sportmix', top=['tp_zip'], legw='lw_leg', shoes='sh_sneak', acc=['ac_swatch', 'ac_ruck'], wcol=['wc_gy', 'wc_bk'])),
+  dict(id='fw_pale', step='wear', g='f', name='淡い色のきれいめ', s=dict(wtheme='wt_minimal', top=['tp_knit'], bottom='bt_pleat', shoes='sh_flats', wcol=['wc_cr', 'wc_wh'], wmat=['wm_wool'])),
+  dict(id='fw_resortf', step='wear', g='f', name='リゾート（ワンピース）', s=dict(wtheme='wt_resort', dress='dr_maxi', shoes='sh_sandal', acc=['ac_straw', 'ac_basket'], wmat=['wm_linen'], wcol=['wc_wh'])),
+  dict(id='fw_winterf', step='wear', g='f', name='冬のきれいめ（ロングコート）', s=dict(wtheme='wt_smart', top=['tp_turtle'], outer='ot_chester', bottom='bt_long', shoes='sh_long', acc=['ac_scarf'], wcol=['wc_gy', 'wc_bk'])),
+  dict(id='fw_classicf', step='wear', g='f', name='クラシカル（フリルとレース）', s=dict(wtheme='wt_classic', legw='lw_lace', shoes='sh_strap', acc=['ac_brooch'], wcol=['wc_cr', 'wc_br'])),
+  dict(id='fw_bikini', step='wear', g='f', name='ビーチ（ビキニ）', s=dict(wtheme='wt_sw_bikini', shoes='sh_beach', acc=['ac_straw', 'ac_sunglass'])),
+  dict(id='fw_swimone', step='wear', g='f', name='プール（ワンピースの水着）', s=dict(wtheme='wt_sw_one', shoes='sh_beach', acc=['ac_sunglass'])),
+  dict(id='fw_bunny', step='wear', g='f', name='バニーの衣装', s=dict(wtheme='wt_bunny')),
+  dict(id='fw_maid', step='wear', g='f', name='メイド服', s=dict(wtheme='wt_maid', legw='lw_tights', shoes='sh_strap')),
+  dict(id='fw_cheer', step='wear', g='f', name='チアリーダー', s=dict(wtheme='wt_cheer', shoes='sh_sneak', legw='lw_crew')),
+  dict(id='fw_yukataf', step='wear', g='f', name='浴衣（夏祭り）', s=dict(wtheme='wt_yukata', shoes='sh_geta', acc=['ac_basket'])),
+  # ファッション（男性）
+  dict(id='fm_cityboy', step='wear', g='m', name='シティボーイ', s=dict(wtheme='wt_cityboy', top=['tp_shirt'], bottom='bt_wide', shoes='sh_sneak', acc=['ac_tote', 'ac_bucket'], fit=['fi_over'], wcol=['wc_nv', 'wc_wh'])),
+  dict(id='fm_kirei', step='wear', g='m', name='きれいめ（ジャケパン）', s=dict(wtheme='wt_smart', top=['tp_tee'], outer='ot_jacket', bottom='bt_slacks', shoes='sh_leather', wcol=['wc_nv', 'wc_wh'], acc=['ac_watch'])),
+  dict(id='fm_korean', step='wear', g='m', name='韓国風', s=dict(wtheme='wt_korean', top=['tp_knit'], bottom='bt_slacks', shoes='sh_loafer', wcol=['wc_bk', 'wc_gy'], acc=['ac_neck'])),
+  dict(id='fm_street', step='wear', g='m', name='ストリート', s=dict(wtheme='wt_street', top=['tp_hood'], bottom='bt_cargo', shoes='sh_dad', acc=['ac_cap'], fit=['fi_over'], wcol=['wc_bk'])),
+  dict(id='fm_amekaji', step='wear', g='m', name='アメカジ', s=dict(wtheme='wt_amekaji', top=['tp_flannel'], bottom='bt_jeans', shoes='sh_work', acc=['ac_belt'], wmat=['wm_denim'])),
+  dict(id='fm_outdoor', step='wear', g='m', name='アウトドアミックス', s=dict(wtheme='wt_outdoor', outer='ot_mount', bottom='bt_cargo', shoes='sh_hike', acc=['ac_ruck', 'ac_bucket'])),
+  dict(id='fm_suit', step='wear', g='m', name='ビジネス（スーツ）', s=dict(wtheme='wt_suit', acc=['ac_tie', 'ac_watch'], shoes='sh_leather', wcol=['wc_nv'], fit=['fi_neat'])),
+  dict(id='fm_bizcas', step='wear', g='m', name='ビジネスカジュアル', s=dict(wtheme='wt_office', top=['tp_ox'], outer='ot_jacket', bottom='bt_chino', shoes='sh_loafer', wcol=['wc_nv', 'wc_bg'])),
+  dict(id='fm_mode', step='wear', g='m', name='モード（黒）', s=dict(wtheme='wt_mode', top=['tp_mock'], outer='ot_soutien', bottom='bt_wide', shoes='sh_chelsea', wcol=['wc_bk'])),
+  dict(id='fm_ivy', step='wear', g='m', name='アイビー', s=dict(wtheme='wt_ivy', top=['tp_ox', 'tp_kvest'], bottom='bt_chino', shoes='sh_loafer', wcol=['wc_nv', 'wc_bg'])),
+  dict(id='fm_winterm', step='wear', g='m', name='冬（チェスターコート）', s=dict(wtheme='wt_smart', top=['tp_turtle'], outer='ot_chester', bottom='bt_slacks', shoes='sh_chelsea', acc=['ac_scarf'], wcol=['wc_gy', 'wc_bk'])),
+  dict(id='fm_beach', step='wear', g='m', name='夏の海（サーフパンツ）', s=dict(wtheme='wt_sw_trunks', top=['tp_aloha'], shoes='sh_beach', acc=['ac_sunglass'], fit=['fi_open'])),
+  dict(id='fm_jinbei', step='wear', g='m', name='甚平（夏祭り）', s=dict(wtheme='wt_jinbei', shoes='sh_setta')),
+  dict(id='fm_jiraim', step='wear', g='m', name='地雷系（メンズ）', s=dict(wtheme='wt_jiraim', acc=['ac_blackmask', 'ac_neck'], shoes='sh_platform', wcol=['wc_bk'])),
+]
+
+# 前の版のセットの小物を直す
+for _p in IMG_PRESETS:
+    if _p['id'] == 'pm_jirai': _p['s']['acc'] = ['ac_blackmask', 'ac_neck']
+
+IMG_PRESETS += [
+  dict(id='pf_bikini', c='season', name='プールサイドのビキニ', s=dict(kind='kf', purpose='pu_post', ar='a45', style='s_photo', num='n1', age='g20b', hlen='hl_l', hstyle=['hs_wave'], wtheme='wt_sw_bikini', acc=['ac_sunglass'], shoes='sh_beach', scene='sc_pool', expr='e_laugh', pose='p_sit', bg='b_pool', season='se_sum', time='t_after', light='l_soft', shot='c_full', lens='z_50', tone='o_nat', mood=['m_summer'], real=['re_skin', 're_cam'])),
+  dict(id='pf_resortbikini', c='season', name='南国のビーチ（ハイウエストのビキニ）', s=dict(kind='kf', purpose='pu_tour', ar='a169', style='s_photo', num='n1', age='g20b', hlen='hl_l', wtheme='wt_sw_hw', acc=['ac_straw'], expr='e_smile', pose='p_walk', bg='b_resort', season='se_sum', time='t_gold', light='l_back', shot='c_full', lens='z_85', dof='d_bokeh', tone='o_warm', mood=['m_summer', 'm_fresh'], real=['re_cam'])),
+  dict(id='pf_frillswim', c='season', name='フリルの水着と浮き輪（イラスト）', s=dict(kind='kf', purpose='pu_illust', ar='a34', style='s_anime', num='n1', age='g20a', prop='pr7', hlen='hl_l', harr='ha_pony', wtheme='wt_sw_frill', item=['i_float'], expr='e_genki', pose='p_splash', bg='b_beach', season='se_sum', light='l_hard', tone='o_vivid', mood=['m_summer'], qual=['q_line'], avoid=['v_text'])),
+  dict(id='pf_bunnyanime', c='create', name='バニーの衣装（アニメ風）', s=dict(kind='kf', purpose='pu_illust', ar='a23', style='s_anime', num='n1', age='g20b', prop='pr7', hlen='hl_l', hstyle=['hs_wave'], hcol='hc_sv', wtheme='wt_bunny', expr='e_wink', pose='p_kime', bg='b_show', light='l_spot', tone='o_gold', mood=['m_lux'], qual=['q_line'], avoid=['v_text'])),
+  dict(id='pf_maidcafe', c='create', name='メイドカフェ風のおもてなし', s=dict(kind='kf', purpose='pu_illust', ar='a34', style='s_anime', num='n1', age='g20a', prop='pr7', hlen='hl_l', harr='ha_half', hacc=['hk_headdress'], wtheme='wt_maidmini', item=['i_tray'], scene='sc_conceptcafe', expr='e_genki', pose='p_hheart', bg='b_kissa', light='l_warm', tone='o_pastel', mood=['m_cute'], qual=['q_line'], avoid=['v_text'])),
+  dict(id='pf_swimmer', c='life', name='競泳の選手', s=dict(kind='kf', purpose='pu_ad', ar='a169', style='s_photo', shoot='sp_sport', num='n1', age='g20b', build='bd_ath', wtheme='wt_sw_comp', acc=['ac_goggles'], scene='sc_swim', expr='e_determined', pose='p_swim', bg='b_pool', light='l_hard', shot='c_waist', lens='z_200', motion='mo_freeze', tone='o_cool', mood=['m_energy'], real=['re_cam'])),
+  dict(id='pf_santa', c='season', name='サンタの衣装でプレゼント', s=dict(kind='kf', purpose='pu_xmas', ar='a45', style='s_photo', num='n1', age='g20b', hlen='hl_l', wtheme='wt_santaf', acc=['ac_santa'], item=['i_gift'], expr='e_smile', pose='p_hold2', bg='b_home', event='ev_xmas', light='l_illumi', shot='c_waist', lens='z_50', dof='d_bokeh', tone='o_warm', mood=['m_festive'])),
+  dict(id='pf_waitress', c='create', name='レトロな喫茶店の店員', s=dict(kind='kf', purpose='pu_illust', ar='a23', style='s_film', num='n1', age='g20b', hlen='hl_m', harr='ha_pony', wtheme='wt_waitress', item=['i_tray'], expr='e_smile', pose='p_serve', bg='b_kissa', era='er_showa', light='l_win', shot='c_knee', lens='z_50', tone='o_film', mood=['m_retro'])),
+  dict(id='pm_trunks', c='season', name='夏の海辺（サーフパンツ）', s=dict(kind='km', purpose='pu_post', ar='a45', style='s_photo', num='n1', age='g20b', build='bd_toned', skint='st_tan', wtheme='wt_sw_trunks', acc=['ac_sunglass'], item=['i_surf'], expr='e_laugh', pose='p_walk', bg='b_beach', season='se_sum', time='t_after', light='l_back', shot='c_full', lens='z_50', tone='o_warm', mood=['m_summer'], real=['re_cam'])),
+  dict(id='pm_swimmer', c='life', name='競泳の選手（男性）', s=dict(kind='km', purpose='pu_ad', ar='a169', style='s_photo', shoot='sp_sport', num='n1', age='g20b', build='bd_ath', wtheme='wt_sw_comp', acc=['ac_goggles'], scene='sc_swim', expr='e_determined', pose='p_swim', bg='b_pool', light='l_hard', shot='c_waist', lens='z_200', motion='mo_freeze', tone='o_cool', mood=['m_energy'], real=['re_cam'])),
+  dict(id='pm_bunny2', c='create', name='バニーの衣装（パンツスタイル・男性）', s=dict(kind='km', purpose='pu_cosref', ar='a23', style='s_photo', shoot='sp_studio', num='n1', age='g20b', hlen='hl_m', hstyle=['hs_center'], wtheme='wt_bunny2', expr='e_cool', pose='p_kime', bg='b_show', light='l_spot', shot='c_knee', lens='z_85', dof='d_bokeh', tone='o_moody', mood=['m_cool'], avoid=['v_text'])),
+  dict(id='pm_cafeuni', c='work', name='カフェの店員（男性）', s=dict(kind='km', purpose='pu_recruit', ar='a45', style='s_photo', num='n1', age='g20b', hlen='hl_s', hstyle=['hs_mash'], wtheme='wt_cafeuni', expr='e_welcome', pose='p_serve', bg='b_cafe', light='l_win', shot='c_waist', lens='z_50', dof='d_bokeh', tone='o_warm', mood=['m_cozy'], real=['re_skin'])),
+]
+VID_PRESETS += [
+  dict(id='vf_bikini', c='season', name='プールで水しぶき（ビキニ）', s=dict(kind='kf', vpurpose='vu_sns', vstyle='vs_cine', age='g20b', hlen='hl_l', wtheme='wt_sw_bikini', mvp=['mp_splash', 'mp_laugh'], bg='b_pool', season='se_sum', time='t_after', vshot='vh_med', vmove='vm_static', light='l_hard', tone='o_vivid', mood=['m_summer'], vpace='vp_slowmo', vaudio=['vo_amb', 'vo_music'], vamb=['va_pool'], vmusic='vu_tropical', vratio='vr_916', vlen='vd_6', vreal=['vr_phys', 'vr_same'])),
+  dict(id='vf_bunny', c='create', name='バニーの衣装で決めポーズ', s=dict(kind='kf', vpurpose='vu_cos', vstyle='vs_fashion', age='g20b', hlen='hl_l', wtheme='wt_bunny', mvp=['mp_turn', 'mp_kime'], bg='b_show', vshot='vh_full', vmove='vm_arc', light='l_spot', tone='o_gold', mood=['m_lux'], vaudio=['vo_music'], vmusic='vu_jazz', vratio='vr_916', vlen='vd_6', vreal=['vr_same', 'vr_phys'])),
+]
