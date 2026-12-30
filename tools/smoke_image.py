@@ -70,6 +70,29 @@ async def main():
         await pg.evaluate("(()=>{IM.mode='gem';IM.step='use';IM.prc='season';render(true)})()"); await shot('presets')
         await pg.evaluate("(()=>{IM.step='out';render(true)})()"); await shot('preset_out')
         print('div labels', await pg.evaluate("(()=>{IM.s={kind:'kf'};IM.step='use';render(true);return document.querySelectorAll('#istep .cdiv').length})()"))
+        # 女性・男性のタブ、セットの検索、選択肢の検索
+        await pg.evaluate("(()=>{IM.step='use';IM.md='new';IM.prc='g_f';render(true)})()"); await pg.wait_for_timeout(100)
+        nf = await pg.evaluate("document.querySelectorAll('#iprl [data-impre]').length"); kf = await pg.evaluate("D.presets.filter(p=>p.s.kind==='kf').length")
+        await pg.click('[data-imprc="g_m"]'); await pg.wait_for_timeout(100)
+        nm = await pg.evaluate("document.querySelectorAll('#iprl [data-impre]').length"); km = await pg.evaluate("D.presets.filter(p=>p.s.kind==='km').length")
+        print('gender tabs', nf == kf, nm == km, nf, nm)
+        await pg.fill('[data-prq="i"]', 'スーツ'); await pg.wait_for_timeout(100)
+        print('preset search スーツ', await pg.evaluate("[...document.querySelectorAll('#iprl [data-impre]')].map(b=>b.textContent).join('／')"))
+        await pg.fill('[data-prq="i"]', 'ねこ'); await pg.wait_for_timeout(100)
+        print('preset search ねこ', await pg.evaluate("document.querySelectorAll('#iprl [data-impre]').length"))
+        await shot('preset_search'); await pg.fill('[data-prq="i"]', '')
+        await pg.click('[data-imkind="kf"]'); await pg.wait_for_timeout(100)
+        await pg.fill('#imq', 'ぽにー'); await pg.wait_for_timeout(150)
+        print('option search ぽにー', await pg.evaluate("[...document.querySelectorAll('#istep [data-im]')].map(b=>b.dataset.im).join(' ')"))
+        await pg.click('#istep [data-im="harr:ha_pony"]'); await pg.wait_for_timeout(100)
+        print('picked from search', await pg.evaluate("IM.s.harr"), 'still searching', await pg.evaluate("!!document.querySelector('[data-iqclr]')"), 'focus kept', await pg.evaluate("document.querySelector('#imq').value"))
+        await pg.fill('#imq', '逆光'); await pg.wait_for_timeout(150); bad['osearch'] = await pg.evaluate(ovf); await shot('opt_search')
+        await pg.click('[data-iqclr="1"]'); await pg.wait_for_timeout(100)
+        print('search cleared', await pg.evaluate("!document.querySelector('[data-iqclr]') && document.querySelector('#imq').value===''"))
+        # 文字の色と位置
+        await pg.evaluate("(()=>{IM.s={kind:'kland',terrain:'tr_fuji',textcol:'tc_gold',textpos:'tp_top',font:'ft_brush'};IM.f={text:'謹賀新年'};IM.mode='gem';render(true)})()")
+        print('text gem', await pg.evaluate("buildImage()"))
+        print('text gemen', (await pg.evaluate("(()=>{IM.mode='gemen';return buildImage()})()"))[:300]); print('text sd', (await pg.evaluate("(()=>{IM.mode='sd';return buildImage()})()"))[:300]); print('text head', (await pg.evaluate("(()=>{IM.mode='head';return buildImage()})()"))[:300])
         # 添付画像をもとに作る
         await pg.evaluate("(()=>{IM.step='use';IM.prc='work';render(true)})()"); await pg.click('[data-impre="pr_kenshu"]'); await pg.click('[data-immd="ref"]'); await pg.wait_for_timeout(100)
         await pg.click('[data-imrimg="o"]'); await pg.click('[data-imrimg="ps"]'); await pg.wait_for_timeout(100)
@@ -139,6 +162,11 @@ async def main():
             for m in ['gem', 'en', 'head']:
                 t = await pg.evaluate(f"(()=>{{VD.mode='{m}';return buildVideo()}})()"); chk(f'{pid}:{m}', t); outs[f'{pid}:{m}'] = t
         await pg.evaluate("(()=>{VD.mode='gem';VD.step='what';VD.prc='life';render(true)})()"); await shot('v_presets')
+        await pg.evaluate("(()=>{VD.how='text';VD.step='what';render(true)})()"); await pg.wait_for_timeout(100)
+        await pg.click('[data-vkind="kp"]'); await pg.fill('#vq', 'ドローン'); await pg.wait_for_timeout(150)
+        print('video search ドローン', await pg.evaluate("[...document.querySelectorAll('#vstep [data-vm]')].map(b=>b.dataset.vm).join(' ')"))
+        await pg.click('[data-vqclr="1"]'); await pg.wait_for_timeout(100)
+        await pg.evaluate("(()=>{VD.prc='g_m';render(true)})()"); print('video male tab', await pg.evaluate("document.querySelectorAll('#vprl [data-vpre]').length"), await pg.evaluate("D.vidpresets.filter(p=>p.s.kind==='km').length"))
         for how in ['i2v', 'fl', 'ref', 'edit']:
             await pg.click(f'[data-vhow="{how}"]'); await pg.wait_for_timeout(100)
             if how == 'ref': await pg.click('[data-vref="s"]')

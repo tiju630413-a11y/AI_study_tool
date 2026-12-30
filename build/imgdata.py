@@ -329,7 +329,7 @@ IMG = [IMG_KINDS,
    ['fc_front', '正面', '体は正面を向いている', 'body facing the camera', 'facing viewer'], ['fc_34', 'ななめ45度', '体はななめ45度を向いている', 'body turned at a 45-degree angle', 'three-quarter view'],
    ['fc_side', '真横', '真横を向いている', 'in full profile', 'profile view'], ['fc_back', '後ろ姿', '後ろ姿', 'seen from behind', 'from behind'], ['fc_turn', '振り返る', '肩ごしに振り返っている', 'turning back over the shoulder', 'looking back']]),
  dict(k='pose', t='ポーズ・動作', one=True, on=P, subj=True, kp='pose', opts=[
-   ['p_stand', '立つ', 'カメラに向かって立っている', 'standing and facing the camera', 'standing'], ['p_contra', '片足に体重をかける', '片足に体重をかけて立っている', 'standing with weight on one leg', 'contrapposto'],
+   ['p_stand', '立つ', 'まっすぐ立っている', 'standing upright', 'standing'], ['p_contra', '片足に体重をかける', '片足に体重をかけて立っている', 'standing with weight on one leg', 'contrapposto'],
    ['p_arms', '腕を組む', '腕を組んで立っている', 'standing with arms crossed', 'arms crossed'], ['p_hip', '腰に手', '腰に手を当てて立っている', 'standing with a hand on the hip', 'hand on hip'],
    ['p_pocket', 'ポケットに手', 'ポケットに手を入れて立っている', 'standing with hands in pockets', 'hands in pockets'], ['p_lean', '壁にもたれる', '壁にもたれている', 'leaning against a wall', 'leaning on wall'],
    ['p_walk', '歩く', '前を向いて歩いている', 'walking forward', 'walking'], ['p_run', '走る', '走っている', 'running', 'running'], ['p_jump', 'ジャンプ', '元気にジャンプしている', 'jumping energetically', 'jumping'],
@@ -1004,9 +1004,10 @@ _add('use', [dict(k='purpose', t='用途', one=True, rnd=False, sec='-', note='�
   ['pu_goods', 'グッズの柄（T シャツ・トート）', 'T シャツやトートバッグに印刷する柄。背景は単色で、形がはっきりと', 'a print design for a T-shirt or tote bag, with bold shapes on a plain background', 'tshirt print design'],
   ['pu_logo', 'ロゴの案', 'ロゴの案。シンプルな形で、小さくしても分かるように', 'a logo concept with a simple shape that works at small sizes', 'logo design, simple'],
   ['pu_music', '音楽のジャケット', '音楽のジャケットに使う正方形の絵', 'a square album cover artwork', 'album cover']])])
+_ext('purpose', [['pu_bridal', '結婚式の前撮り・記念写真', '結婚式の前撮りや記念写真。上品で、晴れの日の空気が伝わるように', 'an elegant wedding-day or pre-wedding portrait that captures the feeling of a special day', 'wedding portrait']])
 _order('purpose', [('仕事・学び', ['pu_slide', 'pu_doc', 'pu_news', 'pu_recruit', 'pu_product', 'pu_ad', 'pu_web', 'pu_event', 'pu_profile', 'pu_report', 'pu_onlinebg']),
   ('暮らし・SNS', ['pu_icon', 'pu_post', 'pu_story', 'pu_wall', 'pu_pcwall', 'pu_blog', 'pu_thumb', 'pu_memory', 'pu_petmemo', 'pu_room']),
-  ('季節のあいさつ・お祝い', ['pu_nenga', 'pu_summer', 'pu_xmas', 'pu_bday', 'pu_wed', 'pu_thanks', 'pu_invite']),
+  ('季節のあいさつ・お祝い', ['pu_nenga', 'pu_summer', 'pu_xmas', 'pu_bday', 'pu_wed', 'pu_bridal', 'pu_thanks', 'pu_invite']),
   ('創作・グッズ', ['pu_cover', 'pu_illust', 'pu_chara', 'pu_book', 'pu_game', 'pu_sticker', 'pu_goods', 'pu_logo', 'pu_music'])])
 
 # ---- 場面（人物が何をしているか）----
@@ -1444,4 +1445,202 @@ VID_PRESETS = [
   dict(id='vp_drone', c='thing', name='空撮（海辺の町）', s=dict(kind='karch', vpurpose='vu_intro', vstyle='vs_drone', btype='bt_harbor', mvarch=['mar_people'], time='t_gold', vshot='vh_wide', vangle='va_high', vmove='vm_drone', vcamspd='vc_slow', light='l_sunset', tone='o_warm', mood=['m_calm'], vaudio=['vo_music'], vmusic='vu_orch', vratio='vr_169', vlen='vd_10', vreal=['vr_flick', 'vr_phys'])),
   dict(id='vp_train', c='thing', name='雪の中を走る列車', s=dict(kind='kv', vpurpose='vu_bg', vstyle='vs_cine', veh='vh_trolley', vcol=['vc_rd'], mvv=['mv_pass'], bg='b_snow', weather='we_snow', vshot='vh_wide', vmove='vm_truck', vcamspd='vc_slow', vlens='vl_tele', tone='o_cool', mood=['m_quiet'], vaudio=['vo_amb'], vamb=['va_train', 'va_wind'], vratio='vr_169', vlen='vd_8', vreal=['vr_phys'])),
   dict(id='vp_photo', c='thing', name='写真を動かす（風景）', how='i2v', s=dict(kind='kland', vpurpose='vu_memory', mvland=['ml_cloud', 'ml_tree', 'ml_water'], vmove='vm_dolly', vcamspd='vc_slow', vaudio=['vo_amb'], vamb=['va_bird', 'va_wind'], vratio='vr_169', vlen='vd_6', vreal=['vr_phys', 'vr_flick'])),
+]
+
+
+# ================= 拡充（2026-12-30 第3版：SFW の範囲で、さらに細かく） =================
+_G = {g['k']: g for g in IMG}
+def _fo(k, ids): _G[k]['fo'] = _G[k].get('fo', []) + ids
+def _mo(k, ids): _G[k]['mo'] = _G[k].get('mo', []) + ids
+def _insert_after(step, after, keys):
+    for st in IMG_STEPS:
+        if st[0] == step:
+            i = st[2].index(after) + 1
+            for j, k in enumerate(keys): st[2].insert(i + j, k)
+def _new(group): IMG.append(group); _G[group['k']] = group
+
+# ---- 新しい項目 ----
+_new(dict(k='shoulder', t='肩と体の線', on=P, sec='body', kp='body', opts=[
+  ['sd_wide', '肩幅が広い', '肩幅が広い', 'broad shoulders', 'broad shoulders'], ['sd_narrow', '肩幅がせまい', '肩幅がせまい', 'narrow shoulders', 'narrow shoulders'],
+  ['sd_slope', 'なで肩', 'なで肩', 'sloping shoulders', 'sloped shoulders'], ['sd_square', 'いかり肩', 'いかり肩', 'square shoulders', 'square shoulders'],
+  ['sd_neck', '首がすっと長い', '首がすっと長い', 'a long, graceful neck', 'long neck'], ['sd_limbs', '手足が長い', '手足が長い', 'long arms and legs', 'long limbs'],
+  ['sd_hands', '大きな手', '大きな手', 'large hands', 'large hands'], ['sd_petite', '小さな手', 'ほっそりした小さな手', 'small, slender hands', 'small hands']]))
+_insert_after('who', 'build', ['shoulder'])
+_new(dict(k='nail', t='ネイル', one=True, on=['kf', 'kp'], sec='look', opts=[
+  ['nl_short', 'ネイルなし（短く整えた爪）', '短く整えた素の爪', 'short, neatly trimmed natural nails', 'short natural nails'],
+  ['nl_clear', 'つやだけ', 'つやだけのクリアネイル', 'clear glossy nails', 'clear nail polish'], ['nl_beige', 'ベージュ', 'ベージュのネイル', 'beige nails', 'beige nails'],
+  ['nl_pink', 'ピンク', 'うすいピンクのネイル', 'pale pink nails', 'pink nails'], ['nl_red', '赤', '赤いネイル', 'red nails', 'red nails'],
+  ['nl_navy', '紺', '紺のネイル', 'navy nails', 'navy nails'], ['nl_french', 'フレンチ', '先だけ白いフレンチネイル', 'French-tip nails', 'french nails'],
+  ['nl_glitter', 'ラメ', 'ラメの入ったネイル', 'glittery nails', 'glitter nails'], ['nl_wa', '和柄', '和柄のネイル', 'nails with a Japanese pattern', 'japanese pattern nails']]))
+_insert_after('look', 'skin', ['nail'])
+_new(dict(k='aacc', t='動物の身につけるもの', on=['ka'], sec='ani', opts=[
+  ['aa_collar', '首輪', '首輪をつけている', 'wearing a collar', 'collar'], ['aa_bandana', 'バンダナ', '首にバンダナを巻いている', 'wearing a bandana around the neck', 'bandana'],
+  ['aa_ribbon', 'リボン', '頭に小さなリボン', 'a small ribbon on its head', 'ribbon'], ['aa_bell', '鈴', '首に小さな鈴', 'a little bell on its collar', 'bell collar'],
+  ['aa_sweater', 'セーター', '小さなセーターを着ている', 'wearing a little sweater', 'pet sweater'], ['aa_harness', 'ハーネス', 'ハーネスをつけている', 'wearing a harness', 'harness'],
+  ['aa_raincoat', 'レインコート', '小さなレインコートを着ている', 'wearing a small raincoat', 'pet raincoat'], ['aa_crown', '花冠', '花冠をのせている', 'wearing a flower crown', 'flower crown']]))
+_insert_after('ani', 'anthro', ['aacc'])
+_new(dict(k='era', t='時代の雰囲気', one=True, sec='color', own=True, jp='時代の雰囲気は、', ep='Era', opts=[
+  ['er_heian', '平安', '平安時代', 'the Heian period of Japan', 'heian period'], ['er_edo', '江戸', '江戸時代', 'the Edo period of Japan', 'edo period'],
+  ['er_meiji', '明治', '明治時代', 'the Meiji era of Japan', 'meiji era'], ['er_taisho', '大正ロマン', '大正ロマン', 'Taisho-era romanticism', 'taisho roman'],
+  ['er_showa', '昭和レトロ', '昭和レトロ', 'nostalgic Showa-era Japan', 'showa retro'], ['er_1920', '1920年代', '1920年代', 'the 1920s', '1920s'],
+  ['er_1950', '1950年代', '1950年代', 'the 1950s', '1950s'], ['er_1970', '1970年代', '1970年代', 'the 1970s', '1970s'], ['er_1980', '1980年代', '1980年代', 'the 1980s', '1980s'],
+  ['er_1990', '1990年代', '1990年代', 'the 1990s', '1990s'], ['er_y2k', '2000年代（Y2K）', '2000年代の Y2K', 'the Y2K era of the 2000s', 'y2k aesthetic'],
+  ['er_medieval', '中世ヨーロッパ', '中世ヨーロッパ', 'medieval Europe', 'medieval europe'], ['er_victoria', 'ヴィクトリア朝', 'ヴィクトリア朝のイギリス', 'Victorian-era England', 'victorian era'],
+  ['er_deco', 'アール・デコ', 'アール・デコの時代', 'the Art Deco era', 'art deco'], ['er_near', '近未来', '近未来', 'the near future', 'near future'], ['er_far', '遠い未来', '遠い未来', 'the far future', 'far future']]))
+_insert_after('fin', 'mood', ['era'])
+_new(dict(k='paper', t='画材・紙の質感（絵のとき）', one=True, sec='mat', own=True, jp='画材の質感は、', ep='Medium texture', opts=[
+  ['pa_washi', '和紙', '和紙のやわらかな繊維', 'soft fibers of washi paper', 'washi paper texture'], ['pa_water', '水彩紙', '水彩紙のでこぼこ', 'textured watercolor paper', 'watercolor paper texture'],
+  ['pa_canvas', 'キャンバス', 'キャンバスの布目', 'canvas weave', 'canvas texture'], ['pa_kraft', 'クラフト紙', 'クラフト紙の茶色い地', 'brown kraft paper', 'kraft paper'],
+  ['pa_old', '古い紙', '黄ばんだ古い紙', 'aged, yellowed paper', 'aged paper'], ['pa_grid', '方眼紙', '方眼紙', 'grid paper', 'grid paper'],
+  ['pa_black', '黒い紙', '黒い紙', 'black paper', 'black paper'], ['pa_cloth', '布', '布地', 'fabric', 'fabric texture']]))
+_insert_after('fin', 'mat', ['paper'])
+_new(dict(k='textcol', t='文字の色', one=True, sec='-', opts=[
+  ['tc_white', '白', '白', 'in white', 'white text'], ['tc_black', '黒', '黒', 'in black', 'black text'], ['tc_gold', '金', '金色', 'in gold', 'gold text'],
+  ['tc_red', '赤', '赤', 'in red', 'red text'], ['tc_navy', '紺', '紺', 'in navy', 'navy text'], ['tc_outline', '白いふちどり', '白いふちどりをつけた色', 'with a white outline', 'outlined text']]))
+_new(dict(k='textpos', t='文字の位置', one=True, sec='-', opts=[
+  ['tp_top', '上', '画面の上', 'placed at the top', 'text at top'], ['tp_bottom', '下', '画面の下', 'placed at the bottom', 'text at bottom'],
+  ['tp_center', '中央', '画面の中央', 'placed in the center', 'centered text'], ['tp_tl', '左上', '画面の左上', 'placed in the top-left corner', 'text top left'],
+  ['tp_br', '右下', '画面の右下', 'placed in the bottom-right corner', 'text bottom right'], ['tp_vert', '右側に縦書き', '画面の右側に縦書きで', 'set vertically on the right side', 'vertical text'],
+  ['tp_band', '帯の上', '画面の下の帯の上', 'on a banner strip near the bottom', 'text banner']]))
+_insert_after('fin', 'font', ['textcol', 'textpos'])
+
+# ---- 今ある項目に足す ----
+_ext('rel', [['rl_senpai', '先輩と後輩', '先輩と後輩の', 'a senior and a junior colleague', 'senior and junior'], ['rl_sib', 'おとなのきょうだい', 'おとなのきょうだいの', 'adult siblings', 'adult siblings'],
+  ['rl_parent', 'おとなの親子', 'おとなの親子の', 'an adult parent and their grown child', 'parent and adult child'], ['rl_mate', 'チームメイト', 'チームメイトの', 'teammates', 'teammates']])
+_ext('hstyle', [
+  ['hs_yuru', 'ゆるふわ', 'ゆるくふんわり巻いた', 'loose, airy curls', 'loose curls'], ['hs_inner', '内巻き', '毛先を内側に巻いた', 'ends curled under', 'curled under ends'],
+  ['hs_outer', '外ハネ', '毛先を外にはねさせた', 'ends flipped out', 'flipped out ends'], ['hs_onelen', 'ワンレン', '長さをそろえたワンレングス', 'a one-length cut', 'one length cut'],
+  ['hs_hime', '姫カット', '顔まわりをそろえた姫カット', 'a hime cut with straight side locks', 'hime cut'], ['hs_asym', 'アシンメトリー', '左右の長さがちがうアシンメトリー', 'an asymmetrical cut', 'asymmetrical haircut'],
+  ['hs_regent', 'リーゼント', 'リーゼント', 'a pompadour', 'pompadour'], ['hs_slayer', 'ショートレイヤー', '段を入れたショートレイヤー', 'a short layered cut', 'short layered hair'],
+  ['hs_spiral', 'スパイラルパーマ', 'スパイラルパーマ', 'a spiral perm', 'spiral perm'], ['hs_dread', 'ドレッド', 'ドレッドヘア', 'dreadlocks', 'dreadlocks'],
+  ['hs_cornrow', 'コーンロウ', 'コーンロウ', 'cornrows', 'cornrows'], ['hs_afro', 'アフロ', 'アフロヘア', 'an afro', 'afro'], ['hs_sideshave', '片側を刈り上げる', '片側だけ刈り上げた', 'one side shaved', 'side shave']])
+_fo('hstyle', ['hs_hime']); _mo('hstyle', ['hs_regent', 'hs_slayer'])
+_ext('harr', [['ha_messy', 'ゆるいお団子', 'ゆるくくずしたお団子', 'a loose, messy bun', 'messy bun'], ['ha_sbraid', 'サイドの三つ編み', '片側に流した三つ編み', 'a side braid', 'side braid'],
+  ['ha_crown', '編みこみのカチューシャ', '頭の上を編みこんだカチューシャ風', 'a crown braid', 'crown braid'], ['ha_halfbun', 'ハーフお団子', '上半分だけのお団子', 'a half-up bun', 'half bun'],
+  ['ha_wa', '和装のまとめ髪', '和装に合うまとめ髪', 'an elegant updo suited to a kimono', 'traditional updo'], ['ha_band', 'ヘアバンドで上げる', 'ヘアバンドで前髪を上げている', 'hair held back with a headband', 'hair held back']])
+_fo('harr', ['ha_messy', 'ha_sbraid', 'ha_crown', 'ha_halfbun', 'ha_wa'])
+_ext('makeup', [['mk_dewy', 'ツヤ肌', 'ツヤのある肌のメイク', 'dewy-skin makeup', 'dewy skin'], ['mk_mattebase', 'マット肌', 'さらっとしたマット肌のメイク', 'matte-skin makeup', 'matte makeup'],
+  ['mk_orange', 'オレンジ系', 'オレンジ系のメイク', 'warm orange-toned makeup', 'orange makeup'], ['mk_pinkt', 'ピンク系', 'ピンク系のメイク', 'soft pink-toned makeup', 'pink makeup'],
+  ['mk_bordeaux', 'ボルドーの口紅', 'ボルドーの口紅', 'deep burgundy lipstick', 'burgundy lipstick'], ['mk_wa', '和装に合うメイク', '和装に合う上品なメイク', 'refined makeup suited to a kimono', 'elegant traditional makeup']])
+_ext('glasses', [['gl_cat', 'キャットアイ', 'キャットアイのめがね', 'cat-eye glasses', 'cat eye glasses'], ['gl_big', '大きめのフレーム', '大きめのフレームのめがね', 'oversized glasses', 'oversized glasses'],
+  ['gl_tint', '色つきレンズ', 'うすい色つきレンズのめがね', 'lightly tinted glasses', 'tinted glasses'], ['gl_gold', '金ぶち', '細い金ぶちのめがね', 'thin gold-rimmed glasses', 'gold rimmed glasses']])
+_ext('acc', [['ac_tiepin', 'ネクタイピン', 'ネクタイピン', 'a tie clip', 'tie clip'], ['ac_cuff', 'カフス', 'カフスボタン', 'cufflinks', 'cufflinks'], ['ac_stole', 'ストール', 'ストール', 'a stole', 'stole'],
+  ['ac_earcuff', 'イヤーカフ', 'イヤーカフ', 'an ear cuff', 'ear cuff'], ['ac_chain', 'メガネチェーン', 'メガネチェーン', 'an eyeglass chain', 'glasses chain'], ['ac_pearl', 'パールのネックレス', 'パールのネックレス', 'a pearl necklace', 'pearl necklace'],
+  ['ac_bangle', 'バングル', 'バングル', 'a bangle', 'bangle'], ['ac_brooch', 'ブローチ', 'ブローチ', 'a brooch', 'brooch'], ['ac_pinbadge', '缶バッジ', '缶バッジ', 'pin badges', 'pin badges']])
+_ext('top', [['tp_kvest', 'ニットベスト', 'ニットベスト', 'a knit vest', 'knit vest'], ['tp_shirtjk', 'シャツジャケット', 'シャツジャケット', 'a shirt jacket', 'shirt jacket'],
+  ['tp_bow', 'ボウタイブラウス', 'ボウタイブラウス', 'a bow-tie blouse', 'bow blouse'], ['tp_cutsew', '長袖カットソー', '長袖のカットソー', 'a long-sleeve top', 'long sleeve top'],
+  ['tp_zip', 'ジップパーカー', 'ジップパーカー', 'a zip-up hoodie', 'zip hoodie'], ['tp_henley', 'ヘンリーネック', 'ヘンリーネックのシャツ', 'a henley shirt', 'henley shirt']])
+_fo('top', ['tp_bow'])
+_ext('outer', [['ot_nocollar', 'ノーカラージャケット', 'ノーカラージャケット', 'a collarless jacket', 'collarless jacket'], ['ot_duffle', 'ダッフルコート', 'ダッフルコート', 'a duffle coat', 'duffle coat'],
+  ['ot_mods', 'モッズコート', 'モッズコート', 'a parka with a fur-trimmed hood', 'mods coat'], ['ot_soutien', 'ステンカラーコート', 'ステンカラーコート', 'a balmacaan coat', 'balmacaan coat'],
+  ['ot_quilt', 'キルティングジャケット', 'キルティングジャケット', 'a quilted jacket', 'quilted jacket'], ['ot_gown', 'ガウンコート', 'ガウンコート', 'a robe coat', 'robe coat']])
+_ext('bottom', [['bt_taper', 'テーパードパンツ', 'テーパードパンツ', 'tapered trousers', 'tapered pants'], ['bt_gaucho', 'ガウチョパンツ', 'ガウチョパンツ', 'gaucho pants', 'gaucho pants'],
+  ['bt_culotte', 'キュロット（ひざ丈）', 'ひざ丈のキュロット', 'knee-length culottes', 'culottes'], ['bt_sweat', 'スウェットパンツ', 'スウェットパンツ', 'sweatpants', 'sweatpants'],
+  ['bt_densk', 'デニムスカート（ひざ下）', 'ひざ下のデニムスカート', 'a below-the-knee denim skirt', 'midi denim skirt'], ['bt_mermaid', 'マーメイドスカート（ひざ下）', 'ひざ下のマーメイドスカート', 'a below-the-knee mermaid skirt', 'midi mermaid skirt']])
+_fo('bottom', ['bt_culotte', 'bt_densk', 'bt_mermaid'])
+_ext('dress', [['dr_jsk', 'ジャンパースカート', 'ジャンパースカート', 'a pinafore dress over a blouse', 'pinafore dress'], ['dr_maxi', 'マキシワンピース', 'くるぶしまでのマキシワンピース', 'an ankle-length maxi dress', 'maxi dress'], ['dr_wrap', 'ラップワンピース（ひざ下）', 'ひざ下のラップワンピース', 'a below-the-knee wrap dress', 'wrap dress']])
+_ext('shoes', [['sh_chelsea', 'サイドゴアブーツ', 'サイドゴアブーツ', 'Chelsea boots', 'chelsea boots'], ['sh_hightop', 'ハイカットスニーカー', 'ハイカットスニーカー', 'high-top sneakers', 'high top sneakers'],
+  ['sh_long', 'ロングブーツ', 'ロングブーツ', 'tall boots', 'knee high boots'], ['sh_setta', '雪駄', '雪駄', 'setta sandals', 'setta'], ['sh_ballet', 'バレエシューズ', 'バレエシューズ', 'ballet flats', 'ballet flats'],
+  ['sh_mule', 'ミュール', 'ミュール', 'mules', 'mules'], ['sh_moc', 'モカシン', 'モカシン', 'moccasins', 'moccasins']])
+_fo('shoes', ['sh_long', 'sh_ballet', 'sh_mule']); _mo('shoes', ['sh_setta'])
+_ext('wtheme', [['wt_natural', 'ナチュラル（リネン・コットン）', 'リネンやコットンのナチュラルな服', 'natural linen and cotton clothing', 'natural fashion'],
+  ['wt_tech', 'テックウェア', '機能的な黒のテックウェア', 'functional black techwear', 'techwear'], ['wt_boho', 'ボヘミアン', 'ボヘミアンな服', 'bohemian clothing', 'boho fashion'],
+  ['wt_artist', 'アーティスト風', '絵の具のついたアーティスト風の服', 'an artist’s paint-flecked work clothes', 'artist outfit'], ['wt_sportmix', 'スポーツミックス', 'スポーツウェアをまぜたコーディネート', 'a sporty mixed outfit', 'athleisure'],
+  ['wt_victoria', 'ヴィクトリア朝の服', 'ヴィクトリア朝の服', 'Victorian-era clothing', 'victorian clothing'], ['wt_taisho', '大正ロマン', '大正ロマンの装い（袴とブーツなど）', 'Taisho-era romantic attire, such as hakama with boots', 'taisho roman fashion'],
+  ['wt_showa', '昭和レトロの服', '昭和レトロの服', 'nostalgic Showa-era clothing', 'showa retro fashion']])
+_order('wtheme', [('仕事', ['wt_suit', 'wt_bc', 'wt_office', 'wt_work']),
+  ('ふだん', ['wt_casual', 'wt_smart', 'wt_fem', 'wt_natural', 'wt_trad', 'wt_amekaji', 'wt_used', 'wt_street', 'wt_sportmix', 'wt_tech', 'wt_minimal', 'wt_mode', 'wt_boho', 'wt_vintage', 'wt_punk', 'wt_gothic', 'wt_artist', 'wt_room', 'wt_pajama']),
+  ('おでかけ・式', ['wt_outdoor', 'wt_sport', 'wt_resort', 'wt_formal', 'wt_guest', 'wt_wdress', 'wt_tux', 'wt_stage']),
+  ('和装・時代', ['wt_kimono', 'wt_yukata', 'wt_hakama', 'wt_jinbei', 'wt_wamod', 'wt_taisho', 'wt_showa', 'wt_edo', 'wt_victoria']),
+  ('行事・空想', ['wt_halloween', 'wt_santa', 'wt_fantasy', 'wt_sf', 'wt_steam', 'wt_ninja', 'wt_samurai', 'wt_hero'])])
+_ext('job', [['jb_dentist', '歯科医', '歯科医の白衣', 'a dentist in a white coat', 'dentist'], ['jb_recept', '受付', '受付の制服', 'a receptionist uniform', 'receptionist'],
+  ['jb_hotel', 'ホテルのスタッフ', 'ホテルのスタッフの制服', 'a hotel staff uniform', 'hotel staff'], ['jb_clean', '清掃スタッフ', '清掃スタッフの作業着', 'a cleaning staff uniform', 'cleaning staff'],
+  ['jb_sushi', '寿司職人', '寿司職人の白い調理服', 'a sushi chef’s white uniform', 'sushi chef'], ['jb_ramen', 'ラーメン店主', 'ラーメン店主のタオルとTシャツ', 'a ramen shop owner with a head towel', 'ramen chef'],
+  ['jb_bar', 'バーテンダー', 'バーテンダーのベストと蝶ネクタイ', 'a bartender’s vest and bow tie', 'bartender'], ['jb_somm', 'ソムリエ', 'ソムリエのエプロン', 'a sommelier’s apron', 'sommelier'],
+  ['jb_captain', '船長', '船長の制服と帽子', 'a ship captain’s uniform and cap', 'ship captain'], ['jb_painter', '画家', '絵の具のついた画家のエプロン', 'a painter’s smock', 'painter'],
+  ['jb_potter', '陶芸家', '陶芸家の作業着', 'a potter’s work clothes', 'potter'], ['jb_tailor', '仕立て屋', '仕立て屋のベストとメジャー', 'a tailor’s vest with a measuring tape', 'tailor'],
+  ['jb_reporter', '記者', '記者のジャケットと手帳', 'a reporter’s jacket with a notepad', 'reporter'], ['jb_announcer', 'アナウンサー', 'アナウンサーのきちんとした服', 'a news anchor’s polished outfit', 'news anchor']])
+_ext('pose', [['p_deskl', '机にもたれる', '机にもたれている', 'leaning against a desk', 'leaning on desk'], ['p_armsup', '両手を上げる', '両手を上げて喜んでいる', 'raising both arms in joy', 'arms raised'],
+  ['p_window', '窓の外を見る', '窓の外を見ている', 'looking out of a window', 'looking out window'], ['p_coffeewalk', 'コーヒーを持って歩く', 'コーヒーを持って歩いている', 'walking with a coffee cup', 'walking with coffee'],
+  ['p_stairs', '階段に座る', '階段に座っている', 'sitting on stairs', 'sitting on stairs'], ['p_present2', '資料を見せる', '資料を相手に見せている', 'showing a document to someone', 'showing document']])
+_order('pose', [('立つ', ['p_stand', 'p_contra', 'p_arms', 'p_hip', 'p_pocket', 'p_lean', 'p_deskl']),
+  ('座る・休む', ['p_sit', 'p_cross', 'p_floor', 'p_stairs', 'p_squat', 'p_kneel', 'p_relax', 'p_nap']),
+  ('動く', ['p_walk', 'p_coffeewalk', 'p_run', 'p_jump', 'p_armsup', 'p_stretch', 'p_dance', 'p_bike', 'p_hike', 'p_umb', 'p_lookup', 'p_window']),
+  ('身ぶり・2人で', ['p_wave', 'p_point', 'p_bow', 'p_shake', 'p_high5', 'p_hug', 'p_toast', 'p_clap', 'p_cheer', 'p_think', 'p_talk']),
+  ('仕事', ['p_pc', 'p_write', 'p_explain', 'p_present2', 'p_phone', 'p_carry', 'p_check', 'p_scan', 'p_drive']),
+  ('暮らし・趣味', ['p_read', 'p_cup', 'p_eat', 'p_cook', 'p_selfie', 'p_photo', 'p_guitar', 'p_sing', 'p_paint', 'p_water', 'p_shopbag', 'p_pet', 'p_yoga', 'p_breath'])])
+_ext('scene', [['sc_commute', '通勤', '朝、通勤している場面', 'a morning commute scene', 'commuting'], ['sc_lunch', 'ランチ', '同僚とランチをしている場面', 'a lunch-with-coworkers scene', 'lunch'],
+  ['sc_afterwork', '仕事帰りの一杯', '仕事帰りに一杯楽しんでいる場面', 'an after-work drink scene', 'after work drinks'], ['sc_study', '資格の勉強', '資格の勉強をしている場面', 'a scene of studying for a certification', 'studying'],
+  ['sc_outing', 'ふたりでおでかけ', 'ふたりで出かけている場面', 'a scene of two people out together', 'outing'], ['sc_museum', '美術館めぐり', '美術館で作品を見ている場面', 'a scene of viewing art in a museum', 'museum visit'],
+  ['sc_onsen', '温泉旅行', '温泉旅行を楽しんでいる場面', 'a hot-spring trip scene', 'onsen trip'], ['sc_sight', '観光', '観光地を歩いている場面', 'a sightseeing scene', 'sightseeing'],
+  ['sc_volunteer', 'ボランティア', 'ボランティアをしている場面', 'a volunteering scene', 'volunteering'], ['sc_craft', 'ものづくり', '手作業でものを作っている場面', 'a handcrafting scene', 'crafting'],
+  ['sc_pottery', '陶芸', '陶芸をしている場面', 'a pottery scene', 'pottery'], ['sc_ikebana', '生け花', '花を生けている場面', 'an ikebana flower-arranging scene', 'ikebana'],
+  ['sc_tea', '茶道', 'お茶をたてている場面', 'a tea ceremony scene', 'tea ceremony'], ['sc_shodo', '書道', '筆で字を書いている場面', 'a calligraphy scene', 'calligraphy'],
+  ['sc_karaoke', 'カラオケ', 'カラオケで歌っている場面', 'a karaoke scene', 'karaoke'], ['sc_board', 'ボードゲーム', 'ボードゲームで遊んでいる場面', 'a board game scene', 'board games']])
+_order('scene', [('仕事・学び', ['sc_meet', 'sc_present', 'sc_train', 'sc_interview', 'sc_remote', 'sc_serve', 'sc_site', 'sc_success', 'sc_commute', 'sc_lunch', 'sc_afterwork', 'sc_study']),
+  ('暮らし', ['sc_cafe', 'sc_read', 'sc_game', 'sc_board', 'sc_movie', 'sc_shop', 'sc_walk', 'sc_morning', 'sc_night', 'sc_cookhome', 'sc_cleanup']),
+  ('おでかけ・行事', ['sc_travel', 'sc_sight', 'sc_onsen', 'sc_outing', 'sc_museum', 'sc_picnic', 'sc_hanami', 'sc_fes', 'sc_fire', 'sc_camp', 'sc_bbq', 'sc_party', 'sc_karaoke', 'sc_bday', 'sc_wedding', 'sc_hatsu', 'sc_xmas']),
+  ('スポーツ', ['sc_run', 'sc_yoga', 'sc_gym', 'sc_hike', 'sc_ski', 'sc_surf', 'sc_cycle', 'sc_golf', 'sc_tennis', 'sc_soccer', 'sc_fish']),
+  ('趣味・習いごと', ['sc_garden', 'sc_paint', 'sc_music', 'sc_sing', 'sc_photo', 'sc_craft', 'sc_pottery', 'sc_ikebana', 'sc_tea', 'sc_shodo', 'sc_volunteer'])])
+_ext('light', [['l_split', '顔の半分に影（スプリット）', '顔の半分だけを照らすスプリットライト', 'split lighting that lights half the face', 'split lighting'],
+  ['l_butterfly', '上からの美しい光（バタフライ）', '正面の上から当てるバタフライライト', 'butterfly lighting from above the camera', 'butterfly lighting'],
+  ['l_rim2', '両側から輪郭を照らす', '両側から輪郭を照らすリムライト', 'twin rim lights outlining the subject', 'double rim light'],
+  ['l_gel', '色つきの光（ピンクと青）', 'ピンクと青の色つきの光', 'colored gel lighting in pink and blue', 'pink and blue gel lighting']])
+_ext('tone', [['o_bleach', '銀残し（色うすく渋く）', '銀残しのような、色をおさえた渋い色', 'a bleach-bypass look with muted, contrasty color', 'bleach bypass'],
+  ['o_cross', 'クロスプロセス', '色が転んだクロスプロセス', 'a cross-processed color shift', 'cross processing'], ['o_duo', '2色（デュオトーン）', '2色だけのデュオトーン', 'a two-color duotone', 'duotone'],
+  ['o_sunsetc', '夕焼け色', '夕焼けのようなオレンジと紫', 'sunset oranges and purples', 'sunset palette'], ['o_moody', 'ムーディな暗め', '暗めでしっとりした色', 'dark, moody colors', 'moody dark tones']])
+_ext('cam', [['cm_90s', '90年代のフィルム写真', '90年代のフィルム写真のような写り', 'the look of a 1990s film snapshot', '90s film photo'],
+  ['cm_y2k', '2000年代のデジカメ', '2000年代の小さなデジカメで撮ったような写り', 'the look of an early-2000s compact digital camera', 'y2k digital camera, flash'],
+  ['cm_showa', '昭和の写真', '昭和の古い写真のような写り', 'the look of an old Showa-era photograph', 'old showa photo']])
+_ext('pos', [['ps_golden', '黄金比', '黄金比を意識した構図', 'a golden-ratio composition', 'golden ratio composition'], ['ps_bottom', '下に余白', '下に文字を入れる余白を空ける', 'empty space at the bottom for text', 'copy space at bottom'],
+  ['ps_small', '真ん中に小さく', '主題を真ん中に小さく置き、まわりを広く', 'the subject small in the center with lots of space around it', 'small subject, vast space']])
+
+# ---------- おすすめセット（女性・男性を増やす。分類は仕事・暮らし・季節・創作のどれか。女性・男性のタブには人物の種類で自動で入る） ----------
+IMG_PRESETS += [
+  # 女性
+  dict(id='pf_profile', c='work', name='女性のビジネスプロフィール', s=dict(kind='kf', purpose='pu_profile', ar='a45', style='s_photo', shoot='sp_id', num='n1', age='g30', region='rg_jp', posture='po_str', hlen='hl_m', hstyle=['hs_inner'], hcol='hc_dbr', makeup=['mk_biz'], wtheme='wt_suit', top=['tp_blouse'], acc=['ac_neck'], expr='e_soft', gaze='gz_cam', facing='fc_34', pose='p_stand', bg='b_grad', light='l_butterfly', shot='c_bust', lens='z_85', dof='d_bokeh', tone='o_nat', mood=['m_pro'], real=['re_skin', 're_asym', 're_glam'], avoid=['v_text'])),
+  dict(id='pf_present', c='work', name='発表する女性', s=dict(kind='kf', purpose='pu_slide', ar='a169', style='s_photo', num='n1', age='g40', region='rg_jp', hlen='hl_bob', hcol='hc_bk', glasses='gl_thin', wtheme='wt_bc', scene='sc_present', expr='e_conf', gaze='gz_far', pose='p_explain', hand=['hd_open'], bg='b_stage', light='l_spot', shot='c_waist', angle='v_low', lens='z_85', dof='d_bokeh', pos='ps_l', tone='o_cool', mood=['m_pro'], real=['re_hand', 're_skin'], avoid=['v_text'])),
+  dict(id='pf_nurse', c='work', name='看護師', s=dict(kind='kf', purpose='pu_recruit', ar='a32', style='s_photo', shoot='sp_snap', num='n1', age='g30', region='rg_jp', hlen='hl_m', harr='ha_low', hcol='hc_dbr', job='jb_nurse', acc=['ac_badge'], expr='e_smile', pose='p_stand', item=['i_board'], bg='b_hosp', light='l_soft', shot='c_waist', lens='z_50', dof='d_bokeh', tone='o_nat', mood=['m_clean', 'm_warm'], real=['re_skin', 're_hand'], avoid=['v_text'])),
+  dict(id='pf_lab', c='work', name='白衣の研究者', s=dict(kind='kf', purpose='pu_recruit', ar='a169', style='s_photo', num='n1', age='g30', region='rg_ea', hlen='hl_l', harr='ha_pony', hcol='hc_bk', glasses='gl_thin', job='jb_lab', scene='sc_site', expr='e_focus', gaze='gz_hand', pose='p_check', bg='b_lab', light='l_soft', shot='c_waist', lens='z_50', dof='d_bokeh', pos='ps_r', tone='o_cool', mood=['m_clean'], real=['re_hand', 're_light'])),
+  dict(id='pf_florist', c='work', name='花屋で働く女性', s=dict(kind='kf', purpose='pu_news', ar='a45', style='s_photo', shoot='sp_snap', num='n1', age='g20b', region='rg_jp', hlen='hl_semi', harr='ha_half', hcol='hc_br', job='jb_florist', expr='e_smile', pose='p_water', bg='b_shop', time='t_morn', light='l_win', shot='c_waist', lens='z_35', dof='d_bokeh', tone='o_warm', mood=['m_fresh'], real=['re_life', 're_hand'])),
+  dict(id='pf_autumn', c='life', name='秋のコーディネート（ファッション写真）', s=dict(kind='kf', purpose='pu_post', ar='a34', style='s_photo', shoot='sp_fashion', num='n1', age='g20b', region='rg_jp', build='bd_slender', hlen='hl_l', hstyle=['hs_yuru'], hcol='hc_br', wtheme='wt_smart', top=['tp_knit'], outer='ot_trench', bottom='bt_pleat', shoes='sh_boots', wcol=['wc_bg', 'wc_br'], wmat=['wm_wool'], expr='e_soft', facing='fc_34', pose='p_walk', bg='b_momiji', season='se_aut', light='l_back', shot='c_full', lens='z_85', dof='d_bokeh', tone='o_film', mood=['m_calm'], real=['re_wear', 're_cam'])),
+  dict(id='pf_rain', c='life', name='雨の日の街角', s=dict(kind='kf', purpose='pu_room', ar='a23', style='s_film', num='n1', age='g30', hlen='hl_bob', hcol='hc_bk', outer='ot_soutien', wcol=['wc_kh'], expr='e_calm', gaze='gz_far', pose='p_umb', bg='b_city', weather='we_rain', time='t_blue', light='l_neon', shot='c_full', lens='z_50', dof='d_bokeh', tone='o_teal', mood=['m_quiet', 'm_lonely'], real=['re_cam', 're_light'])),
+  dict(id='pf_cafe', c='life', name='カフェで読書する女性', s=dict(kind='kf', purpose='pu_post', ar='a45', style='s_photo', shoot='sp_snap', num='n1', age='g30', region='rg_jp', hlen='hl_m', hcol='hc_dbr', glasses='gl_round', wtheme='wt_natural', scene='sc_cafe', expr='e_calm', gaze='gz_hand', pose='p_read', item=['i_book', 'i_cup'], bg='b_cafe', time='t_after', light='l_win', shot='c_waist', lens='z_50', dof='d_f14', tone='o_warm', mood=['m_cozy'], real=['re_skin', 're_life', 're_cam'])),
+  dict(id='pf_winter', c='life', name='冬のコートとマフラー', s=dict(kind='kf', purpose='pu_post', ar='a45', style='s_photo', num='n1', age='g20b', region='rg_jp', hlen='hl_l', hcol='hc_dbr', outer='ot_duffle', acc=['ac_scarf'], wcol=['wc_cr', 'wc_rd'], expr='e_smile', gaze='gz_cam', pose='p_walk', bg='b_city', season='se_win', weather='we_snow', time='t_blue', light='l_illumi', shot='c_waist', lens='z_85', dof='d_f14', tone='o_warm', mood=['m_cozy'], real=['re_skin', 're_cam'])),
+  dict(id='pf_yoga', c='life', name='朝のヨガ', s=dict(kind='kf', purpose='pu_post', ar='a45', style='s_photo', num='n1', age='g30', region='rg_jp', build='bd_toned', hlen='hl_l', harr='ha_bun', wtheme='wt_sport', scene='sc_yoga', expr='e_calm', gaze='gz_close', pose='p_yoga', item=['i_mat'], bg='b_balcony', time='t_dawn', light='l_soft', shot='c_full', lens='z_35', dof='d_bokeh', tone='o_nat', mood=['m_fresh', 'm_quiet'], real=['re_skin', 're_cam'])),
+  dict(id='pf_photo', c='life', name='カメラ好きの女性', s=dict(kind='kf', purpose='pu_icon', ar='a11', style='s_film', num='n1', age='g20b', hlen='hl_s', hcol='hc_ash', acc=['ac_cam', 'ac_beret'], wtheme='wt_used', scene='sc_photo', expr='e_smile', pose='p_photo', bg='b_euro', time='t_gold', light='l_sunset', shot='c_bust', lens='z_50', dof='d_bokeh', tone='o_film', mood=['m_retro'], real=['re_cam'])),
+  dict(id='pf_guest', c='season', name='結婚式のゲスト', s=dict(kind='kf', purpose='pu_memory', ar='a23', style='s_photo', shoot='sp_event', num='n1', age='g30', region='rg_jp', hlen='hl_l', harr='ha_updo', hacc=['hk_clip'], makeup=['mk_nat', 'mk_pinkt'], wtheme='wt_guest', dress='dr_party', acc=['ac_pearl'], expr='e_laugh', pose='p_toast', bg='b_chapel', event='ev_wedding', light='l_soft', shot='c_knee', lens='z_85', dof='d_f14', tone='o_pastel', mood=['m_festive'], real=['re_skin', 're_glam'])),
+  dict(id='pf_bride', c='season', name='ウェディングドレス', s=dict(kind='kf', purpose='pu_bridal', ar='a23', style='s_photo', shoot='sp_edit', num='n1', age='g30', region='rg_jp', hlen='hl_l', harr='ha_updo', acc=['ac_veil'], wtheme='wt_wdress', item=['i_flower'], expr='e_soft', gaze='gz_down', facing='fc_34', pose='p_stand', bg='b_chapel', event='ev_wedding', light='l_win', shot='c_full', lens='z_85', dof='d_bokeh', tone='o_high', mood=['m_romance'], real=['re_skin', 're_glam'])),
+  dict(id='pf_witch', c='season', name='ハロウィンの魔女の仮装', s=dict(kind='kf', purpose='pu_post', ar='a45', style='s_cine', num='n1', age='g20b', hlen='hl_l', hcol='hc_bk', wtheme='wt_halloween', expr='e_mischief', pose='p_stand', item=['i_lantern'], bg='b_city', event='ev_halloween', time='t_night', light='l_candle', shot='c_waist', lens='z_50', dof='d_bokeh', tone='o_warm', mood=['m_fun'])),
+  dict(id='pf_taisho', c='create', name='大正ロマンの女性（イラスト）', s=dict(kind='kf', purpose='pu_illust', ar='a23', style='s_nouveau', num='n1', age='g20a', hlen='hl_l', harr='ha_half', hacc=['hk_ribbon'], wtheme='wt_taisho', era='er_taisho', expr='e_soft', pose='p_walk', item=['i_umb'], bg='b_city', season='se_spr', tone='o_jp', mood=['m_retro', 'm_romance'], paper='pa_washi')),
+  dict(id='pf_mage', c='create', name='魔法使いの女性キャラクター', s=dict(kind='kf', purpose='pu_chara', ar='a34', style='s_anime', num='n1', age='g20a', prop='pr7', eye='ey_big', eyecol='ec_gr', hlen='hl_vl', hstyle=['hs_wave'], hcol='hc_sv', wtheme='wt_fantasy', outer='ot_cape', expr='e_conf', pose='p_point', bg='b_maglib', light='l_back', tone='o_cool', mood=['m_myst'], qual=['q_line'], avoid=['v_text'])),
+  dict(id='pf_chibi', c='create', name='ちびキャラのアイコン（女性）', s=dict(kind='kf', purpose='pu_icon', ar='a11', style='s_chibi', num='n1', prop='pr2', eye='ey_big', hlen='hl_m', harr='ha_pony', hcol='hc_br', wtheme='wt_casual', expr='e_laugh', pose='p_wave', bg='b_plain', tone='o_pastel', mood=['m_cute'], qual=['q_line'], avoid=['v_text'])),
+  # 男性
+  dict(id='pm_chef', c='work', name='厨房の料理人', s=dict(kind='km', purpose='pu_recruit', ar='a169', style='s_photo', shoot='sp_snap', num='n1', age='g40', region='rg_jp', job='jb_chef', expr='e_focus', gaze='gz_hand', pose='p_cook', bg='b_proktchn', light='l_warm', shot='c_waist', lens='z_35', dof='d_bokeh', motion='mo_blur', tone='o_warm', mood=['m_pro'], real=['re_hand', 're_wear', 're_light'])),
+  dict(id='pm_build', c='work', name='建設現場の監督', s=dict(kind='km', purpose='pu_recruit', ar='a169', style='s_photo', num='n1', age='g50', region='rg_jp', build='bd_stocky', job='jb_build', expr='e_conf', gaze='gz_far', pose='p_point', item=['i_board'], bg='b_constr', time='t_morn', light='l_hard', shot='c_waist', angle='v_low', lens='z_35', dof='d_bokeh', tone='o_nat', mood=['m_pro'], real=['re_wear', 're_skin'])),
+  dict(id='pm_eng', c='work', name='IT エンジニア', s=dict(kind='km', purpose='pu_recruit', ar='a169', style='s_photo', num='n1', age='g20b', region='rg_jp', hlen='hl_s', hstyle=['hs_mash'], hcol='hc_bk', glasses='gl_black', job='jb_eng', expr='e_focus', pose='p_pc', bg='b_cowork', light='l_screen', shot='c_waist', lens='z_35', dof='d_bokeh', pos='ps_r', tone='o_cool', mood=['m_future'], real=['re_light', 're_life'])),
+  dict(id='pm_barista', c='work', name='バリスタ', s=dict(kind='km', purpose='pu_product', ar='a45', style='s_photo', shoot='sp_snap', num='n1', age='g30', hlen='hl_s', beard='be_short', job='jb_barista', expr='e_focus', gaze='gz_hand', pose='p_cup', bg='b_cafe', light='l_win', shot='c_waist', lens='z_50', dof='d_f14', tone='o_film', mood=['m_cozy'], real=['re_hand', 're_wear'])),
+  dict(id='pm_newhire', c='work', name='入社式のスーツ姿', s=dict(kind='km', purpose='pu_news', ar='a32', style='s_photo', shoot='sp_event', num='n1', age='g20a', region='rg_jp', posture='po_str', hlen='hl_s', hstyle=['hs_73'], hcol='hc_bk', wtheme='wt_suit', acc=['ac_tie'], event='ev_ceremony', expr='e_nervous', pose='p_bow', bg='b_lobby', season='se_spr', light='l_soft', shot='c_full', lens='z_50', dof='d_bokeh', tone='o_nat', mood=['m_fresh'], real=['re_skin'])),
+  dict(id='pm_street', c='life', name='ストリートファッション', s=dict(kind='km', purpose='pu_post', ar='a34', style='s_photo', shoot='sp_street', num='n1', age='g20b', hlen='hl_s', hstyle=['hs_two'], hcol='hc_ash', wtheme='wt_street', top=['tp_hood'], outer='ot_coach', bottom='bt_cargo', shoes='sh_hightop', acc=['ac_cap'], expr='e_cool', pose='p_pocket', bg='b_city', time='t_after', light='l_hard', shot='c_full', angle='v_low', lens='z_24', tone='o_cool', mood=['m_cool'], real=['re_cam'])),
+  dict(id='pm_fish', c='life', name='休日の釣り', s=dict(kind='km', purpose='pu_memory', ar='a32', style='s_photo', num='n1', age='g50', wtheme='wt_outdoor', acc=['ac_cap'], scene='sc_fish', expr='e_calm', pose='p_stand', item=['i_rod'], bg='b_lake', time='t_dawn', weather='we_fog', light='l_soft', shot='c_full', lens='z_35', tone='o_cool', mood=['m_quiet'], real=['re_cam'])),
+  dict(id='pm_solocamp', c='life', name='ソロキャンプ', s=dict(kind='km', purpose='pu_thumb', ar='a169', style='s_cine', num='n1', age='g30', beard='be_stub', wtheme='wt_outdoor', outer='ot_mount', scene='sc_camp', expr='e_calm', pose='p_floor', item=['i_cup'], bg='b_camp', time='t_night', light='l_bonfire', shot='c_full', lens='z_35', dof='d_bokeh', tone='o_warm', mood=['m_cozy', 'm_quiet'], real=['re_light', 're_cam'])),
+  dict(id='pm_guitar', c='life', name='部屋でギターを弾く', s=dict(kind='km', purpose='pu_music', ar='a11', style='s_film', num='n1', age='g20b', hlen='hl_m', hstyle=['hs_perm'], wtheme='wt_amekaji', scene='sc_music', expr='e_calm', gaze='gz_hand', pose='p_guitar', bg='b_bedroom', time='t_night', light='l_warm', shot='c_waist', lens='z_35', dof='d_bokeh', tone='o_film', mood=['m_quiet'], real=['re_hand', 're_life'])),
+  dict(id='pm_coat', c='life', name='冬のチェスターコート', s=dict(kind='km', purpose='pu_post', ar='a34', style='s_photo', shoot='sp_fashion', num='n1', age='g30', region='rg_jp', build='bd_slender', hlen='hl_s', hstyle=['hs_center'], outer='ot_chester', top=['tp_turtle'], bottom='bt_slacks', shoes='sh_leather', wcol=['wc_gy', 'wc_bk'], expr='e_cool', facing='fc_34', pose='p_walk', bg='b_euro', season='se_win', light='l_soft', shot='c_full', lens='z_85', dof='d_bokeh', tone='o_muted', mood=['m_cool'], real=['re_wear', 're_cam'])),
+  dict(id='pm_jinbei', c='season', name='夏祭りと甚平', s=dict(kind='km', purpose='pu_memory', ar='a45', style='s_photo', num='n1', age='g30', region='rg_jp', wtheme='wt_jinbei', shoes='sh_setta', item=['i_uchiwa'], scene='sc_fes', expr='e_laugh', pose='p_walk', bg='b_matsuri', event='ev_natsu', time='t_night', light='l_warm', shot='c_waist', lens='z_35', dof='d_f14', tone='o_warm', mood=['m_festive'], real=['re_cam'])),
+  dict(id='pm_groom', c='season', name='タキシードの新郎', s=dict(kind='km', purpose='pu_bridal', ar='a23', style='s_photo', shoot='sp_edit', num='n1', age='g30', region='rg_jp', hlen='hl_s', hstyle=['hs_back'], wtheme='wt_tux', acc=['ac_bow'], expr='e_soft', facing='fc_34', pose='p_stand', bg='b_chapel', event='ev_wedding', light='l_win', shot='c_full', lens='z_85', dof='d_bokeh', tone='o_high', mood=['m_romance'], real=['re_skin', 're_glam'])),
+  dict(id='pm_santa', c='season', name='サンタの衣装（クリスマス）', s=dict(kind='km', purpose='pu_xmas', ar='a45', style='s_photo', num='n1', age='g60', beard='be_gray', wtheme='wt_santa', expr='e_laugh', pose='p_wave', item=['i_gift'], bg='b_home', event='ev_xmas', light='l_illumi', shot='c_waist', lens='z_50', dof='d_bokeh', tone='o_warm', mood=['m_festive', 'm_cozy'])),
+  dict(id='pm_hakama', c='season', name='式典の羽織袴', s=dict(kind='km', purpose='pu_memory', ar='a23', style='s_photo', shoot='sp_event', num='n1', age='g20a', region='rg_jp', hlen='hl_s', wtheme='wt_hakama', outer='ot_haori', shoes='sh_setta', event='ev_ceremony', expr='e_proud', pose='p_stand', bg='b_shrine', season='se_win', light='l_soft', shot='c_full', lens='z_50', dof='d_bokeh', tone='o_jp', mood=['m_festive'])),
+  dict(id='pm_samurai', c='create', name='侍（物語の表紙）', s=dict(kind='km', purpose='pu_cover', ar='a23', style='s_ink', num='n1', age='g30', hlen='hl_l', harr='ha_mbun', wtheme='wt_samurai', era='er_edo', expr='e_serious', gaze='gz_far', facing='fc_turn', pose='p_stand', bg='b_forest', weather='we_fog', pos='ps_c', tone='o_mono', mood=['m_tense', 'm_epic'], paper='pa_washi', avoid=['v_text'])),
+  dict(id='pm_knight', c='create', name='騎士のキャラクター設定画', s=dict(kind='km', purpose='pu_chara', ar='a169', style='s_anime', num='n1', age='g20b', prop='pr8', build='bd_toned', hlen='hl_m', hcol='hc_blonde', eyecol='ec_bl', wtheme='wt_fantasy', outer='ot_cape', shoes='sh_boots', expr='e_conf', pose='p_stand', bg='b_plain', light='l_soft', sheet='sh_turn', qual=['q_line'], avoid=['v_text'])),
+  dict(id='pm_writer', c='create', name='書斎の作家（昭和レトロ）', s=dict(kind='km', purpose='pu_illust', ar='a43', style='s_film', num='n1', age='g50', hlen='hl_s', glasses='gl_round', job='jb_writer', era='er_showa', scene='sc_read', expr='e_think', pose='p_write', bg='b_homeoffice', time='t_night', light='l_warm', shot='c_waist', lens='z_35', dof='d_bokeh', tone='o_sepia', mood=['m_quiet', 'm_retro'])),
+]
+VID_PRESETS += [
+  dict(id='vf_morning', c='life', name='女性の朝のコーヒー（縦）', s=dict(kind='kf', vpurpose='vu_sns', vstyle='vs_slow', age='g30', region='rg_jp', hlen='hl_m', wtheme='wt_room', mvp=['mp_drink', 'mp_lookup'], bg='b_window', time='t_morn', vshot='vh_med', vmove='vm_dolly', vcamspd='vc_slow', vlens='vl_bokeh', light='l_win', tone='o_film', mood=['m_quiet'], vaudio=['vo_amb'], vamb=['va_bird'], vratio='vr_916', vlen='vd_8', vreal=['vr_same', 'vr_cam'])),
+  dict(id='vf_present', c='work', name='女性の講師が話しはじめる', s=dict(kind='kf', vpurpose='vu_open', vstyle='vs_real', age='g40', region='rg_jp', wtheme='wt_bc', mvp=['mp_bow', 'mp_explain'], bg='b_class', vshot='vh_med', vmove='vm_static', vlens='vl_bokeh', light='l_win', mood=['m_pro'], vaudio=['vo_line'], vvoice='vv_calm', vratio='vr_169', vlen='vd_8', vreal=['vr_same', 'vr_lip', 'vr_hand']), f=dict(vline='みなさん、おはようございます。今日は AI の使い方を学びます。')),
+  dict(id='vf_kimono', c='season', name='着物の女性が振り向く（新年）', s=dict(kind='kf', vpurpose='vu_greet', vstyle='vs_cine', age='g20b', region='rg_jp', hlen='hl_l', wtheme='wt_kimono', mvp=['mp_turn', 'mp_laugh'], bg='b_shrine', event='ev_newyear', vshot='vh_med', vmove='vm_arc', vcamspd='vc_slow', vlens='vl_bokeh', light='l_soft', tone='o_jp', mood=['m_festive'], vpace='vp_slowmo', vaudio=['vo_music'], vmusic='vu_bayashi', vratio='vr_916', vlen='vd_6', vreal=['vr_same', 'vr_phys'])),
+  dict(id='vf_dance', c='create', name='女性のダンス（縦動画）', s=dict(kind='kf', vpurpose='vu_mv', vstyle='vs_dance', age='g20b', wtheme='wt_street', mvp=['mp_dance', 'mp_spin'], bg='b_roof', time='t_gold', vshot='vh_full', vmove='vm_arc', light='l_sunset', tone='o_vivid', mood=['m_energy'], vaudio=['vo_music'], vmusic='vu_pop', vratio='vr_916', vlen='vd_10', vreal=['vr_phys', 'vr_same', 'vr_blur'])),
+  dict(id='vm_commute', c='work', name='男性の朝の通勤', s=dict(kind='km', vpurpose='vu_intro', vstyle='vs_cine', age='g30', region='rg_jp', wtheme='wt_suit', mvp=['mp_walk', 'mp_lookup'], bg='b_station', time='t_morn', vshot='vh_full', vmove='vm_follow', light='l_back', tone='o_cool', mood=['m_fresh'], vaudio=['vo_amb', 'vo_music'], vamb=['va_step', 'va_train'], vmusic='vu_piano', vratio='vr_169', vlen='vd_8', vreal=['vr_same', 'vr_phys'])),
+  dict(id='vm_chef', c='work', name='料理人の手元（ラーメン）', s=dict(kind='km', vpurpose='vu_ad', vstyle='vs_cm', job='jb_ramen', mvp=['mp_cook'], bg='b_proktchn', vshot='vh_ecu', vmove='vm_dolly', vcamspd='vc_slow', vlens='vl_bokeh', light='l_warm', tone='o_warm', vpace='vp_slowmo', vaudio=['vo_amb'], vamb=['va_kitchen'], vratio='vr_916', vlen='vd_6', vreal=['vr_hand', 'vr_phys'])),
+  dict(id='vm_run', c='life', name='男性の夜明けのランニング', s=dict(kind='km', vpurpose='vu_ad', vstyle='vs_cine', age='g30', build='bd_ath', wtheme='wt_sport', mvp=['mp_run'], bg='b_sea', time='t_dawn', vshot='vh_full', vangle='va_low', vmove='vm_truck', vcamspd='vc_fast', light='l_back', tone='o_warm', mood=['m_energy', 'm_epic'], vpace='vp_slowmo', vaudio=['vo_amb', 'vo_music'], vamb=['va_wave', 'va_step'], vmusic='vu_trailer', vratio='vr_169', vlen='vd_8', vreal=['vr_phys', 'vr_blur'])),
+  dict(id='vm_samurai', c='create', name='霧の森で振り向く侍（物語）', s=dict(kind='km', vpurpose='vu_story', vstyle='vs_cine', age='g30', wtheme='wt_samurai', mvp=['mp_turn', 'mp_look'], bg='b_forest', weather='we_fog', vshot='vh_wide', vmove='vm_dolly', vcamspd='vc_slow', vlens='vl_ana', light='l_back', tone='o_bleach', mood=['m_tense', 'm_epic'], vaudio=['vo_amb', 'vo_music'], vamb=['va_wind'], vmusic='vu_trailer', vratio='vr_169', vlen='vd_10', vreal=['vr_phys', 'vr_same'], vavoid=['vx_text'])),
 ]
