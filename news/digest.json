@@ -1,6 +1,105 @@
 {
  "days": [
   {
+   "d": "2026-12-31",
+   "sum": "米議会が AI 大手のトップを公聴会へ、中国は AI 法の草案とロボットの輸出規制。",
+   "at": "2026-12-31 06:40",
+   "items": [
+    {
+     "t": "米下院の委員会、AI大手5社のトップを公聴会へ",
+     "b": "下院エネルギー・商業委員会の次期委員長パローン議員は12月29日、2027年2月9日に Anthropic・Google・Meta・OpenAI・SpaceX のトップを招く公聴会を開くと発表した。主題は拘束力のある AI の安全ルール。",
+     "w": "米議会が AI のルールを法律で決める方向へ動く合図になりうる。",
+     "tag": [
+      "政策と法令",
+      "安全とセキュリティ"
+     ],
+     "src": [
+      {
+       "n": "米下院エネルギー・商業委員会（民主党）",
+       "u": "https://democrats-energycommerce.house.gov/media/press-releases/pallone-announces-february-9-hearing-ai-ceos"
+      }
+     ]
+    },
+    {
+     "t": "中国、AI 法の草案を初めて審議",
+     "b": "12月28日、6章81条の AI 法の草案が全人代常務委員会に出され、初めての審議に入った。リスクの段階や分野ごとの管理、開発から利用までのリスク対策、研究や産業化の支援を盛り込む。",
+     "w": "成立すれば、中国で AI を全体として扱う初めての法律になる。",
+     "tag": [
+      "政策と法令"
+     ],
+     "src": [
+      {
+       "n": "China Daily",
+       "u": "https://global.chinadaily.com.cn/a/202612/28/WS6b31c8a6e4b03ebf851a4b4b.html"
+      }
+     ]
+    },
+    {
+     "t": "中国、脚で歩くロボットの輸出を許可制に",
+     "b": "中国の商務部と税関総署が11月に決めた輸出規制が12月29日に始まった。一定の性能をこえる脚のロボット、強い関節、ロボットの OS や学習のためのソフトなどを輸出するには許可が要る。",
+     "w": "ロボットと、それを動かす AI の国際的な取引に影響が出る。",
+     "tag": [
+      "政策と法令"
+     ],
+     "src": [
+      {
+       "n": "Global Times",
+       "u": "https://www.globaltimes.cn/page/202611/1375352.shtml"
+      },
+      {
+       "n": "TechNode",
+       "u": "https://technode.com/2026/12/01/china-introduces-export-controls-on-certain-robots-and-related-technology/"
+      }
+     ]
+    },
+    {
+     "t": "DMM、115の AI をまとめる入口に安全の機能",
+     "b": "DMM.com はグループ会社と、115種類の生成 AI を1つの API で使える共通の入口「DMM AI Router」にガードレールの機能を加えた。部署ごとの API キーや予算の上限、使った量と料金の確認もできる。",
+     "w": "多くのモデルを使う会社で、費用と情報の管理をまとめる例になる。",
+     "tag": [
+      "日本",
+      "安全とセキュリティ",
+      "ビジネスと事例"
+     ],
+     "src": [
+      {
+       "n": "キーマンズネット（ITmedia）",
+       "u": "https://kn.itmedia.co.jp/kn/article/2612/30/2000004447/"
+      }
+     ]
+    },
+    {
+     "t": "アント系の Robbyant、約9億ドルを調達",
+     "b": "Ant Group から分かれた上海の身体性 AI の会社 Robbyant が12月29日、初めての資金調達で60億元（約9億ドル）を集めたと報じられた。中国電信の AI ファンドなど20以上が出資し、ロボット向けの基盤モデルにあてる。",
+     "w": "ロボットを動かす AI への投資が、中国で大きくなっている。",
+     "tag": [
+      "ビジネスと事例"
+     ],
+     "src": [
+      {
+       "n": "South China Morning Post",
+       "u": "https://www.scmp.com/tech/tech-trends/article/3379636/ant-groups-embodied-ai-spin-robbyant-raises-us8962-million-maiden-funding-round"
+      }
+     ]
+    },
+    {
+     "t": "Dropbox、リリースの文書づくりを AI で自動化",
+     "b": "AWS は12月30日、Dropbox が AWS Quick で、リリースノートや FAQ、サポート向けの手引きを自動で作る仕組みを作った例を紹介した。20以上の社内システムから情報を集め、1回のリリースで約40時間の作業を減らした。",
+     "w": "エンジニアでない人が、AI の作業の流れを自分で動かせる例。",
+     "tag": [
+      "ビジネスと事例",
+      "エージェント"
+     ],
+     "src": [
+      {
+       "n": "AWS Machine Learning Blog",
+       "u": "https://aws.amazon.com/blogs/machine-learning/dropbox-transforms-product-launch-process-with-aws-quick/"
+      }
+     ]
+    }
+   ]
+  },
+  {
    "d": "2026-12-30",
    "sum": "Gemini 4 のコード流出、Google の1年のまとめ、エージェントの道具の更新。",
    "at": "2026-12-30 11:12",
