@@ -4,7 +4,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from src import S
 from cards import CATS, CARDS
-from prompt import ROLES, TASKS, READERS, FORMATS, LENS, TONES, CHECKS, TPL, TPL_SCENES, IMG, IMG_MODES
+from prompt import ROLES, TASKS, READERS, FORMATS, LENS, TONES, CHECKS, TPL, TPL_SCENES, IMG, IMG_MODES, IMG_PRESETS, IMG_STEPS, VID, VID_STEPS, VID_MODES
 from world import TL, TL_AREAS, CASES, TOOLS, TOOLS_AT, TOOLS_PICK, SAFE, HOWTO
 from learn import COURSE, MCQ, SKILLS, GLOSS
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(HERE)
@@ -68,6 +68,32 @@ for g in IMG:
         if len(set(oids)) != len(oids): err.append(('img dup', g['k']))
         for o in g['opts']:
             if len(o) < 5: err.append(('img opt', o[0]))
+IGK = {g['k']: g for g in IMG}
+for p in IMG_PRESETS:
+    for k, v in p['s'].items():
+        g = IGK.get(k)
+        if not g or 'opts' not in g: err.append(('preset key', p['id'], k)); continue
+        oids = {o[0] for o in g['opts']}
+        for x in (v if isinstance(v, list) else [v]):
+            if x not in oids: err.append(('preset val', p['id'], k, x))
+        if g.get('one') and isinstance(v, list): err.append(('preset one', p['id'], k))
+    for k in p.get('f', {}):
+        if k not in IGK or 'free' not in IGK[k]: err.append(('preset free', p['id'], k))
+stepk = [k for _, _, ks in IMG_STEPS for k in ks]
+if sorted(stepk) != sorted(IGK): err.append(('img steps', sorted(set(IGK) ^ set(stepk))))
+VGK = {g['k']: g for g in VID}
+for g in VID:
+    if 'opts' in g:
+        oids = [o[0] for o in g['opts']]
+        if len(set(oids)) != len(oids): err.append(('vid dup', g['k']))
+        for o in g['opts']:
+            if len(o) != 4: err.append(('vid opt', o[0]))
+vstep = [k for _, _, ks in VID_STEPS for k in ks]
+for k in vstep:
+    if k not in VGK and k not in ('bg', 'time'): err.append(('vid step', k))
+if sorted(k for k in vstep if k in VGK) != sorted(VGK): err.append(('vid steps', sorted(set(VGK) ^ set(vstep))))
+for x in TPL:
+    if x['task'] not in [t[0] for t in TASKS]: err.append(('tpl task2', x['id']))
 used = set()
 for c in CARDS: used |= set(c['src'])
 for L in (TL, CASES, TOOLS, HOWTO):
@@ -84,12 +110,14 @@ if err:
 FEEDS = json.load(open(os.path.join(ROOT, 'tools', 'feeds.json'), encoding='utf-8')) if os.path.exists(os.path.join(ROOT, 'tools', 'feeds.json')) else []
 FEEDN = {f['id']: f['name'] for f in FEEDS}
 D = dict(ver=VER, checked=CHECKED, cats=CATS, cards=CARDS, src=S, roles=ROLES, tasks=TASKS, readers=READERS, formats=FORMATS, lens=LENS, tones=TONES,
-         checks=CHECKS, tpl=TPL, scenes=TPL_SCENES, img=IMG, imgmodes=IMG_MODES, tl=TL, tlareas=TL_AREAS, cases=CASES, tools=TOOLS, toolsat=TOOLS_AT,
+         checks=CHECKS, tpl=TPL, scenes=TPL_SCENES, img=IMG, imgmodes=IMG_MODES, presets=IMG_PRESETS, imgsteps=IMG_STEPS, vid=VID, vidsteps=VID_STEPS, vidmodes=VID_MODES, tl=TL, tlareas=TL_AREAS, cases=CASES, tools=TOOLS, toolsat=TOOLS_AT,
          pick=TOOLS_PICK, safe=SAFE, howto=HOWTO, course=COURSE, mcq=MCQ, skills=SKILLS, gloss=GLOSS)
 js = json.dumps(D, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
 t = open(os.path.join(HERE, 'template.html'), encoding='utf-8').read()
 assert t.count('__DATA__') == 1 and t.count('__FEEDN__') == 1
-t = t.replace('__DATA__', js).replace('__FEEDN__', json.dumps(FEEDN, ensure_ascii=False))
+art = open(os.path.join(HERE, 'art.js'), encoding='utf-8').read()
+assert t.count('/*__ART__*/') == 1
+t = t.replace('__DATA__', js).replace('__FEEDN__', json.dumps(FEEDN, ensure_ascii=False)).replace('/*__ART__*/', art)
 os.makedirs(OUT, exist_ok=True)
 open(os.path.join(OUT, 'index.html'), 'w', encoding='utf-8').write(t)
 sw = open(os.path.join(HERE, 'sw.template.js'), encoding='utf-8').read().replace('__VER__', VER)
@@ -103,4 +131,4 @@ for src_name in ('icon-192.png', 'icon-512.png', 'maskable-512.png'):
     sp = os.path.join(HERE, 'icons', src_name)
     if os.path.exists(sp):
         open(os.path.join(OUT, 'icons', src_name), 'wb').write(open(sp, 'rb').read())
-print(f'built {VER} {len(t)} bytes; {len(CARDS)} cards, {len(MCQ)} mcq, {len(TPL)} tpl, {len(TL)} tl, {len(S)} src, {len(GLOSS)} gloss, {len(FEEDN)} feeds')
+print(f'built {VER} {len(t)} bytes; {len(CARDS)} cards, {len(MCQ)} mcq, {len(TPL)} tpl, {len(TL)} tl, {len(S)} src, {len(GLOSS)} gloss, {len(FEEDN)} feeds, {len(HOWTO)} how, {len(IMG_PRESETS)} presets')

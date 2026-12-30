@@ -174,3 +174,92 @@ IMG = [
  dict(k='extra', t='付け足し（自由に）', free='例：窓の外に桜が見える'),
 ]
 IMG_MODES = [('gem', 'Gemini（自然な文・日本語）'), ('gemen', 'Gemini・ChatGPT（英語）'), ('head', '見出しつき（どの AI でも）'), ('sd', 'Stable Diffusion 系（タグ）'), ('mj', 'Midjourney')]
+
+# ---------- 第2段（2026-12-30） ----------
+TASKS += [('役になりきって練習の相手をして', 'ロールプレイ'), ('決まった形に抜き出して', '抜き出す'), ('調べる計画を立てて', '計画'), ('このプロンプトをより良くして', '改善')]
+TPL += [
+  dict(id='t_role', name='研修のロールプレイの相手', scene='研修・教育', role='お客さま役（少しきびしい）', task='役になりきって練習の相手をして', reader='新入社員', fmt='par', len='s', tone='ていねい',
+       ctx='新入社員が、納期の遅れをお客さまに電話でおわびする練習をしたい。あなたはお客さま役。1回に1〜2文で返し、こちらの返事を待って。10往復したら、良かった点と直す点を3つずつ教えて。', mat='', ex='', chk=['ask'],
+       why='役・場面・1回の長さ・終わり方を決めると、練習の相手として使える。最後にふり返りを頼むのがコツ。声で話せる AI（Gemini Live など）でも使える。', care='実在の会社名・人名は使わない。評価は目安で、最後は講師が見る。', cards=['sysprompt', 'voice']),
+  dict(id='t_extract', name='文章から表に抜き出す', scene='データ', role='データの分析者', task='決まった形に抜き出して', reader='同じ部署の人', fmt='tbl', len='m', tone='簡潔に',
+       ctx='研修のアンケートの自由記述から、「良かった点」「困った点」「要望」の3列の表にしたい。1つの回答に複数あれば分けて、どれにも当たらないものは「その他」に。', mat='（ここにアンケートの自由記述を貼る。名前は消す）', ex='良かった点：演習が多い｜困った点：画面が小さい｜要望：資料を前もってほしい', chk=['num', 'anon', 'idk'],
+       why='列と、当てはまらないときの扱いを先に決めると、表がそろう。例を1行見せると形がぶれない。', care='件数は元の回答と照らす。個人がわかる内容は消す。', cards=['struct', 'fewshot']),
+  dict(id='t_research', name='調べものを頼む（Deep Research 向け）', scene='読む', role='データの分析者', task='調べる計画を立てて', reader='上司・経営層', fmt='head', len='l', tone='簡潔に',
+       ctx='2027年に、社内で AI エージェントを試すときに確かめるべき国内のルールとガイドラインを調べたい。官公庁と公的な団体の資料を優先し、それぞれ公表日と URL を残して。最後に、まだ決まっていないことを分けて書いて。', mat='', ex='', chk=['cite', 'guess', 'idk'],
+       why='目的・出典の優先順・日付と URL・決まっていないことの扱いを書くと、確かめやすいレポートになる。', care='出典は自分で開いて読む。法的な判断は担当の部署に。', cards=['deepres', 'factcheck']),
+  dict(id='t_improve', name='自分のプロンプトを直してもらう', scene='書く', role='編集者', task='このプロンプトをより良くして', reader='同じ部署の人', fmt='head', len='m', tone='簡潔に',
+       ctx='下の「資料」のプロンプトを、ねらいどおりの答えが出やすいように直して。足りない情報があれば、直す前に質問して。直した理由も短く書いて。', mat='（ここに直したいプロンプトを貼る）', ex='', chk=['ask'],
+       why='直した理由を書かせると、次から自分で書けるようになる。', care='直したプロンプトは、同じ例で前と比べて確かめる。', cards=['metap', 'eval']),
+  dict(id='t_check', name='AI の答えを点検させる（見直し役）', scene='読む', role='校閲者', task='抜けと矛盾を指摘して', reader='専門家', fmt='tbl', len='m', tone='簡潔に',
+       ctx='別の AI が書いた答えを、元の資料と照らして点検して。表の列は「場所」「問題」「元の資料ではどうか」「直し方」。', mat='（ここに AI の答えと、元の資料を「答え」「資料」に分けて貼る）', ex='', chk=['cite', 'num', 'idk'],
+       why='作る役と見直す役を分けると、まちがいに気づきやすい（自己修正の連鎖）。', care='点検役もまちがえる。最後は人が元の資料で確かめる。', cards=['chain', 'factcheck']),
+]
+# 画像：おまかせセット（1回のタップでまとめて入る）
+IMG_PRESETS = [
+  dict(id='pr_kenshu', name='研修スライドの人物', s=dict(ar='a169', style='s_photo', subj='u_person', age='g30', sex='x_f', num='n1', hlen='h_m', hstyle=['hs_str'], hcol='hc_dbr', expr='e_smile', pose='p_explain', wear='w_bc', bg='b_class', time='t_morn', light='l_win', shot='c_waist', angle='v_eye', lens='z_50', dof='d_bokeh', tone='o_nat', mood=['m_pro'], avoid=['v_text', 'v_hand'])),
+  dict(id='pr_icon', name='SNS のアイコン', s=dict(ar='a11', style='s_anime', subj='u_person', age='g20', sex='x_n', num='n1', hlen='h_bob', hstyle=['hs_bang'], hcol='hc_br', expr='e_laugh', wear='w_knit', bg='b_plain', light='l_soft', shot='c_bust', angle='v_eye', tone='o_pastel', mood=['m_bright'], avoid=['v_text'])),
+  dict(id='pr_team', name='社内報の2人', s=dict(ar='a32', style='s_photo', subj='u_person', age='g40', sex='x_m', num='n2', hlen='h_s', hcol='hc_bk', expr='e_smile', pose='p_talk', wear='w_suit', bg='b_meet', time='t_noon', light='l_soft', shot='c_waist', lens='z_35', dof='d_bokeh', tone='o_nat', mood=['m_pro', 'm_bright'], avoid=['v_text', 'v_extra'])),
+  dict(id='pr_site', name='工場の現場', s=dict(ar='a169', style='s_photo', subj='u_person', age='g50', sex='x_m', num='n1', hlen='h_vs', hcol='hc_gr', expr='e_conf', pose='p_arms', wear='w_work', bg='b_factory', time='t_noon', light='l_soft', shot='c_waist', angle='v_low', lens='z_35', dof='d_bokeh', tone='o_cool', mood=['m_pro'])),
+  dict(id='pr_product', name='商品の写真', s=dict(ar='a45', style='s_photo', subj='u_object', bg='b_studio', light='l_studio', angle='v_high', lens='z_85', dof='d_bokeh', tone='o_nat', avoid=['v_text']), f=dict(what='白い陶器のマグカップ')),
+  dict(id='pr_poster', name='季節のポスター', s=dict(ar='a23', style='s_water', subj='u_land', bg='b_mount', time='t_morn', light='l_soft', tone='o_pastel', mood=['m_calm'], font='ft_min'), f=dict(what='桜の咲く山あいの村', text='春の研修 2027')),
+  dict(id='pr_night', name='夜の街（映画風）', s=dict(ar='a169', style='s_cine', subj='u_person', age='g30', sex='x_m', num='n1', hlen='h_s', hcol='hc_bk', expr='e_think', pose='p_walk', wear='w_coat', bg='b_city', time='t_night', light='l_neon', shot='c_full', angle='v_low', lens='z_35', dof='d_bokeh', tone='o_cool', mood=['m_future'])),
+  dict(id='pr_food', name='料理（真上から）', s=dict(ar='a11', style='s_photo', subj='u_food', bg='b_cafe', time='t_morn', light='l_win', angle='v_top', lens='z_50', dof='d_deep', tone='o_warm', mood=['m_calm']), f=dict(what='焼き魚とごはんとみそ汁の朝ごはん')),
+]
+# 画像：手順（どの段にどの項目を出すか）
+IMG_STEPS = [
+  ('use', '用途と画風', ['ar', 'style', 'subj', 'what']),
+  ('who', '人物', ['num', 'sex', 'age', 'face']),
+  ('hair', '髪', ['hlen', 'hstyle', 'hcol']),
+  ('act', '表情・ポーズ・服', ['expr', 'pose', 'wear', 'item']),
+  ('place', '場所と光', ['bg', 'time', 'light']),
+  ('cam', 'カメラ', ['shot', 'angle', 'lens', 'dof']),
+  ('fin', '仕上げ', ['tone', 'mood', 'text', 'font', 'avoid', 'extra']),
+]
+# ---------- 動画 ----------
+# 各選択肢：[id, 表示, 日本語の言い方, 英語の言い方]
+VID = [
+ dict(k='vstyle', t='画風', one=True, opts=[
+   ['vs_real', '実写のよう', '実写のような映像', 'A photorealistic live-action video'], ['vs_cine', '映画のよう', '映画のワンシーンのような映像', 'A cinematic film-like video'],
+   ['vs_anime', 'アニメ', 'アニメ風の映像', 'An anime-style animation'], ['vs_3d', '3D アニメ', 'やわらかい 3D アニメーション', 'A soft 3D animation'],
+   ['vs_clay', 'ねんどのコマ撮り', 'ねんどのコマ撮り風の映像', 'A claymation stop-motion video'], ['vs_water', '水彩が動く', '水彩画が動くような映像', 'An animated watercolor painting']]),
+ dict(k='vsubj', t='主題（だれ・何が）', free='例：30代の女性の講師／白い子犬／赤い路面電車'),
+ dict(k='vact', t='動き（何をする）', free='例：ホワイトボードの前で、笑顔で説明を始める'),
+ dict(k='vshot', t='ショット（写る範囲）', one=True, opts=[
+   ['vh_cu', '顔のアップ', '顔のアップで', 'a close-up shot'], ['vh_med', '腰から上', '腰から上のミディアムショットで', 'a medium shot'],
+   ['vh_full', '全身', '全身が入るように', 'a full shot'], ['vh_wide', '引き（場所がわかる）', '場所全体がわかる引きの画で', 'a wide establishing shot'],
+   ['vh_ots', '肩ごし', '肩ごしのショットで', 'an over-the-shoulder shot'], ['vh_pov', '主観（人物の目線）', '人物の目線（主観）で', 'a point-of-view shot']]),
+ dict(k='vangle', t='カメラの角度', one=True, opts=[
+   ['va_eye', '目の高さ', '目の高さから', 'at eye level'], ['va_low', '下から', '低い位置から見上げて', 'from a low angle'],
+   ['va_high', '上から', '高い位置から見下ろして', 'from a high angle'], ['va_top', '真上から', '真上から', "from a top-down bird's-eye view"],
+   ['va_dutch', 'ななめに傾ける', 'カメラをななめに傾けて', 'with a Dutch (canted) angle']]),
+ dict(k='vmove', t='カメラの動き', one=True, opts=[
+   ['vm_static', '固定', 'カメラは固定。', 'The camera is static.'], ['vm_pan', 'パン（左右に首をふる）', 'カメラはゆっくり左から右へパンする。', 'The camera slowly pans from left to right.'],
+   ['vm_tilt', 'ティルト（上下に首をふる）', 'カメラは下から上へ、ゆっくりティルトする。', 'The camera slowly tilts up.'], ['vm_dolly', 'ドリー（近づく）', 'カメラはゆっくり人物に近づく（ドリーイン）。', 'The camera slowly dollies in toward the subject.'],
+   ['vm_truck', 'トラック（横に動く）', 'カメラは人物と平行に、横へ動く（トラック）。', 'The camera trucks sideways alongside the subject.'], ['vm_zoom', 'ズーム', 'ゆっくりズームインする。', 'The camera slowly zooms in.'],
+   ['vm_crane', 'クレーン（上がる）', 'カメラはクレーンで高く上がっていく。', 'The camera rises up on a crane.'], ['vm_drone', 'ドローン（空から）', 'ドローンで空から場所に近づく。', 'An aerial drone shot flies toward the scene.'],
+   ['vm_hand', '手持ち', '手持ちのカメラで、少しゆれる。', 'Handheld camera with a slight natural shake.'], ['vm_arc', '回りこむ（アーク）', 'カメラは人物のまわりを、半周回りこむ。', 'The camera arcs halfway around the subject.']]),
+ dict(k='vlens', t='レンズとピント', one=True, opts=[
+   ['vl_wide', '広角', '広角レンズで', 'with a wide-angle lens'], ['vl_tele', '望遠', '望遠レンズで', 'with a telephoto lens'],
+   ['vl_bokeh', '背景をぼかす', '背景をやわらかくぼかして', 'with a shallow depth of field'], ['vl_rack', 'ピントを送る', '手前から奥へピントを送って', 'with a rack focus from the foreground to the background']]),
+ dict(k='vlight', t='光と雰囲気', one=True, opts=[
+   ['vg_soft', 'やわらかい光', 'やわらかい自然光', 'soft natural light'], ['vg_gold', '夕方の光', '夕方のあたたかい光', 'warm golden-hour light'],
+   ['vg_night', '夜のネオン', '夜のネオンの光', 'neon light at night'], ['vg_drama', '明暗が強い', '明暗の強いドラマチックな光', 'dramatic high-contrast lighting'],
+   ['vg_bright', '明るく元気', '明るく元気な雰囲気', 'a bright, upbeat mood'], ['vg_calm', '静か', '静かで落ち着いた雰囲気', 'a calm, quiet mood']]),
+ dict(k='vpace', t='時間の流れ', one=True, opts=[
+   ['vp_slow', 'ゆっくり', 'ゆったりしたペースで', 'at a slow, gentle pace'], ['vp_norm', 'ふつう', 'ふつうの速さで', 'at a natural pace'],
+   ['vp_fast', 'テンポよく', 'テンポよく', 'at a brisk, energetic pace'], ['vp_slowmo', 'スローモーション', 'スローモーションで', 'in slow motion'], ['vp_lapse', 'タイムラプス', 'タイムラプス（早回し）で', 'as a time-lapse']]),
+ dict(k='vaudio', t='音', opts=[
+   ['vo_line', 'セリフ', 'セリフ', 'dialogue'], ['vo_sfx', '効果音', '効果音', 'sound effects'], ['vo_amb', 'まわりの音', 'まわりの環境音', 'ambient sound'],
+   ['vo_music', '音楽', '背景の音楽', 'background music'], ['vo_none', '音なし', '音なし', 'no audio']]),
+ dict(k='vline', t='セリフ（入れるなら）', free='例：ようこそ、2027年の研修へ。'),
+ dict(k='vratio', t='向き', one=True, opts=[['vr_169', '横（16:9）', '横長の16:9', '16:9 landscape'], ['vr_916', '縦（9:16）', '縦長の9:16', '9:16 vertical']]),
+ dict(k='vavoid', t='入れたくないもの', opts=[
+   ['vx_text', '文字・字幕', '画面に文字や字幕は入れない', 'no on-screen text or subtitles'], ['vx_logo', 'ロゴ', 'ロゴは入れない', 'no logos'], ['vx_blur', 'ぼやけ', 'くっきりと鮮明に', 'sharp and clear, no blur']]),
+]
+VID_STEPS = [
+  ('what', '何を', ['vstyle', 'vsubj', 'vact', 'bg', 'time']),
+  ('cam', 'カメラ', ['vshot', 'vangle', 'vmove', 'vlens']),
+  ('feel', '光と時間', ['vlight', 'vpace']),
+  ('snd', '音と仕上げ', ['vaudio', 'vline', 'vratio', 'vavoid']),
+]
+VID_MODES = [('gem', 'Gemini（日本語）'), ('en', '英語（どの AI でも）'), ('head', '見出しつき')]
