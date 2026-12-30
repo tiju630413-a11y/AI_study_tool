@@ -1,1 +1,146 @@
-{}
+{
+ "openai": {
+  "name": "OpenAI",
+  "ok": "2026-12-30 10:39",
+  "n": 1492,
+  "add": 30,
+  "err": ""
+ },
+ "google_ai": {
+  "name": "Google（AI）",
+  "ok": "2026-12-30 10:39",
+  "n": 20,
+  "add": 20,
+  "err": ""
+ },
+ "gemini": {
+  "name": "Google（Gemini）",
+  "ok": "2026-12-30 10:39",
+  "n": 20,
+  "add": 11,
+  "err": ""
+ },
+ "deepmind": {
+  "name": "Google DeepMind",
+  "ok": "2026-12-30 10:39",
+  "n": 100,
+  "add": 30,
+  "err": ""
+ },
+ "gdev": {
+  "name": "Google for Developers",
+  "ok": "2026-12-30 10:39",
+  "n": 20,
+  "add": 17,
+  "err": ""
+ },
+ "microsoft": {
+  "name": "Microsoft（AI）",
+  "err": "HTTPError: HTTP Error 410: Gone",
+  "at": "2026-12-30 10:39"
+ },
+ "msr": {
+  "name": "Microsoft Research",
+  "ok": "2026-12-30 10:39",
+  "n": 10,
+  "add": 10,
+  "err": ""
+ },
+ "aws": {
+  "name": "AWS（機械学習）",
+  "ok": "2026-12-30 10:39",
+  "n": 20,
+  "add": 10,
+  "err": ""
+ },
+ "nvidia": {
+  "name": "NVIDIA",
+  "ok": "2026-12-30 10:39",
+  "n": 18,
+  "add": 10,
+  "err": ""
+ },
+ "apple": {
+  "name": "Apple（機械学習の研究）",
+  "ok": "2026-12-30 10:39",
+  "n": 10,
+  "add": 10,
+  "err": ""
+ },
+ "hf": {
+  "name": "Hugging Face",
+  "ok": "2026-12-30 10:39",
+  "n": 100,
+  "add": 30,
+  "err": ""
+ },
+ "github": {
+  "name": "GitHub（AI）",
+  "ok": "2026-12-30 10:39",
+  "n": 10,
+  "add": 10,
+  "err": ""
+ },
+ "sap": {
+  "name": "SAP",
+  "ok": "2026-12-30 10:39",
+  "n": 30,
+  "add": 10,
+  "err": ""
+ },
+ "digital": {
+  "name": "デジタル庁",
+  "ok": "2026-12-30 10:39",
+  "n": 72,
+  "add": 3,
+  "err": ""
+ },
+ "meti": {
+  "name": "経済産業省",
+  "err": "HTTPError: HTTP Error 403: Forbidden",
+  "at": "2026-12-30 10:39"
+ },
+ "soumu": {
+  "name": "総務省",
+  "err": "ValueError: multi-byte encodings are not supported",
+  "at": "2026-12-30 10:39"
+ },
+ "ipa": {
+  "name": "IPA",
+  "err": "HTTPError: HTTP Error 404: Not Found",
+  "at": "2026-12-30 10:39"
+ },
+ "eu": {
+  "name": "欧州委員会（デジタル）",
+  "ok": "2026-12-30 10:39",
+  "n": 10,
+  "add": 2,
+  "err": ""
+ },
+ "nist": {
+  "name": "NIST",
+  "ok": "2026-12-30 10:39",
+  "n": 40,
+  "add": 2,
+  "err": ""
+ },
+ "itmedia": {
+  "name": "ITmedia AI+",
+  "ok": "2026-12-30 10:39",
+  "n": 20,
+  "add": 20,
+  "err": ""
+ },
+ "publickey": {
+  "name": "Publickey",
+  "ok": "2026-12-30 10:39",
+  "n": 15,
+  "add": 4,
+  "err": ""
+ },
+ "_run": {
+  "at": "2026-12-30 10:39",
+  "added": 229,
+  "total": 229
+ }
+}

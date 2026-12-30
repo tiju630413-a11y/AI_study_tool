@@ -1,1 +1,1605 @@
-[]
+[
+{
+"d": "2026-12-30",
+"t": "米Google、「Gemini 4」の2モデルでコード流出 クラウドテスト環境への不正侵入で",
+"u": "https://kn.itmedia.co.jp/kn/article/2612/30/2000004478/",
+"s": "itmedia",
+"k": "media"
+},
+{
+"d": "2026-12-30",
+"t": "半導体でかせぐ企業たち ソフトバンクG、富士通、東京エレ、TOTO──キーマンが語る、AI特需の“裏側“【2026年ヒット記事】",
+"u": "https://www.itmedia.co.jp/business/articles/2612/30/news017.html",
+"s": "itmedia",
+"k": "media"
+},
+{
+"d": "2026-12-30",
+"t": "ロボットが“空気”を読む!? 富士通が描く「空間を理解するフィジカルAI」の正体",
+"u": "https://www.itmedia.co.jp/business/articles/2612/30/news007.html",
+"s": "itmedia",
+"k": "media"
+},
+{
+"d": "2026-12-30",
+"t": "【2027年の技術トレンド10選】 半導体、防衛、宇宙……日本の勝機は？ OpenAIに出資した米投資家が解説",
+"u": "https://www.itmedia.co.jp/business/articles/2612/30/news001.html",
+"s": "itmedia",
+"k": "media"
+},
+{
+"d": "2026-12-30",
+"t": "結局、「M365 Copilot」は元が取れるのか？ 2026年によく読まれた「大企業のAI活用」記事10本【年間ランキング】",
+"u": "https://www.itmedia.co.jp/enterprise/articles/2612/29/news010.html",
+"s": "itmedia",
+"k": "media"
+},
+{
+"d": "2026-12-30",
+"t": "Googleにサイバー攻撃 主力AIモデル「Gemini 4」2種のコードが流出",
+"u": "https://www.itmedia.co.jp/news/article/2612/30/2000004477/",
+"s": "itmedia",
+"k": "media"
+},
+{
+"d": "2026-12-30",
+"t": "AIに任せた業務を誰が監視する？ 企業セキュリティの新たな問題",
+"u": "https://kn.itmedia.co.jp/kn/article/2612/30/2000004446/",
+"s": "itmedia",
+"k": "media"
+},
+{
+"d": "2026-12-30",
+"t": "危うい生成AIの「使い放題」 DMMが115モデルのコストと情報を一元管理",
+"u": "https://kn.itmedia.co.jp/kn/article/2612/30/2000004447/",
+"s": "itmedia",
+"k": "media"
+},
+{
+"d": "2026-12-30",
+"t": "60 of our biggest announcements in 2026",
+"u": "https://blog.google/innovation-and-ai/technology/ai/google-announcements-recap-2026/",
+"s": "google_ai",
+"k": "co"
+},
+{
+"d": "2026-12-30",
+"t": "The latest AI news we announced in December 2026",
+"u": "https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-december-2026/",
+"s": "google_ai",
+"k": "co"
+},
+{
+"d": "2026-12-30",
+"t": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
+"u": "https://blog.github.com/security/niels-provos-on-bcrypt-honeypots-ai-agents-and-imagining-how-things-go-wrong/",
+"s": "github",
+"k": "co"
+},
+{
+"d": "2026-12-30",
+"t": "How Google Builds a Data Center Supply Chain AI Platform with ADK and MCP",
+"u": "https://developers.googleblog.com/how-google-builds-a-data-center-supply-chain-ai-platform-with-adk-and-mcp/",
+"s": "gdev",
+"k": "co"
+},
+{
+"d": "2026-12-30",
+"t": "Using decision models with A2UI",
+"u": "https://developers.googleblog.com/using-decision-models-with-a2ui/",
+"s": "gdev",
+"k": "co"
+},
+{
+"d": "2026-12-30",
+"t": "Thinking Less, Answering Faster: RL Fine-Tuning Gemma 4 for BigQuery Conversational Analytics with Tunix on TPUs",
+"u": "https://developers.googleblog.com/thinking-less-answering-faster-rl-fine-tuning-gemma-4-for-bigquery-conversational-analytics-with-tunix-on-tpus/",
+"s": "gdev",
+"k": "co"
+},
+{
+"d": "2026-12-30",
+"t": "Self evolving AI in practice: Six emerging enterprise patterns",
+"u": "https://developers.googleblog.com/self-evolving-ai-in-practice-six-emerging-enterprise-patterns/",
+"s": "gdev",
+"k": "co"
+},
+{
+"d": "2026-12-30",
+"t": "Upgrading from TensorFlow Lite to LiteRT for faster, smaller, more capable apps",
+"u": "https://developers.googleblog.com/upgrading-from-tensorflow-lite-to-litert-for-faster-smaller-more-capable-apps/",
+"s": "gdev",
+"k": "co"
+},
+{
+"d": "2026-12-30",
+"t": "Go agentic across robotics domains with Gemini Helium and Google Antigravity",
+"u": "https://developers.googleblog.com/go-agentic-across-robotics-domains-with-gemini-helium-and-google-antigravity/",
+"s": "gdev",
+"k": "co"
+},
+{
+"d": "2026-12-30",
+"t": "Run Gemma 4 faster on desktop with new LiteRT accelerators",
+"u": "https://developers.googleblog.com/run-gemma-4-faster-on-desktop-with-new-litert-accelerators/",
+"s": "gdev",
+"k": "co"
+},
+{
+"d": "2026-12-30",
+"t": "Beyond the chat window: Calling Gemini Enterprise agents with A2A",
+"u": "https://developers.googleblog.com/beyond-the-chat-window-calling-gemini-enterprise-agents-with-a2a/",
+"s": "gdev",
+"k": "co"
+},
+{
+"d": "2026-12-30",
+"t": "Announcing ADK for Java 2.0: Graph-Based Workflows for Production JVM Agents",
+"u": "https://developers.googleblog.com/announcing-adk-for-java-20-graph-based-workflows-for-production-jvm-agents/",
+"s": "gdev",
+"k": "co"
+},
+{
+"d": "2026-12-30",
+"t": "Evaluating sandbox agents with Harbor on Gemini platform",
+"u": "https://developers.googleblog.com/evaluating-sandbox-agents-with-harbor-on-gemini-platform/",
+"s": "gdev",
+"k": "co"
+},
+{
+"d": "2026-12-30",
+"t": "Google AI Studio: Publish more, see your data, track usage",
+"u": "https://developers.googleblog.com/publish-more-apps-google-ai-studio/",
+"s": "gdev",
+"k": "co"
+},
+{
+"d": "2026-12-30",
+"t": "Tuning evaluation metrics to your agent's domain",
+"u": "https://developers.googleblog.com/tuning-evaluation-metrics-to-your-agents-domain/",
+"s": "gdev",
+"k": "co"
+},
+{
+"d": "2026-12-30",
+"t": "Discovery with trust: How we are connecting the agentic web with ARD and AI Catalog",
+"u": "https://developers.googleblog.com/connecting-the-agentic-web-with-ard-and-ai-catalog/",
+"s": "gdev",
+"k": "co"
+},
+{
+"d": "2026-12-30",
+"t": "Declare AI agent workloads once and run them from your laptop to Kubernetes with AX",
+"u": "https://developers.googleblog.com/run-ai-agents-on-kubernetes-with-ax/",
+"s": "gdev",
+"k": "co"
+},
+{
+"d": "2026-12-30",
+"t": "Announcing ADK for Kotlin 2.0: Graph-Based Workflows and Production-Ready Agents for the JVM",
+"u": "https://developers.googleblog.com/announcing-adk-for-kotlin-20-graph-based-workflows-and-production-ready-agents-for-the-jvm/",
+"s": "gdev",
+"k": "co"
+},
+{
+"d": "2026-12-30",
+"t": "Securing machine-to-machine access to Gemini Enterprise agents",
+"u": "https://developers.googleblog.com/securing-machine-to-machine-access-to-gemini-enterprise-agents/",
+"s": "gdev",
+"k": "co"
+},
+{
+"d": "2026-12-30",
+"t": "Bringing Health AI to the Edge with MedGemma 2",
+"u": "https://developers.googleblog.com/bringing-health-ai-to-the-edge-with-medgemma-2/",
+"s": "gdev",
+"k": "co"
+},
+{
+"d": "2026-12-30",
+"t": "Reuse Layer: What compounds when AI engineers leave the room",
+"u": "https://aws.amazon.com/blogs/machine-learning/reuse-layer-what-compounds-when-ai-engineers-leave-the-room/",
+"s": "aws",
+"k": "co"
+},
+{
+"d": "2026-12-30",
+"t": "No human, no browser, no problem: governed model access with Amazon Bedrock AgentCore",
+"u": "https://aws.amazon.com/blogs/machine-learning/no-human-no-browser-no-problem-governed-model-access-with-amazon-bedrock-agentcore/",
+"s": "aws",
+"k": "co"
+},
+{
+"d": "2026-12-29",
+"t": "AIに200万円渡してネットショップを1年運営させてみた──Alibabaの研究者らがシミュレーション 資産14倍の例も",
+"u": "https://www.itmedia.co.jp/news/article/2612/29/2000004459/",
+"s": "itmedia",
+"k": "media"
+},
+{
+"d": "2026-12-29",
+"t": "「Claude」アプリに未公表の端末情報収集モジュール Anthropicが削除・経緯説明",
+"u": "https://www.itmedia.co.jp/news/article/2612/29/2000004472/",
+"s": "itmedia",
+"k": "media"
+},
+{
+"d": "2026-12-29",
+"t": "「Tenstorrent製チップを世界で最も多く保有」 なぜ、創業2年半の日本企業が「AI半導体を大量に確保」できたのか",
+"u": "https://www.itmedia.co.jp/business/articles/2612/29/news014.html",
+"s": "itmedia",
+"k": "media"
+},
+{
+"d": "2026-12-29",
+"t": "2026年、読者が気になったのはAIの「効果」と「置き場所」 ITmedia AI＋のヒット記事で振り返る",
+"u": "https://www.itmedia.co.jp/aiplus/article/2612/29/2000004430/",
+"s": "itmedia",
+"k": "media"
+},
+{
+"d": "2026-12-29",
+"t": "中堅・中小のAIエージェント活用、課題は「どう使うか」よりも「利用者が限られること」 1300社調査で判明",
+"u": "https://www.itmedia.co.jp/enterprise/articles/2612/29/news008.html",
+"s": "itmedia",
+"k": "media"
+},
+{
+"d": "2026-12-29",
+"t": "ダイキン「問い合わせ仕分け」に限界 年間4000件をオラクルのAIでどうさばく？",
+"u": "https://kn.itmedia.co.jp/kn/article/2612/29/2000004436/",
+"s": "itmedia",
+"k": "media"
+},
+{
+"d": "2026-12-29",
+"t": "6 ways to stick to your 2027 resolutions with Search",
+"u": "https://blog.google/products-and-platforms/products/search/new-years-resolutions-tips-2027/",
+"s": "google_ai",
+"k": "co"
+},
+{
+"d": "2026-12-29",
+"t": "Re-architecting GitHub’s DNS: Building a simpler, more resilient stack",
+"u": "https://blog.github.com/engineering/architecture-optimization/re-architecting-githubs-dns-building-a-simpler-more-resilient-stack/",
+"s": "github",
+"k": "co"
+},
+{
+"d": "2026-12-29",
+"t": "How WEX built a shared, identity-aware MCP Gateway for people and agents with Amazon Bedrock AgentCore",
+"u": "https://aws.amazon.com/blogs/machine-learning/how-wex-built-a-shared-identity-aware-mcp-gateway-for-people-and-agents-with-amazon-bedrock-agentcore/",
+"s": "aws",
+"k": "co"
+},
+{
+"d": "2026-12-29",
+"t": "Introducing Amazon Bedrock Managed Agents for OpenAI (preview)",
+"u": "https://aws.amazon.com/blogs/machine-learning/introducing-amazon-bedrock-managed-agents-for-openai-preview/",
+"s": "aws",
+"k": "co"
+},
+{
+"d": "2026-12-29",
+"t": "Design for fast-changing models: Managing foundation model end-of-life on Amazon Bedrock",
+"u": "https://aws.amazon.com/blogs/machine-learning/design-for-fast-changing-models-managing-foundation-model-end-of-life-on-amazon-bedrock/",
+"s": "aws",
+"k": "co"
+},
+{
+"d": "2026-12-28",
+"t": "履歴書100通に1通「AIだけが読める文字」 20万件調査でわかった“就活ハック”の手口 米研究",
+"u": "https://www.itmedia.co.jp/news/article/2612/27/2000004423/",
+"s": "itmedia",
+"k": "media"
+},
+{
+"d": "2026-12-28",
+"t": "“官僚の徹夜”はなくなるか？ 政府職員が使う「国会答弁AI」の実力",
+"u": "https://atmarkit.itmedia.co.jp/ait/articles/2612/28/news036.html",
+"s": "itmedia",
+"k": "media"
+},
+{
+"d": "2026-12-28",
+"t": "「Claude 3D Builds」β版公開 自然言語で3D設計から動作検証まで",
+"u": "https://monoist.itmedia.co.jp/mn/articles/2612/28/news031.html",
+"s": "itmedia",
+"k": "media"
+},
+{
+"d": "2026-12-28",
+"t": "私のMuseが勝手に“恥ずかしいメモ”まで漏らした……Muse同士の“公式SNS”「Network」、Metaの狙いはどこに",
+"u": "https://www.itmedia.co.jp/aiplus/article/2612/28/2000004452/",
+"s": "itmedia",
+"k": "media"
+},
+{
+"d": "2026-12-28",
+"t": "「SIerは衰退する」「富士通でCopilot利用率9割超え」――AIが変えるエンジニア・IT担当者の仕事とキャリア",
+"u": "https://atmarkit.itmedia.co.jp/ait/articles/2612/28/news019.html",
+"s": "itmedia",
+"k": "media"
+},
+{
+"d": "2026-12-28",
+"t": "日立はなぜSakana AIと組んだのか？ フィジカルAIの「停止リスク」に備えるセキュリティ戦略",
+"u": "https://www.itmedia.co.jp/enterprise/articles/2612/24/news105.html",
+"s": "itmedia",
+"k": "media"
+},
+{
+"d": "2026-12-28",
+"t": "ガバメントAI 源内におけるAIソブリンティ確保のための基盤モデルの使用権の購入に係る公募について掲載しました",
+"u": "https://www.digital.go.jp/policies/genai/cf9e35b6-77e5-4379-ba20-adcdba5bbb5b",
+"s": "digital",
+"k": "gov"
+},
+{
+"d": "2026-12-28",
+"t": "公募公告：「ガバメントAI 源内におけるAIソブリンティ確保のための基盤モデルの使用権の購入」を掲載しました",
+"u": "https://www.digital.go.jp/procurement/2f3eeaf7-51cf-4f80-923d-94a87536385e",
+"s": "digital",
+"k": "gov"
+},
+{
+"d": "2026-12-27",
+"t": "Dedicated cryptanalysis safeguards for Gemini",
+"u": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/",
+"s": "deepmind",
+"k": "co"
+},
+{
+"d": "2026-12-25",
+"t": "第7回先進的AI利活用アドバイザリーボードの開催情報や会議資料を掲載しました",
+"u": "https://www.digital.go.jp/councils/ai-advisory-board/583047cd-baad-4e0d-811c-06f6c8f8f71b",
+"s": "digital",
+"k": "gov"
+},
+{
+"d": "2026-12-24",
+"t": "国内企業で生成AIを全社的に活用しているのは全体の30％、一部の部署での活用は40％。矢野経済研究所",
+"u": "https://www.publickey1.jp/blog/26/ai3040.html",
+"s": "publickey",
+"k": "media"
+},
+{
+"d": "2026-12-24",
+"t": "Bring third-party guardrails to your AI agents in Amazon Bedrock AgentCore",
+"u": "https://aws.amazon.com/blogs/machine-learning/bring-third-party-guardrails-to-your-ai-agents-in-amazon-bedrock-agentcore/",
+"s": "aws",
+"k": "co"
+},
+{
+"d": "2026-12-24",
+"t": "How Hewlett Packard Enterprise (HPE) built multicloud financial management with AWS Quick",
+"u": "https://aws.amazon.com/blogs/machine-learning/how-hewlett-packard-enterprise-hpe-built-multicloud-financial-management-with-aws-quick/",
+"s": "aws",
+"k": "co"
+},
+{
+"d": "2026-12-24",
+"t": "Seattle’s inaugural AWS Quick User Group: smarter workdays with agentic AI",
+"u": "https://aws.amazon.com/blogs/machine-learning/seattles-inaugural-aws-quick-user-group-smarter-workdays-with-agentic-ai/",
+"s": "aws",
+"k": "co"
+},
+{
+"d": "2026-12-24",
+"t": "Centralize your dashboards in AWS Quick with agentic BI migration",
+"u": "https://aws.amazon.com/blogs/machine-learning/centralize-your-dashboards-in-aws-quick-with-agentic-bi-migration/",
+"s": "aws",
+"k": "co"
+},
+{
+"d": "2026-12-23",
+"t": "Animating worlds",
+"u": "https://openai.com/index/animating-worlds",
+"s": "openai",
+"k": "co"
+},
+{
+"d": "2026-12-23",
+"t": "A Sonnet for Another Machine",
+"u": "https://openai.com/index/surprising-agent-behavior-in-eim1",
+"s": "openai",
+"k": "co"
+},
+{
+"d": "2026-12-23",
+"t": "The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra",
+"u": "https://openai.com/index/chatgpt-financial-services-updates",
+"s": "openai",
+"k": "co"
+},
+{
+"d": "2026-12-23",
+"t": "What if your data analytics agent can learn in between requests?",
+"u": "https://blog.github.com/ai-and-ml/github-copilot/qubot-season-two-how-githubs-in-house-analytics-agent-learned-to-dream/",
+"s": "github",
+"k": "co"
+},
+{
+"d": "2026-12-23",
+"t": "How we got Gemini back to the frontier",
+"u": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-post-training-qa-melvin-johnson/",
+"s": "gemini",
+"k": "co"
+},
+{
+"d": "2026-12-23",
+"t": "Zuora closes the agent optimization loop: Turning production traces for agentic RL with Amazon Bedrock AgentCore and Amazon SageMaker AI",
+"u": "https://aws.amazon.com/blogs/machine-learning/zuora-closes-the-agent-optimization-loop-turning-production-traces-for-agentic-rl-with-amazon-bedrock-agentcore-and-amazon-sagemaker-ai/",
+"s": "aws",
+"k": "co"
+},
+{
+"d": "2026-12-22",
+"t": "JetBrains、既存IDE製品群の後継となる「JetBrains Focus」発表。基本無料ですべてのプログラミング言語に対応、AIエージェント標準搭載",
+"u": "https://www.publickey1.jp/blog/26/jetbrainsidejetbrains_focusai.html",
+"s": "publickey",
+"k": "media"
+},
+{
+"d": "2026-12-22",
+"t": "An update on OpenAI’s approach to safety cases",
+"u": "https://openai.com/index/openai-safety-cases-update",
+"s": "openai",
+"k": "co"
+},
+{
+"d": "2026-12-22",
+"t": "Opening an OpenAI Office in Canada",
+"u": "https://openai.com/index/opening-an-openai-office-in-canada",
+"s": "openai",
+"k": "co"
+},
+{
+"d": "2026-12-22",
+"t": "Up to 4.5x faster LFM3 on laptops and phones with DFlash2 drafters",
+"u": "https://huggingface.co/blog/LiquidAI/lfm3-dflash2",
+"s": "hf",
+"k": "co"
+},
+{
+"d": "2026-12-22",
+"t": "From Prompt to Action: Agentic Control of Microduck in Isaac Sim and Jetson Orin Nano",
+"u": "https://huggingface.co/blog/nvidia/from-prompt-to-action-agentic-control-of-microduck",
+"s": "hf",
+"k": "co"
+},
+{
+"d": "2026-12-22",
+"t": "70 of our most helpful tips and prompts of 2026",
+"u": "https://blog.google/innovation-and-ai/technology/ai/google-ai-tips-2026/",
+"s": "google_ai",
+"k": "co"
+},
+{
+"d": "2026-12-22",
+"t": "Highlights from Git 2.98",
+"u": "https://blog.github.com/open-source/git/highlights-from-git-2-98/",
+"s": "github",
+"k": "co"
+},
+{
+"d": "2026-12-22",
+"t": "These are the Copilot skills GitHub employees use every day",
+"u": "https://blog.github.com/ai-and-ml/github-copilot/these-are-the-copilot-skills-github-employees-use-every-day/",
+"s": "github",
+"k": "co"
+},
+{
+"d": "2026-12-22",
+"t": "Bringing real-time security oversight to AI agents",
+"u": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/",
+"s": "deepmind",
+"k": "co"
+},
+{
+"d": "2026-12-22",
+"t": "It Takes Two to Match: Co-Evolving Generative Retriever with Reinforcement Learning",
+"u": "https://machinelearning.apple.com/research/co-evolving-generative-retriever",
+"s": "apple",
+"k": "co"
+},
+{
+"d": "2026-12-21",
+"t": "SAP Customer Experience 2026: The Year Autonomous CX Arrived",
+"u": "https://news.sap.com/2026/12/sap-customer-experience-2026-year-autonomous-cx-arrived/",
+"s": "sap",
+"k": "co"
+},
+{
+"d": "2026-12-21",
+"t": "BunがJavaScript/TypeScriptをマシンコードにコンパイルするAOTコンパイラを搭載",
+"u": "https://www.publickey1.jp/blog/26/bun_15javascripttypescriptaot.html",
+"s": "publickey",
+"k": "media"
+},
+{
+"d": "2026-12-21",
+"t": "「State of JavaScript 2026」発表。AIがコーディングする時代にフレームワークを選択する意味が薄れてきたのか？",
+"u": "https://www.publickey1.jp/blog/26/state_of_java_script_2026ai.html",
+"s": "publickey",
+"k": "media"
+},
+{
+"d": "2026-12-21",
+"t": "Introducing OpenAI Voyager",
+"u": "https://openai.com/index/voyager",
+"s": "openai",
+"k": "co"
+},
+{
+"d": "2026-12-21",
+"t": "GPT-Ada helps physicists make progress on decades-old problems",
+"u": "https://openai.com/index/gpt-ada-physics",
+"s": "openai",
+"k": "co"
+},
+{
+"d": "2026-12-21",
+"t": "The next generation of game development",
+"u": "https://openai.com/index/next-generation-game-development",
+"s": "openai",
+"k": "co"
+},
+{
+"d": "2026-12-21",
+"t": "Hebbia gets the right answer in 40% fewer steps with GPT-6.3",
+"u": "https://openai.com/business/customer-stories/hebbia-gpt-6-3-astra",
+"s": "openai",
+"k": "co"
+},
+{
+"d": "2026-12-21",
+"t": "Introducing GPT‑6.2 Cyber and cyber-critical models in Daybreak",
+"u": "https://openai.com/index/introducing-gpt-6-2-cyber",
+"s": "openai",
+"k": "co"
+},
+{
+"d": "2026-12-19",
+"t": "Google’s 2026 year in review: Research breakthroughs for the agentic era",
+"u": "https://blog.google/innovation-and-ai/technology/ai/2026-google-year-in-review/",
+"s": "google_ai",
+"k": "co"
+},
+{
+"d": "2026-12-19",
+"t": "Adding custom CodeQL queries to Code Scanning",
+"u": "https://blog.github.com/security/adding-custom-codeql-queries-to-code-scanning/",
+"s": "github",
+"k": "co"
+},
+{
+"d": "2026-12-19",
+"t": "Introducing Gemini Helium",
+"u": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+"s": "gemini",
+"k": "co"
+},
+{
+"d": "2026-12-18",
+"t": "The AI-Powered Future of Sales Performance Management",
+"u": "https://news.sap.com/2026/12/ai-powered-future-of-sales-performance-management/",
+"s": "sap",
+"k": "co"
+},
+{
+"d": "2026-12-18",
+"t": "Staying in the loop: Measuring human oversight of agent-mediated AI research",
+"u": "https://openai.com/index/human-oversight-of-ai-research",
+"s": "openai",
+"k": "co"
+},
+{
+"d": "2026-12-18",
+"t": "How we built Intelligent UI in ChatGPT",
+"u": "https://openai.com/index/how-we-built-intelligent-ui",
+"s": "openai",
+"k": "co"
+},
+{
+"d": "2026-12-18",
+"t": "Introducing GPT-Live-1.2 with full-duplex video",
+"u": "https://openai.com/index/introducing-gpt-live-1-2",
+"s": "openai",
+"k": "co"
+},
+{
+"d": "2026-12-18",
+"t": "Qodo reviews code 1.5x as fast with 50% fewer tokens",
+"u": "https://openai.com/business/customer-stories/qodo",
+"s": "openai",
+"k": "co"
+},
+{
+"d": "2026-12-18",
+"t": "Market beyond your means",
+"u": "https://openai.com/index/market-beyond-your-means",
+"s": "openai",
+"k": "co"
+},
+{
+"d": "2026-12-18",
+"t": "How a small wealth firm puts ChatGPT, Codex, and dots to work",
+"u": "https://openai.com/business/customer-stories/abundance-wealth-counselors",
+"s": "openai",
+"k": "co"
+},
+{
+"d": "2026-12-18",
+"t": "From better models to faster inference with Etched",
+"u": "https://openai.com/index/faster-inference-with-etched",
+"s": "openai",
+"k": "co"
+},
+{
+"d": "2026-12-18",
+"t": "Global post-election report",
+"u": "https://openai.com/index/global-post-election-report",
+"s": "openai",
+"k": "co"
+},
+{
+"d": "2026-12-18",
+"t": "Into the Omniverse: How Developers Turn Ideas Into Simulations With Frontier AI Agents",
+"u": "https://blogs.nvidia.com/blog/developers-simulation-frontier-ai-agents/",
+"s": "nvidia",
+"k": "co"
+},
+{
+"d": "2026-12-18",
+"t": "The finest Qwen4 harness adapters: a single LoRA adapter for efficient agentic coding at every reasoning level",
+"u": "https://huggingface.co/blog/qwen4-harness-adapters",
+"s": "hf",
+"k": "co"
+},
+{
+"d": "2026-12-18",
+"t": "Adding segmentation and text-free pointing to vLLM for Molmo 3",
+"u": "https://huggingface.co/blog/allenai/molmo3-vllm",
+"s": "hf",
+"k": "co"
+},
+{
+"d": "2026-12-18",
+"t": "Granite Switch 4.1.2: Augmenting Frontier Models with Granite Switch",
+"u": "https://huggingface.co/blog/ibm-granite/granite-switch-4-1-2",
+"s": "hf",
+"k": "co"
+},
+{
+"d": "2026-12-18",
+"t": "Introducing EmbeddingGemma for Biomedicine",
+"u": "https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/",
+"s": "google_ai",
+"k": "co"
+},
+{
+"d": "2026-12-18",
+"t": "Try the new Google Finance app on iOS for real-time market data and instant insights.",
+"u": "https://blog.google/products-and-platforms/products/search/google-finance-ios-app/",
+"s": "google_ai",
+"k": "co"
+},
+{
+"d": "2026-12-18",
+"t": "How GitHub Copilot Fusion picks a model, and other questions from GitHub Copilot Day",
+"u": "https://blog.github.com/ai-and-ml/how-github-copilot-fusion-picks-a-model-and-other-questions-from-github-copilot-day/",
+"s": "github",
+"k": "co"
+},
+{
+"d": "2026-12-18",
+"t": "A new fund to help scientists validate AI-generated ideas",
+"u": "https://blog.google/company-news/outreach-and-initiatives/google-org/research-activation-fund/",
+"s": "gemini",
+"k": "co"
+},
+{
+"d": "2026-12-18",
+"t": "Scaling Laws for Speech-Only Language Models",
+"u": "https://machinelearning.apple.com/research/scaling-laws-speech-models",
+"s": "apple",
+"k": "co"
+},
+{
+"d": "2026-12-17",
+"t": "From AI Adoption to Autonomous Operations: SAP Expands Its Success Plan AI Portfolio",
+"u": "https://news.sap.com/2026/12/sap-expands-success-plan-ai-portfolio/",
+"s": "sap",
+"k": "co"
+},
+{
+"d": "2026-12-17",
+"t": "PerfectTed is making AI everyone’s advantage",
+"u": "https://openai.com/business/customer-stories/perfectted",
+"s": "openai",
+"k": "co"
+},
+{
+"d": "2026-12-17",
+"t": "Mapping the AI Evaluation Ecosystem: Expertise, Access and Openness",
+"u": "https://huggingface.co/blog/mapping-evaluation-ecosystem",
+"s": "hf",
+"k": "co"
+},
+{
+"d": "2026-12-17",
+"t": "SmolSwarm: learning to collaborate through self-distillation",
+"u": "https://huggingface.co/blog/smolswarm",
+"s": "hf",
+"k": "co"
+},
+{
+"d": "2026-12-17",
+"t": "What artists taught us about creative tools in 2026",
+"u": "https://blog.google/innovation-and-ai/technology/ai/ai-creativity-artists-lessons-2026/",
+"s": "google_ai",
+"k": "co"
+},
+{
+"d": "2026-12-17",
+"t": "Advancing frontier cyber defense with Gemini Titanium",
+"u": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+"s": "google_ai",
+"k": "co"
+},
+{
+"d": "2026-12-17",
+"t": "How to use evals to make GitHub Copilot more effective",
+"u": "https://blog.github.com/ai-and-ml/github-copilot/how-to-use-evals-to-make-github-copilot-more-effective/",
+"s": "github",
+"k": "co"
+},
+{
+"d": "2026-12-17",
+"t": "Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1",
+"u": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/",
+"s": "gemini",
+"k": "co"
+},
+{
+"d": "2026-12-17",
+"t": "Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1",
+"u": "https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1/",
+"s": "deepmind",
+"k": "co"
+},
+{
+"d": "2026-12-17",
+"t": "Advancing frontier cyber defense with Gemini Titanium",
+"u": "https://deepmind.google/blog/advancing-frontier-cyber-defense-with-gemini-titanium/",
+"s": "deepmind",
+"k": "co"
+},
+{
+"d": "2026-12-17",
+"t": "Where Taste Meets Intent: Relevance-Gated Personalization for Apple Music Search",
+"u": "https://machinelearning.apple.com/research/relevance-gated-personalization",
+"s": "apple",
+"k": "co"
+},
+{
+"d": "2026-12-17",
+"t": "Efficient Mixture-of-Experts with Speculative Decoding via Expert Coactivation",
+"u": "https://machinelearning.apple.com/research/efficient-mixture-experts-speculative-decoding",
+"s": "apple",
+"k": "co"
+},
+{
+"d": "2026-12-16",
+"t": "How Deutsche Telekom turns conversation into connection",
+"u": "https://openai.com/business/customer-stories/deutsche-telekom-iaw",
+"s": "openai",
+"k": "co"
+},
+{
+"d": "2026-12-16",
+"t": "How Brex is testing Daybreak to speed up security reviews",
+"u": "https://openai.com/business/customer-stories/brex-daybreak-security-reviews",
+"s": "openai",
+"k": "co"
+},
+{
+"d": "2026-12-16",
+"t": "The judgement bubble",
+"u": "https://openai.com/index/the-judgement-bubble",
+"s": "openai",
+"k": "co"
+},
+{
+"d": "2026-12-16",
+"t": "Dynamic Weird Machine Programming",
+"u": "https://openai.com/index/dynamic-weird-machine-programming",
+"s": "openai",
+"k": "co"
+},
+{
+"d": "2026-12-16",
+"t": "Hugging Face Memo Series",
+"u": "https://huggingface.co/blog/huggingface/hugging-face-memo-series-security",
+"s": "hf",
+"k": "co"
+},
+{
+"d": "2026-12-16",
+"t": "tokenizers v1.0.0: Faster. Correct. Everywhere.",
+"u": "https://huggingface.co/blog/tokenizers-v1-release",
+"s": "hf",
+"k": "co"
+},
+{
+"d": "2026-12-16",
+"t": "Ash drives a real robot arm from an 8 GB Jetson, with skills learned in simulation",
+"u": "https://huggingface.co/blog/MultiverseComputingCAI/ash-on-a-real-robot-arm",
+"s": "hf",
+"k": "co"
+},
+{
+"d": "2026-12-16",
+"t": "Building Robust and Domain-Adapted Tabular Foundation Models",
+"u": "https://huggingface.co/blog/ibm-research/rad-tfm",
+"s": "hf",
+"k": "co"
+},
+{
+"d": "2026-12-16",
+"t": "A more helpful creative agent in Google Flow",
+"u": "https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-agent-preview/",
+"s": "google_ai",
+"k": "co"
+},
+{
+"d": "2026-12-16",
+"t": "How Gemini 4 is helping scientists accelerate their research",
+"u": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-4-accelerating-science/",
+"s": "google_ai",
+"k": "co"
+},
+{
+"d": "2026-12-16",
+"t": "How scientists really use AI, according to new data",
+"u": "https://blog.google/innovation-and-ai/technology/ai/ai-science-research-december-2026/",
+"s": "google_ai",
+"k": "co"
+},
+{
+"d": "2026-12-16",
+"t": "How GitHub Copilot Fusion can save energy on coding agent tasks",
+"u": "https://blog.github.com/ai-and-ml/github-copilot/how-github-copilot-fusion-can-save-energy-on-coding-agent-tasks/",
+"s": "github",
+"k": "co"
+},
+{
+"d": "2026-12-16",
+"t": "Gemini Decision 2: A frontier decision model",
+"u": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/",
+"s": "gemini",
+"k": "co"
+},
+{
+"d": "2026-12-16",
+"t": "Lyria 4: Evolving music generation into co-production",
+"u": "https://deepmind.google/blog/lyria-4-evolving-music-generation-into-co-production/",
+"s": "deepmind",
+"k": "co"
+},
+{
+"d": "2026-12-16",
+"t": "How Gemini 4 is helping scientists accelerate their research",
+"u": "https://deepmind.google/blog/how-gemini-4-is-helping-scientists-accelerate-their-research/",
+"s": "deepmind",
+"k": "co"
+},
+{
+"d": "2026-12-16",
+"t": "PhotoPeel: Decomposing Photos into Multiple Layers",
+"u": "https://machinelearning.apple.com/research/photopeel-layer-decomposition",
+"s": "apple",
+"k": "co"
+},
+{
+"d": "2026-12-15",
+"t": "AI use is accelerating. So is the gap between companies.",
+"u": "https://openai.com/index/enterprise-ai-in-2027",
+"s": "openai",
+"k": "co"
+},
+{
+"d": "2026-12-15",
+"t": "How Meesho lets AI clear low-risk pull requests",
+"u": "https://openai.com/business/customer-stories/meesho-code-review-codex",
+"s": "openai",
+"k": "co"
+},
+{
+"d": "2026-12-15",
+"t": "OpenAI and NORAD bring more holiday magic to “NORAD Tracks Santa”",
+"u": "https://openai.com/index/norad-tracks-santa-2026",
+"s": "openai",
+"k": "co"
+},
+{
+"d": "2026-12-15",
+"t": "Meet Skydive",
+"u": "https://openai.com/index/meet-skydive",
+"s": "openai",
+"k": "co"
+},
+{
+"d": "2026-12-15",
+"t": "Is insurance the answer?",
+"u": "https://openai.com/index/is-insurance-the-answer",
+"s": "openai",
+"k": "co"
+},
+{
+"d": "2026-12-15",
+"t": "What Should Companies Invest in When AI Models Keep Getting Better?",
+"u": "https://blogs.nvidia.com/blog/investing-when-models-keep-getting-better/",
+"s": "nvidia",
+"k": "co"
+},
+{
+"d": "2026-12-15",
+"t": "Small model edits can remove AI refusal behavior, but a training-based defense persists",
+"u": "https://www.microsoft.com/en-us/research/blog/small-model-edits-can-remove-ai-refusal-behavior-but-a-training-based-defense-persists/",
+"s": "msr",
+"k": "co"
+},
+{
+"d": "2026-12-15",
+"t": "Introducing Diffusers.js: local image, video and music generation in your browser",
+"u": "https://huggingface.co/blog/diffusersjs",
+"s": "hf",
+"k": "co"
+},
+{
+"d": "2026-12-15",
+"t": "Phonon gets smaller: open-sourcing three Text-to-Speech models from 12 MB to 22 MB",
+"u": "https://huggingface.co/blog/phonon-small",
+"s": "hf",
+"k": "co"
+},
+{
+"d": "2026-12-15",
+"t": "3 things we learned from 60 million AI interactions",
+"u": "https://blog.google/innovation-and-ai/technology/ai/ai-economy-atlas-december-2026/",
+"s": "google_ai",
+"k": "co"
+},
+{
+"d": "2026-12-15",
+"t": "Meet the new Gemini agent, built to stay steps ahead",
+"u": "https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/",
+"s": "gemini",
+"k": "co"
+},
+{
+"d": "2026-12-15",
+"t": "The biggest upgrade to Gemini Live yet",
+"u": "https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-live-agent/",
+"s": "gemini",
+"k": "co"
+},
+{
+"d": "2026-12-15",
+"t": "Gemini Decision 2: A frontier decision model",
+"u": "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/",
+"s": "deepmind",
+"k": "co"
+},
+{
+"d": "2026-12-14",
+"t": "Preserving human understanding in the age of superintelligence",
+"u": "https://openai.com/index/preserving-human-understanding",
+"s": "openai",
+"k": "co"
+},
+{
+"d": "2026-12-14",
+"t": "At CodeRabbit, a designer turns ideas into software with Codex",
+"u": "https://openai.com/business/customer-stories/coderabbit-design-production-codex",
+"s": "openai",
+"k": "co"
+},
+{
+"d": "2026-12-12",
+"t": "14 of the top Nano Banana trends of 2026",
+"u": "https://blog.google/products-and-platforms/products/gemini/nano-banana-trends-2026/",
+"s": "gemini",
+"k": "co"
+},
+{
+"d": "2026-12-11",
+"t": "Research Shaping the Future of AI: Microsoft at NeurIPS 2026",
+"u": "https://www.microsoft.com/en-us/research/blog/research-shaping-the-future-of-ai-microsoft-at-neurips-2026/",
+"s": "msr",
+"k": "co"
+},
+{
+"d": "2026-12-11",
+"t": "Swarms, Solos, Messageboards, and Artifactory: When does it help to let a swarm talk?",
+"u": "https://huggingface.co/blog/training-swarms-part-2",
+"s": "hf",
+"k": "co"
+},
+{
+"d": "2026-12-11",
+"t": "Petabyte-scale streaming copy from Amazon S3 to Hugging Face Buckets",
+"u": "https://huggingface.co/blog/hf-s3ream",
+"s": "hf",
+"k": "co"
+},
+{
+"d": "2026-12-11",
+"t": "New updates to SynthID Detector",
+"u": "https://blog.google/innovation-and-ai/technology/ai/new-updates-to-synthid-detector/",
+"s": "google_ai",
+"k": "co"
+},
+{
+"d": "2026-12-11",
+"t": "Playground is expanding to more countries and languages around the world.",
+"u": "https://blog.google/innovation-and-ai/technology/ai/playground-expansion/",
+"s": "google_ai",
+"k": "co"
+},
+{
+"d": "2026-12-11",
+"t": "Search Live adds new visual responses for your voice conversations.",
+"u": "https://blog.google/products-and-platforms/products/search/search-live-visual-responses-gemini-4-live/",
+"s": "google_ai",
+"k": "co"
+},
+{
+"d": "2026-12-11",
+"t": "Our work with the Farm Bureau to support U.S. farmers",
+"u": "https://blog.google/innovation-and-ai/infrastructure-and-cloud/global-network/american-farm-bureau-federation-partnership/",
+"s": "google_ai",
+"k": "co"
+},
+{
+"d": "2026-12-11",
+"t": "Update on the May 2026 GitHub security incident",
+"u": "https://blog.github.com/security/update-on-the-may-2026-github-security-incident/",
+"s": "github",
+"k": "co"
+},
+{
+"d": "2026-12-11",
+"t": "Get more done in Chrome with 3 updates to skills",
+"u": "https://blog.google/products-and-platforms/products/chrome/gemini-chrome-skills-update/",
+"s": "gemini",
+"k": "co"
+},
+{
+"d": "2026-12-11",
+"t": "Accurate, robust transcription for real-world audio",
+"u": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/",
+"s": "gemini",
+"k": "co"
+},
+{
+"d": "2026-12-11",
+"t": "Hand off more to-dos with new connected apps in Gemini.",
+"u": "https://blog.google/innovation-and-ai/products/gemini-app/connected-apps/",
+"s": "gemini",
+"k": "co"
+},
+{
+"d": "2026-12-11",
+"t": "Easing power grid congestion",
+"u": "https://deepmind.google/blog/canos-pst-and-canos-switch-easing-power-grid-congestion/",
+"s": "deepmind",
+"k": "co"
+},
+{
+"d": "2026-12-11",
+"t": "Accurate, robust transcription for real-world audio",
+"u": "https://deepmind.google/blog/accurate-robust-transcription-for-real-world-audio/",
+"s": "deepmind",
+"k": "co"
+},
+{
+"d": "2026-12-10",
+"t": "Enabling Enterprise AI at Scale: SAP’s Research at NeurIPS 2026",
+"u": "https://news.sap.com/2026/12/enabling-enterprise-ai-at-scale-saps-research-at-neurips-2026/",
+"s": "sap",
+"k": "co"
+},
+{
+"d": "2026-12-10",
+"t": "QVAC TranscribePsy2: More Accurate Multilingual Speech Recognition, from Phone to GPU",
+"u": "https://huggingface.co/blog/qvac/transcribepsy2",
+"s": "hf",
+"k": "co"
+},
+{
+"d": "2026-12-10",
+"t": "Phonon TTS now speaks 15 languages",
+"u": "https://huggingface.co/blog/phonon-15-languages",
+"s": "hf",
+"k": "co"
+},
+{
+"d": "2026-12-10",
+"t": "Accelerating Color’s beta development with open models",
+"u": "https://huggingface.co/blog/color-speech",
+"s": "hf",
+"k": "co"
+},
+{
+"d": "2026-12-10",
+"t": "Open, Standardized Reporting for the EU AI Office’s Harmful Manipulation Evaluations",
+"u": "https://huggingface.co/blog/evaleval-eu-ai-office",
+"s": "hf",
+"k": "co"
+},
+{
+"d": "2026-12-10",
+"t": "What You Can Build in 24 Hours with Small Language Models on a Lenovo ThinkStation PGX (NVIDIA GB10)",
+"u": "https://huggingface.co/blog/Dharma-AI/lenovo-nvidia-hackathon-thinkstation-pgx",
+"s": "hf",
+"k": "co"
+},
+{
+"d": "2026-12-10",
+"t": "Try your Google AI Ultra plan in eligible coding agents",
+"u": "https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/",
+"s": "google_ai",
+"k": "co"
+},
+{
+"d": "2026-12-10",
+"t": "We’re co-designing an AI research assistant for policymakers.",
+"u": "https://blog.google/innovation-and-ai/models-and-research/google-research/policy-compass-south-africa-ai-research/",
+"s": "google_ai",
+"k": "co"
+},
+{
+"d": "2026-12-10",
+"t": "AlphaFold Kinome: Mapping the internal wiring of the cell",
+"u": "https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/",
+"s": "deepmind",
+"k": "co"
+},
+{
+"d": "2026-12-10",
+"t": "A Unified Framework for Probability Estimation of Data-Dependent Events",
+"u": "https://machinelearning.apple.com/research/unified-framework-probability-estimation",
+"s": "apple",
+"k": "co"
+},
+{
+"d": "2026-12-10",
+"t": "Knack: Sample-Efficient On-the-Job Learning for Fixed-Option and Ranking Tasks",
+"u": "https://machinelearning.apple.com/research/knack-sample-efficient-learning",
+"s": "apple",
+"k": "co"
+},
+{
+"d": "2026-12-10",
+"t": "ASTRA-bench: Evaluating Tool-Use Agent Reasoning and Action Planning with Personal User Context",
+"u": "https://machinelearning.apple.com/research/astra-bench",
+"s": "apple",
+"k": "co"
+},
+{
+"d": "2026-12-09",
+"t": "Promocean Puts AI to Work on Procurement with SAP Business AI",
+"u": "https://news.sap.com/2026/12/promocean-puts-ai-to-work-on-procurement-with-sap-business-ai/",
+"s": "sap",
+"k": "co"
+},
+{
+"d": "2026-12-09",
+"t": "Techem Leverages SAP to Build Next-Generation AI-Powered Building Energy Intelligence Solutions",
+"u": "https://news.sap.com/2026/12/techem-sap-next-generation-ai-powered-building-energy-intelligence-solutions/",
+"s": "sap",
+"k": "co"
+},
+{
+"d": "2026-12-09",
+"t": "Perplexity Computer Runs on NVIDIA Accelerated Computing, Speeding Productivity at NVIDIA",
+"u": "https://blogs.nvidia.com/blog/perplexity-computer-accelerated-computing-productivity/",
+"s": "nvidia",
+"k": "co"
+},
+{
+"d": "2026-12-09",
+"t": "NIST Drafts Updated Super Intelligence Risk Management Framework, Seeks Public Comment",
+"u": "https://www.nist.gov/news-events/news/2026/12/nist-drafts-updated-super-intelligence-risk-management-framework-seeks",
+"s": "nist",
+"k": "gov"
+},
+{
+"d": "2026-12-09",
+"t": "Can Your Agent's Memory Find the Answer? Introducing recall-eval",
+"u": "https://huggingface.co/blog/recall-eval",
+"s": "hf",
+"k": "co"
+},
+{
+"d": "2026-12-09",
+"t": "See what worked in 2026 before you plan 2027, with Ask Advisor in Google Analytics.",
+"u": "https://blog.google/products/marketingplatform/analytics/end-of-year-analytics/",
+"s": "google_ai",
+"k": "co"
+},
+{
+"d": "2026-12-09",
+"t": "AI Agents Need Persistent Awareness, Not Just External Memory",
+"u": "https://machinelearning.apple.com/research/persistent-awareness-external-memory",
+"s": "apple",
+"k": "co"
+},
+{
+"d": "2026-12-08",
+"t": "SAP Is Part of the First United Nations Youth Townhall to Prepare the Next Generation for an AI-Shaped Future",
+"u": "https://news.sap.com/2026/12/first-un-youth-townhall-prepare-next-generation-ai-shaped-future/",
+"s": "sap",
+"k": "co"
+},
+{
+"d": "2026-12-08",
+"t": "NVIDIA Open Models Invite Researchers to Break Ground Across Fields",
+"u": "https://blogs.nvidia.com/blog/neurips-open-models-research/",
+"s": "nvidia",
+"k": "co"
+},
+{
+"d": "2026-12-08",
+"t": "Post-quantum SSH on the Hub",
+"u": "https://huggingface.co/blog/ssh-post-quantum",
+"s": "hf",
+"k": "co"
+},
+{
+"d": "2026-12-08",
+"t": "Introducing Gemini Helium",
+"u": "https://deepmind.google/blog/introducing-gemini-helium/",
+"s": "deepmind",
+"k": "co"
+},
+{
+"d": "2026-12-08",
+"t": "Nano Banana 3 brings precise creative control to your images",
+"u": "https://deepmind.google/blog/nano-banana-3-brings-precise-creative-control-to-your-images/",
+"s": "deepmind",
+"k": "co"
+},
+{
+"d": "2026-12-07",
+"t": "Harness Adapters for All, Now!",
+"u": "https://huggingface.co/blog/harness-adapters-for-all",
+"s": "hf",
+"k": "co"
+},
+{
+"d": "2026-12-07",
+"t": "Rubrics as Privileged Information for Open-Ended Generation",
+"u": "https://machinelearning.apple.com/research/rubrics-privileged-information",
+"s": "apple",
+"k": "co"
+},
+{
+"d": "2026-12-04",
+"t": "NVIDIA’s Rory Kelleher: In Healthcare, AI Agents Head to the Bedside and the Bench",
+"u": "https://blogs.nvidia.com/blog/gtc-washington-dc-2026-rory-kelleher-healthcare/",
+"s": "nvidia",
+"k": "co"
+},
+{
+"d": "2026-12-04",
+"t": "Welcome Qwen 4: Cutting-edge intelligence on-device",
+"u": "https://huggingface.co/blog/qwen4",
+"s": "hf",
+"k": "co"
+},
+{
+"d": "2026-12-03",
+"t": "AI May Find the Perfect Gift, But Trusted Brands Still Win the Holidays",
+"u": "https://news.sap.com/2026/12/sap-holiday-shopping-season-2026/",
+"s": "sap",
+"k": "co"
+},
+{
+"d": "2026-12-03",
+"t": "EVA-Bench Goes Multilingual: What English Scores Don't Tell You",
+"u": "https://huggingface.co/blog/ServiceNow-AI/eva-bench-goes-multilingual",
+"s": "hf",
+"k": "co"
+},
+{
+"d": "2026-12-02",
+"t": "NVIDIA’s Rev Lebaredian: America’s Factory Comeback Pairs Humans With Machines",
+"u": "https://blogs.nvidia.com/blog/gtc-washington-dc-rev-lebaredian/",
+"s": "nvidia",
+"k": "co"
+},
+{
+"d": "2026-12-02",
+"t": "NVIDIA’s Justin Boitano: Building the Technology Foundation for Safe, Secure Agents",
+"u": "https://blogs.nvidia.com/blog/gtc-washington-dc-justin-boitano-agents-security/",
+"s": "nvidia",
+"k": "co"
+},
+{
+"d": "2026-12-02",
+"t": "NVIDIA and AWS Bring Vera Rubin to General Availability on Amazon EC2, Advancing Agentic and Physical AI",
+"u": "https://blogs.nvidia.com/blog/aws-vera-rubin-general-availability-amazon-ec2-agentic-physical-ai/",
+"s": "nvidia",
+"k": "co"
+},
+{
+"d": "2026-12-02",
+"t": "Voice Code Bench joins the Open ASR Leaderboard",
+"u": "https://huggingface.co/blog/voice-code-bench",
+"s": "hf",
+"k": "co"
+},
+{
+"d": "2026-12-02",
+"t": "EU ban on AI ‘nudification' apps starts to apply",
+"u": "https://digital-strategy.ec.europa.eu/en/news/eu-ban-ai-nudification-apps-starts-apply",
+"s": "eu",
+"k": "gov"
+},
+{
+"d": "2026-12-02",
+"t": "Consultation on the draft guidelines on prohibited practices for AI systems generating non-consensual intimate material and child sexual abuse material",
+"u": "https://digital-strategy.ec.europa.eu/en/consultations/consultation-draft-guidelines-prohibited-practices-ai-systems-generating-non-consensual-intimate",
+"s": "eu",
+"k": "gov"
+},
+{
+"d": "2026-12-02",
+"t": "CellGemma: Predicting cell responses to help accelerate cancer research",
+"u": "https://deepmind.google/blog/cellgemma-predicting-cell-responses-to-help-accelerate-cancer-research/",
+"s": "deepmind",
+"k": "co"
+},
+{
+"d": "2026-12-02",
+"t": "Accurate scientific data curation and citation verification with Google Antigravity",
+"u": "https://deepmind.google/blog/scientific-data-curation-citation-verification-with-google-antigravity/",
+"s": "deepmind",
+"k": "co"
+},
+{
+"d": "2026-12-01",
+"t": "NVIDIA Advances Wireless Networks as Platforms for Physical AI",
+"u": "https://blogs.nvidia.com/blog/wireless-networks-physical-ai/",
+"s": "nvidia",
+"k": "co"
+},
+{
+"d": "2026-12-01",
+"t": "NVIDIA GeoNeMo Helps Developers Build Agents to Speed Geospatial Intelligence from Earth to Orbit",
+"u": "https://blogs.nvidia.com/blog/geonemo-open-toolkit/",
+"s": "nvidia",
+"k": "co"
+},
+{
+"d": "2026-12-01",
+"t": "Forgotten, or just hidden? Stress testing how AI models unlearn",
+"u": "https://www.microsoft.com/en-us/research/blog/forgotten-or-just-hidden-stress-testing-how-ai-models-unlearn/",
+"s": "msr",
+"k": "co"
+},
+{
+"d": "2026-12-01",
+"t": "State of Open Source on Hugging Face: Fall 2026",
+"u": "https://huggingface.co/blog/huggingface/state-of-os-hf-fall-2026",
+"s": "hf",
+"k": "co"
+},
+{
+"d": "2026-12-01",
+"t": "Granite Docling V2: Compact Vision-Language Models for End-to-End Document Conversion",
+"u": "https://huggingface.co/blog/ibm-granite/granite-docling-v2-compact-vision-language-models",
+"s": "hf",
+"k": "co"
+},
+{
+"d": "2026-11-30",
+"t": "How SAP Is Helping Accelerate India’s Growth",
+"u": "https://news.sap.com/2026/11/how-sap-helps-accelerate-india-growth/",
+"s": "sap",
+"k": "co"
+},
+{
+"d": "2026-11-30",
+"t": "Edge AI in wonderland",
+"u": "https://huggingface.co/blog/Arm/edge-ai-in-wonderland",
+"s": "hf",
+"k": "co"
+},
+{
+"d": "2026-11-28",
+"t": "Evaluating agents entirely on the Hub",
+"u": "https://huggingface.co/blog/agent-evals-on-the-hub",
+"s": "hf",
+"k": "co"
+},
+{
+"d": "2026-11-27",
+"t": "Building Your First Agentic Use Case: New Whitepaper Offers a Road Map for Enterprise AI",
+"u": "https://news.sap.com/2026/11/build-first-agentic-use-case-new-whitepaper-road-map-enterprise-ai/",
+"s": "sap",
+"k": "co"
+},
+{
+"d": "2026-11-24",
+"t": "From spectrum to structure: Identifying molecules with Mass Spec Skills for Google Antigravity",
+"u": "https://deepmind.google/blog/interpreting-mass-spectra-with-google-antigravity/",
+"s": "deepmind",
+"k": "co"
+},
+{
+"d": "2026-11-24",
+"t": "Finding faster quantum algorithms with agents and formal verification",
+"u": "https://deepmind.google/blog/finding-faster-quantum-algorithms-with-agents-and-formal-verification/",
+"s": "deepmind",
+"k": "co"
+},
+{
+"d": "2026-11-19",
+"t": "Introducing Gemini 4 Neon",
+"u": "https://deepmind.google/blog/introducing-gemini-4-neon/",
+"s": "deepmind",
+"k": "co"
+},
+{
+"d": "2026-11-19",
+"t": "Introducing Gemini 4 Live & Gemini 4 Live Translate",
+"u": "https://deepmind.google/blog/introducing-gemini-4-live-and-gemini-4-live-translate/",
+"s": "deepmind",
+"k": "co"
+},
+{
+"d": "2026-11-19",
+"t": "Genie 4 is now available",
+"u": "https://deepmind.google/blog/genie-4-is-now-available/",
+"s": "deepmind",
+"k": "co"
+},
+{
+"d": "2026-11-18",
+"t": "Can AI help build a healthier future?",
+"u": "https://www.microsoft.com/en-us/research/podcast/can-ai-help-build-a-healthier-future/",
+"s": "msr",
+"k": "co"
+},
+{
+"d": "2026-11-17",
+"t": "TokenEconomizer: Learning from Experience to Make AI Coding Agents More Efficient",
+"u": "https://www.microsoft.com/en-us/research/blog/tokeneconomizer-learning-from-experience-to-make-ai-coding-agents-more-efficient/",
+"s": "msr",
+"k": "co"
+},
+{
+"d": "2026-11-13",
+"t": "Microsoft Research Focus – Edition #98",
+"u": "https://www.microsoft.com/en-us/research/podcast/microsoft-research-focus-edition-98/",
+"s": "msr",
+"k": "co"
+},
+{
+"d": "2026-11-13",
+"t": "Introducing Gemini 4 Hydrogen",
+"u": "https://deepmind.google/blog/introducing-gemini-4-hydrogen/",
+"s": "deepmind",
+"k": "co"
+},
+{
+"d": "2026-11-12",
+"t": "AlphaGenome 2: Deciphering how cells read DNA to better understand disease",
+"u": "https://deepmind.google/blog/alphagenome-2-deciphering-how-cells-read-dna-to-better-understand-disease/",
+"s": "deepmind",
+"k": "co"
+},
+{
+"d": "2026-11-11",
+"t": "Lazare, veni foras: Reprogramming Dormant Neurons to Backdoor AI Agents",
+"u": "https://www.microsoft.com/en-us/research/blog/lazare-veni-foras-reprogramming-dormant-neurons-to-backdoor-ai-agents/",
+"s": "msr",
+"k": "co"
+},
+{
+"d": "2026-11-11",
+"t": "Gemini 4 Carbon is now available",
+"u": "https://deepmind.google/blog/gemini-4-carbon-is-now-available/",
+"s": "deepmind",
+"k": "co"
+},
+{
+"d": "2026-11-10",
+"t": "Introducing AlphaProof Code: a breakthrough in verifying complex software at depth",
+"u": "https://deepmind.google/blog/introducing-alphaproof-code/",
+"s": "deepmind",
+"k": "co"
+},
+{
+"d": "2026-11-10",
+"t": "Opening the datasets behind our AI weather models",
+"u": "https://deepmind.google/blog/opening-the-datasets-behind-our-ai-weather-models/",
+"s": "deepmind",
+"k": "co"
+},
+{
+"d": "2026-11-10",
+"t": "Gemini Robotics 2.5 accelerates real-world general dexterity",
+"u": "https://deepmind.google/blog/gemini-robotics-2-5-accelerates-real-world-physical-intelligence/",
+"s": "deepmind",
+"k": "co"
+},
+{
+"d": "2026-11-06",
+"t": "Formally verifying agent-written full-stack web apps with PDD Kit",
+"u": "https://www.microsoft.com/en-us/research/blog/formally-verifying-agent-written-full-stack-web-apps-with-pdd-kit/",
+"s": "msr",
+"k": "co"
+},
+{
+"d": "2026-11-06",
+"t": "Gemini Omni 1.2 Flash: Fast and cost-effective with longer clips",
+"u": "https://deepmind.google/blog/gemini-omni-12-flash-fast-and-cost-effective-with-longer-clips/",
+"s": "deepmind",
+"k": "co"
+},
+{
+"d": "2026-11-04",
+"t": "Learn the rules: The hacker mindset",
+"u": "https://www.microsoft.com/en-us/research/podcast/learn-the-rules-the-hacker-mindset/",
+"s": "msr",
+"k": "co"
+},
+{
+"d": "2026-11-04",
+"t": "Agentic cheminformatics with Google Antigravity",
+"u": "https://deepmind.google/blog/agentic-cheminformatics-with-google-antigravity/",
+"s": "deepmind",
+"k": "co"
+},
+{
+"d": "2026-10-30",
+"t": "From synthetic enterprise data evaluations to real Microsoft Copilot AI confidence",
+"u": "https://www.microsoft.com/en-us/research/blog/from-synthetic-enterprise-data-evaluations-to-real-microsoft-copilot-ai-confidence/",
+"s": "msr",
+"k": "co"
+},
+{
+"d": "2026-10-30",
+"t": "Speeding up planning decisions with AI",
+"u": "https://deepmind.google/blog/speeding-up-planning-decisions-with-ai/",
+"s": "deepmind",
+"k": "co"
+},
+{
+"d": "2026-10-29",
+"t": "Gemini 4 Carbon: Our next frontier model",
+"u": "https://deepmind.google/blog/gemini-4-carbon-our-next-frontier-model/",
+"s": "deepmind",
+"k": "co"
+},
+{
+"d": "2026-10-28",
+"t": "Genie 4: A new generation of world simulation",
+"u": "https://deepmind.google/blog/genie-4-a-new-generation-of-world-simulation/",
+"s": "deepmind",
+"k": "co"
+},
+{
+"d": "2026-08-04",
+"t": "NIST Joins National Genesis Mission to Accelerate AI Innovation",
+"u": "https://www.nist.gov/news-events/news/2026/08/nist-joins-national-genesis-mission-accelerate-ai-innovation",
+"s": "nist",
+"k": "gov"
+}
+]
