@@ -133,7 +133,7 @@ def bsky():
             if dropped(text, ' '.join(tags)): continue
             k = kws(text + ' ' + ' '.join(tags))
             lk = int(p.get('likeCount') or 0); rp = int(p.get('repostCount') or 0); qt = int(p.get('quoteCount') or 0); bm = int(p.get('bookmarkCount') or 0)
-            if not k or lk < CFG['bsky'].get('min_like', 3): continue
+            if not [y for y in k if y != 'プロンプト'] or lk < CFG['bsky'].get('min_like', 3): continue  # 「プロンプト」だけでは画像の配布が多いので、ほかの言葉も要る
             m = re.match(r'^at://(did:[a-z0-9:._%-]+)/app\.bsky\.feed\.post/([A-Za-z0-9]+)$', p.get('uri') or '')
             h = au.get('handle') or ''
             if not m or not re.match(r'^[A-Za-z0-9.-]+$', h): continue
@@ -198,7 +198,9 @@ def main():
             else:
                 new[x['id']] = x
         st['src'][name] = {'n': len({x['id'] for x in items}), 'err': err[:10], 'ok': bool(items) or not err}
-    merged = {x['id']: x for x in old}
+    # 集める範囲（直近の日数）の中で今回見つからなかった古い候補は、条件に合わなくなったものとして外す（その先が取れたときだけ）
+    okd = {k for k, v in st['src'].items() if v['n']}
+    merged = {x['id']: x for x in old if not (x.get('s') in okd and x.get('d', '') >= SINCE.isoformat() and x['id'] not in new)}
     for k, x in new.items():
         x['first'] = first.get(k) or NOW.date().isoformat()
         merged[k] = x

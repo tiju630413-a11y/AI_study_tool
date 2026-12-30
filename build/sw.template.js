@@ -6,8 +6,8 @@ self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Pr
 self.addEventListener('fetch', e => {
   const r = e.request; if (r.method !== 'GET') return;
   const u = new URL(r.url); if (u.origin !== self.location.origin) return;
-  // ページとニュースは新しいものを先に取りに行き、だめなら残したものを出す
-  if (r.mode === 'navigate' || u.pathname.endsWith('/') || u.pathname.endsWith('.html') || u.pathname.includes('/news/')) {
+  // ページ・ニュース・活用例は新しいものを先に取りに行き、だめなら残したものを出す
+  if (r.mode === 'navigate' || u.pathname.endsWith('/') || u.pathname.endsWith('.html') || u.pathname.includes('/news/') || u.pathname.includes('/examples/')) {
     e.respondWith(fetch(r).then(res => { if (res.ok) { const c = res.clone(); caches.open(V).then(ca => ca.put(r, c)); } return res; })
       .catch(() => caches.match(r, { ignoreSearch: true }).then(m => m || caches.match('index.html')))); return;
   }

@@ -188,11 +188,16 @@ if err:
     sys.exit(1)
 FEEDS = json.load(open(os.path.join(ROOT, 'tools', 'feeds.json'), encoding='utf-8')) if os.path.exists(os.path.join(ROOT, 'tools', 'feeds.json')) else []
 FEEDN = {f['id']: f['name'] for f in FEEDS}
+XV = json.load(open(os.path.join(ROOT, 'tools', 'ex_vocab.json'), encoding='utf-8'))
+XV.pop('_', None)
+_cid = {c['id'] for c in CARDS}
+_xbad = [k for k in XV['kata'] for c in k[2] if c not in _cid]
+assert not _xbad, ('ex_vocab kata cards', _xbad)
 D = dict(ver=VER, checked=CHECKED, cats=CATS, cards=CARDS, src=S, roles=ROLES, tasks=TASKS, readers=READERS, formats=FORMATS, lens=LENS, tones=TONES,
          checks=CHECKS, tpl=TPL, scenes=TPL_SCENES, img=IMG, imgmodes=IMG_MODES, presets=IMG_PRESETS, imgsteps=IMG_STEPS, vid=VID, vidsteps=VID_STEPS, vidmodes=VID_MODES, tl=TL, tlareas=TL_AREAS, cases=CASES, tools=TOOLS, toolsat=TOOLS_AT,
          pick=TOOLS_PICK, safe=SAFE, howto=HOWTO, course=COURSE, mcq=MCQ, skills=SKILLS, gloss=GLOSS,
          levels=LEVELS, domains=DOMAINS, fw=dict(dss=FW_DSS, ail=FW_AIL, undim=FW_UN_DIM, unlv=FW_UN_LV, gk=GK, gp=GP, src=FW_SRC),
-         goals=[dict(dom=k[0], lv=k[1], **v) for k, v in GOALS.items()], ex=EX, cs=CASES2, pj=PROJ, kata=KATA, oldcourse=OLD_COURSE)
+         goals=[dict(dom=k[0], lv=k[1], **v) for k, v in GOALS.items()], ex=EX, cs=CASES2, pj=PROJ, kata=KATA, oldcourse=OLD_COURSE, xv=XV)
 js = json.dumps(D, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
 t = open(os.path.join(HERE, 'template.html'), encoding='utf-8').read()
 assert t.count('__DATA__') == 1 and t.count('__FEEDN__') == 1
