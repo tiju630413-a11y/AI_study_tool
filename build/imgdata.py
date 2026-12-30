@@ -2584,3 +2584,43 @@ VID_PRESETS += [
   dict(id='vf_bikini', c='season', name='プールで水しぶき（ビキニ）', s=dict(kind='kf', vpurpose='vu_sns', vstyle='vs_cine', age='g20b', hlen='hl_l', wtheme='wt_sw_bikini', mvp=['mp_splash', 'mp_laugh'], bg='b_pool', season='se_sum', time='t_after', vshot='vh_med', vmove='vm_static', light='l_hard', tone='o_vivid', mood=['m_summer'], vpace='vp_slowmo', vaudio=['vo_amb', 'vo_music'], vamb=['va_pool'], vmusic='vu_tropical', vratio='vr_916', vlen='vd_6', vreal=['vr_phys', 'vr_same'])),
   dict(id='vf_bunny', c='create', name='バニーの衣装で決めポーズ', s=dict(kind='kf', vpurpose='vu_cos', vstyle='vs_fashion', age='g20b', hlen='hl_l', wtheme='wt_bunny', mvp=['mp_turn', 'mp_kime'], bg='b_show', vshot='vh_full', vmove='vm_arc', light='l_spot', tone='o_gold', mood=['m_lux'], vaudio=['vo_music'], vmusic='vu_jazz', vratio='vr_916', vlen='vd_6', vreal=['vr_same', 'vr_phys'])),
 ]
+
+# =====================================================================
+# 第7版：スマホの撮り方（鏡越しの自撮り・顔を隠す・フラッシュなど、ふだんの SNS の撮影技法）
+# 体の一部を強調する角度（上からのぞきこむ・前かがみ）や、性的な見せ方は入れない
+# =====================================================================
+_new(dict(k='phone', t='スマホの撮り方（自撮り・鏡越しなど）', one=False, on=P, sec='cam', note='SNS でよく見る撮り方です。顔を隠す撮り方は、プライバシーを守りたいときにも使えます。', opts=[
+  ['ph_mirror', '鏡越しの自撮り', '鏡に映った姿を、スマホで自撮りする（スマホも写る）', 'a mirror selfie, with the phone visible in the reflection', 'mirror selfie, holding phone'],
+  ['ph_mirrorfull', '全身鏡で全身', '全身鏡の前で、全身を鏡越しに撮る', 'a full-length mirror selfie that shows the whole outfit', 'full body mirror selfie'],
+  ['ph_elevator', 'エレベーターの鏡', 'エレベーターの鏡で撮る', 'a mirror selfie in an elevator', 'elevator mirror selfie'],
+  ['ph_shopwin', 'ショーウィンドウに映る', 'ショーウィンドウのガラスに映った姿を撮る', 'a reflection in a shop window', 'shop window reflection'],
+  ['ph_window', '窓の映り込み', '窓ガラスの映り込みが重なる', 'with reflections layered from a window', 'window reflection'],
+  ['ph_facehide', 'スマホで顔を隠す', 'スマホで顔を隠す', 'the face hidden behind the phone', 'face hidden by phone'],
+  ['ph_peace', 'ピースで目元を隠す', 'ピースした手で目元を少し隠す', 'a peace sign held over one eye', 'peace sign over eye'],
+  ['ph_maskface', 'マスクで口元を隠す', 'マスクで口元を隠す', 'the lower face covered by a face mask', 'face mask'],
+  ['ph_noface', '顔なしのコーデ写真', '顔は写さず、あごから足もとまでの服だけを写す（コーデの記録）', 'no face shown, framed from the chin down to the feet to show the outfit', 'outfit photo, face out of frame'],
+  ['ph_hand', '手元だけ', 'スマホを持つ手元や小物だけを写す', 'only the hands and small items in frame', 'hands only'],
+  ['ph_feet', '靴と足もと（真上から）', '靴と足もとを真上から写す（コーデの記録）', 'only the shoes and feet, shot from directly above', 'shoes from above'],
+  ['ph_ultra', '0.5倍の超広角自撮り', '腕をのばし、スマホの超広角で景色ごと撮る自撮り', 'an ultra-wide 0.5x selfie with the arm extended, capturing the surroundings', 'ultra wide selfie'],
+  ['ph_stick', '自撮り棒', '自撮り棒で少し離れて撮る', 'taken with a selfie stick from a short distance', 'selfie stick'],
+  ['ph_timer', '置いたスマホのタイマー', '置いたスマホのセルフタイマーで撮る', 'taken with a self-timer on a propped-up phone', 'self timer photo'],
+  ['ph_friend', '友だちが撮ったよう', '友だちが何気なく撮ったような写真', 'a casual shot as if taken by a friend', 'candid photo by a friend'],
+  ['ph_flash', 'フラッシュをたく', 'スマホのフラッシュをたいて撮る（強い光と濃い影）', 'shot with the phone flash, with harsh light and hard shadows', 'phone flash photo'],
+  ['ph_motion', 'わざと少しぶらす', 'わざと少しぶれた、勢いのあるスナップ', 'a slightly blurry, energetic snapshot', 'motion blur snapshot'],
+  ['ph_crop', 'はしが切れた構図', 'はしが少し切れた、気取らない構図', 'casual framing with the edges slightly cut off', 'casual framing'],
+  ['ph_phoneq', 'スマホらしい画質', 'スマートフォンのカメラで撮ったような自然な画質（少しのノイズと自動の明るさ）', 'the natural look of a smartphone camera, with slight noise and automatic exposure', 'smartphone photo, slight noise'],
+  ['ph_portrait', 'スマホのポートレートモード', 'スマホのポートレートモードのように、背景だけをぼかす', 'like a phone portrait mode, with only the background blurred', 'phone portrait mode bokeh']]))
+for _st in IMG_STEPS:
+    if _st[0] == 'cam': _st[2].insert(0, 'phone')
+IMG_ALIAS.update({'ph_mirror': 'ミラーセルフィー 鏡 自撮り', 'ph_mirrorfull': 'ミラーセルフィー 鏡 姿見', 'ph_facehide': '顔隠し', 'ph_noface': '顔なし 顔隠し コーデ', 'ph_ultra': '超広角 0.5', 'ph_feet': '足元コーデ'})
+IMG_PRESETS += [
+  dict(id='pf_mirror', c='life', name='全身鏡でコーデの自撮り', s=dict(kind='kf', purpose='pu_coord', ar='a34', style='s_photo', num='n1', age='g20b', hlen='hl_l', hstyle=['hs_yoshin'], wtheme='wt_korean', top=['tp_knit'], bottom='bt_wide', shoes='sh_loafer', acc=['ac_shoulder'], phone=['ph_mirrorfull', 'ph_facehide', 'ph_phoneq'], pose='p_stand', bg='b_bedroom', light='l_win', shot='c_full', tone='o_nat', mood=['m_calm'], real=['re_life', 're_cam'])),
+  dict(id='pf_elevator', c='life', name='エレベーターの鏡で自撮り', s=dict(kind='kf', purpose='pu_story', ar='a916', style='s_photo', num='n1', age='g20b', hlen='hl_m', wtheme='wt_smart', outer='ot_trench', acc=['ac_shoulder'], phone=['ph_elevator', 'ph_phoneq'], expr='e_soft', pose='p_stand', light='l_soft', shot='c_full', tone='o_nat', mood=['m_calm'], real=['re_cam'])),
+  dict(id='pf_flashnight', c='life', name='夜のフラッシュ自撮り（友だちと）', s=dict(kind='kf', purpose='pu_post', ar='a45', style='s_photo', num='n2', rel='rl_friend', age='g20b', wtheme='wt_y2k', phone=['ph_flash', 'ph_motion', 'ph_crop'], expr='e_laugh', hand=['hd_peace'], pose='p_selfie', bg='b_city', time='t_night', shot='c_waist', tone='o_vivid', mood=['m_fun'], real=['re_cam'])),
+  dict(id='pf_ultrawide', c='life', name='0.5倍の旅行自撮り', s=dict(kind='kf', purpose='pu_post', ar='a34', style='s_photo', num='n1', age='g30', hlen='hl_m', acc=['ac_sunglass'], wtheme='wt_casual', phone=['ph_ultra', 'ph_phoneq'], expr='e_laugh', pose='p_selfie', bg='b_euro', weather='we_clear', light='l_hard', tone='o_vivid', mood=['m_fun'], real=['re_cam'])),
+  dict(id='pf_cafewin', c='life', name='カフェの窓の映り込み', s=dict(kind='kf', purpose='pu_post', ar='a45', style='s_film', num='n1', age='g20b', hlen='hl_l', wtheme='wt_natural', phone=['ph_window', 'ph_friend'], expr='e_calm', gaze='gz_far', pose='p_cup', bg='b_cafe', time='t_after', light='l_win', shot='c_waist', tone='o_film', mood=['m_quiet'], real=['re_cam'])),
+  dict(id='pf_feet', c='life', name='足もとのコーデ（真上から）', s=dict(kind='kf', purpose='pu_coord', ar='a45', style='s_photo', num='n1', age='g20b', bottom='bt_wide', shoes='sh_dad', legw='lw_crew', phone=['ph_feet', 'ph_phoneq'], bg='b_city', light='l_soft', tone='o_nat', mood=['m_calm'], real=['re_wear'])),
+  dict(id='pm_mirror', c='life', name='男性の全身鏡コーデ', s=dict(kind='km', purpose='pu_coord', ar='a34', style='s_photo', num='n1', age='g20b', hlen='hl_s', hstyle=['hs_center'], wtheme='wt_cityboy', top=['tp_shirt'], bottom='bt_wide', shoes='sh_sneak', phone=['ph_mirrorfull', 'ph_facehide', 'ph_phoneq'], pose='p_stand', bg='b_bedroom', light='l_win', shot='c_full', tone='o_nat', mood=['m_calm'], real=['re_life', 're_cam'])),
+  dict(id='pm_shopwin', c='life', name='ショーウィンドウに映る男性', s=dict(kind='km', purpose='pu_post', ar='a45', style='s_film', num='n1', age='g30', wtheme='wt_smart', outer='ot_chester', phone=['ph_shopwin', 'ph_friend'], expr='e_calm', gaze='gz_far', pose='p_walk', bg='b_city', time='t_blue', light='l_neon', tone='o_teal', mood=['m_cool'], real=['re_cam'])),
+  dict(id='pm_timer', c='life', name='キャンプでタイマー撮影', s=dict(kind='km', purpose='pu_post', ar='a45', style='s_photo', num='n3', rel='rl_friend', age='g30', wtheme='wt_outdoor', phone=['ph_timer', 'ph_crop'], expr='e_laugh', pose='p_armsup', bg='b_camp', time='t_gold', light='l_back', shot='c_full', tone='o_warm', mood=['m_fun'], real=['re_cam'])),
+]

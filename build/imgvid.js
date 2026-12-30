@@ -416,6 +416,9 @@ function imConflicts(S0) {
   const SW = [...COS].filter(x => x.startsWith('wt_sw_') && x !== 'wt_sw_wet');
   if (is('wtheme', SW) && (is('season', ['se_win']) || is('weather', ['we_snow']))) out.push('冬や雪の中で水着は不自然に見えます。季節を夏にするか、室内のプールにします。');
   if (is('wtheme', SW) && is('bg', ['b_office', 'b_meet', 'b_class', 'b_cowork', 'b_lobby', 'b_factory', 'b_ware', 'b_constr', 'b_lab', 'b_server', 'b_hosp', 'b_station', 'b_train', 'b_shrine', 'b_temple', 'b_chapel'])) out.push('水着と場所が合っていません。海辺・プール・リゾートなどにすると自然です。');
+  if (is('phone', ['ph_facehide', 'ph_noface', 'ph_feet', 'ph_hand']) && (has('expr') || is('gaze', ['gz_cam']) || has('makeup'))) out.push('顔を隠す・写さない撮り方なので、表情や目線・メイクは写りません。');
+  if (is('phone', ['ph_noface', 'ph_feet']) && is('shot', ['c_close', 'c_bust', 'c_detail'])) out.push('「顔なしのコーデ写真」「靴と足もと」は、構図を「全身」か何も選ばないにすると合います。');
+  if (is('phone', ['ph_mirror', 'ph_mirrorfull', 'ph_elevator']) && is('facing', ['fc_back'])) out.push('鏡越しの自撮りで後ろ姿にすると、鏡に映る向きがわかりにくくなります。');
   if (is('wtheme', [...COS]) && has('job')) out.push('衣装・水着と、職業の服が両方入っています。どちらか一方にすると服がまざりません。');
   if (is('wtheme', [...COS]) && (has('dress') || has('bottom'))) out.push('衣装・水着と、ワンピースやボトムスの指定が重なっています。どちらかにすると伝わりやすくなります。');
   if (is('wtheme', SW.filter(x => x !== 'wt_sw_trunks' && x !== 'wt_sw_shorts')) && (has('top') || has('outer'))) out.push('水着の上にトップスや上着を選んでいます。はおるなら「水着とラッシュパーカー」「水着と T シャツ」も使えます。');
