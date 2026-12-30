@@ -6,7 +6,9 @@ from src import S
 from cards import CATS, CARDS
 from prompt import ROLES, TASKS, READERS, FORMATS, LENS, TONES, CHECKS, TPL, TPL_SCENES, IMG, IMG_MODES, IMG_PRESETS, IMG_STEPS, VID, VID_STEPS, VID_MODES
 from world import TL, TL_AREAS, CASES, TOOLS, TOOLS_AT, TOOLS_PICK, SAFE, HOWTO
-from learn import COURSE, MCQ, SKILLS, GLOSS
+from learn import MCQ, SKILLS, GLOSS
+from system import LEVELS, DOMAINS, FW_DSS, FW_AIL, FW_UN_DIM, FW_UN_LV, GK, GP, FW_SRC, GOALS, EX, CASES2, PROJ, KATA, COURSE2, OLD_COURSE
+COURSE = COURSE2
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(HERE)
 ROOT = os.path.dirname(HERE)
 CHECKED = '2026-12-30'
@@ -57,9 +59,11 @@ for x in TPL:
     if x['fmt'] not in [f[0] for f in FORMATS]: err.append(('tpl fmt', x['id']))
     for k in x['chk']:
         if k not in [c[0] for c in CHECKS]: err.append(('tpl chk', x['id'], k))
+DAYIDS = [d['id'] for d in COURSE]
+if len(set(DAYIDS)) != len(DAYIDS): err.append(('dup day', DAYIDS))
 for x in SKILLS:
     chk_cards('skill', x['cards'])
-    if not (1 <= x['day'] <= len(COURSE)): err.append(('skill day', x['id']))
+    if x['day'] not in DAYIDS: err.append(('skill day', x['id']))
     if len(x['lv']) != 4: err.append(('skill lv', x['id']))
 for g in GLOSS: chk_cards('gloss', [g[3]])
 for g in IMG:
@@ -94,11 +98,86 @@ for k in vstep:
 if sorted(k for k in vstep if k in VGK) != sorted(VGK): err.append(('vid steps', sorted(set(VGK) ^ set(vstep))))
 for x in TPL:
     if x['task'] not in [t[0] for t in TASKS]: err.append(('tpl task2', x['id']))
+# ---- 第3段：体系と実践の検証 ----
+DOMK = [k for k, _, _ in DOMAINS]; LVK = [k for k, _, _ in LEVELS]
+DSSK = {g + ':' + it for g, _, its in FW_DSS for it in its}
+AILK = {c for _, _, cs in FW_AIL for c, _ in cs}
+UNK = {d + ':' + l for d, _ in FW_UN_DIM for l, _ in FW_UN_LV}
+GKK = {n for n, _, _ in GK}; GPK = {n for n, _, _ in GP}
+for n, t, cs in GK: chk_cards('gk ' + t, cs)
+for n, t, its in GP:
+    for it, cs in its: chk_cards('gp ' + it, cs)
+for d in DOMK:
+    for l in LVK:
+        g = GOALS.get((d, l))
+        if not g: err.append(('goal missing', d, l)); continue
+        chk_cards('goal %s%d' % (d, l), g['cards'])
+        for k in g['dss']:
+            if k not in DSSK: err.append(('goal dss', d, l, k))
+        for k in g['ail']:
+            if k not in AILK: err.append(('goal ail', d, l, k))
+        for k in g['un']:
+            if k not in UNK: err.append(('goal un', d, l, k))
+        for k in g['gk']:
+            if k not in GKK: err.append(('goal gk', d, l, k))
+        for k in g['gp']:
+            if k not in GPK: err.append(('goal gp', d, l, k))
+if len(GOALS) != len(DOMK) * len(LVK): err.append(('goal extra', len(GOALS)))
+KATAK = {k['id'] for k in KATA}
+def chk_rub(where, rub):
+    if len(rub) != 3: err.append(('rub n', where))
+    for r in rub:
+        if len(r) != 2 or len(r[1]) != 3: err.append(('rub', where, r[0]))
+exids = [x['id'] for x in EX]
+if len(set(exids)) != len(exids): err.append(('dup ex', exids))
+for x in EX:
+    for f in ('id', 'lv', 'dom', 't', 'min', 'goal', 'task', 'steps', 'tool', 'rub', 'model', 'pit', 'next', 'cards', 'src'):
+        if f not in x: err.append(('ex field', x.get('id'), f))
+    if x['lv'] not in LVK or x['dom'] not in DOMK: err.append(('ex lv/dom', x['id']))
+    chk_rub(x['id'], x['rub']); chk_cards('ex ' + x['id'], x['cards']); chk_src('ex ' + x['id'], x['src'])
+    if x.get('kata') and x['kata'] not in KATAK: err.append(('ex kata', x['id']))
+csids = [x['id'] for x in CASES2]
+for x in CASES2:
+    for f in ('id', 'dom', 't', 'sit', 'ask', 'rub', 'model', 'cards'):
+        if f not in x: err.append(('case field', x.get('id'), f))
+    if x['dom'] not in DOMK: err.append(('case dom', x['id']))
+    chk_rub(x['id'], x['rub']); chk_cards('case ' + x['id'], x['cards'])
+    if x.get('kata') and x['kata'] not in KATAK: err.append(('case kata', x['id']))
+pjids = {x['id']: len(x['ms']) for x in PROJ}
+for x in PROJ:
+    if x['dom'] not in DOMK or x['lv'] not in LVK: err.append(('proj dom/lv', x['id']))
+    chk_cards('proj ' + x['id'], x['cards']); chk_src('proj ' + x['id'], x['src'])
+    for m in x['ms']:
+        for f in ('t', 'do', 'done'):
+            if f not in m: err.append(('proj ms', x['id'], f))
+for x in KATA: chk_cards('kata ' + x['id'], x['cards']); chk_src('kata ' + x['id'], x['src'])
+chk_src('fw', FW_SRC)
+usedp = set()
+for d in COURSE:
+    if d.get('lv') not in LVK: err.append(('day lv', d['id']))
+    p = d['p']; usedp.add(p.split(':')[0])
+    if p.startswith('e') and p not in exids: err.append(('day ex', d['id'], p))
+    elif p.startswith('c') and p not in csids: err.append(('day case', d['id'], p))
+    elif p.startswith('p'):
+        pid, _, mi = p.partition(':')
+        if pid not in pjids or not mi.isdigit() or not (1 <= int(mi) <= pjids[pid]): err.append(('day proj', d['id'], p))
+for e in exids:
+    if e not in usedp: err.append(('ex not in course', e))
+for c in csids:
+    if c not in usedp: err.append(('case not in course', c))
+for d in DOMK:
+    for l in LVK:
+        n = sum(1 for x in EX if x['dom'] == d and x['lv'] == l) + (sum(1 for x in CASES2 if x['dom'] == d) if l == 3 else 0) + sum(1 for x in PROJ if x['dom'] == d and x['lv'] == l)
+        if not n: err.append(('cell without practice', d, l))
+for oc in OLD_COURSE: chk_cards('old course', oc)
 used = set()
 for c in CARDS: used |= set(c['src'])
 for L in (TL, CASES, TOOLS, HOWTO):
     for x in L: used |= set(x['src'])
 for q in MCQ: used |= set(q['src'])
+for L in (EX, PROJ, KATA):
+    for x in L: used |= set(x['src'])
+used |= set(FW_SRC)
 for g in SAFE:
     for it in g['items']: used.add(it[2])
 used |= {'jp_dss', 'jp_dss2', 'jp_dss12', 'g_ws', 'a_pbp', 'o_pe', 'g_ps', 'g_img', 'jp_ppc', 'jp_cr2', 'jp_gl', 'owasp'}
@@ -111,7 +190,9 @@ FEEDS = json.load(open(os.path.join(ROOT, 'tools', 'feeds.json'), encoding='utf-
 FEEDN = {f['id']: f['name'] for f in FEEDS}
 D = dict(ver=VER, checked=CHECKED, cats=CATS, cards=CARDS, src=S, roles=ROLES, tasks=TASKS, readers=READERS, formats=FORMATS, lens=LENS, tones=TONES,
          checks=CHECKS, tpl=TPL, scenes=TPL_SCENES, img=IMG, imgmodes=IMG_MODES, presets=IMG_PRESETS, imgsteps=IMG_STEPS, vid=VID, vidsteps=VID_STEPS, vidmodes=VID_MODES, tl=TL, tlareas=TL_AREAS, cases=CASES, tools=TOOLS, toolsat=TOOLS_AT,
-         pick=TOOLS_PICK, safe=SAFE, howto=HOWTO, course=COURSE, mcq=MCQ, skills=SKILLS, gloss=GLOSS)
+         pick=TOOLS_PICK, safe=SAFE, howto=HOWTO, course=COURSE, mcq=MCQ, skills=SKILLS, gloss=GLOSS,
+         levels=LEVELS, domains=DOMAINS, fw=dict(dss=FW_DSS, ail=FW_AIL, undim=FW_UN_DIM, unlv=FW_UN_LV, gk=GK, gp=GP, src=FW_SRC),
+         goals=[dict(dom=k[0], lv=k[1], **v) for k, v in GOALS.items()], ex=EX, cs=CASES2, pj=PROJ, kata=KATA, oldcourse=OLD_COURSE)
 js = json.dumps(D, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
 t = open(os.path.join(HERE, 'template.html'), encoding='utf-8').read()
 assert t.count('__DATA__') == 1 and t.count('__FEEDN__') == 1
@@ -131,4 +212,4 @@ for src_name in ('icon-192.png', 'icon-512.png', 'maskable-512.png'):
     sp = os.path.join(HERE, 'icons', src_name)
     if os.path.exists(sp):
         open(os.path.join(OUT, 'icons', src_name), 'wb').write(open(sp, 'rb').read())
-print(f'built {VER} {len(t)} bytes; {len(CARDS)} cards, {len(MCQ)} mcq, {len(TPL)} tpl, {len(TL)} tl, {len(S)} src, {len(GLOSS)} gloss, {len(FEEDN)} feeds, {len(HOWTO)} how, {len(IMG_PRESETS)} presets')
+print(f'built {VER} {len(t)} bytes; {len(CARDS)} cards, {len(COURSE)} days, {len(EX)} ex, {len(CASES2)} cases, {len(PROJ)} proj, {len(KATA)} kata, {len(MCQ)} mcq, {len(TPL)} tpl, {len(TL)} tl, {len(S)} src, {len(GLOSS)} gloss, {len(FEEDN)} feeds, {len(HOWTO)} how, {len(IMG_PRESETS)} presets')

@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>AI 学習ツール</title>
-<meta name="claude:search" content="AI と LLM のしくみを、カード・コース・クイズ・スキル診断で学ぶスマートフォン向けの学習ページ。文章と画像のプロンプトを選択式で組み立て、AI のニュースの一覧と毎日の要約、動向の年表、事例、安全に使うチェック、ツールの比較を見られる。濃い紫の上部バーと下のタブで切りかえる、図鑑のような作り。">
-<meta name="description" content="AI・LLM のしくみ、プロンプトの作り方（文章と画像）、毎日の AI ニュースと要約、動向と事例、安全に使うチェック、ツールの比較、エージェント・RAG・MCP の作り方を、公式の情報と日付つきで学べる非公式のツール。">
+<meta name="claude:search" content="AI を、公的な枠組み（デジタルスキル標準・OECD と欧州委員会・UNESCO）と G検定・生成AIパスポートの範囲にそって体系的に学ぶスマートフォン向けの学習ページ。7つの領域×入門・実務・設計の学びの地図、1日30分（読む・演習・ふり返り）の42日のコース、採点の基準と模範例つきの演習、ケース演習、段階的なプロジェクト、考え方の型、102枚のカード、クイズ、文章・画像・動画のプロンプトの組み立て、毎日の AI ニュースと要約、安全チェックを、出典と日付つきで載せる。濃い紫の上部バーと下の6つのタブ。">
+<meta name="description" content="AI を公的な枠組みと資格の範囲にそって体系的に学び、演習・ケース・プロジェクトで実践できる非公式のツール。1日30分のコース、学びの地図、プロンプトの組み立て、毎日の AI ニュース、安全チェックを、公式の情報と日付つきで。">
 <meta name="theme-color" content="#1d1b3a">
 <script>try{var j=JSON.parse(localStorage.getItem('ai-study-v1')||'null');if(j&&j.th==='d'){document.documentElement.setAttribute('data-theme','dark')}if(j&&j.fz){document.documentElement.style.setProperty('--z',j.fz);document.documentElement.setAttribute('data-fz',j.fz)}}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Yomogi&display=swap" rel="stylesheet">
@@ -159,7 +159,7 @@ html[data-theme="dark"] .vt>button[aria-pressed="true"]::after{color:#15122b}
 .stepnav{flex-wrap:wrap;gap:6px;margin:14px 0 10px}
 .box.mini{padding:9px 11px}
 .clamp{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;max-height:7.2em}
-.prog{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:6px}
+.prog{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 14px;margin-top:6px}
 .prog span{display:block;font-size:calc(12px*var(--z));color:var(--mut)}
 .prog b{font-size:calc(17px*var(--z))}
 .cnav{display:flex;gap:8px;margin:18px 0 6px}
@@ -188,6 +188,36 @@ html[data-theme="dark"] .vt>button[aria-pressed="true"]::after{color:#15122b}
 @keyframes mvDrone{from{transform:translateY(30px) scale(.72)}to{transform:translateY(0) scale(1.04)}}
 @keyframes mvHand{0%{transform:translate(0,0)}25%{transform:translate(1.2px,-.8px)}50%{transform:translate(-.8px,1px)}75%{transform:translate(1px,.6px)}100%{transform:translate(0,0)}}
 @keyframes mvArc{0%{transform:scaleX(1)}50%{transform:scaleX(.82)}100%{transform:scaleX(-1)}}
+.mapg{display:grid;grid-template-columns:minmax(0,1.05fr) repeat(3,minmax(0,1fr));gap:5px;margin:8px 0 4px;align-items:stretch}
+.mapg .mh{font-size:calc(12.5px*var(--z));color:var(--ink2);text-align:center;font-weight:700;line-height:1.3;padding:2px 0}
+.mapg .mh small{display:block;font-weight:400;font-size:calc(10.5px*var(--z));color:var(--mut);line-height:1.35}
+.mapg .md{font-size:calc(12.5px*var(--z));font-weight:700;line-height:1.35;display:flex;align-items:center;min-width:0;overflow-wrap:anywhere;color:var(--ink)}
+.mapg .mc{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:6px 6px 7px;cursor:pointer;text-align:left;min-width:0;font-size:calc(11px*var(--z));line-height:1.4;color:var(--mut)}
+.mapg .mc b{display:block;font-size:calc(14px*var(--z));color:var(--ink);line-height:1.3}
+.mapg .mc i{display:block;height:5px;border-radius:3px;background:var(--chip);margin-top:5px;overflow:hidden}
+.mapg .mc i span{display:block;height:100%;background:var(--acc)}
+.mapg .mc.full{border-color:var(--ok);background:var(--okb)}
+.mapg .mc.now{box-shadow:0 0 0 2px var(--acc)}
+.rb{margin:10px 0 4px}
+.rbh{display:block;font-size:calc(14px*var(--z));margin-bottom:2px}
+.rbo{display:flex;gap:6px;width:100%;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:9px;padding:7px 9px;margin:4px 0;font-size:calc(13.5px*var(--z));line-height:1.5;cursor:pointer;color:var(--ink)}
+.rbo .pt{flex:0 0 auto;min-width:2.6em;color:var(--acc3);font-weight:800}
+.rbo[aria-pressed="true"]{border-color:var(--acc);background:var(--acc2);font-weight:700}
+details.box>summary{cursor:pointer;list-style:none;line-height:1.5}
+details.box>summary::-webkit-details-marker{display:none}
+details.box>summary::before{content:"＋";color:var(--acc);font-weight:800;margin-right:6px}
+details.box[open]>summary::before{content:"－"}
+details.box>summary .bar{display:block;margin:6px 0 0}
+.dblk{border-left:4px solid var(--acc);padding:0 0 2px 11px;margin:14px 0}
+.dblk h3{margin:0 0 6px}
+.fwi{border-bottom:1px solid var(--line);padding:7px 0}
+.fwi:last-child{border-bottom:0}
+.fwi>span{display:block;font-size:calc(13.5px*var(--z));line-height:1.55}
+.msb{display:flex;gap:10px;align-items:flex-start}
+.msb input{width:22px;height:22px;margin-top:2px;flex:0 0 auto;accent-color:var(--acc)}
+.msb div{flex:1;min-width:0}
+.pj-done{color:var(--ok);font-weight:700}
+#nav button{font-size:calc(11px*var(--z))}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -197,6 +227,7 @@ html[data-theme="dark"] .vt>button[aria-pressed="true"]::after{color:#15122b}
 <nav id="nav" aria-label="画面の切りかえ">
 <button data-tab="home"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>ホーム</button>
 <button data-tab="learn"><svg viewBox="0 0 24 24"><path d="M2 6l10-3 10 3-10 3z"/><path d="M6 8v5c0 2 3 3 6 3s6-1 6-3V8"/></svg>学ぶ</button>
+<button data-tab="prac"><svg viewBox="0 0 24 24"><path d="M6 21V4"/><path d="M6 4h11l-2.5 4L17 12H6"/></svg>実践</button>
 <button data-tab="prompt"><svg viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/></svg>プロンプト</button>
 <button data-tab="news"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h10M7 16h6"/></svg>ニュース</button>
 <button data-tab="more"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>もっと</button>
@@ -209,11 +240,26 @@ const PAGES = 'https://tiju630413-a11y.github.io/AI_study_tool/';
 let ST = {};
 try { ST = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { ST = {}; }
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(ST)); } catch (e) {} };
-ST.bm = ST.bm || []; ST.rc = ST.rc || []; ST.done = ST.done || []; ST.sk = ST.sk || {}; ST.ck = ST.ck || {}; ST.qz = ST.qz || {}; ST.saved = ST.saved || []; ST.rd = ST.rd || []; ST.qw = ST.qw || [];
+ST.bm = ST.bm || []; ST.rc = ST.rc || []; ST.done = ST.done || []; ST.sk = ST.sk || {}; ST.ck = ST.ck || {}; ST.qz = ST.qz || {}; ST.saved = ST.saved || []; ST.rd = ST.rd || []; ST.qw = ST.qw || []; ST.ex = ST.ex || {}; ST.cs = ST.cs || {}; ST.pj = ST.pj || {}; ST.can = ST.can || {}; ST.rv = ST.rv || {};
 const arr = v => Array.isArray(v) ? v : (v ? [v] : []);
-const V = { tab: 'home', lt: 'course', pt: 'text', nt: 'digest', mt: 'safe', card: null, day: null, how: null, tool: null, q: '', cat: 'all', gq: '', sq: '', nd: null, nk: 'all', ns: 'all', nq: '', tla: 'all', sk: 'before', quiz: null, tplsc: 'all', back: [] };
+const V = { tab: 'home', lt: 'map', mp: 'goal', cell: null, pr: 'ex', ex: null, cs: null, pj: null, kt: null, exlv: 'all', exdom: 'all', pt: 'text', nt: 'digest', mt: 'safe', card: null, day: null, how: null, tool: null, q: '', cat: 'all', gq: '', sq: '', nd: null, nk: 'all', ns: 'all', nq: '', tla: 'all', sk: 'before', quiz: null, tplsc: 'all', back: [] };
 const C = {}; D.cards.forEach(c => C[c.id] = c);
 const CATN = {}; D.cats.forEach(([k, n]) => CATN[k] = n);
+const EXM = {}; D.ex.forEach(x => EXM[x.id] = x);
+const CSM = {}; D.cs.forEach(x => CSM[x.id] = x);
+const PJM = {}; D.pj.forEach(x => PJM[x.id] = x);
+const KTM = {}; D.kata.forEach(x => KTM[x.id] = x);
+const DOMN = {}; D.domains.forEach(([k, n]) => DOMN[k] = n);
+const LVN3 = {}; D.levels.forEach(([k, n]) => LVN3[k] = n);
+const GOAL = {}; D.goals.forEach(g => GOAL[g.dom + ':' + g.lv] = g);
+const DAYI = {}; D.course.forEach((d, i) => DAYI[d.id] = i);
+// 以前のコース（番号で記録）を、新しいコース（日の id）に引きつぐ
+if (ST.done.some(x => typeof x === 'number')) {
+  const nd = new Set(ST.done.filter(x => typeof x === 'string' && DAYI[x] != null));
+  ST.done.filter(x => typeof x === 'number').forEach(i => { const oc = D.oldcourse[i]; if (!oc) return; let best = null, bs = 0; D.course.forEach(d => { const n = d.cards.filter(c => oc.includes(c)).length; if (n > bs) { bs = n; best = d.id; } }); if (best) nd.add(best); });
+  ST.done = Array.from(nd);
+}
+ST.done = ST.done.filter(x => DAYI[x] != null);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
 const safeUrl = u => /^https?:\/\//i.test(u || '') ? u : '#';
 const $ = s => document.querySelector(s);
@@ -237,32 +283,36 @@ function pushRecent(id) { ST.rc = [id].concat(ST.rc.filter(x => x !== id)).slice
 function viewHome() {
   const day = nextDay();
   const dg = NEWS.dg && NEWS.dg.days && NEWS.dg.days[0];
-  let h = `<h2>AI を、公式の情報で学ぶ</h2><p class="lead">AI と LLM のしくみ、プロンプトの作り方、毎日のニュース、安全な使い方を、出典と日付つきでまとめています。</p>`;
+  let h = `<h2>AI を、体系的に学んで使う</h2><p class="lead">公的な枠組みと資格の範囲にそって、AI のしくみ・頼み方・確かめ方・安全・仕事への組み込み方を、1日30分の読む・演習・ふり返りで身につけます。出典と日付つき。</p>`;
   h += `<input type="search" id="hq" placeholder="ことばをさがす（例：RAG、トークン、著作権）" value="${esc(V.q)}" aria-label="ことばをさがす">`;
   if (V.q) { h += searchResults(V.q); }
-  h += `<div class="box acc" style="margin-top:12px"><b>今日の一歩</b><p style="margin:4px 0 8px">${day ? `学習コース ${day.n}日目「${esc(day.t)}」` : '学習コースはすべて終わりました。'}</p>${day ? `<button class="btn sm" data-day="${day.n - 1}">始める</button>` : ''}</div>`;
+  if (day) { const r = pracRef(day.p); h += `<div class="box acc" style="margin-top:12px"><b>今日の30分</b><p class="mut" style="margin:2px 0 4px">${esc(LVN3[day.lv])}・${day.n}日目 / ${D.course.length}</p><p style="margin:0 0 4px;font-weight:700">${esc(day.t)}</p><p class="note" style="margin:0 0 8px">読む ${day.cards.length}枚（10分）・${esc(r.kind)}「${esc(r.title)}」（15分）・ふり返り（5分）</p><button class="btn sm" data-day="${day.id}">始める</button></div>`; }
+  else h += `<div class="box acc" style="margin-top:12px"><b>今日の30分</b><p style="margin:4px 0 8px">学習コースはすべて終わりました。「実践」のプロジェクトとケース演習で、力を仕事に生かしましょう。</p><button class="btn sm" data-go="prac:pj">プロジェクトへ</button></div>`;
   h += `<div class="box"><div class="row"><b style="flex:1">AI のニュース</b><button class="chip sm" data-go="news:digest">ひらく</button></div>`;
   if (dg) h += `<p class="mut" style="margin:4px 0 0">${esc(dg.d)} の要約</p><p style="margin:2px 0 0">${esc(dg.sum || '')}</p>`;
   else if (NEWS.state === 'load') h += `<p class="mut">読みこみ中…</p>`;
   else h += `<p class="mut">毎朝の要約は、準備ができしだい、ここに出ます。</p>`;
   h += `</div>`;
-  const rd = ST.rd.filter(id => C[id]).length, qn = ST.qz.n || 0, qok = ST.qz.ok || 0;
-  h += `<div class="box"><b>学びの進み具合</b><div class="prog"><div><span>読んだカード</span><b>${rd}</b><span>/ ${D.cards.length} 枚</span><div class="bar"><i style="width:${Math.round(rd / D.cards.length * 100)}%"></i></div></div><div><span>コース</span><b>${ST.done.length}</b><span>/ ${D.course.length} 日</span><div class="bar"><i style="width:${Math.round(ST.done.length / D.course.length * 100)}%"></i></div></div><div><span>クイズの正解</span><b>${qn ? Math.round(qok / qn * 100) + '%' : '—'}</b><span>${qn} 問</span><div class="bar"><i style="width:${qn ? Math.round(qok / qn * 100) : 0}%"></i></div></div></div>${ST.rc[0] && C[ST.rc[0]] ? `<div class="row" style="margin-top:8px"><span class="mut" style="flex:1">続きから：${esc(C[ST.rc[0]].name)}</span><button class="chip sm" data-card="${esc(ST.rc[0])}">開く</button></div>` : ''}</div>`;
+  const rd = ST.rd.filter(id => C[id]).length, qn = ST.qz.n || 0, qok = ST.qz.ok || 0, en = D.ex.filter(x => exDone(x.id)).length + D.cs.filter(x => csDone(x.id)).length, et = D.ex.length + D.cs.length;
+  const pg = (lab, v, unit, pct) => `<div><span>${lab}</span><b>${v}</b><span>${unit}</span><div class="bar"><i style="width:${pct}%"></i></div></div>`;
+  h += `<div class="box"><div class="row"><b style="flex:1">学びの進み具合</b><button class="chip sm" data-go="learn:map">学びの地図</button></div><div class="prog">${pg('コース', ST.done.length, '/ ' + D.course.length + ' 日', Math.round(ST.done.length / D.course.length * 100))}${pg('演習', en, '/ ' + et, Math.round(en / et * 100))}${pg('読んだカード', rd, '/ ' + D.cards.length + ' 枚', Math.round(rd / D.cards.length * 100))}${pg('クイズの正解', qn ? Math.round(qok / qn * 100) + '%' : '—', qn + ' 問', qn ? Math.round(qok / qn * 100) : 0)}</div>${ST.rc[0] && C[ST.rc[0]] ? `<div class="row" style="margin-top:8px"><span class="mut" style="flex:1">続きから：${esc(C[ST.rc[0]].name)}</span><button class="chip sm" data-card="${esc(ST.rc[0])}">開く</button></div>` : ''}</div>`;
   h += `<div class="grid2">
+   <button class="tile" data-go="learn:map"><b>学びの地図</b><span>7つの領域×3つのレベルの到達目標</span></button>
+   <button class="tile" data-go="prac:ex"><b>演習</b><span>課題・採点の基準・模範例（${D.ex.length}）</span></button>
+   <button class="tile" data-go="prac:pj"><b>プロジェクト</b><span>段階的に作って仕事で使う（${D.pj.length}）</span></button>
+   <button class="tile" data-go="prac:cs"><b>ケース演習</b><span>正解が1つでない設計の問題（${D.cs.length}）</span></button>
+   <button class="tile" data-mapcert="1"><b>資格の範囲</b><span>G検定・生成AIパスポートとの対応</span></button>
+   <button class="tile" data-go="prac:kata"><b>考え方の型</b><span>任せる判断・頼み方・確かめ方</span></button>
    <button class="tile" data-go="prompt:text"><b>文章のプロンプト</b><span>作業・形を絵で選んで組み立てる</span></button>
    <button class="tile" data-go="prompt:image"><b>画像のプロンプト</b><span>顔・髪型・服・背景を見本の絵から</span></button>
    <button class="tile" data-go="prompt:video"><b>動画のプロンプト</b><span>カメラの動き・音・8秒の構成</span></button>
-   <button class="tile" data-go="more:safe"><b>安全チェック</b><span>入れる前・出た後・任せる前</span></button>
-   <button class="tile" data-go="learn:skill"><b>スキル診断</b><span>2027年に向けた8つの力</span></button>
-   <button class="tile" data-go="prompt:tpl"><b>仕事での使い方</b><span>研修・議事録・ロールプレイ…</span></button>
-   <button class="tile" data-go="more:how"><b>作り方</b><span>Gem・RAG・MCP・評価・動画</span></button>
-   <button class="tile" data-go="news:tl"><b>動向（年表）</b><span>2024〜2027年の大きな出来事</span></button></div>`;
+   <button class="tile" data-go="more:safe"><b>安全チェック</b><span>入れる前・出た後・任せる前</span></button></div>`;
   if (ST.bm.length) h += `<h3>お気に入り</h3><div class="chips">${ST.bm.map(cardChip).join('')}</div>`;
   if (ST.rc.length) h += `<h3>最近見たカード</h3><div class="chips">${ST.rc.map(cardChip).join('')}</div>`;
   h += `<p class="note" style="margin-top:16px">出典の確認日：${esc(D.checked)}。AI の分野は変わるのが速いので、使う前に公式のページで確かめてください。</p>`;
   return h;
 }
-function nextDay() { for (let i = 0; i < D.course.length; i++) if (!ST.done.includes(i)) return { n: i + 1, t: D.course[i].t }; return null; }
+function nextDay() { for (let i = 0; i < D.course.length; i++) if (!ST.done.includes(D.course[i].id)) return Object.assign({ n: i + 1 }, D.course[i]); return null; }
 function norm(s) { return String(s || '').toLowerCase().normalize('NFKC'); }
 function searchResults(q) {
   const n = norm(q).trim(); if (!n) return '';
@@ -272,12 +322,20 @@ function searchResults(q) {
   const ts = D.tpl.filter(t => hit(t.name) || hit(t.ctx));
   const hs = D.howto.filter(t => hit(t.name) || t.steps.some(hit));
   const tl = D.tl.filter(t => hit(t.t) || hit(t.b));
+  const ex = D.ex.filter(x => hit(x.t) || hit(x.goal) || hit(x.task));
+  const ca = D.cs.filter(x => hit(x.t) || hit(x.sit));
+  const pj = D.pj.filter(x => hit(x.t) || hit(x.goal));
+  const kt = D.kata.filter(x => hit(x.t) || hit(x.when));
   let h = `<div class="box" style="margin-top:8px">`;
-  if (!cs.length && !gs.length && !ts.length && !hs.length && !tl.length) h += `<p class="mut">見つかりませんでした。ことばを短くしてみてください。</p>`;
+  if (!cs.length && !gs.length && !ts.length && !hs.length && !tl.length && !ex.length && !ca.length && !pj.length && !kt.length) h += `<p class="mut">見つかりませんでした。ことばを短くしてみてください。</p>`;
   if (cs.length) h += `<h4>カード<span class="cnt">${cs.length}</span></h4>` + cs.map(c => `<button class="li" data-card="${c.id}"><b>${esc(c.name)}</b><span>${esc(c.one)}</span></button>`).join('');
   if (gs.length) h += `<h4>用語</h4>` + gs.map(g => `<button class="li" data-card="${esc(g[3])}"><b>${esc(g[0])}（${esc(g[1])}）</b><span>${esc(g[2])}</span></button>`).join('');
   if (ts.length) h += `<h4>仕事での使い方</h4>` + ts.map(t => `<button class="li" data-tpl="${t.id}"><b>${esc(t.name)}</b><span>${esc(t.scene)}</span></button>`).join('');
   if (hs.length) h += `<h4>作り方</h4>` + hs.map(t => `<button class="li" data-how="${t.id}"><b>${esc(t.name)}</b></button>`).join('');
+  if (ex.length) h += `<h4>演習<span class="cnt">${ex.length}</span></h4>` + ex.map(exRow).join('');
+  if (ca.length) h += `<h4>ケース演習</h4>` + ca.map(csRow).join('');
+  if (pj.length) h += `<h4>プロジェクト</h4>` + pj.map(pjRow).join('');
+  if (kt.length) h += `<h4>考え方の型</h4>` + kt.map(x => `<button class="li" data-kt="${x.id}"><b>${esc(x.t)}</b><span>${esc(x.when)}</span></button>`).join('');
   if (tl.length) h += `<h4>動向</h4>` + tl.map(t => `<div class="news"><span class="mut">${esc(t.d)}</span><div><b>${esc(t.t)}</b></div></div>`).join('');
   return h + `</div>`;
 }
@@ -286,7 +344,8 @@ function searchResults(q) {
 function viewLearn() {
   if (V.card) return viewCard();
   if (V.day != null) return viewDay();
-  let h = seg('lt', V.lt, [['course', 'コース'], ['cards', 'カード'], ['gloss', '用語'], ['quiz', 'クイズ'], ['skill', 'スキル診断']]);
+  let h = seg('lt', V.lt, [['map', '地図'], ['course', 'コース'], ['cards', 'カード'], ['gloss', '用語'], ['quiz', 'クイズ'], ['skill', '診断']]);
+  if (V.lt === 'map') return V.cell ? viewCell() : h + viewMap();
   if (V.lt === 'course') h += viewCourse();
   if (V.lt === 'cards') h += viewCards();
   if (V.lt === 'gloss') h += viewGloss();
@@ -296,19 +355,29 @@ function viewLearn() {
 }
 function viewCourse() {
   const n = ST.done.length, all = D.course.length;
-  let h = `<h2>学習コース（${all}日）</h2><p class="lead">1日1つ、カードを読んで、やってみることを試します。基礎から2027年に向けた力まで。</p><div class="bar" aria-label="進み具合"><i style="width:${Math.round(n / all * 100)}%"></i></div><p class="mut">${n} / ${all} 日</p>`;
-  h += D.course.map((d, i) => `<button class="li" data-day="${i}"><b>${ST.done.includes(i) ? '✓ ' : ''}${i + 1}日目　${esc(d.t)}</b><span>${esc(d.goal)}</span></button>`).join('');
+  let h = `<h2>学習コース（${all}日・1日30分）</h2><p class="lead">1日を「読む 10分・演習 15分・ふり返り 5分」で進めます。入門で知って安全に使い、実務で使いこなし、設計で仕組みを作り任せ方を決めます。</p><div class="bar" aria-label="進み具合"><i style="width:${Math.round(n / all * 100)}%"></i></div><p class="mut">${n} / ${all} 日</p>`;
+  D.levels.forEach(([lk, ln, ld]) => { const ds = D.course.filter(d => d.lv === lk), dn = ds.filter(d => ST.done.includes(d.id)).length; h += `<h3>${esc(ln)}：${esc(ld)}<span class="cnt">${dn} / ${ds.length} 日</span></h3>` + ds.map(d => { const r = pracRef(d.p); return `<button class="li" data-day="${d.id}"><b>${ST.done.includes(d.id) ? '✓ ' : ''}${DAYI[d.id] + 1}日目　${esc(d.t)}</b><span>${esc(d.goal)}</span><span>${esc(r.kind)}：${esc(r.title)}${r.done ? '（終わった）' : ''}</span></button>`; }).join(''); });
   return h;
 }
+function pracRef(p) {
+  if (p[0] === 'e') { const x = EXM[p]; return { kind: '演習', title: x.t, sub: x.task, attr: `data-ex="${x.id}"`, done: exDone(x.id) }; }
+  if (p[0] === 'c') { const x = CSM[p]; return { kind: 'ケース演習', title: x.t, sub: x.sit, attr: `data-cs="${x.id}"`, done: csDone(x.id) }; }
+  const [pid, mi] = p.split(':'), x = PJM[pid], m = x.ms[+mi - 1];
+  return { kind: 'プロジェクト', title: `${x.t}（${mi}. ${m.t}）`, sub: m.do, attr: `data-pj="${pid}"`, done: !!arr((ST.pj[pid] || {}).m)[+mi - 1] };
+}
 function viewDay() {
-  const i = V.day, d = D.course[i];
-  let h = `<button class="back" data-back="1">← コース</button><h2>${i + 1}日目　${esc(d.t)}</h2><p class="lead">${esc(d.goal)}</p><h3>読むカード</h3>`;
-  h += d.cards.map(id => { const c = C[id]; return `<button class="li" data-card="${id}"><b>${esc(c.name)}</b><span>${esc(c.one)}</span></button>`; }).join('');
-  h += `<h3>やってみること</h3><div class="box">${esc(d.act)}</div>`;
+  const i = DAYI[V.day], d = D.course[i];
+  if (!d) { V.day = null; return viewLearn(); }
+  let h = `<button class="back" data-back="1">← コース</button><p class="mut" style="margin:0">${esc(LVN3[d.lv])}・${i + 1}日目 / ${D.course.length}</p><h2>${esc(d.t)}</h2><p class="lead">${esc(d.goal)}</p>`;
+  h += `<div class="dblk"><h3>① 読む<span class="cnt">約10分</span></h3>` + d.cards.map(id => { const c = C[id]; return `<button class="li" data-card="${id}"><b>${ST.rd.includes(id) ? '✓ ' : ''}${esc(c.name)}</b><span>${esc(c.one)}</span></button>`; }).join('') + `</div>`;
+  const r = pracRef(d.p);
+  h += `<div class="dblk"><h3>② ${esc(r.kind)}<span class="cnt">約15分</span></h3><div class="box"><b>${esc(r.title)}</b><p class="mut clamp" style="margin:4px 0 8px">${esc(r.sub)}</p><button class="btn sm" ${r.attr}>${r.done ? '見直す' : '始める'}</button>${r.done ? ' <span class="tag k1">終わった</span>' : ''}</div></div>`;
+  h += `<div class="dblk"><h3>③ ふり返り<span class="cnt">約5分</span></h3><p style="margin:0 0 6px">${esc(d.rev)}</p><textarea data-rv="${d.id}" placeholder="気づいたことを短く書く（この端末に保存）" aria-label="ふり返り">${esc(ST.rv[d.id] || '')}</textarea>`;
   const qs = D.mcq.filter(q => d.cards.includes(q.card));
-  if (qs.length) h += `<button class="btn ghost" data-quizday="${i}">この日のクイズ（${qs.length}問）</button> `;
-  h += `<button class="btn" data-doneday="${i}">${ST.done.includes(i) ? 'まだにもどす' : 'この日を終える'}</button>`;
-  h += `<div class="cnav">${i > 0 ? `<button class="btn ghost sm" data-dayjump="${i - 1}">← ${i}日目</button>` : '<span style="flex:1"></span>'}${i < D.course.length - 1 ? `<button class="btn ghost sm" data-dayjump="${i + 1}">${i + 2}日目 →</button>` : '<span style="flex:1"></span>'}</div>`;
+  if (qs.length) h += `<div style="margin-top:6px"><button class="btn ghost sm" data-quizday="${d.id}">この日のクイズ（${qs.length}問）</button></div>`;
+  h += `</div><button class="btn" data-doneday="${d.id}">${ST.done.includes(d.id) ? 'まだにもどす' : 'この日を終える'}</button>`;
+  const pv = D.course[i - 1], nx = D.course[i + 1];
+  h += `<div class="cnav">${pv ? `<button class="btn ghost sm" data-dayjump="${pv.id}">← ${i}日目</button>` : '<span style="flex:1"></span>'}${nx ? `<button class="btn ghost sm" data-dayjump="${nx.id}">${i + 2}日目 →</button>` : '<span style="flex:1"></span>'}</div>`;
   return h;
 }
 function viewCards() {
@@ -333,6 +402,11 @@ function viewCard() {
   const hw = D.howto.filter(t => (t.c || []).includes(c.id));
   const tp = D.tpl.filter(t => (t.cards || []).includes(c.id));
   if (hw.length || tp.length) h += `<h3>試してみる</h3><div class="chips">${hw.map(t => `<button class="chip sm" data-how="${t.id}">${esc(t.name)}</button>`).join('')}${tp.map(t => `<button class="chip sm" data-tpl="${t.id}">${esc(t.name)}</button>`).join('')}</div>`;
+  const pr = D.ex.filter(x => x.cards.includes(c.id)).map(exRow).concat(D.cs.filter(x => x.cards.includes(c.id)).map(csRow), D.pj.filter(x => x.cards.includes(c.id)).map(pjRow));
+  if (pr.length) h += `<h3>演習で使う</h3>` + pr.join('');
+  const gk = D.fw.gk.filter(g => g[2].includes(c.id)), gp = [];
+  D.fw.gp.forEach(([n, t, its]) => its.forEach(([it, cs]) => { if (cs.includes(c.id)) gp.push(`第${n}章 ${it}`); }));
+  if (gk.length || gp.length) h += `<h3>資格の範囲</h3><div class="chips">${gk.map(g => `<button class="chip sm" data-mapcert="1">G検定 ${g[0]}. ${esc(g[1])}</button>`).join('')}${gp.map(t => `<button class="chip sm" data-mapcert="1">生成AIパスポート ${esc(t)}</button>`).join('')}</div>`;
   h += `<h3>確度</h3><ul class="srcl ks">${c.ks.map(k => `<li><span class="tag ${esc(k[0])}">${esc(KN[k[0]] || '')}</span>${esc(k[1])}</li>`).join('')}</ul>`;
   h += `<h3>出典</h3>${srcList(c.src)}`;
   const same = D.cards.filter(x => x.cat === c.cat), i = same.findIndex(x => x.id === c.id), pv = same[i - 1], nx = same[i + 1];
@@ -366,12 +440,195 @@ function viewSkill() {
   const done = D.skills.filter(s => ST.sk[s.id] != null).length;
   if (done) {
     const low = D.skills.slice().sort((a, b) => (ST.sk[a.id] || 0) - (ST.sk[b.id] || 0)).slice(0, 2);
-    h += `<div class="box acc"><b>合計 ${tot} / ${D.skills.length * 4}</b><p>次に伸ばすとよい領域：</p>` + low.map(s => `<p style="margin:6px 0 2px"><b>${esc(s.t)}</b></p><div class="chips"><button class="chip sm" data-day="${s.day - 1}">コース ${s.day}日目</button>${s.cards.map(cardChip).join('')}</div>`).join('') + `</div>`;
+    h += `<div class="box acc"><b>合計 ${tot} / ${D.skills.length * 4}</b><p>次に伸ばすとよい領域：</p>` + low.map(s => `<p style="margin:6px 0 2px"><b>${esc(s.t)}</b></p><div class="chips"><button class="chip sm" data-day="${s.day}">コース ${DAYI[s.day] + 1}日目</button>${s.cards.map(cardChip).join('')}</div>`).join('') + `</div>`;
   }
   h += `<h3>根拠</h3>${srcList(['jp_dss', 'jp_dss2', 'jp_dss12'])}`;
   return h;
 }
 
+/* ================= 学びの地図 ================= */
+function exDone(id) { const r = ST.ex[id]; return !!(r && r.d); }
+function csDone(id) { const r = ST.cs[id]; return !!(r && r.d); }
+function pjProg(id) { const p = PJM[id], m = arr((ST.pj[id] || {}).m); return [p.ms.filter((_, i) => m[i]).length, p.ms.length]; }
+function cellPrac(dom, lv) {
+  const L = [];
+  D.ex.forEach(x => { if (x.dom === dom && x.lv === lv) L.push({ k: 'e', x, done: exDone(x.id) }); });
+  if (lv === 3) D.cs.forEach(x => { if (x.dom === dom) L.push({ k: 'c', x, done: csDone(x.id) }); });
+  D.pj.forEach(x => { if (x.dom === dom && x.lv === lv) { const [a, b] = pjProg(x.id); L.push({ k: 'p', x, done: a === b }); } });
+  return L;
+}
+function cellStat(dom, lv) {
+  const g = GOAL[dom + ':' + lv], P = cellPrac(dom, lv);
+  const rd = g.cards.filter(c => ST.rd.includes(c)).length, pd = P.filter(p => p.done).length, cn = g.can.filter((_, i) => ST.can[dom + ':' + lv + ':' + i]).length;
+  return { g, P, rd, rc: g.cards.length, pd, pc: P.length, cn, cc: g.can.length, pct: Math.round((rd + pd * 2 + cn * 2) / (g.cards.length + P.length * 2 + g.can.length * 2) * 100) };
+}
+function viewMap() {
+  let h = seg('mp', V.mp, [['goal', '到達目標'], ['cert', '資格の範囲'], ['fw', '公的な枠組み']]);
+  if (V.mp === 'cert') return h + viewCertMap();
+  if (V.mp === 'fw') return h + viewFw();
+  const nd = nextDay();
+  h += `<h2>学びの地図</h2><p class="lead">7つの領域を、入門・実務・設計の3つのレベルに分けました。マスをタップすると、「できるようになること」・読むカード・演習と、公的な枠組みや資格の範囲との対応が出ます。</p>`;
+  h += `<div class="mapg"><span></span>${D.levels.map(([k, n, d]) => `<span class="mh">${esc(n)}<small>${esc(d)}</small></span>`).join('')}`;
+  D.domains.forEach(([dk, dn]) => {
+    h += `<span class="md">${esc(dn)}</span>`;
+    D.levels.forEach(([lk]) => { const s = cellStat(dk, lk); h += `<button class="mc${s.cn === s.cc ? ' full' : ''}${nd && nd.lv === lk && s.g.cards.some(c => nd.cards.includes(c)) ? ' now' : ''}" data-cell="${dk}:${lk}" aria-label="${esc(dn)}・${esc(LVN3[lk])} ${s.pct}%"><b>${s.pct}%</b>カード ${s.rd}/${s.rc}<br>演習 ${s.pd}/${s.pc}<i><span style="width:${s.pct}%"></span></i></button>`; });
+  });
+  h += `</div><p class="note">％は、読んだカード・終えた演習・「できる」にチェックしたことの割合（演習と「できる」は2倍に数える）。緑のマスは、すべての「できる」にチェックしたもの。枠の色が濃いマスは、次のコースの日に関係するマスです。</p>`;
+  h += `<div class="box"><b>レベルの目安</b>${D.levels.map(([k, n, d]) => `<p style="margin:6px 0 0"><span class="tag acc">${esc(n)}</span>${esc(d)}</p>`).join('')}<p class="note" style="margin-top:8px">領域とレベルは、デジタルスキル標準（DX リテラシー標準）、OECD・欧州委員会の AI リテラシーの枠組み、UNESCO の枠組み、G検定・生成AIパスポートの範囲を下じきに、作成者が整理しました（「公的な枠組み」を参照）。</p></div>`;
+  return h;
+}
+function fwTable(g) {
+  const dss = g.dss.map(k => { const [gr, it] = k.split(':'); const G = D.fw.dss.find(x => x[0] === gr); return `${G[1].split('（')[0]}：${it}`; });
+  const ail = []; D.fw.ail.forEach(([, , cs]) => cs.forEach(([c, n]) => { if (g.ail.includes(c)) ail.push(`${c} ${n}`); }));
+  const un = g.un.map(k => { const [d, l] = k.split(':'); return `${D.fw.undim.find(x => x[0] === d)[1]}・${D.fw.unlv.find(x => x[0] === l)[1]}`; });
+  const gk = g.gk.map(n => { const x = D.fw.gk.find(y => y[0] === n); return `${n}. ${x[1]}`; });
+  const gp = g.gp.map(n => { const x = D.fw.gp.find(y => y[0] === n); return `第${n}章 ${x[1]}`; });
+  const row = (t, L) => `<tr><th>${t}</th><td>${L.length ? L.map(esc).join('<br>') : '<span class="mut">—</span>'}</td></tr>`;
+  return `<table class="t">${row('DX リテラシー標準', dss)}${row('OECD・欧州委員会', ail)}${row('UNESCO', un)}${row('G検定', gk)}${row('生成AIパスポート', gp)}</table><p class="note">対応は作成者の整理です。枠組みの名前は要旨の訳です。</p>`;
+}
+function viewCell() {
+  const [dk, l] = V.cell.split(':'), lv = +l, s = cellStat(dk, lv), g = s.g, dd = D.domains.find(x => x[0] === dk);
+  let h = `<button class="back" data-back="1">← 地図</button><p class="mut" style="margin:0">学びの地図・${esc(LVN3[lv])}（${esc(D.levels[lv - 1][2])}）</p><h2>${esc(dd[1])}</h2><p class="lead">${esc(dd[2])}</p><div class="bar"><i style="width:${s.pct}%"></i></div><p class="mut">${s.pct}%</p>`;
+  h += `<h3>できるようになること（${s.cn}/${s.cc}）</h3><div class="box">${g.can.map((c, i) => { const k = dk + ':' + lv + ':' + i; return `<label class="ck"><input type="checkbox" data-can="${k}" ${ST.can[k] ? 'checked' : ''}><div>${esc(c)}</div></label>`; }).join('')}</div><p class="note">演習を終えて「できる」と思えたら、チェックします。</p>`;
+  h += `<h3>読むカード（${s.rd}/${s.rc}）</h3>` + g.cards.map(id => { const c = C[id]; return `<button class="li" data-card="${id}"><b>${ST.rd.includes(id) ? '✓ ' : ''}${esc(c.name)}</b><span>${esc(c.one)}</span></button>`; }).join('');
+  h += `<h3>演習（${s.pd}/${s.pc}）</h3>` + s.P.map(p => p.k === 'e' ? exRow(p.x) : p.k === 'c' ? csRow(p.x) : pjRow(p.x)).join('');
+  h += `<h3>公的な枠組み・資格との対応</h3>` + fwTable(g);
+  const L = D.domains.flatMap(([d]) => D.levels.map(([v]) => d + ':' + v)), ci = L.indexOf(V.cell), pv = L[ci - 1], nx = L[ci + 1], nm = k => { const [a, b] = k.split(':'); return DOMN[a] + '・' + LVN3[+b]; };
+  h += `<div class="cnav">${pv ? `<button class="btn ghost sm" data-cellnav="${pv}">← ${esc(nm(pv))}</button>` : '<span style="flex:1"></span>'}${nx ? `<button class="btn ghost sm" data-cellnav="${nx}">${esc(nm(nx))} →</button>` : '<span style="flex:1"></span>'}</div>`;
+  return h;
+}
+function cardChipR(id) { const c = C[id]; return c ? `<button class="chip sm" data-card="${esc(id)}">${ST.rd.includes(id) ? '✓ ' : ''}${esc(c.name)}</button>` : ''; }
+function covBox(title, cards, inner) { const r = cards.filter(c => ST.rd.includes(c)).length; return `<details class="box"><summary><b>${esc(title)}</b> <span class="mut">${r} / ${cards.length}</span><span class="bar"><i style="width:${Math.round(r / cards.length * 100)}%"></i></span></summary>${inner}</details>`; }
+function viewCertMap() {
+  let h = `<h2>資格の範囲とカード</h2><p class="lead">G検定と生成AIパスポートの範囲に、このツールのカードがどう当たるかの一覧です。読んだカードの数で、範囲の進み具合がわかります。</p><div class="box warn"><p class="note" style="margin:0">試験の範囲・日程・料金は変わります。受ける前に、公式のページとシラバスで確かめてください（確認日 ${esc(D.checked)}）。カードとの対応は作成者の整理で、試験の細目のすべてを扱ってはいません。</p></div>`;
+  h += `<h3>G検定（JDLA）の10の大項目</h3><p class="mut">G2024#6 からのシラバス。技術の8つと、法律・倫理の2つ。</p>`;
+  D.fw.gk.forEach(([n, t, cs]) => { h += covBox(`${n}. ${t}`, cs, `<div class="chips">${cs.map(cardChipR).join('')}</div>`); });
+  h += `<h3>生成AIパスポート（GUGA）の5つの章</h3><p class="mut">2027年2月の試験からのシラバス。</p>`;
+  D.fw.gp.forEach(([n, t, its]) => { const all = [...new Set(its.flatMap(x => x[1]))]; h += covBox(`第${n}章 ${t}`, all, its.map(([it, cs]) => `<p style="margin:10px 0 2px;font-size:calc(13.5px*var(--z))"><b>${esc(it)}</b></p><div class="chips">${cs.map(cardChipR).join('')}</div>`).join('')); });
+  h += `<h3>出典</h3>${srcList(['c_g', 'c_guga_sy', 'c_guga'])}`;
+  return h;
+}
+function fwItem(label, kind, key) { const cs = D.goals.filter(g => arr(g[kind]).map(String).includes(String(key))); return `<div class="fwi"><span>${esc(label)}</span>${cs.length ? `<div class="chips">${cs.map(g => `<button class="chip sm" data-cell="${g.dom}:${g.lv}">${esc(DOMN[g.dom])}・${esc(LVN3[g.lv])}</button>`).join('')}</div>` : '<span class="mut" style="font-size:calc(12px*var(--z))">このツールでは直接は扱わない</span>'}</div>`; }
+function viewFw() {
+  let h = `<h2>公的な枠組み</h2><p class="lead">このツールの7つの領域と3つのレベルは、次の枠組みを下じきに作成者が整理しました。各項目に当たる地図のマスを示します。</p>`;
+  h += `<h3>デジタルスキル標準：DX リテラシー標準</h3><p class="mut">経済産業省・IPA、ver.2.0（2026年4月）。すべてのビジネスパーソン向け。2023年8月に生成 AI の補記が入った。</p>`;
+  D.fw.dss.forEach(([g, gn, its]) => { h += `<details class="box"><summary><b>${esc(gn)}</b></summary>${its.map(it => fwItem(it, 'dss', g + ':' + it)).join('')}</details>`; });
+  h += `<h3>AI リテラシーの枠組み（OECD・欧州委員会）</h3><p class="mut">2026年6月18日の最終版。4つの領域・19の力。名前は作成者による要旨の訳。</p>`;
+  D.fw.ail.forEach(([g, gn, cs]) => { h += `<details class="box"><summary><b>${esc(gn)}</b></summary>${cs.map(([c, n]) => fwItem(c + '　' + n, 'ail', c)).join('')}</details>`; });
+  h += `<h3>生徒のための AI の力の枠組み（UNESCO）</h3><p class="mut">2024年。4つの次元を、理解する・使う・作るの3段で示す。</p>`;
+  D.fw.undim.forEach(([d, dn]) => { h += `<details class="box"><summary><b>${esc(dn)}</b></summary>${D.fw.unlv.map(([l, ln]) => fwItem(ln, 'un', d + ':' + l)).join('')}</details>`; });
+  h += `<h3>EU の AI 法4条（AI リテラシー）</h3><div class="box"><p style="margin:0">AI を提供・利用する事業者に、職員などの AI リテラシーを支える措置を求める。2026年7月の改正で「十分な水準を確保する」から見直されたが、義務は残る。</p><div class="chips">${cardChip('literacy')}${cardChip('euact')}</div></div>`;
+  h += `<h3>資格の範囲</h3><div class="box"><p style="margin:0 0 6px">G検定・生成AIパスポートの範囲と、カードの対応。</p><button class="btn ghost sm" data-mp="cert">資格の範囲を見る</button></div>`;
+  h += `<h3>出典</h3>${srcList(D.fw.src)}`;
+  return h;
+}
+/* ================= 実践 ================= */
+const PK = { ex: 'ex', cs: 'cs', pj: 'pj' };
+function rec(kind, id) { const S = ST[kind]; S[id] = S[id] || {}; return S[id]; }
+function scoreOf(r, n) { const s = arr(r && r.s); return s.filter(v => v != null).length === n ? s.reduce((a, b) => a + (b || 0), 0) : null; }
+function exRow(x) { const sc = scoreOf(ST.ex[x.id], x.rub.length); return `<button class="li" data-ex="${x.id}"><b>${exDone(x.id) ? '✓ ' : ''}${esc(x.t)} <span class="tag">${esc(LVN3[x.lv])}</span><span class="tag acc">${esc(DOMN[x.dom])}</span>${sc != null ? `<span class="tag k1">${sc}/${x.rub.length * 2}</span>` : ''}</b><span>${esc(x.goal)}（約${x.min}分）</span></button>`; }
+function csRow(x) { const sc = scoreOf(ST.cs[x.id], x.rub.length); return `<button class="li" data-cs="${x.id}"><b>${csDone(x.id) ? '✓ ' : ''}${esc(x.t)} <span class="tag">設計</span><span class="tag acc">${esc(DOMN[x.dom])}</span>${sc != null ? `<span class="tag k1">${sc}/${x.rub.length * 2}</span>` : ''}</b><span class="clamp">${esc(x.sit)}</span></button>`; }
+function pjRow(x) { const [a, b] = pjProg(x.id); return `<button class="li" data-pj="${x.id}"><b>${a === b ? '✓ ' : ''}${esc(x.t)} <span class="tag">${esc(LVN3[x.lv])}</span><span class="tag acc">${esc(DOMN[x.dom])}</span><span class="tag ${a ? 'k1' : ''}">${a}/${b} 段</span></b><span>${esc(x.goal)}</span></button>`; }
+function viewPrac() {
+  if (V.ex) return viewEx();
+  if (V.cs) return viewCs();
+  if (V.pj) return viewPj();
+  if (V.kt) return viewKt();
+  let h = seg('pr', V.pr, [['ex', '演習'], ['pj', 'プロジェクト'], ['cs', 'ケース'], ['kata', '考え方の型'], ['rec', '記録']]);
+  if (V.pr === 'ex') h += viewExList();
+  if (V.pr === 'pj') h += `<h2>段階的なプロジェクト（${D.pj.length}）</h2><p class="lead">仕事で使うものを、段ごとに作って確かめながら育てます。1つの段は15〜30分。段の「できあがりの基準」を満たしたらチェックします。</p>` + D.pj.map(pjRow).join('');
+  if (V.pr === 'cs') h += `<h2>ケース演習（${D.cs.length}）</h2><p class="lead">正解が1つではない、設計の問題です。考え方の型を使って自分の案を書き、設計の観点で自己採点してから、考え方の例と比べます。</p>` + D.cs.map(csRow).join('');
+  if (V.pr === 'kata') h += `<h2>考え方の型（${D.kata.length}）</h2><p class="lead">新しい仕事や、まだない道具にも使える、判断の手順です。演習とケースで、くり返し使います。</p>` + D.kata.map(x => `<button class="li" data-kt="${x.id}"><b>${esc(x.t)}</b><span>${esc(x.when)}</span></button>`).join('');
+  if (V.pr === 'rec') h += viewRec();
+  return h;
+}
+function viewExList() {
+  const L = D.ex.filter(x => (V.exlv === 'all' || String(x.lv) === V.exlv) && (V.exdom === 'all' || x.dom === V.exdom)), dn = D.ex.filter(x => exDone(x.id)).length;
+  let h = `<h2>演習（${D.ex.length}）</h2><p class="lead">1つ15〜20分。課題 → 自分の答え → 採点の基準で自己採点 → 模範例、の順に進めます。</p><p class="mut">終えた演習 ${dn} / ${D.ex.length}</p>`;
+  h += `<div class="chips hs">${[['all', 'すべて']].concat(D.levels.map(([k, n]) => [String(k), n])).map(([k, n]) => `<button class="chip" data-exlv="${k}" aria-pressed="${V.exlv === k}">${esc(n)}</button>`).join('')}</div>`;
+  h += `<div class="chips hs">${[['all', 'すべての領域']].concat(D.domains.map(([k, n]) => [k, n])).map(([k, n]) => `<button class="chip sm" data-exdom="${k}" aria-pressed="${V.exdom === k}">${esc(n)}</button>`).join('')}</div>`;
+  return h + `<p class="mut">${L.length} 件</p>` + (L.map(exRow).join('') || '<p class="mut">この条件の演習はありません。</p>');
+}
+function answerBlock(kind, id, r) { return `<h3>自分の答え</h3><textarea data-ans="${kind}:${id}" rows="6" placeholder="ここに書く（この端末にだけ保存）。紙に書いて、要点だけ写してもよい。" aria-label="自分の答え">${esc(r.n || '')}</textarea><div class="row" style="flex-wrap:wrap;gap:6px;margin-top:6px"><button class="btn ghost sm" data-copygrade="${kind}:${id}">AI に採点を頼む文をコピー</button></div><p class="note">AI に採点を頼むときも、会社の情報や個人情報が入っていないか確かめます。AI の採点は参考にとどめ、基準で自分でも確かめます。</p>`; }
+function rubBlock(kind, id, rub, r) {
+  const s = arr(r.s); let h = `<h3>採点の基準（自己採点）</h3><p class="mut" style="margin-top:0">観点ごとに、いちばん近いものを選びます。</p>`;
+  rub.forEach(([t, lv], i) => { h += `<div class="rb"><b class="rbh">${i + 1}. ${esc(t)}</b>${lv.map((d, j) => `<button class="rbo" data-rub="${kind}:${id}:${i}:${j}" aria-pressed="${s[i] === j}"><span class="pt">${j}点</span><span>${esc(d)}</span></button>`).join('')}</div>`; });
+  const sc = scoreOf(r, rub.length);
+  return h + `<p class="mut" style="margin:6px 0 0">合計</p><p class="score" style="margin:0">${sc != null ? sc : '—'} / ${rub.length * 2}</p>${sc != null ? `<p class="note">${sc >= rub.length * 2 - 1 ? 'よくできています。発展に進みましょう。' : sc >= rub.length ? '0点・1点の観点を、模範例と比べて直しましょう。' : '進め方にもどり、カードを読み直してから、もう一度書いてみましょう。'}</p>` : ''}`;
+}
+function doneBtn(kind, id, r) { return `<div style="margin:14px 0 4px"><button class="btn" data-pdone="${kind}:${id}">${r.d ? 'まだにもどす' : 'これを終える'}</button>${r.d ? ` <span class="mut">${esc(r.d)} に終えた</span>` : ''}</div>`; }
+function listNav(list, cur, attr) { const i = list.findIndex(x => x.id === cur), pv = list[i - 1], nx = list[i + 1]; return `<div class="cnav">${pv ? `<button class="btn ghost sm" ${attr}nav="${pv.id}">← ${esc(pv.t)}</button>` : '<span style="flex:1"></span>'}${nx ? `<button class="btn ghost sm" ${attr}nav="${nx.id}">${esc(nx.t)} →</button>` : '<span style="flex:1"></span>'}</div>`; }
+function viewEx() {
+  const x = EXM[V.ex]; if (!x) { V.ex = null; return viewPrac(); }
+  const r = ST.ex[x.id] || {};
+  let h = `<button class="back" data-back="1">← もどる</button><p class="mut" style="margin:0">演習・${esc(LVN3[x.lv])}・${esc(DOMN[x.dom])}・約${x.min}分</p><h2>${esc(x.t)}</h2><p class="one">${esc(x.goal)}</p>`;
+  h += `<h3>課題</h3><div class="box acc"><p style="margin:0">${esc(x.task)}</p></div>`;
+  h += `<h3>進め方</h3><ol class="st">${x.steps.map(t => `<li>${esc(t)}</li>`).join('')}</ol><p class="mut">使うもの：${esc(x.tool)}</p>`;
+  h += `<div class="chips">${x.kata ? `<button class="chip sm" data-kt="${x.kata}">考え方の型：${esc(KTM[x.kata].t)}</button>` : ''}${x.cards.map(cardChip).join('')}</div>`;
+  h += answerBlock('ex', x.id, r) + rubBlock('ex', x.id, x.rub, r);
+  h += `<details class="box"><summary><b>模範例（考え方の一例）</b></summary><p style="margin:8px 0 0">${esc(x.model)}</p></details>`;
+  h += `<h3>よくあるまちがい</h3><ul style="padding-left:20px;margin:4px 0">${x.pit.map(t => `<li>${esc(t)}</li>`).join('')}</ul>`;
+  h += `<h3>発展</h3><div class="box"><p style="margin:0">${esc(x.next)}</p></div>` + doneBtn('ex', x.id, r);
+  if (x.src.length) h += `<h3>出典</h3>${srcList(x.src)}`;
+  return h + listNav(D.ex, x.id, 'data-ex');
+}
+function viewCs() {
+  const x = CSM[V.cs]; if (!x) { V.cs = null; return viewPrac(); }
+  const r = ST.cs[x.id] || {};
+  let h = `<button class="back" data-back="1">← もどる</button><p class="mut" style="margin:0">ケース演習・設計・${esc(DOMN[x.dom])}・約20分</p><h2>${esc(x.t)}</h2>`;
+  h += `<h3>状況</h3><div class="box acc"><p style="margin:0">${esc(x.sit)}</p></div><h3>考えること</h3><ol class="st">${x.ask.map(t => `<li>${esc(t)}</li>`).join('')}</ol>`;
+  h += `<div class="chips">${x.kata ? `<button class="chip sm" data-kt="${x.kata}">考え方の型：${esc(KTM[x.kata].t)}</button>` : ''}${x.cards.map(cardChip).join('')}</div>`;
+  h += answerBlock('cs', x.id, r) + rubBlock('cs', x.id, x.rub, r);
+  h += `<details class="box"><summary><b>考え方の例（正解は1つではない）</b></summary><p style="margin:8px 0 0">${esc(x.model)}</p></details>` + doneBtn('cs', x.id, r);
+  return h + listNav(D.cs, x.id, 'data-cs');
+}
+function viewPj() {
+  const x = PJM[V.pj]; if (!x) { V.pj = null; return viewPrac(); }
+  const r = ST.pj[x.id] || {}, m = arr(r.m), [a, b] = pjProg(x.id);
+  let h = `<button class="back" data-back="1">← もどる</button><p class="mut" style="margin:0">プロジェクト・${esc(LVN3[x.lv])}・${esc(DOMN[x.dom])}</p><h2>${esc(x.t)}</h2><p class="one">${esc(x.goal)}</p><p class="mut">使うもの：${esc(x.tool)}</p><div class="bar"><i style="width:${Math.round(a / b * 100)}%"></i></div><p class="mut">${a} / ${b} 段${a === b ? '　<span class="pj-done">できあがり</span>' : ''}</p>`;
+  h += `<h3>段</h3>` + x.ms.map((s, i) => `<div class="box"><label class="msb"><input type="checkbox" data-ms="${x.id}:${i}" ${m[i] ? 'checked' : ''}><div><b>${i + 1}. ${esc(s.t)}</b><p style="margin:4px 0">${esc(s.do)}</p><p class="note" style="margin:0">できあがりの基準：${esc(s.done)}</p></div></label></div>`).join('');
+  h += `<h3>メモ</h3><textarea data-ans="pj:${x.id}" rows="5" placeholder="決めたこと・測った数・次にやること（この端末に保存）" aria-label="メモ">${esc(r.n || '')}</textarea>`;
+  h += `<div class="chips" style="margin-top:8px">${x.cards.map(cardChip).join('')}</div>`;
+  if (x.src.length) h += `<h3>出典</h3>${srcList(x.src)}`;
+  return h + listNav(D.pj, x.id, 'data-pj');
+}
+function viewKt() {
+  const x = KTM[V.kt]; if (!x) { V.kt = null; return viewPrac(); }
+  const used = D.ex.filter(e => e.kata === x.id).map(exRow).concat(D.cs.filter(c => c.kata === x.id).map(csRow));
+  let h = `<button class="back" data-back="1">← もどる</button><p class="mut" style="margin:0">考え方の型</p><h2>${esc(x.t)}</h2><p class="lead">使うとき：${esc(x.when)}</p>`;
+  h += `<h3>手順</h3><ol class="st">${x.steps.map(t => `<li>${esc(t)}</li>`).join('')}</ol><div class="box acc"><b>決め方</b><p style="margin:4px 0 0">${esc(x.rule)}</p></div><h3>例</h3><div class="box"><p style="margin:0">${esc(x.ex)}</p></div>`;
+  h += `<button class="btn ghost sm" data-copykata="${x.id}">この型で AI と考える文をコピー</button><p class="note">AI に問いを出してもらい、自分で答えながら考えるための文です。決めるのは自分です。</p>`;
+  if (used.length) h += `<h3>この型を使う演習</h3>` + used.join('');
+  h += `<div class="chips" style="margin-top:8px">${x.cards.map(cardChip).join('')}</div><h3>よりどころ</h3><p class="note">${esc(x.basis)}</p>${srcList(x.src)}`;
+  return h + listNav(D.kata, x.id, 'data-kt');
+}
+function viewRec() {
+  const ed = D.ex.filter(x => exDone(x.id)), cd = D.cs.filter(x => csDone(x.id));
+  const sc = ed.map(x => scoreOf(ST.ex[x.id], x.rub.length)).filter(v => v != null);
+  const cn = Object.keys(ST.can).filter(k => ST.can[k]).length, ct = D.goals.reduce((n, g) => n + g.can.length, 0);
+  let h = `<h2>記録</h2><p class="lead">この端末に残っている学びの記録です。外には送りません。</p><table class="t"><tr><th>コース</th><td>${ST.done.length} / ${D.course.length} 日</td></tr><tr><th>演習</th><td>${ed.length} / ${D.ex.length}${sc.length ? `（平均 ${(sc.reduce((a, b) => a + b, 0) / sc.length).toFixed(1)} / 6）` : ''}</td></tr><tr><th>ケース演習</th><td>${cd.length} / ${D.cs.length}</td></tr><tr><th>プロジェクト</th><td>${D.pj.map(x => { const [a, b] = pjProg(x.id); return a ? `${esc(x.t)} ${a}/${b}` : ''; }).filter(Boolean).join('<br>') || '—'}</td></tr><tr><th>「できる」</th><td>${cn} / ${ct}</td></tr></table>`;
+  const L = D.domains.map(([dk, dn]) => { const ps = D.levels.map(([lk]) => cellStat(dk, lk).pct); return `<tr><th>${esc(dn)}</th><td>${ps.map((p, i) => `${esc(D.levels[i][1])} ${p}%`).join('　')}</td></tr>`; }).join('');
+  h += `<h3>領域ごと</h3><table class="t">${L}</table>`;
+  if (ed.length || cd.length) h += `<h3>終えたもの</h3>` + ed.map(exRow).join('') + cd.map(csRow).join('');
+  h += `<h3>書いたもの</h3><p class="mut" style="margin-top:0">ふり返り・答え・プロジェクトのメモを、まとめてコピーできます（ほかの場所に保存するとき）。</p><button class="btn ghost sm" data-copynotes="1">まとめてコピー</button>`;
+  h += `<h3>やり直す</h3><button class="btn ghost sm" data-prwipe="1">演習・ケース・プロジェクト・「できる」の記録を消す</button>`;
+  return h;
+}
+function gradePrompt(kind, id) {
+  const x = kind === 'ex' ? EXM[id] : CSM[id], r = (ST[kind] || {})[id] || {};
+  const rub = x.rub.map(([t, lv], i) => `${i + 1}. ${t}：0点＝${lv[0]}／1点＝${lv[1]}／2点＝${lv[2]}`).join('\n');
+  const body = kind === 'ex' ? `# 課題\n${x.task}\n\n# ねらい\n${x.goal}` : `# 状況\n${x.sit}\n\n# 考えること\n${x.ask.map((t, i) => `${i + 1}. ${t}`).join('\n')}`;
+  return `次の${kind === 'ex' ? '課題' : 'ケース'}に対する私の答えを、採点の基準にそって採点してください。観点ごとに0〜2点と、その理由を1行で書いてください。判断できない観点は「判断できない」としてください。最後に、いちばん直すとよい点を1つと、その直し方を教えてください。答えを書きかえるのではなく、私が自分で直せるように説明してください。\n\n${body}\n\n# 採点の基準\n${rub}\n\n# 私の答え\n${(r.n || '').trim() || '（ここに答えを書く）'}`;
+}
+function kataPrompt(id) { const x = KTM[id]; return `「${x.t}」という考え方の型を使って、私の仕事を一緒に考えてください。手順を1つずつ質問の形で私に聞き、私の答えを受けて次に進んでください。最後に、決め方にそって案をまとめてください。決めるのは私なので、あなたの意見は「案」として示してください。\n\n# 手順\n${x.steps.map((t, i) => `${i + 1}. ${t}`).join('\n')}\n\n# 決め方\n${x.rule}\n\n# 考えたいこと\n［ここに書く。会社の情報や個人情報は入れない］`; }
+function notesText() {
+  const out = [`AI 学習ツールの記録（${new Date().toISOString().slice(0, 10)}）`];
+  D.course.forEach((d, i) => { if ((ST.rv[d.id] || '').trim()) out.push(`\n■ ${i + 1}日目 ${d.t}（ふり返り）\n${ST.rv[d.id].trim()}`); });
+  D.ex.forEach(x => { const r = ST.ex[x.id]; if (r && (r.n || '').trim()) out.push(`\n■ 演習「${x.t}」${scoreOf(r, x.rub.length) != null ? `（自己採点 ${scoreOf(r, x.rub.length)}/${x.rub.length * 2}）` : ''}\n${r.n.trim()}`); });
+  D.cs.forEach(x => { const r = ST.cs[x.id]; if (r && (r.n || '').trim()) out.push(`\n■ ケース「${x.t}」\n${r.n.trim()}`); });
+  D.pj.forEach(x => { const r = ST.pj[x.id]; if (r && (r.n || '').trim()) out.push(`\n■ プロジェクト「${x.t}」\n${r.n.trim()}`); });
+  return out.length > 1 ? out.join('\n') : '';
+}
 /* ================= プロンプト ================= */
 const PT = ST.pt || { role: '', task: '', reader: '', ctx: '', mat: '', fmt: 'bul', len: 'm', tone: 'ていねい', chk: [], ex: '', st: 'nat' };
 const IM = ST.im || { s: {}, f: {}, mode: 'gem', edit: false, same: false, ed: { part: '', nw: '', keep: [] } };
@@ -867,7 +1124,9 @@ function viewSrc() {
 }
 function viewAbout() {
   return `<h2>このツールについて</h2><div class="box"><ul style="margin:0;padding-left:20px">
-<li>AI と LLM のしくみ、プロンプトの作り方、最新の動向、安全な使い方を学ぶための、個人が作った非公式のツールです。各社・官公庁とは関係ありません。</li>
+<li>AI と LLM のしくみ、プロンプトの作り方、最新の動向、安全な使い方を学ぶための、個人が作った非公式のツールです。各社・官公庁・試験の団体とは関係ありません。</li>
+<li>学びの地図（7つの領域×入門・実務・設計）は、デジタルスキル標準（DX リテラシー標準）、OECD・欧州委員会の AI リテラシーの枠組み、UNESCO の枠組み、G検定・生成AIパスポートの範囲を下じきに、作成者が整理したものです。枠組みの名前は要旨の訳で、対応づけは作成者の判断です。</li>
+<li>演習の模範例・ケースの考え方の例・考え方の型は、作成者が書いた「一例」です。数字や制度にふれる部分は、出典で確かめられるようにしています。</li>
 <li>内容は、各社の公式の資料、官公庁の資料、標準の団体の資料を中心に、出典と確認日をつけています。確度は「公式の資料」「公的な資料・標準・報道」「作成者の説明」「変わりやすい」で示しています。</li>
 <li>ニュースの一覧は、公式の RSS などから題名・日付・リンクだけを自動で集めています。毎朝の要約は AI（Claude）が書いたものなので、元の発表で確かめてください。</li>
 <li>法令・制度の説明は一般的なもので、法的な助言ではありません。仕事で使うときは、会社のルールと担当の部署に確かめてください。</li>
@@ -885,6 +1144,7 @@ function render(keepScroll) {
   let h = '';
   if (V.tab === 'home') h = viewHome();
   if (V.tab === 'learn') h = viewLearn();
+  if (V.tab === 'prac') h = viewPrac();
   if (V.tab === 'prompt') h = viewPrompt();
   if (V.tab === 'news') h = viewNews();
   if (V.tab === 'more') h = viewMore();
@@ -895,10 +1155,13 @@ function render(keepScroll) {
 }
 let HD = 0;
 function pushH() { try { history.pushState({ d: ++HD }, ''); } catch (e) { HD = 0; } }
-function backEntry() { return { tab: V.tab, card: V.card, day: V.day, how: V.how, lt: V.lt, pt: V.pt, nt: V.nt, mt: V.mt, y: $('#app').scrollTop }; }
-function go(tab, sub) { V.back = []; V.card = null; V.day = null; V.how = null; V.tab = tab; if (sub) { if (tab === 'learn') V.lt = sub; if (tab === 'prompt') V.pt = sub; if (tab === 'news') V.nt = sub; if (tab === 'more') V.mt = sub; } render(); }
+const VK = ['tab', 'card', 'day', 'how', 'lt', 'pt', 'nt', 'mt', 'mp', 'cell', 'pr', 'ex', 'cs', 'pj', 'kt'];
+function backEntry() { const b = { y: $('#app').scrollTop }; VK.forEach(k => b[k] = V[k]); return b; }
+function clearDetail() { V.card = null; V.day = null; V.how = null; V.cell = null; V.ex = null; V.cs = null; V.pj = null; V.kt = null; }
+function go(tab, sub) { V.back = []; clearDetail(); V.tab = tab; if (sub) { if (tab === 'learn') V.lt = sub; if (tab === 'prompt') V.pt = sub; if (tab === 'news') V.nt = sub; if (tab === 'more') V.mt = sub; if (tab === 'prac') V.pr = sub; } render(); }
 function openCard(id) { if (!C[id]) return; V.back.push(backEntry()); pushH(); V.tab = 'learn'; V.card = id; V.how = null; render(); }
-function goBack() { const b = V.back.pop(); if (b) { Object.assign(V, { tab: b.tab, card: b.card, day: b.day, how: b.how, lt: b.lt, pt: b.pt, nt: b.nt, mt: b.mt }); render(); $('#app').scrollTop = b.y || 0; } else { V.card = null; V.day = null; V.how = null; render(); } }
+function openP(k, id) { V.back.push(backEntry()); pushH(); clearDetail(); V.tab = 'prac'; V[k] = id; render(); }
+function goBack() { const b = V.back.pop(); if (b) { VK.forEach(k => V[k] = b[k]); render(); $('#app').scrollTop = b.y || 0; } else { clearDetail(); render(); } }
 window.addEventListener('popstate', () => { if (HD > 0) HD--; if (V.back.length) goBack(); });
 function uiBack() { if (HD > 0) { try { history.back(); return; } catch (e) {} } goBack(); }
 function savePT() { ST.pt = PT; save(); }
@@ -914,12 +1177,33 @@ document.addEventListener('click', e => {
   if (d.card) return openCard(d.card);
   if (d.back) return uiBack();
   if (d.cardnav) { if (!C[d.cardnav]) return; V.card = d.cardnav; render(); return; }
-  if (d.dayjump !== undefined) { V.day = +d.dayjump; render(); return; }
+  if (d.cell) { V.back.push(backEntry()); pushH(); clearDetail(); V.tab = 'learn'; V.lt = 'map'; V.cell = d.cell; return render(); }
+  if (d.cellnav) { V.cell = d.cellnav; return render(); }
+  if (d.mp) { V.mp = d.mp; V.cell = null; return render(); }
+  if (d.mapcert) { V.back.push(backEntry()); pushH(); clearDetail(); V.tab = 'learn'; V.lt = 'map'; V.mp = 'cert'; return render(); }
+  if (d.pr) { V.pr = d.pr; clearDetail(); return render(); }
+  if (d.ex) return openP('ex', d.ex);
+  if (d.cs) return openP('cs', d.cs);
+  if (d.pj) return openP('pj', d.pj);
+  if (d.kt) return openP('kt', d.kt);
+  if (d.exnav) { V.ex = d.exnav; return render(); }
+  if (d.csnav) { V.cs = d.csnav; return render(); }
+  if (d.pjnav) { V.pj = d.pjnav; return render(); }
+  if (d.ktnav) { V.kt = d.ktnav; return render(); }
+  if (d.exlv) { V.exlv = d.exlv; return render(true); }
+  if (d.exdom) { V.exdom = d.exdom; return render(true); }
+  if (d.rub) { const [k, id, i, j] = d.rub.split(':'); const r = rec(k, id); r.s = arr(r.s); r.s[+i] = r.s[+i] === +j ? null : +j; save(); return render(true); }
+  if (d.pdone) { const [k, id] = d.pdone.split(':'); const r = rec(k, id); if (r.d) { delete r.d; toast('もどしました'); } else { const t = new Date(); r.d = `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, '0')}-${String(t.getDate()).padStart(2, '0')}`; toast('おつかれさまでした'); } save(); return render(true); }
+  if (d.copygrade) { const [k, id] = d.copygrade.split(':'); return copy(gradePrompt(k, id)); }
+  if (d.copykata) return copy(kataPrompt(d.copykata));
+  if (d.copynotes) { const t = notesText(); if (!t) return toast('まだ書いたものがありません'); return copy(t); }
+  if (d.prwipe) { if (confirm('演習・ケース・プロジェクトの答えと採点、「できる」のチェックを消しますか？（コースとカードの記録は残ります）')) { ST.ex = {}; ST.cs = {}; ST.pj = {}; ST.can = {}; save(); toast('消しました'); render(true); } return; }
+  if (d.dayjump) { V.day = d.dayjump; render(); return; }
   if (d.bm) { ST.bm = ST.bm.includes(d.bm) ? ST.bm.filter(x => x !== d.bm) : ST.bm.concat(d.bm); save(); return render(true); }
-  if (d.lt) { V.lt = d.lt; V.card = null; V.day = null; return render(); }
-  if (d.day !== undefined) { V.back.push(backEntry()); pushH(); V.tab = 'learn'; V.card = null; V.day = +d.day; return render(); }
-  if (d.doneday !== undefined) { const i = +d.doneday; ST.done = ST.done.includes(i) ? ST.done.filter(x => x !== i) : ST.done.concat(i); save(); toast(ST.done.includes(i) ? 'おつかれさまでした' : 'もどしました'); return render(true); }
-  if (d.quizday !== undefined) { const day = D.course[+d.quizday]; newQuiz(D.mcq.filter(q => day.cards.includes(q.card))); V.day = null; V.lt = 'quiz'; return render(); }
+  if (d.lt) { V.lt = d.lt; clearDetail(); return render(); }
+  if (d.day) { V.back.push(backEntry()); pushH(); clearDetail(); V.tab = 'learn'; V.lt = 'course'; V.day = d.day; return render(); }
+  if (d.doneday) { const id = d.doneday; ST.done = ST.done.includes(id) ? ST.done.filter(x => x !== id) : ST.done.concat(id); save(); toast(ST.done.includes(id) ? 'おつかれさまでした' : 'もどしました'); return render(true); }
+  if (d.quizday) { const day = D.course[DAYI[d.quizday]]; newQuiz(D.mcq.filter(q => day.cards.includes(q.card))); V.back.push(backEntry()); pushH(); clearDetail(); V.tab = 'learn'; V.lt = 'quiz'; return render(); }
   if (d.quiz) { if (d.quiz === 'menu') V.quiz = null; else if (d.quiz === 'wrong') newQuiz(ST.qw.map(i => D.mcq[i]).filter(Boolean)); else if (d.quiz.startsWith('cat:')) { const k = d.quiz.slice(4); newQuiz(D.mcq.filter(q => (C[q.card] || {}).cat === k)); } else newQuiz(D.mcq); return render(); }
   if (d.qa !== undefined) { const x = V.quiz.qs[V.quiz.i]; if (x.ans != null) return; x.ans = +d.qa; ST.qz.n = (ST.qz.n || 0) + 1; if (x.ans === 0) { ST.qz.ok = (ST.qz.ok || 0) + 1; ST.qw = ST.qw.filter(i => i !== x.qi); } else if (!ST.qw.includes(x.qi)) ST.qw.push(x.qi); save(); return render(true); }
   if (d.qnext) { V.quiz.i++; return render(); }
@@ -966,13 +1250,20 @@ document.addEventListener('click', e => {
   if (d.how) { V.back.push(backEntry()); pushH(); V.tab = 'more'; V.card = null; V.how = d.how; return render(); }
   if (d.ckreset) { ST.ck = {}; save(); return render(true); }
   if (d.fz) { ST.fz = d.fz; save(); document.documentElement.style.setProperty('--z', d.fz); document.documentElement.setAttribute('data-fz', d.fz); return render(true); }
-  if (d.wipe) { if (confirm('学びの記録（コース・お気に入り・チェック・保存したプロンプト）をすべて消しますか？')) { const th = ST.th; ST = { th, bm: [], rc: [], done: [], sk: {}, ck: {}, qz: {}, saved: [], rd: [], qw: [] }; save(); toast('消しました'); render(); } return; }
+  if (d.wipe) { if (confirm('学びの記録（コース・演習・お気に入り・チェック・保存したプロンプト）をすべて消しますか？')) { const th = ST.th; ST = { th, bm: [], rc: [], done: [], sk: {}, ck: {}, qz: {}, saved: [], rd: [], qw: [], ex: {}, cs: {}, pj: {}, can: {}, rv: {} }; save(); toast('消しました'); render(); } return; }
 });
-document.addEventListener('change', e => { const t = e.target; if (t.dataset && t.dataset.ck !== undefined) { ST.ck[t.dataset.ck] = t.checked; save(); render(true); } });
+document.addEventListener('change', e => {
+  const t = e.target; if (!t.dataset) return;
+  if (t.dataset.ck !== undefined) { ST.ck[t.dataset.ck] = t.checked; save(); render(true); }
+  if (t.dataset.can) { if (t.checked) ST.can[t.dataset.can] = 1; else delete ST.can[t.dataset.can]; save(); render(true); }
+  if (t.dataset.ms) { const [pid, i] = t.dataset.ms.split(':'); const r = rec('pj', pid); r.m = arr(r.m); r.m[+i] = t.checked; save(); render(true); }
+});
 document.addEventListener('input', e => {
   const t = e.target, id = t.id;
   if (id === 'hq') { V.q = t.value; const pos = t.selectionStart; render(true); const n = $('#hq'); n.focus(); try { n.setSelectionRange(pos, pos); } catch (er) {} return; }
   if (id === 'sq' || id === 'gq' || id === 'nq') { V[id] = t.value; const pos = t.selectionStart; render(true); const n = $('#' + id); n.focus(); try { n.setSelectionRange(pos, pos); } catch (er) {} return; }
+  if (t.dataset && t.dataset.rv) { ST.rv[t.dataset.rv] = t.value; save(); return; }
+  if (t.dataset && t.dataset.ans) { const [k, aid] = t.dataset.ans.split(':'); rec(k, aid).n = t.value; save(); return; }
   const m = { p_role: 'role', p_ctx: 'ctx', p_reader: 'reader', p_tone: 'tone', p_mat: 'mat', p_ex: 'ex' };
   if (t.dataset && t.dataset.vf) { VD.f[t.dataset.vf] = t.value; saveVD(); return refreshVideoText(); }
   if (m[id]) { PT[m[id]] = t.value; savePT(); return refreshText(); }

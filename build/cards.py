@@ -1,5 +1,5 @@
 # 用語とカード。ks の確度：k1 公式の資料に書いてある、k2 公的な資料・標準・報道で確かめた、k3 作成者の説明・たとえ、k4 すぐ変わる（確認日に注意）
-CATS = [('base', 'AI の基本'), ('how', 'しくみ'), ('use', '使いこなす'), ('agent', 'エージェントと連携'), ('safe', '安全とルール'), ('next', '2027年に向けて')]
+CATS = [('base', 'AI の基本'), ('how', 'しくみ'), ('mlx', '機械学習と深層学習'), ('use', '使いこなす'), ('agent', 'エージェントと連携'), ('safe', '安全とルール'), ('next', '2027年に向けて')]
 K3 = ['k3', 'たとえと「仕事では」は作成者の説明。']
 CARDS = [
 # ===================== AI の基本 =====================
@@ -406,13 +406,13 @@ dict(id='dss', cat='next', lv=2, name='身につける力の地図（デジタ�
   src=['jp_dss', 'jp_dss2', 'jp_dss12']),
 dict(id='cert', cat='next', lv=2, name='AI の資格と学び方', en='AI certifications',
   one='基礎を広く確かめるなら G検定・生成AIパスポート、クラウドの AI なら各社の入門の資格。資格は目安で、毎日使って確かめるのが近道。',
-  df='JDLA の G検定は AI 全般・深層学習・法律と倫理、GUGA の生成AIパスポートは生成 AI・プロンプト・著作権・情報漏えい・リスク管理を扱う（解説による）。Google Cloud の Generative AI Leader は技術の経験を問わず、生成 AI の基礎・Google Cloud のサービス・出力を良くする方法・ビジネスの戦略を問う（90分・50〜60問・$99・日本語あり・有効3年）。資格の内容と料金は変わるので、公式のページで確かめる。',
+  df='JDLA の G検定のシラバス（G2024#6 から）は、技術の8つ（人工知能とは・人工知能をめぐる動向・機械学習の概要・ディープラーニングの概要・ディープラーニングの要素技術・ディープラーニングの応用例・AI の社会実装に向けて・AI に必要な数理と統計）と、法律と倫理の2つ（AI に関する法律と契約・AI 倫理と AI ガバナンス）の10の大項目。GUGA の生成AIパスポートは2027年2月の試験から新しいシラバスになり、AI の基礎と歴史・生成 AI・AI エージェント（RAG・MCP と Agent Skills をふくむ）・リスク予防と倫理とガバナンス（シャドー AI・AI 法をふくむ）・実践と活用事例の5章。このツールの「学びの地図」の「資格の範囲」で、どのカードがどの項目に当たるかを見られる。Google Cloud の Generative AI Leader は技術の経験を問わず、生成 AI の基礎・Google Cloud のサービス・出力を良くする方法・ビジネスの戦略を問う（90分・50〜60問・$99・日本語あり・有効3年）。資格の内容と料金は変わるので、公式のページで確かめる。',
   easy='AI の知識を確かめる試験があります。目標にすると、学ぶ順番が決まります。',
   ana='英検のようなもの。級を目標にすると勉強しやすいが、話せるようになるには毎日使うことが大事。',
   field='研修の担当なら、新人向けにはリテラシーの資格、推進する人には実装やクラウドの資格、と目的で分ける。',
   why='学びの目標と、身についたかの目安を作れるため。',
-  rel=['dss'], ks=[['k1', 'Generative AI Leader は Google Cloud の公式のページにある。'], ['k2', 'G検定・生成AIパスポートの範囲は解説による。'], ['k4', '料金と内容は変わる。'], K3],
-  src=['c_gail', 'c_g', 'c_guga', 'c_mf']),
+  rel=['dss'], ks=[['k1', 'Generative AI Leader は Google Cloud の公式のページにある。'], ['k2', 'G検定の10の大項目は JDLA の公式のページ、生成AIパスポートの5章は GUGA のシラバス（2027年2月の試験から）。'], ['k4', '料金・範囲・日程は変わる。'], K3],
+  src=['c_gail', 'c_g', 'c_guga', 'c_guga_sy', 'c_mf']),
 dict(id='follow', cat='next', lv=1, name='最新情報の追い方', en='Keeping up with AI news',
   one='まず公式の発表（会社・官公庁）を、日付つきで見る。うわさや切り抜きより、元の発表とその日付を確かめる。',
   df='このツールの「ニュース」は、各社・官公庁などの公式の発表の RSS から、題名・日付・リンクを毎日2回集め、毎朝 AI が日本語の要約を書く。動きが速いので、モデル名・料金・機能は、使う前に公式のページで確かめる。2026年は、Google だけでも1年で60の大きな発表をまとめている。',
@@ -696,3 +696,16 @@ for _a, _bs in {'ml': [], 'synthid': ['c2pa'], 'agent': ['a2a', 'guard'], 'mcp':
     for _b in _bs:
         if _b not in _C[_a]['rel']: _C[_a]['rel'].append(_b)
 if 'g_nn' not in _C['ml']['src']: _C['ml']['src'].append('g_nn')
+
+# 第3段のカード（資格の範囲と公的な枠組み）
+from cards_sys import NEW as _NEW, REL_ADD as _RA
+CARDS += _NEW
+_C = {c['id']: c for c in CARDS}
+for _a, _bs in _RA.items():
+    for _b in _bs:
+        if _b not in _C[_a]['rel']: _C[_a]['rel'].append(_b)
+# 並び：カテゴリの中で、歴史は「機械学習と深層学習」の前（基本の最後）に置く
+_ORDER = [k for k, _ in CATS]
+_FIRST = ['ai', 'history', 'symbolic', 'ml', 'mltypes', 'regclass', 'cluster', 'rl', 'stats', 'split', 'overfit', 'metrics', 'nn', 'gd', 'cnn', 'rnn', 'transfer', 'gan', 'vision', 'nlp', 'compress', 'xai', 'aiproj', 'mlops']
+_pos = {c['id']: i for i, c in enumerate(CARDS)}
+CARDS.sort(key=lambda c: (_ORDER.index(c['cat']), _FIRST.index(c['id']) if c['id'] in _FIRST else 100 + _pos[c['id']]))
