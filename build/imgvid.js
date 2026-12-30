@@ -515,11 +515,16 @@ function presetList(list, ns, cur) {
   let body;
   if (!q && c === 'my') body = my.length ? `<div class="setgrid">${my.map(p => `<div class="setw">${btn(p)}<button class="gbtn" data-${mya}del="${esc(p.id)}" aria-label="「${esc(p.name)}」を消す">消す</button></div>`).join('')}</div>` : '<p class="mut" style="margin:8px 0 0">まだありません。「できあがり」の画面で、いまの選び方に名前をつけて保存できます。</p>';
   else if (!L.length) body = '<p class="mut" style="margin:8px 0 0">見つかりませんでした。上の分類から選ぶこともできます。</p>';
-  else { const all = q || PREXP[ns + c] || L.length <= 6; body = `<div class="setgrid">${(all ? L : L.slice(0, 6)).map(btn).join('')}</div>` + (all ? '' : `<button class="gbtn more" data-prexp="${ns + c}">すべて見る（${L.length}）</button>`); }
+  else body = q ? `<div class="setgrid">${L.map(btn).join('')}</div>` : setGrid(L, ns + c, btn, p => setOn(p, ns));
   return `<div class="ptabs hs" role="tablist" aria-label="セットの分類">${cats.map(([k, l, CL]) => `<button role="tab" data-${ca}="${k}" aria-selected="${!q && k === c}">${esc(l)}<span class="tn">${CL.length}</span></button>`).join('')}</div>` + (q ? `<p class="note" style="margin:6px 0 0">「${esc(q)}」のセット：${L.length}件</p>` : '') + body;
 }
 const SUMK = ['wtheme', 'job', 'fdish', 'veh', 'ani', 'otype', 'plant', 'terrain', 'btype', 'crtype', 'dtype', 'phone', 'scene', 'mvp', 'mvfood', 'mvv', 'bg', 'vstyle', 'style'];
-const PREXP = {};
+const PREXP = {}, SETN = 6;
+function setGrid(items, key, card, on) {
+  const open = !!PREXP[key], many = items.length > SETN;
+  const shown = !many || open ? items : items.filter((x, i) => i < SETN || on(x));
+  return `<div class="setgrid">${shown.map(card).join('')}</div>` + (many ? `<button class="gbtn more" data-prexp="${esc(key)}" aria-expanded="${open}">${open ? 'たたむ' : `すべて見る（${items.length}）`}</button>` : '');
+}
 function setSum(p, ns) {
   const G = ns === 'v' ? VG : IG, labs = [];
   SUMK.forEach(k => { if (labs.length >= 3) return; const v = arr(p.s[k])[0]; const g = v && G(k); const o = g && g.opts && g.opts.find(x => x[0] === v); if (!o) return; const l = o[1].replace(/（[^）]*）/g, ''); if (!labs.some(x => x.includes(l) || l.includes(x)) && !p.name.includes(l)) labs.push(l); });
@@ -548,11 +553,11 @@ function partList(step, ns) {
   return (D.partsets || []).filter(p => p.step === step && (!p.g || (p.g === 'f' && kd !== 'km') || (p.g === 'm' && kd !== 'kf')) && (!V || Object.keys(p.s).some(k => vk.includes(k))));
 }
 function partOn(p, ns) { const V = ns === 'v', S = V ? VD.s : IM.s, vk = V ? vPartKeys(p.step) : null; const E = Object.entries(p.s).filter(([k]) => !V || vk.includes(k)); return E.length > 0 && E.every(([k, v]) => JSON.stringify(arr(S[k]).slice().sort()) === JSON.stringify(arr(v).slice().sort())); }
-function partSum(p, ns) { const V = ns === 'v', vk = V ? vPartKeys(p.step) : null, labs = []; Object.entries(p.s).forEach(([k, v]) => { if ((V && !vk.includes(k)) || labs.length >= 3) return; const g = IG(k), o = g && g.opts.find(x => x[0] === arr(v)[0]); if (o) labs.push(o[1].replace(/（[^）]*）/g, '')); }); return labs.join('・'); }
+function partSum(p, ns) { const V = ns === 'v', vk = V ? vPartKeys(p.step) : null, labs = []; Object.entries(p.s).forEach(([k, v]) => { if ((V && !vk.includes(k)) || labs.length >= 3) return; const g = IG(k), o = g && g.opts.find(x => x[0] === arr(v)[0]); if (!o) return; const l = o[1].replace(/（[^）]*）/g, ''); if (!p.name.includes(l) && !labs.some(x => x.includes(l) || l.includes(x))) labs.push(l); }); return labs.join('・'); }
 function partHTML(step, ns) {
   const L = partList(step, ns); if (!L.length) return '';
   const kp = kindOf(ns === 'v' ? VD.s : IM.s) === 'kp', lab = p => p.name + (kp && p.g ? (p.g === 'f' ? '（女性）' : '（男性）') : '');
-  return `<section class="imgsel setbox mini" aria-label="${PARTT[step]}"><div class="sethead"><b>${PARTT[step]}</b><span class="setpill">まとめて入る</span></div><p class="note" style="margin:2px 0 6px">${ns === 'v' ? (step === 'wear' ? '服と色' : '髪の長さと色') + 'だけ' : 'この段の項目だけ'}に、まとめて入ります（${L.length}・横にすべらせて選ぶ）。よくある雰囲気の組み合わせで、実在の人に似せるものではありません。</p><div class="setgrid hrow hs">${L.map(p => `<button class="setb" data-${ns === 'v' ? 'vpset' : 'impset'}="${p.id}" aria-pressed="${partOn(p, ns)}"><span class="setn">${esc(lab(p))}</span><span class="sets">${esc(partSum(p, ns))}</span></button>`).join('')}</div></section>`;
+  return `<section class="imgsel setbox mini" aria-label="${PARTT[step]}"><div class="sethead"><b>${PARTT[step]}</b><span class="setpill">まとめて入る</span></div><p class="note" style="margin:2px 0 6px">${ns === 'v' ? (step === 'wear' ? '服と色' : '髪の長さと色') + 'だけ' : 'この段の項目だけ'}に、まとめて入ります（${L.length}）。よくある雰囲気の組み合わせで、実在の人に似せるものではありません。</p>${setGrid(L, 'part:' + (ns || 'i') + ':' + step, p => `<button class="setb" data-${ns === 'v' ? 'vpset' : 'impset'}="${p.id}" aria-pressed="${partOn(p, ns)}"><span class="setn">${esc(lab(p))}</span><span class="sets">${esc(partSum(p, ns))}</span></button>`, p => partOn(p, ns))}</section>`;
 }
 function presetsHTML() { return presetBox(D.presets, IM.prc, 'imprc', 'impre', 'おすすめセット', 'i'); }
 function optSearchHTML(ns) {
@@ -995,7 +1000,14 @@ function imgClick(d, b) {
     Object.entries(p.s).forEach(([k, v]) => { if (keys.includes(k)) VD.s[k] = Array.isArray(v) ? v.slice() : v; });
     saveVD(); APPLIED = { ns: 'v', name: p.name, n: Object.keys(p.s).filter(k => keys.includes(k)).length }; refreshVid(); showApplied(); return true;
   }
-  if (d.prexp) { PREXP[d.prexp] = true; const ns = d.prexp[0]; const el = $('#' + ns + 'prl'); if (el) el.innerHTML = presetList(ns === 'v' ? D.vidpresets : D.presets, ns, ns === 'v' ? VD.prc : IM.prc); return true; }
+  if (d.prexp) {
+    const k = d.prexp, wasOpen = !!PREXP[k]; PREXP[k] = !wasOpen;
+    const part = k.startsWith('part:'), ns = part ? k.split(':')[1] : k[0];
+    if (part) { ns === 'v' ? refreshVid() : refreshIm(); }
+    else { const el = $('#' + ns + 'prl'); if (el) el.innerHTML = presetList(ns === 'v' ? D.vidpresets : D.presets, ns, ns === 'v' ? VD.prc : IM.prc); }
+    if (wasOpen) { const btn = document.querySelector('[data-prexp="' + k + '"]'), app = $('#app'), pv = $('#ipv') || $('#vpv'); const box = btn && btn.closest('.setbox'); if (box && app && box.getBoundingClientRect().top < (pv ? pv.getBoundingClientRect().bottom : 0)) app.scrollTop += box.getBoundingClientRect().top - (pv ? pv.getBoundingClientRect().bottom : 0) - 8; }
+    return true;
+  }
   if (d.selshow) { const ns = d.selshow; SELOPEN[ns] = !SELOPEN[ns]; b.setAttribute('aria-expanded', SELOPEN[ns]); const p = $('#' + ns + 'sel'); if (p) p.innerHTML = selHTML(ns); return true; }
   if (d.imfclr) { imPush(); delete IM.f[d.imfclr]; saveIM(); render(true); return true; }
   if (d.vfclr) { vPush(); delete VD.f[d.vfclr]; saveVD(); render(true); return true; }

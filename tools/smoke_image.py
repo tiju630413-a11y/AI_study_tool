@@ -113,7 +113,7 @@ async def main():
         await pg.click('#iprl [data-immydel]'); await pg.wait_for_timeout(250)
         print('myset deleted', await pg.evaluate("ST.myim.length===0"))
         # 人気のパーツのセット（顔立ち・髪型・ファッション）、さがすことば、コスチューム・水着のタブ
-        r = await pg.evaluate("""(()=>{const out=[];D.partsets.forEach(p=>{const kd=p.g==='m'?'km':p.g==='f'?'kf':'kp';IM.md='new';IM.s={kind:kd};IM.f={};IM.step=p.step;render(true);
+        r = await pg.evaluate("""(()=>{const out=[];D.partsets.forEach(p=>{const kd=p.g==='m'?'km':p.g==='f'?'kf':'kp';IM.md='new';IM.s={kind:kd};IM.f={};IM.step=p.step;PREXP['part:i:'+p.step]=true;render(true);
           const b=document.querySelector('[data-impset="'+p.id+'"]'); if(!b){out.push('nobtn '+p.id);return;} b.click(); if(!partOn(p))out.push('notapplied '+p.id); const c=imConflicts(); if(c.length)out.push('cf '+p.id);
           ['gem','gemen','sd','mj','head'].forEach(m=>{IM.mode=m;const t=buildImage();if(/undefined|null|NaN|（）|、。|。、|、、|。。/.test(t))out.push('bad '+p.id+' '+m)});});IM.mode='gem';return [D.partsets.length,out]})()""")
         print('partsets', r)
@@ -202,7 +202,7 @@ async def main():
         print('video search ドローン', await pg.evaluate("[...document.querySelectorAll('#vstep [data-vm]')].map(b=>b.dataset.vm).join(' ')"))
         await pg.click('[data-vqclr="1"]'); await pg.wait_for_timeout(100)
         await pg.evaluate("(()=>{VD.prc='g_m';PREXP['vg_m']=true;render(true)})()"); print('video male tab', await pg.evaluate("document.querySelectorAll('#vprl [data-vpre]').length"), await pg.evaluate("D.vidpresets.filter(p=>p.s.kind==='km').length"))
-        await pg.evaluate("(()=>{VD.how='text';VD.s={kind:'kf'};VD.step='what';render(true)})()"); await pg.wait_for_timeout(120)
+        await pg.evaluate("(()=>{VD.how='text';VD.s={kind:'kf'};VD.step='what';PREXP['part:v:wear']=true;PREXP['part:v:hair']=true;render(true)})()"); await pg.wait_for_timeout(120)
         nb = await pg.evaluate("document.querySelectorAll('[data-vpset]').length")
         await pg.click('[data-vpset="fw_bikini"]'); await pg.wait_for_timeout(120)
         print('video partsets', nb, await pg.evaluate("VD.s.wtheme"), 'care', await pg.evaluate("(()=>{VD.mode='gem';return buildVideo().includes('成人として')})()"))
