@@ -38,6 +38,10 @@ def txt(e, path):
     return ''.join(x.itertext()) if x is not None else ''
 
 def parse(data):
+    m = re.match(rb'\s*<\?xml[^>]*encoding=["\']([A-Za-z0-9_\-]+)["\']', data)
+    enc = m.group(1).decode().lower() if m else 'utf-8'
+    if enc not in ('utf-8', 'utf8', 'us-ascii', 'ascii', 'iso-8859-1'):
+        data = re.sub(r'^\s*<\?xml[^>]*\?>', '', data.decode(enc, 'replace'), count=1)
     root = ET.fromstring(data); out = []
     tag = root.tag.split('}')[-1]
     if tag == 'rss':

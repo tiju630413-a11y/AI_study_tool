@@ -1,23 +1,127 @@
 [
-  {"id": "openai", "name": "OpenAI", "kind": "co", "url": "https://openai.com/news/rss.xml"},
-  {"id": "google_ai", "name": "Google（AI）", "kind": "co", "url": "https://blog.google/technology/ai/rss/"},
-  {"id": "gemini", "name": "Google（Gemini）", "kind": "co", "url": "https://blog.google/products/gemini/rss/"},
-  {"id": "deepmind", "name": "Google DeepMind", "kind": "co", "url": "https://deepmind.google/blog/rss.xml"},
-  {"id": "gdev", "name": "Google for Developers", "kind": "co", "url": "https://developers.googleblog.com/feeds/posts/default?alt=rss", "ai": true},
-  {"id": "microsoft", "name": "Microsoft（AI）", "kind": "co", "url": "https://blogs.microsoft.com/ai/feed/"},
-  {"id": "msr", "name": "Microsoft Research", "kind": "co", "url": "https://www.microsoft.com/en-us/research/feed/", "ai": true},
-  {"id": "aws", "name": "AWS（機械学習）", "kind": "co", "url": "https://aws.amazon.com/blogs/machine-learning/feed/", "max": 10},
-  {"id": "nvidia", "name": "NVIDIA", "kind": "co", "url": "https://blogs.nvidia.com/feed/", "ai": true},
-  {"id": "apple", "name": "Apple（機械学習の研究）", "kind": "co", "url": "https://machinelearning.apple.com/rss.xml"},
-  {"id": "hf", "name": "Hugging Face", "kind": "co", "url": "https://huggingface.co/blog/feed.xml"},
-  {"id": "github", "name": "GitHub（AI）", "kind": "co", "url": "https://github.blog/ai-and-ml/feed/"},
-  {"id": "sap", "name": "SAP", "kind": "co", "url": "https://news.sap.com/feed/", "ai": true},
-  {"id": "digital", "name": "デジタル庁", "kind": "gov", "url": "https://www.digital.go.jp/rss/news.xml", "ai": true},
-  {"id": "meti", "name": "経済産業省", "kind": "gov", "url": "https://www.meti.go.jp/ml_index_release_atom.xml", "ai": true},
-  {"id": "soumu", "name": "総務省", "kind": "gov", "url": "https://www.soumu.go.jp/news.rdf", "ai": true},
-  {"id": "ipa", "name": "IPA", "kind": "gov", "url": "https://www.ipa.go.jp/news/rss.xml", "ai": true},
-  {"id": "eu", "name": "欧州委員会（デジタル）", "kind": "gov", "url": "https://digital-strategy.ec.europa.eu/en/rss.xml", "ai": true},
-  {"id": "nist", "name": "NIST", "kind": "gov", "url": "https://www.nist.gov/news-events/news/rss.xml", "ai": true},
-  {"id": "itmedia", "name": "ITmedia AI+", "kind": "media", "url": "https://rss.itmedia.co.jp/rss/2.0/aiplus.xml"},
-  {"id": "publickey", "name": "Publickey", "kind": "media", "url": "https://www.publickey1.jp/atom.xml", "ai": true}
+ {
+  "id": "openai",
+  "name": "OpenAI",
+  "kind": "co",
+  "url": "https://openai.com/news/rss.xml"
+ },
+ {
+  "id": "google_ai",
+  "name": "Google（AI）",
+  "kind": "co",
+  "url": "https://blog.google/technology/ai/rss/"
+ },
+ {
+  "id": "gemini",
+  "name": "Google（Gemini）",
+  "kind": "co",
+  "url": "https://blog.google/products/gemini/rss/"
+ },
+ {
+  "id": "deepmind",
+  "name": "Google DeepMind",
+  "kind": "co",
+  "url": "https://deepmind.google/blog/rss.xml"
+ },
+ {
+  "id": "gdev",
+  "name": "Google for Developers",
+  "kind": "co",
+  "url": "https://developers.googleblog.com/feeds/posts/default?alt=rss",
+  "ai": true
+ },
+ {
+  "id": "microsoft",
+  "name": "Microsoft（AI）",
+  "kind": "co",
+  "url": "https://blogs.microsoft.com/feed/",
+  "ai": true
+ },
+ {
+  "id": "msr",
+  "name": "Microsoft Research",
+  "kind": "co",
+  "url": "https://www.microsoft.com/en-us/research/feed/",
+  "ai": true
+ },
+ {
+  "id": "aws",
+  "name": "AWS（機械学習）",
+  "kind": "co",
+  "url": "https://aws.amazon.com/blogs/machine-learning/feed/",
+  "max": 10
+ },
+ {
+  "id": "nvidia",
+  "name": "NVIDIA",
+  "kind": "co",
+  "url": "https://blogs.nvidia.com/feed/",
+  "ai": true
+ },
+ {
+  "id": "apple",
+  "name": "Apple（機械学習の研究）",
+  "kind": "co",
+  "url": "https://machinelearning.apple.com/rss.xml"
+ },
+ {
+  "id": "hf",
+  "name": "Hugging Face",
+  "kind": "co",
+  "url": "https://huggingface.co/blog/feed.xml"
+ },
+ {
+  "id": "github",
+  "name": "GitHub（AI）",
+  "kind": "co",
+  "url": "https://github.blog/ai-and-ml/feed/"
+ },
+ {
+  "id": "sap",
+  "name": "SAP",
+  "kind": "co",
+  "url": "https://news.sap.com/feed/",
+  "ai": true
+ },
+ {
+  "id": "digital",
+  "name": "デジタル庁",
+  "kind": "gov",
+  "url": "https://www.digital.go.jp/rss/news.xml",
+  "ai": true
+ },
+ {
+  "id": "soumu",
+  "name": "総務省",
+  "kind": "gov",
+  "url": "https://www.soumu.go.jp/news.rdf",
+  "ai": true
+ },
+ {
+  "id": "eu",
+  "name": "欧州委員会（デジタル）",
+  "kind": "gov",
+  "url": "https://digital-strategy.ec.europa.eu/en/rss.xml",
+  "ai": true
+ },
+ {
+  "id": "nist",
+  "name": "NIST",
+  "kind": "gov",
+  "url": "https://www.nist.gov/news-events/news/rss.xml",
+  "ai": true
+ },
+ {
+  "id": "itmedia",
+  "name": "ITmedia AI+",
+  "kind": "media",
+  "url": "https://rss.itmedia.co.jp/rss/2.0/aiplus.xml"
+ },
+ {
+  "id": "publickey",
+  "name": "Publickey",
+  "kind": "media",
+  "url": "https://www.publickey1.jp/atom.xml",
+  "ai": true
+ }
 ]
