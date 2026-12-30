@@ -130,7 +130,7 @@ def bsky():
             for f in rec.get('facets') or []:
                 for ft in f.get('features') or []:
                     if ft.get('$type', '').endswith('#tag') and ft.get('tag'): tags.append(ft['tag'])
-            if dropped(text, ' '.join(tags)): continue
+            if dropped(text, ' '.join(tags), au.get('displayName'), au.get('handle')): continue
             k = kws(text + ' ' + ' '.join(tags))
             lk = int(p.get('likeCount') or 0); rp = int(p.get('repostCount') or 0); qt = int(p.get('quoteCount') or 0); bm = int(p.get('bookmarkCount') or 0)
             if not [y for y in k if y != 'プロンプト'] or lk < CFG['bsky'].get('min_like', 3): continue  # 「プロンプト」だけでは画像の配布が多いので、ほかの言葉も要る
