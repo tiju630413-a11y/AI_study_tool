@@ -1644,3 +1644,290 @@ VID_PRESETS += [
   dict(id='vm_run', c='life', name='男性の夜明けのランニング', s=dict(kind='km', vpurpose='vu_ad', vstyle='vs_cine', age='g30', build='bd_ath', wtheme='wt_sport', mvp=['mp_run'], bg='b_sea', time='t_dawn', vshot='vh_full', vangle='va_low', vmove='vm_truck', vcamspd='vc_fast', light='l_back', tone='o_warm', mood=['m_energy', 'm_epic'], vpace='vp_slowmo', vaudio=['vo_amb', 'vo_music'], vamb=['va_wave', 'va_step'], vmusic='vu_trailer', vratio='vr_169', vlen='vd_8', vreal=['vr_phys', 'vr_blur'])),
   dict(id='vm_samurai', c='create', name='霧の森で振り向く侍（物語）', s=dict(kind='km', vpurpose='vu_story', vstyle='vs_cine', age='g30', wtheme='wt_samurai', mvp=['mp_turn', 'mp_look'], bg='b_forest', weather='we_fog', vshot='vh_wide', vmove='vm_dolly', vcamspd='vc_slow', vlens='vl_ana', light='l_back', tone='o_bleach', mood=['m_tense', 'm_epic'], vaudio=['vo_amb', 'vo_music'], vamb=['va_wind'], vmusic='vu_trailer', vratio='vr_169', vlen='vd_10', vreal=['vr_phys', 'vr_same'], vavoid=['vx_text'])),
 ]
+
+# =====================================================================
+# 第4版：服の系統・衣装・水着・スポーツ・民族衣装、場面と小物を広げる
+# 水着や体の線が出やすい衣装は IMG_CARE に入れ、選ぶと「成人として、上品に、性的に強調しない」文が自動で入る。
+# おまかせ（ランダム）では選ばない。デフォルメ（ちびキャラ）・2〜3頭身とは組み合わせない。
+# =====================================================================
+_ext('wtheme', [
+  # ファッションの系統
+  ['wt_jirai', '地雷系', '地雷系のファッション（黒とピンク、フリルとリボン、ひざ丈のスカート）', 'Japanese jirai-kei fashion: black and pink, frills and ribbons, a knee-length skirt', 'jirai kei fashion, black and pink, frills, ribbons'],
+  ['wt_jiraim', '地雷系（メンズ）', '黒を基調にした地雷系のメンズファッション（ゆったりした黒い服とシルバーの小物）', 'black-based jirai-kei menswear with loose black layers and silver accessories', 'jirai kei menswear, all black, silver accessories'],
+  ['wt_ryosan', '量産型', '量産型のファッション（淡いピンクやラベンダー、フリルとリボン、ひざ丈）', 'ryosangata fashion in soft pink and lavender with frills and ribbons, knee-length', 'ryosangata fashion, pastel pink, frills'],
+  ['wt_gal', 'ギャル系', '明るく華やかなギャル系のファッション', 'bright, bold Japanese gyaru fashion', 'gyaru fashion, bright colors'],
+  ['wt_harajuku', '原宿系（カラフル）', '色を重ねたカラフルな原宿系のファッションと小物', 'colorful Harajuku street fashion with layered colors and playful accessories', 'harajuku fashion, colorful layers'],
+  ['wt_korean', '韓国風', '韓国風のきれいめカジュアル', 'Korean-style smart casual fashion', 'korean fashion, smart casual'],
+  ['wt_y2k', 'Y2K', '2000年ごろの Y2K 風のファッション', 'Y2K fashion inspired by the early 2000s', 'y2k fashion'],
+  ['wt_cityboy', 'シティボーイ', '大きめのシャツとワイドパンツのシティボーイ風', 'relaxed city-boy style with an oversized shirt and wide trousers', 'city boy style, oversized shirt, wide pants'],
+  ['wt_visual', 'ヴィジュアル系', 'ヴィジュアル系のバンドのような、黒とレースとシルバーの服', 'a visual-kei inspired outfit in black with lace and silver accents', 'visual kei fashion, black, lace'],
+  ['wt_hiphop', 'ヒップホップ', '大きめのパーカーとキャップのヒップホップのファッション', 'hip-hop fashion with an oversized hoodie and a cap', 'hip hop fashion, oversized hoodie'],
+  ['wt_skate', 'スケーター', 'ゆったりしたスケーターのファッション', 'loose skater-style clothing', 'skater style'],
+  ['wt_ivy', 'アイビー', 'ブレザーとチノパンのアイビーのファッション', 'Ivy League style with a blazer and chinos', 'ivy style, blazer, chinos'],
+  ['wt_mori', '森系（ゆったり重ね着）', 'やわらかな色のゆったりした重ね着', 'a soft, loose layered natural look in muted colors', 'mori style, loose natural layers'],
+  ['wt_classic', 'クラシカル（フリルとレース）', 'フリルとレースのクラシカルなワンピース（ひざ下丈）', 'a classical frilled lace dress, below the knee', 'classical lace dress, below knee'],
+  ['wt_marine', 'マリン', 'ボーダーと紺のマリンルック', 'a nautical look with stripes and navy', 'nautical fashion, stripes, navy'],
+  ['wt_rock', 'ロック', 'レザーと黒のロックなファッション', 'rock-style fashion with leather and black', 'rock fashion, leather, black'],
+  ['wt_genderless', 'ジェンダーレス', '性別にとらわれないジェンダーレスなファッション', 'gender-neutral fashion', 'genderless fashion'],
+  # 仮装・衣装
+  ['wt_maid', 'メイド服（ひざ下丈）', 'クラシカルなメイド服（ひざ下丈のワンピース、白いエプロン、ヘッドドレス）', 'a classic maid uniform: a below-the-knee dress, a white apron and a headdress', 'classic maid outfit, long skirt, white apron'],
+  ['wt_butler', '執事の服', '執事の燕尾服と白い手袋', 'a butler’s tailcoat and white gloves', 'butler tailcoat, white gloves'],
+  ['wt_cheer', 'チアリーダー（スカート）', 'チアリーダーのユニフォーム（そろいの上着と、下にショートパンツをはいたプリーツスカート）', 'a cheerleading uniform: a matching top and a pleated skirt worn over shorts', 'cheerleader uniform'],
+  ['wt_cheerm', 'チアリーダー（パンツ）', 'チアリーダーのユニフォーム（そろいのシャツとパンツ）', 'a cheerleading uniform with a matching shirt and trousers', 'cheer uniform, trousers'],
+  ['wt_bunny', 'バニーの衣装（ステージ）', 'ステージ用のバニーの衣装（うさぎの耳のカチューシャ、蝶ネクタイ、カフス、黒いタイツ）', 'a stage bunny costume with a bunny-ear headband, a bow tie, cuffs and black tights', 'bunny costume, bunny ears headband, bow tie'],
+  ['wt_idol', 'アイドルの衣装', 'アイドルのステージ衣装（フリルとリボン、ひざ丈）', 'an idol stage costume with frills and ribbons, knee-length', 'idol stage costume'],
+  ['wt_kpop', 'K-POP 風のステージ衣装', 'K-POP のような、そろいのきらめくステージ衣装', 'a K-pop style coordinated stage outfit with shimmering fabric', 'kpop stage outfit'],
+  ['wt_magician', '手品師', 'シルクハットと燕尾服の手品師の衣装', 'a stage magician’s top hat and tailcoat', 'magician costume, top hat'],
+  ['wt_pirate', '海賊', '海賊の衣装（ロングコートと帽子）', 'a pirate costume with a long coat and a tricorn hat', 'pirate costume'],
+  ['wt_cowboy', 'カウボーイ', 'カウボーイの服（ハットとブーツ）', 'a cowboy outfit with a hat and boots', 'cowboy outfit'],
+  ['wt_prince', '王子さまの衣装', '王子さまのような衣装（金のかざりの上着とマント）', 'a prince-like costume with a gold-trimmed jacket and a cape', 'prince costume'],
+  ['wt_princess', 'お姫さまのドレス', 'お姫さまのような長いドレス', 'a long princess-style ball gown', 'princess ball gown'],
+  ['wt_detective', '探偵風', '探偵風のコートと帽子', 'a classic detective look with a long coat and a deerstalker-style hat', 'detective outfit, trench coat'],
+  ['wt_vampire', '吸血鬼の仮装', 'マントの吸血鬼の仮装', 'a vampire costume with a high-collared cape', 'vampire costume, cape'],
+  ['wt_angel', '天使の仮装', '白い服と羽の天使の仮装', 'an angel costume with white clothes and feathered wings', 'angel costume, white wings'],
+  ['wt_onesie', '動物の着ぐるみパジャマ', 'フードつきの動物の着ぐるみパジャマ', 'a cozy animal onesie with a hood', 'animal onesie'],
+  # 水着・ビーチ
+  ['wt_sw_one', 'ワンピースの水着', 'シンプルなワンピースの水着', 'a simple one-piece swimsuit', 'one-piece swimsuit'],
+  ['wt_sw_bikini', 'ビキニ', 'ビキニの水着', 'a bikini swimsuit', 'bikini'],
+  ['wt_sw_pareo', '水着とパレオ', '水着と、腰に巻いたパレオ', 'a swimsuit with a sarong wrapped at the waist', 'swimsuit, sarong'],
+  ['wt_sw_cover', '水着とラッシュパーカー', '水着と、上にはおったラッシュパーカー', 'a swimsuit with a rash-guard hoodie over it', 'swimsuit, rash guard hoodie'],
+  ['wt_sw_rash', 'ラッシュガード（長そで）', '長そでのラッシュガードとサーフパンツ', 'a long-sleeve rash guard and board shorts', 'rash guard, board shorts'],
+  ['wt_sw_trunks', 'サーフパンツ（男性の水着）', 'サーフパンツ（男性の水着）', 'board shorts (men’s swimwear)', 'board shorts'],
+  ['wt_sw_comp', '競泳水着', '競泳用の水着とスイムキャップ', 'a competitive swimsuit with a swim cap', 'competitive swimsuit, swim cap'],
+  ['wt_sw_wet', 'ウェットスーツ', 'ウェットスーツ', 'a full wetsuit', 'wetsuit'],
+  # スポーツのユニフォーム
+  ['wt_sp_tennis', 'テニスウェア', 'テニスウェア', 'tennis wear', 'tennis wear'],
+  ['wt_sp_golf', 'ゴルフウェア', 'ゴルフウェア', 'golf wear', 'golf wear'],
+  ['wt_sp_base', '野球のユニフォーム', '野球のユニフォームと帽子', 'a baseball uniform and cap', 'baseball uniform'],
+  ['wt_sp_soccer', 'サッカーのユニフォーム', 'サッカーのユニフォーム', 'a soccer uniform', 'soccer uniform'],
+  ['wt_sp_basket', 'バスケットボールのユニフォーム', 'バスケットボールのユニフォーム', 'a basketball uniform', 'basketball uniform'],
+  ['wt_sp_run', 'ランニングウェア', 'ランニングウェア', 'running gear', 'running wear'],
+  ['wt_sp_cycle', 'サイクルジャージ', 'サイクルジャージとヘルメット', 'a cycling jersey and helmet', 'cycling jersey'],
+  ['wt_sp_ski', 'スキーウェア', 'スキーウェアとゴーグル', 'ski wear with goggles', 'ski wear, goggles'],
+  ['wt_sp_climb', 'クライミング', 'クライミングの服と装備', 'climbing clothes and gear', 'climbing gear'],
+  ['wt_sp_dance', 'ダンスの練習着', '動きやすいダンスの練習着', 'comfortable dance practice wear', 'dance practice wear'],
+  ['wt_sp_ballet', 'バレエのレッスン着', 'バレエのレッスン着（レオタードと巻きスカート）', 'ballet practice wear with a leotard and a wrap skirt', 'ballet practice wear'],
+  ['wt_sp_figure', 'フィギュアスケートの衣装', '長そでのフィギュアスケートの衣装', 'a long-sleeve figure skating costume', 'figure skating costume'],
+  ['wt_sp_judo', '柔道着', '柔道着と帯', 'a judo gi with a belt', 'judo gi'],
+  ['wt_sp_karate', '空手着', '空手着と帯', 'a karate gi with a belt', 'karate gi'],
+  ['wt_sp_kendo', '剣道の防具', '剣道の防具と竹刀', 'kendo armor with a bamboo sword', 'kendo armor, shinai'],
+  ['wt_sp_kyudo', '弓道着', '弓道着（白い上衣と袴）', 'kyudo attire with a white top and hakama', 'kyudo attire'],
+  ['wt_sp_box', 'ボクシングの練習着', 'ボクシングの練習着とグローブ', 'boxing training wear with gloves', 'boxing gear'],
+  ['wt_sp_horse', '乗馬の服', '乗馬の服（ジャケットとブーツ）', 'equestrian riding clothes with a jacket and boots', 'equestrian outfit'],
+  ['wt_sp_race', 'レーシングスーツ', 'モータースポーツのレーシングスーツ', 'a motorsport racing suit', 'racing suit'],
+  # 和装・世界の民族衣装
+  ['wt_furisode', '振袖', '華やかな振袖', 'a vibrant long-sleeved furisode kimono', 'furisode kimono'],
+  ['wt_miko', '巫女の装束', '巫女の装束（白い着物と緋袴）', 'a Shinto shrine maiden’s attire with a white kimono top and red hakama', 'miko attire, red hakama'],
+  ['wt_happi', '祭りのはっぴ', '祭りのはっぴとはちまき', 'a festival happi coat and a headband', 'happi coat'],
+  ['wt_ryuso', '琉装', '琉装（沖縄の伝統的な衣装）', 'traditional Ryukyuan clothing from Okinawa', 'ryukyu traditional clothing'],
+  ['wt_hanbok', '韓服', '韓服（チマチョゴリなど）', 'a traditional Korean hanbok', 'hanbok'],
+  ['wt_china', 'チャイナドレス（ひざ下丈）', 'ひざ下丈のチャイナドレス', 'a below-the-knee qipao (cheongsam)', 'qipao, below knee'],
+  ['wt_aodai', 'アオザイ', 'ベトナムのアオザイ', 'a Vietnamese ao dai', 'ao dai'],
+  ['wt_sari', 'サリー', 'インドのサリー', 'an Indian sari', 'sari'],
+  ['wt_dirndl', 'ディアンドル', 'ドイツやオーストリアのディアンドル', 'a German or Austrian dirndl', 'dirndl'],
+  ['wt_kilt', 'キルト', 'スコットランドのキルト', 'a Scottish kilt', 'kilt'],
+  ['wt_flamenco', 'フラメンコの衣装', 'すそが広がるフラメンコの衣装', 'a flamenco dress with a ruffled flared hem', 'flamenco dress'],
+  ['wt_muumuu', 'ムームー', 'ハワイのムームー', 'a Hawaiian muumuu', 'muumuu'],
+])
+_fo('wtheme', ['wt_jirai', 'wt_ryosan', 'wt_gal', 'wt_classic', 'wt_maid', 'wt_cheer', 'wt_bunny', 'wt_princess', 'wt_sw_one', 'wt_sw_bikini', 'wt_sw_pareo', 'wt_furisode', 'wt_miko', 'wt_china', 'wt_aodai', 'wt_sari', 'wt_dirndl', 'wt_flamenco', 'wt_muumuu', 'wt_sp_ballet'])
+_mo('wtheme', ['wt_jiraim', 'wt_sw_trunks', 'wt_butler'])
+_order('wtheme', [('仕事', ['wt_suit', 'wt_bc', 'wt_office', 'wt_work']),
+  ('ふだん', ['wt_casual', 'wt_smart', 'wt_fem', 'wt_natural', 'wt_trad', 'wt_amekaji', 'wt_used', 'wt_minimal', 'wt_room', 'wt_pajama']),
+  ('ファッションの系統', ['wt_street', 'wt_sportmix', 'wt_tech', 'wt_mode', 'wt_boho', 'wt_vintage', 'wt_punk', 'wt_gothic', 'wt_artist', 'wt_jirai', 'wt_jiraim', 'wt_ryosan', 'wt_gal', 'wt_harajuku', 'wt_korean', 'wt_y2k', 'wt_cityboy', 'wt_visual', 'wt_hiphop', 'wt_skate', 'wt_ivy', 'wt_mori', 'wt_classic', 'wt_marine', 'wt_rock', 'wt_genderless']),
+  ('おでかけ・式', ['wt_outdoor', 'wt_resort', 'wt_formal', 'wt_guest', 'wt_wdress', 'wt_tux']),
+  ('水着・ビーチ', ['wt_sw_one', 'wt_sw_bikini', 'wt_sw_pareo', 'wt_sw_cover', 'wt_sw_rash', 'wt_sw_trunks', 'wt_sw_comp', 'wt_sw_wet']),
+  ('スポーツ', ['wt_sport', 'wt_sp_tennis', 'wt_sp_golf', 'wt_sp_base', 'wt_sp_soccer', 'wt_sp_basket', 'wt_sp_run', 'wt_sp_cycle', 'wt_sp_ski', 'wt_sp_climb', 'wt_sp_dance', 'wt_sp_ballet', 'wt_sp_figure', 'wt_sp_judo', 'wt_sp_karate', 'wt_sp_kendo', 'wt_sp_kyudo', 'wt_sp_box', 'wt_sp_horse', 'wt_sp_race']),
+  ('ステージ・衣装', ['wt_stage', 'wt_idol', 'wt_kpop', 'wt_maid', 'wt_butler', 'wt_cheer', 'wt_cheerm', 'wt_bunny', 'wt_magician', 'wt_pirate', 'wt_cowboy', 'wt_prince', 'wt_princess', 'wt_detective', 'wt_onesie']),
+  ('和装・時代', ['wt_kimono', 'wt_furisode', 'wt_yukata', 'wt_hakama', 'wt_jinbei', 'wt_happi', 'wt_miko', 'wt_ryuso', 'wt_wamod', 'wt_taisho', 'wt_showa', 'wt_edo', 'wt_victoria']),
+  ('世界の民族衣装', ['wt_hanbok', 'wt_china', 'wt_aodai', 'wt_sari', 'wt_dirndl', 'wt_kilt', 'wt_flamenco', 'wt_muumuu']),
+  ('行事・空想', ['wt_halloween', 'wt_vampire', 'wt_angel', 'wt_santa', 'wt_fantasy', 'wt_sf', 'wt_steam', 'wt_ninja', 'wt_samurai', 'wt_hero'])])
+
+# 足もと（靴下・タイツ）
+_new(dict(k='legw', t='足もと（靴下・タイツ）', one=True, on=P, sec='wear', opts=[
+  ['lw_ankle', 'くるぶし丈の靴下', 'くるぶし丈の靴下', 'ankle socks', 'ankle socks'], ['lw_crew', '白いソックス', '白いクルーソックス', 'white crew socks', 'white crew socks'],
+  ['lw_high', 'ハイソックス', 'ひざ下のハイソックス', 'knee-high socks', 'knee high socks'], ['lw_tights', '黒いタイツ', '黒いタイツ', 'black opaque tights', 'black tights'],
+  ['lw_sheer', 'ストッキング', '肌の色のストッキング', 'sheer nude stockings', 'sheer stockings'], ['lw_lace', 'レースのソックス', 'フリルとレースのソックス', 'frilled lace socks', 'lace socks'],
+  ['lw_leg', 'レギンス', 'レギンス', 'leggings', 'leggings'], ['lw_tabi', '足袋', '白い足袋', 'white tabi socks', 'tabi socks'],
+  ['lw_wool', '厚手のウールの靴下', '厚手のウールの靴下', 'thick wool socks', 'wool socks']]))
+_insert_after('wear', 'shoes', ['legw'])
+
+_ext('hacc', [['hk_headdress', 'フリルのヘッドドレス', 'フリルのヘッドドレス', 'a frilled headdress', 'frilled headdress'],
+  ['hk_bigrib', '大きなリボン', '頭に大きなリボン', 'a large hair bow', 'large hair bow'], ['hk_catear', 'ねこ耳のカチューシャ', 'ねこ耳のカチューシャ', 'a cat-ear headband', 'cat ear headband'],
+  ['hk_bunnyear', 'うさぎ耳のカチューシャ', 'うさぎ耳のカチューシャ', 'a bunny-ear headband', 'bunny ear headband'], ['hk_tiara', 'ティアラ', '小さなティアラ', 'a small tiara', 'tiara'],
+  ['hk_hachi', 'はちまき', 'はちまき', 'a hachimaki headband', 'hachimaki'], ['hk_visor', 'サンバイザー', 'サンバイザー', 'a sun visor', 'sun visor']])
+_ext('acc', [['ac_sunglass', 'サングラス', 'サングラス', 'sunglasses', 'sunglasses'], ['ac_choker', 'チョーカー', '細いチョーカー', 'a thin choker necklace', 'choker'],
+  ['ac_blackmask', '黒いマスク', '黒いマスク', 'a black face mask', 'black face mask'], ['ac_heartbag', 'ハートのバッグ', 'ハートの形の小さなバッグ', 'a small heart-shaped bag', 'heart shaped bag'],
+  ['ac_wgloves', '白い手袋', '白い手袋', 'white gloves', 'white gloves'], ['ac_wristband', 'リストバンド', 'リストバンド', 'sweatbands on the wrists', 'wristband'],
+  ['ac_lei', 'レイ（花の首かざり）', '花のレイ', 'a flower lei', 'flower lei'], ['ac_sash', 'たすき', '肩からかけたたすき', 'a sash across the chest', 'sash'],
+  ['ac_goggles', 'スイムゴーグル', '頭にのせたスイムゴーグル', 'swim goggles pushed up on the head', 'swim goggles'], ['ac_penl', '光るペンライト', '光るペンライト', 'a glowing penlight', 'penlight']])
+_ext('item', [['i_pompom', 'ポンポン', 'チアのポンポン', 'cheer pom-poms', 'pom poms'], ['i_tray', 'トレー（紅茶）', '紅茶をのせたトレー', 'a tray with a tea set', 'tray with tea set'],
+  ['i_beachball', 'ビーチボール', 'ビーチボール', 'a beach ball', 'beach ball'], ['i_float', '浮き輪', '浮き輪', 'a swim ring', 'swim ring'],
+  ['i_surf', 'サーフボード', 'サーフボード', 'a surfboard', 'surfboard'], ['i_parasol', '日傘', '日傘', 'a parasol', 'parasol'],
+  ['i_sensu', '扇子', '扇子', 'a folding fan', 'folding fan'], ['i_golf', 'ゴルフクラブ', 'ゴルフクラブ', 'a golf club', 'golf club'],
+  ['i_bat', 'バット', '野球のバット', 'a baseball bat', 'baseball bat'], ['i_skate', 'スケートボード', 'スケートボード', 'a skateboard', 'skateboard'],
+  ['i_plush', 'ぬいぐるみ', 'ぬいぐるみ', 'a plush toy', 'plush toy'], ['i_wand', '魔法の杖', '魔法の杖', 'a magic wand', 'magic wand'],
+  ['i_pumpkin', 'かぼちゃのランタン', 'かぼちゃのランタン', 'a jack-o’-lantern', 'jack o lantern'], ['i_bento', 'お弁当', 'お弁当', 'a bento lunch box', 'bento box'],
+  ['i_teacup', 'ティーカップ', 'ティーカップ', 'a teacup', 'teacup'], ['i_crepe', 'クレープ', 'クレープ', 'a crepe', 'crepe'],
+  ['i_bubble', 'タピオカのドリンク', 'タピオカのドリンク', 'a bubble tea', 'bubble tea'], ['i_cam2', 'インスタントカメラ', 'インスタントカメラ', 'an instant camera', 'instant camera'],
+  ['i_shinai', '竹刀', '竹刀', 'a bamboo kendo sword', 'shinai'], ['i_bow', '弓', '和弓', 'a Japanese longbow', 'yumi bow']])
+_ext('pose', [['p_kime', '決めポーズ', '片手を腰に当てて決めポーズをしている', 'striking a confident signature pose with one hand on the hip', 'signature pose'],
+  ['p_model', 'モデル立ち', 'モデルのように片足を前に出して立っている', 'standing like a fashion model with one foot forward', 'model pose'],
+  ['p_heart', '指でハート', '指でハートを作っている', 'making a finger heart', 'finger heart'], ['p_hheart', '両手でハート', '両手でハートの形を作っている', 'making a heart shape with both hands', 'hand heart'],
+  ['p_curtsey', 'すそをつまんでおじぎ', 'スカートのすそを軽くつまんで、ていねいにおじぎしている', 'giving a polite curtsy while lightly holding the hem of the skirt', 'curtsy'],
+  ['p_tray', 'トレーを持つ', 'トレーを両手で持っている', 'holding a tray with both hands', 'holding tray'],
+  ['p_cheerup', 'ポンポンを掲げる', '両手のポンポンを高く掲げて応援している', 'cheering with pom-poms raised high', 'cheering, pom poms raised'],
+  ['p_swim', '泳ぐ', '水の中を泳いでいる', 'swimming through the water', 'swimming'], ['p_splash', '水しぶきを上げる', '水しぶきを上げて遊んでいる', 'splashing water playfully', 'splashing water'],
+  ['p_beachsit', '砂浜に座る', '砂浜に座ってひざをかかえている', 'sitting on the sand hugging their knees', 'sitting on beach'], ['p_surf', '波に乗る', 'サーフボードで波に乗っている', 'riding a wave on a surfboard', 'surfing'],
+  ['p_float', '浮き輪で浮かぶ', '浮き輪で水に浮かんでいる', 'floating on a swim ring', 'floating on swim ring'],
+  ['p_swing', 'ラケットやバットを振る', 'ラケットやバットを大きく振っている', 'taking a big swing with a racket or bat', 'swinging'],
+  ['p_throw', 'ボールを投げる', 'ボールを投げている', 'throwing a ball', 'throwing ball'], ['p_kick', 'ボールをける', 'ボールをけっている', 'kicking a ball', 'kicking ball'],
+  ['p_shoot', 'シュートする', 'バスケットボールのシュートをしている', 'shooting a basketball', 'basketball shot'],
+  ['p_kamae', '構える', '竹刀や道具を構えている', 'in a ready stance holding their equipment', 'ready stance'],
+  ['p_ballet', 'バレエのポーズ', 'バレエのポーズをとっている', 'holding a graceful ballet pose', 'ballet pose'],
+  ['p_skate', 'スケートボードに乗る', 'スケートボードに乗っている', 'riding a skateboard', 'skateboarding'],
+  ['p_lookback', '振り向いて笑う', '振り向いて笑いかけている', 'looking back over the shoulder with a smile', 'looking back smiling'],
+  ['p_hold2', '小物を顔の横に', '小物を顔の横に持っている', 'holding a small item up next to the face', 'holding item near face'],
+  ['p_tea', '紅茶を注ぐ', 'ポットから紅茶を注いでいる', 'pouring tea from a teapot', 'pouring tea']])
+_order('pose', [('立つ', ['p_stand', 'p_contra', 'p_arms', 'p_hip', 'p_pocket', 'p_lean', 'p_deskl', 'p_kime', 'p_model']),
+  ('座る・くつろぐ', ['p_sit', 'p_cross', 'p_floor', 'p_stairs', 'p_squat', 'p_kneel', 'p_relax', 'p_nap', 'p_beachsit']),
+  ('動く', ['p_walk', 'p_coffeewalk', 'p_run', 'p_jump', 'p_armsup', 'p_stretch', 'p_dance', 'p_bike', 'p_hike', 'p_umb', 'p_skate', 'p_lookback']),
+  ('あいさつ・気持ち', ['p_lookup', 'p_window', 'p_wave', 'p_point', 'p_bow', 'p_curtsey', 'p_shake', 'p_high5', 'p_hug', 'p_toast', 'p_clap', 'p_cheer', 'p_heart', 'p_hheart', 'p_think']),
+  ('仕事', ['p_talk', 'p_pc', 'p_write', 'p_explain', 'p_present2', 'p_phone', 'p_carry', 'p_check', 'p_scan', 'p_drive', 'p_tray', 'p_tea']),
+  ('暮らし・趣味', ['p_read', 'p_cup', 'p_eat', 'p_cook', 'p_selfie', 'p_photo', 'p_guitar', 'p_sing', 'p_paint', 'p_water', 'p_shopbag', 'p_pet', 'p_hold2', 'p_yoga', 'p_breath']),
+  ('スポーツ・水辺', ['p_cheerup', 'p_swing', 'p_throw', 'p_kick', 'p_shoot', 'p_kamae', 'p_ballet', 'p_swim', 'p_splash', 'p_surf', 'p_float'])])
+_ext('scene', [['sc_beach', '海で遊ぶ', '海辺で遊んでいる場面', 'a scene of playing at the seaside', 'playing at the beach'], ['sc_pool', 'プールで遊ぶ', 'プールで遊んでいる場面', 'a scene of having fun at a pool', 'pool fun'],
+  ['sc_nightpool', 'ナイトプール', '夜のプールで過ごしている場面', 'a scene at a night pool', 'night pool'], ['sc_swim', '水泳', '泳いでいる場面', 'a swimming scene', 'swimming'],
+  ['sc_cheer', '応援する', '声をそろえて応援している場面', 'a scene of cheering on a team', 'cheering'], ['sc_idol', 'ステージで歌って踊る', 'ステージで歌って踊っている場面', 'a scene of singing and dancing on stage', 'stage performance'],
+  ['sc_live', 'ライブで盛り上がる', 'ライブで盛り上がっている場面', 'a scene of enjoying a live concert', 'concert crowd'], ['sc_cosplay', 'コスプレの撮影', 'コスプレの撮影をしている場面', 'a cosplay photo shoot scene', 'cosplay photoshoot'],
+  ['sc_photoshoot', 'ポートレートの撮影会', 'ポートレートの撮影会の場面', 'a portrait photo session', 'portrait photoshoot'], ['sc_dance', 'ダンスの練習', 'ダンスの練習をしている場面', 'a dance practice scene', 'dance practice'],
+  ['sc_conceptcafe', 'コンセプトカフェで接客', 'コンセプトカフェで接客している場面', 'a scene of serving guests at a themed cafe', 'themed cafe service'],
+  ['sc_teaparty', 'アフタヌーンティー', 'アフタヌーンティーを楽しむ場面', 'an afternoon tea scene', 'afternoon tea'], ['sc_marathon', 'マラソン大会', 'マラソン大会を走っている場面', 'a scene of running in a marathon', 'marathon'],
+  ['sc_baseball', '野球', '野球をしている場面', 'a baseball game scene', 'baseball'], ['sc_basket', 'バスケットボール', 'バスケットボールをしている場面', 'a basketball game scene', 'basketball'],
+  ['sc_martial', '武道の稽古', '道場で武道の稽古をしている場面', 'a martial arts practice scene in a dojo', 'martial arts practice'], ['sc_skate', 'スケートボード', 'スケートボードで遊んでいる場面', 'a skateboarding scene', 'skateboarding'],
+  ['sc_arcade', 'ゲームセンター', 'ゲームセンターで遊んでいる場面', 'a scene at a game arcade', 'arcade'], ['sc_flea', 'フリーマーケット', 'フリーマーケットの場面', 'a flea market scene', 'flea market'],
+  ['sc_coming', '成人式', '成人式の場面', 'a Coming of Age Day ceremony scene', 'coming of age ceremony'], ['sc_snowplay', '雪遊び', '雪遊びをしている場面', 'a scene of playing in the snow', 'playing in snow'],
+  ['sc_baking', 'お菓子づくり', 'お菓子を作っている場面', 'a scene of baking sweets', 'baking'], ['sc_diy', 'DIY', 'DIY をしている場面', 'a DIY project scene', 'diy'],
+  ['sc_moving', '引っ越し', '引っ越しの荷ほどきをしている場面', 'a scene of unpacking after moving', 'moving house'], ['sc_streamer', '配信する', '配信をしている場面', 'a scene of live streaming from a desk setup', 'live streaming']])
+_ext('bg', [['b_pool', 'プール', 'プールサイド', 'by a swimming pool', 'poolside'], ['b_nightpool', 'ナイトプール', 'ライトアップされた夜のプール', 'at an illuminated night pool', 'night pool'],
+  ['b_beachhouse', '海の家', '海の家', 'at a seaside beach hut', 'beach hut'], ['b_kissa', '昔ながらの喫茶店', '昔ながらの喫茶店', 'in an old-fashioned Japanese coffee shop', 'retro kissaten'],
+  ['b_mansion', '洋館の広間', '洋館の広間', 'in the hall of a Western-style mansion', 'mansion hall'], ['b_ballroom', '舞踏会の広間', 'シャンデリアのある舞踏会の広間', 'in a ballroom with chandeliers', 'ballroom'],
+  ['b_stadium', 'スタジアム', 'スタジアム', 'in a stadium', 'stadium'], ['b_gymfloor', '体育館', '体育館', 'in an indoor sports arena', 'indoor arena'],
+  ['b_court', 'テニスコート', 'テニスコート', 'on a tennis court', 'tennis court'], ['b_golf', 'ゴルフ場', 'ゴルフ場', 'on a golf course', 'golf course'],
+  ['b_rink', 'スケートリンク', 'スケートリンク', 'at an ice rink', 'ice rink'], ['b_dojo', '道場', '木の床の道場', 'in a wooden-floored dojo', 'dojo'],
+  ['b_dancest', 'ダンススタジオ', '鏡のあるダンススタジオ', 'in a dance studio with mirrors', 'dance studio'], ['b_harajuku', 'にぎやかな原宿の通り', 'にぎやかな原宿の通り', 'on a lively Harajuku street', 'harajuku street'],
+  ['b_neon', 'ネオン街', 'ネオンが光る夜の繁華街', 'in a neon-lit nightlife district', 'neon street'], ['b_arcade', 'ゲームセンター', 'ゲームセンター', 'in a game arcade', 'arcade'],
+  ['b_karaoke', 'カラオケの部屋', 'カラオケの部屋', 'in a karaoke room', 'karaoke room'], ['b_bar', 'バー', '落ち着いたバー', 'in a quiet bar', 'bar'],
+  ['b_lounge', 'ホテルのラウンジ', 'ホテルのラウンジ', 'in a hotel lounge', 'hotel lounge'], ['b_temple', 'お寺', 'お寺の境内', 'at a Buddhist temple', 'temple'],
+  ['b_jcastle', '日本の城', '日本の城', 'in front of a Japanese castle', 'japanese castle'], ['b_alley', '路地裏', '細い路地裏', 'in a narrow back alley', 'back alley'],
+  ['b_conv', 'コンビニ', 'コンビニの前', 'in front of a convenience store', 'convenience store'], ['b_market', '市場', 'にぎやかな市場', 'in a bustling market', 'market'],
+  ['b_waterfall', '滝', '滝のそば', 'by a waterfall', 'waterfall'], ['b_desert', '砂漠', '砂漠', 'in a desert', 'desert'],
+  ['b_jungle', '南国の森', '南国の森', 'in a tropical jungle', 'tropical jungle'], ['b_bridge', '橋の上', '川にかかる橋の上', 'on a bridge over a river', 'bridge'], ['b_show', 'ショーのステージ', '照明が当たるショーのステージ', 'on a show stage under stage lights', 'show stage, stage lights']])
+_order('bg', [('仕事', ['b_office', 'b_meet', 'b_class', 'b_cowork', 'b_homeoffice', 'b_lobby', 'b_factory', 'b_ware', 'b_constr', 'b_lab', 'b_server', 'b_shop', 'b_proktchn', 'b_hosp', 'b_farm', 'b_stage']),
+  ('暮らし', ['b_home', 'b_kitchen', 'b_dining', 'b_bedroom', 'b_window', 'b_balcony', 'b_yard', 'b_cafe', 'b_kissa', 'b_lib', 'b_gym', 'b_night', 'b_cabin', 'b_conv']),
+  ('街・おでかけ', ['b_city', 'b_harajuku', 'b_neon', 'b_alley', 'b_market', 'b_bridge', 'b_station', 'b_train', 'b_car', 'b_airport', 'b_plane', 'b_road', 'b_country', 'b_park', 'b_amuse', 'b_aqua', 'b_zoo', 'b_museum', 'b_cinema', 'b_live', 'b_show', 'b_arcade', 'b_karaoke', 'b_bar', 'b_lounge', 'b_roof']),
+  ('スポーツ', ['b_stadium', 'b_gymfloor', 'b_court', 'b_golf', 'b_rink', 'b_dojo', 'b_dancest']),
+  ('和・旅', ['b_shrine', 'b_temple', 'b_jcastle', 'b_garden', 'b_onsen', 'b_matsuri', 'b_hanabi', 'b_camp', 'b_ski', 'b_euro', 'b_nightmkt', 'b_chapel', 'b_mansion', 'b_ballroom']),
+  ('海・水辺', ['b_resort', 'b_sea', 'b_beach', 'b_beachhouse', 'b_pool', 'b_nightpool', 'b_lake', 'b_waterfall', 'b_undersea']),
+  ('自然', ['b_forest', 'b_jungle', 'b_sakura', 'b_momiji', 'b_fflower', 'b_mount', 'b_snow', 'b_desert']),
+  ('空想・背景だけ', ['b_clouds', 'b_fantasy', 'b_castle', 'b_maglib', 'b_future', 'b_space', 'b_station2', 'b_dream', 'b_studio', 'b_plain', 'b_grad', 'b_bokeh'])])
+_ext('event', [['ev_coming', '成人式', '成人式の日', 'on Coming of Age Day', 'coming of age day'], ['ev_white', 'ホワイトデー', 'ホワイトデー', 'on White Day', 'white day'],
+  ['ev_easter', 'イースター', 'イースター', 'at Easter', 'easter'], ['ev_obon', 'お盆', 'お盆の帰省', 'during the Obon summer holidays', 'obon'],
+  ['ev_keiro', '敬老の日', '敬老の日', 'on Respect for the Aged Day', 'respect for the aged day'], ['ev_anniv', '記念日', 'ふたりの記念日', 'on a special anniversary', 'anniversary'],
+  ['ev_retire', '退職のお祝い', '退職のお祝い', 'at a retirement celebration', 'retirement party'], ['ev_bonen', '忘年会', '忘年会', 'at a year-end party', 'year end party']])
+_ext('purpose', [['pu_coord', 'コーデの見本', '服のコーディネートの見本。服の形と色がよく分かるように', 'an outfit reference that clearly shows the shapes and colors of the clothes', 'outfit reference'],
+  ['pu_hairc', 'ヘアカタログ', '美容室のヘアカタログ。髪型の形と質感がよく分かるように', 'a hair salon catalog image that clearly shows the cut and texture', 'hairstyle catalog'],
+  ['pu_nailc', 'ネイルの見本', 'ネイルの見本。指先がはっきり分かるように', 'a nail design sample with the fingertips clearly visible', 'nail sample'],
+  ['pu_cosref', 'コスプレの衣装の参考', 'コスプレの衣装の参考。衣装の形と細部がよく分かるように', 'a costume reference that clearly shows the shape and details', 'costume reference'],
+  ['pu_stream', '配信の立ち絵・サムネイル', '配信に使う立ち絵やサムネイル。背景はすっきりと', 'a streaming avatar or thumbnail with a clean background', 'streaming avatar'],
+  ['pu_menu', 'メニュー・料理の写真', 'お店のメニューに使う料理の写真。おいしそうに', 'an appetizing photo for a restaurant menu', 'menu photo'],
+  ['pu_pop', '店頭のポップ・チラシ', '店頭のポップやチラシに使う画像。遠くからも目立つように', 'an eye-catching image for a store display or flyer', 'store flyer'],
+  ['pu_card', 'カードのイラスト', 'カードゲームのカードに使う絵。主役が中央で目立つように', 'card game artwork with the main subject centered and striking', 'card art']])
+_order('purpose', [('仕事・学び', ['pu_slide', 'pu_doc', 'pu_news', 'pu_recruit', 'pu_product', 'pu_ad', 'pu_web', 'pu_event', 'pu_profile', 'pu_report', 'pu_onlinebg', 'pu_menu', 'pu_pop', 'pu_hairc', 'pu_nailc']),
+  ('暮らし・SNS', ['pu_icon', 'pu_post', 'pu_story', 'pu_wall', 'pu_pcwall', 'pu_blog', 'pu_thumb', 'pu_memory', 'pu_petmemo', 'pu_room', 'pu_coord', 'pu_stream']),
+  ('季節のあいさつ・お祝い', ['pu_nenga', 'pu_summer', 'pu_xmas', 'pu_bday', 'pu_wed', 'pu_bridal', 'pu_thanks', 'pu_invite']),
+  ('創作・グッズ', ['pu_cover', 'pu_illust', 'pu_chara', 'pu_cosref', 'pu_card', 'pu_book', 'pu_game', 'pu_sticker', 'pu_goods', 'pu_logo', 'pu_music'])])
+_ext('expr', [['e_genki', '元気いっぱい', '元気いっぱいの笑顔', 'a bright, energetic smile', 'energetic smile'], ['e_elegant', '上品', '上品で落ち着いた表情', 'a graceful, composed expression', 'elegant expression'],
+  ['e_shout', '声を出す', '声を出して呼びかけている表情', 'calling out with an open mouth', 'shouting cheerfully']])
+_ext('style', [['s_cel', 'セル画風（昔のアニメ）', '昔のセル画のアニメのような絵', 'a vintage cel-animation style illustration', 'cel animation, retro anime'],
+  ['s_tachie', '立ち絵（アニメ）', 'キャラクターの立ち絵のようなアニメ風の絵', 'an anime-style full-body character standing illustration', 'anime character standing art'],
+  ['s_lookbook', 'ルックブック', 'ブランドのルックブックのような写真', 'a brand lookbook photograph', 'lookbook photo']])
+_ext('mood', [['m_elegant', '上品', '上品な雰囲気', 'an elegant mood', 'elegant'], ['m_pop', 'ポップ', 'ポップで楽しい雰囲気', 'a poppy, playful mood', 'pop'],
+  ['m_summer', '夏らしい', '夏らしい開放的な雰囲気', 'an open, summery mood', 'summer vibe']])
+
+IMG_CARE = ['wt_maid', 'wt_cheer', 'wt_cheerm', 'wt_bunny', 'wt_sw_one', 'wt_sw_bikini', 'wt_sw_pareo', 'wt_sw_cover', 'wt_sw_rash', 'wt_sw_trunks', 'wt_sw_comp', 'wt_sp_ballet', 'wt_sp_figure']
+IMG_CARE_NG = {'style': ['s_chibi'], 'prop': ['pr2', 'pr3']}
+
+# ---- 動画 ----
+_vext('mvp', [['mp_cheer', 'ポンポンを振って応援する', 'ポンポンを振って応援する', 'cheers, shaking pom-poms'], ['mp_swim', '泳ぐ', '水の中を泳ぐ', 'swims through the water'],
+  ['mp_surf', '波に乗る', 'サーフボードで波に乗る', 'rides a wave on a surfboard'], ['mp_splash', '水をかけ合う', '水をかけ合ってはしゃぐ', 'splashes water playfully'],
+  ['mp_pour', '紅茶を注ぐ', 'ポットから紅茶を注ぐ', 'pours tea from a teapot'], ['mp_swing', 'ラケットやバットを振る', 'ラケットやバットを大きく振る', 'takes a big swing with a racket or bat'],
+  ['mp_kendo', '竹刀で打ちこむ', '竹刀を構えて、すばやく打ちこむ', 'raises the bamboo sword and strikes quickly'], ['mp_sing', '歌う', 'マイクを持って歌う', 'sings into a microphone'],
+  ['mp_heart', '指でハートを作る', '指でハートを作る', 'makes a finger heart'], ['mp_curtsey', 'ていねいにおじぎ（すそをつまむ）', 'スカートのすそを軽くつまんで、ていねいにおじぎする', 'gives a polite curtsy'],
+  ['mp_skate', 'スケートボードに乗る', 'スケートボードで走る', 'rides a skateboard'], ['mp_kime', '決めポーズ', '決めポーズをする', 'strikes a signature pose'],
+  ['mp_hairflip', '髪をかきあげる', '髪をかきあげる', 'sweeps their hair back'], ['mp_catwalk', 'ランウェイを歩く', 'モデルのようにまっすぐ歩く', 'walks like a model on a runway']])
+_vext('vamb', [['va_pool', 'プールの水音', 'プールの水音', 'pool water splashing'], ['va_cheer', '歓声', '観客の歓声', 'a cheering crowd'],
+  ['va_cup', '食器の音', 'カップとソーサーがふれる音', 'the clink of a teacup and saucer'], ['va_court', 'ボールの音', 'ボールがはずむ音', 'a ball bouncing on the court']])
+_vext('vmusic', [['vu_idol', 'アイドルポップ', '明るいアイドルポップ', 'an upbeat idol pop song'], ['vu_kpop', 'K-POP 風のダンス曲', 'K-POP 風のダンス曲', 'a K-pop style dance track'],
+  ['vu_edm', 'EDM', '盛り上がる EDM', 'an energetic EDM track'], ['vu_tropical', 'トロピカル', '夏らしいトロピカルな曲', 'a summery tropical house track'],
+  ['vu_brass', 'ブラスバンド', '応援のブラスバンド', 'a rousing brass band'], ['vu_classic', 'クラシック', '優雅なクラシック', 'elegant classical music']])
+_vext('vpurpose', [['vu_fashion', 'コーデの紹介', '服のコーディネートを紹介する動画', 'A video showcasing an outfit.'], ['vu_cos', 'コスプレの動画', 'コスプレの衣装を見せる動画', 'A video showing off a cosplay costume.'],
+  ['vu_sports', 'スポーツの紹介', 'スポーツの魅力を伝える動画', 'A video capturing the excitement of a sport.'], ['vu_stream', '配信のオープニング', '配信のはじめに流す短い動画', 'A short opening clip for a live stream.']])
+_vext('vstyle', [['vs_fashion', 'ファッション映像', 'ファッションブランドの映像のような', 'A fashion film'], ['vs_live', 'ライブ映像', 'ライブのステージ映像のような', 'A live concert stage video']])
+
+# ---- おすすめセット（第4版）----
+IMG_PRESETS += [
+  dict(id='pf_maid', c='create', name='メイド服のポートレート', s=dict(kind='kf', purpose='pu_cosref', ar='a23', style='s_photo', shoot='sp_studio', num='n1', age='g20b', hlen='hl_l', harr='ha_half', hacc=['hk_headdress'], wtheme='wt_maid', legw='lw_tights', shoes='sh_loafer', expr='e_soft', pose='p_curtsey', bg='b_mansion', light='l_win', shot='c_full', lens='z_85', dof='d_bokeh', tone='o_film', mood=['m_elegant'], real=['re_skin', 're_hand'], avoid=['v_text'])),
+  dict(id='pf_beach', c='season', name='夏の海辺（水着とラッシュパーカー）', s=dict(kind='kf', purpose='pu_post', ar='a45', style='s_photo', num='n1', age='g20b', region='rg_jp', hlen='hl_l', hstyle=['hs_wave'], wtheme='wt_sw_cover', acc=['ac_straw', 'ac_sunglass'], scene='sc_beach', expr='e_laugh', pose='p_walk', bg='b_beach', season='se_sum', time='t_after', light='l_soft', shot='c_full', lens='z_50', tone='o_nat', mood=['m_summer', 'm_fresh'], real=['re_skin', 're_cam'])),
+  dict(id='pf_pool', c='season', name='ナイトプールと浮き輪', s=dict(kind='kf', purpose='pu_post', ar='a45', style='s_photo', num='n2', rel='rl_friend', age='g20b', wtheme='wt_sw_one', item=['i_float'], scene='sc_nightpool', expr='e_laugh', pose='p_float', bg='b_nightpool', time='t_night', light='l_neon', shot='c_waist', lens='z_35', tone='o_neon', mood=['m_fun', 'm_summer'], real=['re_light', 're_cam'])),
+  dict(id='pf_jirai', c='life', name='地雷系ファッション', s=dict(kind='kf', purpose='pu_coord', ar='a34', style='s_photo', shoot='sp_street', num='n1', age='g20a', hlen='hl_l', hstyle=['hs_hime'], bang='bg_full', hcol='hc_bk', hacc=['hk_bigrib'], makeup=['mk_pinkt'], wtheme='wt_jirai', legw='lw_lace', shoes='sh_boots', acc=['ac_choker', 'ac_heartbag'], expr='e_soft', hand=['hd_cheek'], pose='p_stand', bg='b_neon', time='t_night', light='l_neon', shot='c_full', lens='z_50', dof='d_bokeh', tone='o_moody', mood=['m_cute'], real=['re_wear', 're_cam'])),
+  dict(id='pf_ryosan', c='life', name='量産型ファッション（カフェ）', s=dict(kind='kf', purpose='pu_coord', ar='a45', style='s_photo', num='n1', age='g20a', hlen='hl_l', hstyle=['hs_yuru'], hcol='hc_br', hacc=['hk_ribbon'], makeup=['mk_pinkt'], wtheme='wt_ryosan', legw='lw_lace', expr='e_smile', pose='p_hold2', item=['i_crepe'], bg='b_cafe', light='l_win', shot='c_knee', lens='z_50', dof='d_bokeh', tone='o_pastel', mood=['m_cute', 'm_pop'], real=['re_skin'])),
+  dict(id='pf_cheer', c='life', name='チアリーダーの応援', s=dict(kind='kf', purpose='pu_post', ar='a32', style='s_photo', shoot='sp_sport', num='n3', rel='rl_team', age='g20a', hlen='hl_l', harr='ha_pony', hacc=['hk_bigrib'], wtheme='wt_cheer', shoes='sh_sneak', item=['i_pompom'], scene='sc_cheer', expr='e_genki', pose='p_cheerup', bg='b_stadium', time='t_noon', light='l_hard', shot='c_full', angle='v_low', lens='z_35', motion='mo_freeze', tone='o_vivid', mood=['m_energy'], real=['re_hand', 're_cam'])),
+  dict(id='pf_bunny', c='create', name='バニーの衣装（ステージ写真）', s=dict(kind='kf', purpose='pu_cosref', ar='a23', style='s_photo', shoot='sp_studio', num='n1', age='g20b', hlen='hl_l', hstyle=['hs_wave'], hcol='hc_blonde', wtheme='wt_bunny', expr='e_wink', pose='p_kime', bg='b_show', light='l_spot', shot='c_knee', lens='z_85', dof='d_bokeh', tone='o_gold', mood=['m_lux', 'm_elegant'], real=['re_skin', 're_glam'], avoid=['v_text'])),
+  dict(id='pf_idol', c='create', name='アイドルのステージ（アニメ風）', s=dict(kind='kf', purpose='pu_illust', ar='a34', style='s_anime', num='n1', age='g20a', prop='pr7', eye='ey_big', hlen='hl_l', harr='ha_half', hcol='hc_pink', hacc=['hk_bigrib'], wtheme='wt_idol', item=['i_mic'], scene='sc_idol', expr='e_genki', pose='p_sing', bg='b_live', light='l_spot', tone='o_vivid', mood=['m_energy', 'm_cute'], qual=['q_line'], avoid=['v_text'])),
+  dict(id='pf_china', c='create', name='チャイナドレスと夜市', s=dict(kind='kf', purpose='pu_illust', ar='a23', style='s_cine', num='n1', age='g30', hlen='hl_l', harr='ha_bun', wtheme='wt_china', item=['i_sensu'], expr='e_elegant', facing='fc_34', pose='p_stand', bg='b_nightmkt', time='t_night', light='l_neon', shot='c_knee', lens='z_85', dof='d_bokeh', tone='o_teal', mood=['m_myst'], real=['re_light'])),
+  dict(id='pf_furisode', c='season', name='成人式の振袖', s=dict(kind='kf', purpose='pu_memory', ar='a23', style='s_photo', shoot='sp_event', num='n1', age='g20a', region='rg_jp', hlen='hl_l', harr='ha_wa', hacc=['hk_flower'], makeup=['mk_wa'], wtheme='wt_furisode', expr='e_smile', pose='p_stand', bg='b_shrine', event='ev_coming', season='se_win', light='l_soft', shot='c_full', lens='z_85', dof='d_bokeh', tone='o_jp', mood=['m_festive'], real=['re_skin'])),
+  dict(id='pf_miko', c='season', name='巫女の装束（お正月）', s=dict(kind='kf', purpose='pu_nenga', ar='a23', style='s_water', num='n1', age='g20b', hlen='hl_l', harr='ha_low', hcol='hc_bk', wtheme='wt_miko', expr='e_soft', pose='p_bow', bg='b_shrine', event='ev_newyear', weather='we_snow', tone='o_jp', mood=['m_festive', 'm_quiet'], avoid=['v_text'])),
+  dict(id='pf_hanbok', c='life', name='韓服で宮殿めぐり', s=dict(kind='kf', purpose='pu_memory', ar='a45', style='s_photo', num='n1', age='g20b', hlen='hl_l', harr='ha_low', wtheme='wt_hanbok', expr='e_smile', pose='p_walk', bg='b_garden', season='se_aut', light='l_soft', shot='c_full', lens='z_50', tone='o_film', mood=['m_elegant'], real=['re_cam'])),
+  dict(id='pf_tennis', c='life', name='テニスのワンシーン', s=dict(kind='kf', purpose='pu_post', ar='a45', style='s_photo', shoot='sp_sport', num='n1', age='g30', build='bd_ath', hlen='hl_m', harr='ha_pony', hacc=['hk_visor'], wtheme='wt_sp_tennis', item=['i_racket'], expr='e_focus', pose='p_swing', bg='b_court', time='t_noon', light='l_hard', shot='c_full', lens='z_200', motion='mo_freeze', tone='o_vivid', mood=['m_energy'], real=['re_hand', 're_cam'])),
+  dict(id='pf_ballet', c='create', name='バレエのレッスン', s=dict(kind='kf', purpose='pu_illust', ar='a45', style='s_pastel', num='n1', age='g20b', build='bd_slender', hlen='hl_l', harr='ha_bun', wtheme='wt_sp_ballet', legw='lw_tights', expr='e_calm', pose='p_ballet', bg='b_dancest', light='l_win', tone='o_pastel', mood=['m_elegant', 'm_quiet'])),
+  dict(id='pf_harajuku', c='life', name='原宿系のカラフルコーデ', s=dict(kind='kf', purpose='pu_coord', ar='a34', style='s_photo', shoot='sp_street', num='n1', age='g20a', hlen='hl_m', hcol='hc_blue', hacc=['hk_clip'], wtheme='wt_harajuku', acc=['ac_pinbadge'], legw='lw_crew', shoes='sh_hightop', expr='e_genki', pose='p_kime', bg='b_harajuku', light='l_soft', shot='c_full', lens='z_35', tone='o_vivid', mood=['m_pop', 'm_fun'], real=['re_cam'])),
+  dict(id='pf_princess', c='create', name='お姫さまのドレス（絵本風）', s=dict(kind='kf', purpose='pu_book', ar='a43', style='s_book', num='n1', age='g20a', hlen='hl_vl', hstyle=['hs_wave'], hcol='hc_blonde', hacc=['hk_tiara'], wtheme='wt_princess', expr='e_smile', pose='p_curtsey', bg='b_ballroom', light='l_warm', tone='o_pastel', mood=['m_dreamy', 'm_romance'], avoid=['v_text'])),
+  dict(id='pf_gal', c='life', name='ギャル系の自撮り', s=dict(kind='kf', purpose='pu_icon', ar='a11', style='s_selfie', num='n2', rel='rl_friend', age='g20a', hlen='hl_l', hcol='hc_blonde', makeup=['mk_bold', 'mk_shine'], nail='nl_glitter', wtheme='wt_gal', expr='e_laugh', hand=['hd_peace'], pose='p_selfie', bg='b_city', light='l_flash', tone='o_vivid', mood=['m_fun'], real=['re_phone'])),
+  dict(id='pm_butler', c='create', name='執事の紅茶', s=dict(kind='km', purpose='pu_illust', ar='a23', style='s_cine', num='n1', age='g30', hlen='hl_s', hstyle=['hs_back'], wtheme='wt_butler', expr='e_elegant', pose='p_tea', item=['i_teacup'], bg='b_mansion', light='l_win', shot='c_waist', lens='z_85', dof='d_bokeh', tone='o_film', mood=['m_elegant'], real=['re_hand'])),
+  dict(id='pm_surf', c='life', name='サーフィン', s=dict(kind='km', purpose='pu_ad', ar='a169', style='s_photo', shoot='sp_sport', num='n1', age='g30', build='bd_ath', skint='st_tan', wtheme='wt_sw_wet', item=['i_surf'], expr='e_focus', pose='p_surf', bg='b_sea', time='t_gold', light='l_back', shot='c_full', lens='z_200', motion='mo_freeze', tone='o_warm', mood=['m_energy', 'm_summer'], real=['re_cam'])),
+  dict(id='pm_beach', c='season', name='夏の海辺（ラッシュガード）', s=dict(kind='km', purpose='pu_post', ar='a45', style='s_photo', num='n1', age='g20b', region='rg_jp', hlen='hl_s', wtheme='wt_sw_rash', acc=['ac_sunglass'], item=['i_beachball'], scene='sc_beach', expr='e_laugh', pose='p_walk', bg='b_beach', season='se_sum', time='t_after', light='l_soft', shot='c_full', lens='z_50', tone='o_nat', mood=['m_summer', 'm_fresh'], real=['re_cam'])),
+  dict(id='pm_baseball', c='life', name='野球のバッター', s=dict(kind='km', purpose='pu_post', ar='a32', style='s_photo', shoot='sp_sport', num='n1', age='g20b', build='bd_ath', wtheme='wt_sp_base', item=['i_bat'], expr='e_focus', pose='p_swing', bg='b_stadium', time='t_night', light='l_spot', shot='c_full', lens='z_200', motion='mo_freeze', tone='o_vivid', mood=['m_energy', 'm_tense'], real=['re_hand', 're_cam'])),
+  dict(id='pm_kendo', c='create', name='剣道の稽古', s=dict(kind='km', purpose='pu_illust', ar='a169', style='s_cine', num='n2', rel='rl_team', age='g20b', wtheme='wt_sp_kendo', item=['i_shinai'], scene='sc_martial', expr='e_focus', pose='p_kamae', bg='b_dojo', light='l_win', shot='c_full', lens='z_35', tone='o_muted', mood=['m_tense', 'm_quiet'], real=['re_light'])),
+  dict(id='pm_kpop', c='create', name='K-POP 風のステージ', s=dict(kind='km', purpose='pu_music', ar='a11', style='s_photo', shoot='sp_edit', num='n1', age='g20b', hlen='hl_m', hstyle=['hs_center'], hcol='hc_ash', wtheme='wt_kpop', acc=['ac_earcuff'], expr='e_cool', pose='p_kime', bg='b_show', light='l_gel', shot='c_waist', lens='z_85', tone='o_neon', mood=['m_cool'], real=['re_skin'])),
+  dict(id='pm_jirai', c='life', name='地雷系メンズ', s=dict(kind='km', purpose='pu_coord', ar='a34', style='s_photo', shoot='sp_street', num='n1', age='g20a', hlen='hl_m', hstyle=['hs_wolf'], hcol='hc_bk', wtheme='wt_jiraim', acc=['ac_blackmask', 'ac_chain'], shoes='sh_boots', expr='e_blank', pose='p_lean', bg='b_alley', time='t_night', light='l_neon', shot='c_full', lens='z_35', tone='o_moody', mood=['m_cool'], real=['re_wear', 're_cam'])),
+  dict(id='pm_cityboy', c='life', name='シティボーイの街歩き', s=dict(kind='km', purpose='pu_coord', ar='a34', style='s_film', shoot='sp_street', num='n1', age='g20b', hlen='hl_m', hstyle=['hs_center'], wtheme='wt_cityboy', acc=['ac_tote'], shoes='sh_sneak', expr='e_calm', pose='p_walk', bg='b_bridge', time='t_after', light='l_soft', shot='c_full', lens='z_35', tone='o_film', mood=['m_calm'], real=['re_wear', 're_cam'])),
+  dict(id='pm_hiphop', c='life', name='屋上でヒップホップダンス', s=dict(kind='km', purpose='pu_thumb', ar='a169', style='s_photo', shoot='sp_sport', num='n1', age='g20b', wtheme='wt_hiphop', acc=['ac_cap'], shoes='sh_hightop', scene='sc_dance', expr='e_cool', pose='p_dance', bg='b_roof', time='t_blue', light='l_rim2', shot='c_full', angle='v_low', lens='z_24', motion='mo_blur', tone='o_cool', mood=['m_energy', 'm_cool'], real=['re_cam'])),
+  dict(id='pm_prince', c='create', name='王子さまのキャラクター', s=dict(kind='km', purpose='pu_chara', ar='a34', style='s_tachie', num='n1', age='g20a', prop='pr8', eye='ey_almond', eyecol='ec_bl', hlen='hl_m', hcol='hc_plat', wtheme='wt_prince', expr='e_kind', pose='p_stand', bg='b_plain', light='l_soft', qual=['q_line'], avoid=['v_text'])),
+  dict(id='pm_detective', c='create', name='霧の街の探偵', s=dict(kind='km', purpose='pu_cover', ar='a23', style='s_cine', num='n1', age='g40', beard='be_stub', wtheme='wt_detective', item=['i_lantern'], era='er_victoria', expr='e_think', facing='fc_34', pose='p_stand', bg='b_euro', weather='we_fog', time='t_night', light='l_back', pos='ps_l', tone='o_bleach', mood=['m_myst', 'm_tense'], avoid=['v_text'])),
+  dict(id='pm_vampire', c='season', name='ハロウィンの吸血鬼', s=dict(kind='km', purpose='pu_post', ar='a45', style='s_cine', num='n1', age='g30', hcol='hc_bk', hstyle=['hs_back'], wtheme='wt_vampire', expr='e_mischief', pose='p_stand', item=['i_pumpkin'], bg='b_castle', event='ev_halloween', time='t_night', light='l_candle', shot='c_waist', tone='o_low', mood=['m_myst', 'm_fun'])),
+  dict(id='pm_coming', c='season', name='成人式の羽織袴', s=dict(kind='km', purpose='pu_memory', ar='a23', style='s_photo', shoot='sp_event', num='n1', age='g20a', region='rg_jp', hlen='hl_s', wtheme='wt_hakama', outer='ot_haori', shoes='sh_setta', expr='e_proud', pose='p_stand', bg='b_jcastle', event='ev_coming', season='se_win', light='l_soft', shot='c_full', lens='z_50', dof='d_bokeh', tone='o_jp', mood=['m_festive'])),
+  dict(id='pm_happi', c='season', name='祭りのはっぴ', s=dict(kind='km', purpose='pu_event', ar='a45', style='s_photo', num='n3', rel='rl_friend', age='g30', wtheme='wt_happi', hacc=['hk_hachi'], scene='sc_fes', expr='e_shout', pose='p_armsup', bg='b_matsuri', event='ev_natsu', time='t_night', light='l_warm', shot='c_waist', lens='z_24', motion='mo_blur', tone='o_warm', mood=['m_festive', 'm_energy'], real=['re_cam'])),
+  dict(id='pm_golf', c='work', name='接待のゴルフ', s=dict(kind='km', purpose='pu_news', ar='a32', style='s_photo', num='n1', age='g50', wtheme='wt_sp_golf', acc=['ac_cap'], item=['i_golf'], expr='e_smile', pose='p_swing', bg='b_golf', time='t_morn', light='l_soft', shot='c_full', lens='z_85', tone='o_nat', mood=['m_fresh'], real=['re_cam'])),
+  dict(id='pm_streamer', c='life', name='配信者の机まわり', s=dict(kind='km', purpose='pu_stream', ar='a169', style='s_photo', num='n1', age='g20b', hlen='hl_m', hstyle=['hs_mash'], acc=['ac_hp'], wtheme='wt_street', scene='sc_streamer', expr='e_laugh', pose='p_talk', bg='b_bedroom', time='t_night', light='l_gel', shot='c_waist', lens='z_24', tone='o_neon', mood=['m_fun'], real=['re_life', 're_light'])),
+]
+VID_PRESETS += [
+  dict(id='vf_cheer', c='life', name='チアの応援（スローモーション）', s=dict(kind='kf', vpurpose='vu_sports', vstyle='vs_real', age='g20a', wtheme='wt_cheer', mvp=['mp_cheer', 'mp_jump'], bg='b_stadium', time='t_noon', vshot='vh_full', vangle='va_low', vmove='vm_static', light='l_back', tone='o_vivid', mood=['m_energy'], vpace='vp_slowmo', vaudio=['vo_amb', 'vo_music'], vamb=['va_cheer'], vmusic='vu_brass', vratio='vr_916', vlen='vd_6', vreal=['vr_phys', 'vr_same', 'vr_hand'])),
+  dict(id='vf_beach', c='season', name='夏の海辺を走る（水着とラッシュパーカー）', s=dict(kind='kf', vpurpose='vu_sns', vstyle='vs_cine', age='g20b', hlen='hl_l', wtheme='wt_sw_cover', mvp=['mp_run', 'mp_laugh'], bg='b_beach', season='se_sum', time='t_gold', vshot='vh_full', vmove='vm_truck', light='l_back', tone='o_warm', mood=['m_fresh'], vpace='vp_slowmo', vaudio=['vo_amb', 'vo_music'], vamb=['va_wave'], vmusic='vu_tropical', vratio='vr_916', vlen='vd_8', vreal=['vr_phys', 'vr_same'])),
+  dict(id='vf_jirai', c='life', name='地雷系コーデの紹介（縦）', s=dict(kind='kf', vpurpose='vu_fashion', vstyle='vs_fashion', age='g20a', hlen='hl_l', hcol='hc_bk', wtheme='wt_jirai', mvp=['mp_catwalk', 'mp_turn', 'mp_heart'], bg='b_neon', time='t_night', vshot='vh_full', vmove='vm_lead', light='l_neon', tone='o_moody', mood=['m_cute'], vaudio=['vo_music'], vmusic='vu_elec', vratio='vr_916', vlen='vd_8', vreal=['vr_same', 'vr_hand'])),
+  dict(id='vf_idol', c='create', name='アイドルのステージ', s=dict(kind='kf', vpurpose='vu_mv', vstyle='vs_live', age='g20a', hlen='hl_l', wtheme='wt_idol', mvp=['mp_sing', 'mp_dance', 'mp_kime'], bg='b_live', vshot='vh_full', vmove='vm_crane', light='l_spot', tone='o_vivid', mood=['m_energy'], vaudio=['vo_music', 'vo_amb'], vamb=['va_cheer'], vmusic='vu_idol', vratio='vr_169', vlen='vd_10', vreal=['vr_phys', 'vr_same', 'vr_lip'])),
+  dict(id='vf_maid', c='create', name='メイド服でおじぎ', s=dict(kind='kf', vpurpose='vu_cos', vstyle='vs_cine', age='g20b', hlen='hl_l', wtheme='wt_maid', mvp=['mp_curtsey', 'mp_laugh'], bg='b_mansion', vshot='vh_full', vmove='vm_dolly', vcamspd='vc_slow', vlens='vl_bokeh', light='l_win', tone='o_film', mood=['m_elegant'], vaudio=['vo_music'], vmusic='vu_classic', vratio='vr_916', vlen='vd_6', vreal=['vr_same', 'vr_phys'])),
+  dict(id='vm_surf', c='life', name='波に乗るサーファー', s=dict(kind='km', vpurpose='vu_sports', vstyle='vs_cine', age='g30', build='bd_ath', wtheme='wt_sw_wet', mvp=['mp_surf'], bg='b_sea', time='t_gold', vshot='vh_full', vmove='vm_drone', light='l_back', tone='o_warm', mood=['m_epic'], vpace='vp_slowmo', vaudio=['vo_amb'], vamb=['va_wave', 'va_wind'], vratio='vr_169', vlen='vd_8', vreal=['vr_phys', 'vr_blur'])),
+  dict(id='vm_kendo', c='create', name='剣道の打ちこみ（スロー）', s=dict(kind='km', vpurpose='vu_sports', vstyle='vs_cine', age='g20b', wtheme='wt_sp_kendo', mvp=['mp_kendo'], bg='b_dojo', vshot='vh_full', vangle='va_low', vmove='vm_static', light='l_win', tone='o_muted', mood=['m_tense'], vpace='vp_slowmo', vaudio=['vo_amb'], vamb=['va_step'], vratio='vr_169', vlen='vd_6', vreal=['vr_phys', 'vr_blur'], vavoid=['vx_music'])),
+  dict(id='vm_butler', c='create', name='執事が紅茶を注ぐ', s=dict(kind='km', vpurpose='vu_story', vstyle='vs_cine', age='g30', wtheme='wt_butler', mvp=['mp_pour', 'mp_bow'], bg='b_mansion', vshot='vh_med', vmove='vm_dolly', vcamspd='vc_slow', vlens='vl_bokeh', light='l_win', tone='o_film', mood=['m_elegant'], vaudio=['vo_amb', 'vo_music'], vamb=['va_cup'], vmusic='vu_classic', vratio='vr_169', vlen='vd_8', vreal=['vr_hand', 'vr_phys'])),
+  dict(id='vm_kpop', c='create', name='K-POP 風のダンス（縦）', s=dict(kind='km', vpurpose='vu_mv', vstyle='vs_dance', age='g20b', wtheme='wt_kpop', mvp=['mp_dance', 'mp_kime'], bg='b_show', vshot='vh_full', vmove='vm_arc', light='l_gel', tone='o_neon', mood=['m_cool', 'm_energy'], vaudio=['vo_music'], vmusic='vu_kpop', vratio='vr_916', vlen='vd_10', vreal=['vr_phys', 'vr_same'])),
+]
+
+# 英語の場所に前置詞をつける（in a sandy beach → on a sandy beach など）
+_PREP = {'b_resort': 'on a tropical island beach', 'b_sea': 'by the sea', 'b_beach': 'on a sandy beach', 'b_lake': 'by a lake', 'b_road': 'on an open road',
+  'b_country': 'on a country road', 'b_roof': 'on a building rooftop', 'b_balcony': 'on a balcony', 'b_station': 'on a train station platform',
+  'b_shrine': 'on a shrine approach path', 'b_sakura': 'on a path lined with cherry trees', 'b_momiji': 'on a mountain path in autumn colors',
+  'b_matsuri': 'on a street lined with summer festival stalls', 'b_city': 'on a city street', 'b_euro': 'on a cobblestone European street',
+  'b_window': 'by a bright window', 'b_dining': 'at a dining table at home', 'b_homeoffice': 'at a home office desk', 'b_stage': 'on a conference stage',
+  'b_camp': 'at a campsite', 'b_ski': 'at a snowy ski resort', 'b_airport': 'at an airport', 'b_zoo': 'at a zoo', 'b_amuse': 'at an amusement park', 'b_construction': 'at a construction site', 'b_constr': 'at a construction site', 'b_live': 'at a concert venue'}
+for _o in _G['bg']['opts']:
+    if _o[0] in _PREP: _o[3] = _PREP[_o[0]]
