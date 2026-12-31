@@ -1,6 +1,121 @@
 {
  "days": [
   {
+   "d": "2027-01-01",
+   "sum": "米国で AI の州法が一斉に施行、半導体の輸出規制法も成立へ。",
+   "at": "2027-01-01 06:50",
+   "items": [
+    {
+     "t": "米国、AI 半導体の輸出規制法が署名なしで成立へ",
+     "b": "議会が全会一致で可決した輸出管理近代化法に、トランプ大統領は署名しないが成立は止めないと表明した。AP 通信によると米国時間1月1日に法律となり、Nvidia の Blackwell など高性能チップの中国向け販売を禁じる。",
+     "w": "AI の計算資源をめぐる米中の対立が、法律で固定される。",
+     "tag": [
+      "政策と法令"
+     ],
+     "src": [
+      {
+       "n": "AP 通信（WSB-TV 掲載）",
+       "u": "https://www.wsbtv.com/news/politics/trump-says-he-wont/RIV6NGLWIA2MPKM4A5IIX7PPPI/"
+      },
+      {
+       "n": "Steptoe（法律事務所の解説）",
+       "u": "https://www.steptoe.com/en/news-publications/international-compliance-blog/congress-passes-sweeping-export-controls-package-with-key-details-to-follow-in-bis-rulemaking.html"
+      }
+     ]
+    },
+    {
+     "t": "NY 州とイリノイ州で最先端 AI の安全法が施行",
+     "b": "1月1日、年間売上5億ドル超の最先端 AI 開発企業に、安全の枠組みの公表や重大事故の72時間以内の報告を課す NY 州の RAISE 法が施行。イリノイ州の同種の法も同日施行し、2028年から外部監査を求める。",
+     "w": "連邦法がないなか、州法が大手 AI 企業の安全対策の基準になる。",
+     "tag": [
+      "政策と法令",
+      "安全とセキュリティ"
+     ],
+     "src": [
+      {
+       "n": "ニューヨーク州金融サービス局",
+       "u": "https://www.dfs.ny.gov/reports_and_publications/press_releases/pr20260921"
+      },
+      {
+       "n": "イリノイ州上院民主党",
+       "u": "https://www.illinoissenatedemocrats.com/caucus-news/84-senator-mary-edly-allen-news/7024-edly-allens-landmark-ai-safety-law-to-address-catastrophic-risks-increasing-transparency-signed-by-governor"
+      }
+     ]
+    },
+    {
+     "t": "カリフォルニア、AI による大量解雇に届け出義務",
+     "b": "1月1日から、AI や自動化が大きな原因の大量解雇では、通知に「技術による置きかえ」と明記し、自動化される仕事や技術の種類を書く。同日、雇用や金融などの重要な判断に AI を使う企業は、事前通知とオプトアウトへの対応が必要になる。",
+     "w": "AI が雇用に与える影響が、公的な記録で見えるようになる。",
+     "tag": [
+      "政策と法令",
+      "ビジネスと事例"
+     ],
+     "src": [
+      {
+       "n": "カリフォルニア州知事室",
+       "u": "https://www.gov.ca.gov/2026/09/30/californias-nation-leading-ai-framework-just-got-stronger-governor-newsom-signs-more-first-in-the-nation-worker-protections-and-more/"
+      },
+      {
+       "n": "Littler（法律事務所の解説）",
+       "u": "https://www.littler.com/news-analysis/asap/california-amends-its-warn-act-again"
+      },
+      {
+       "n": "Ogletree（法律事務所の解説）",
+       "u": "https://ogletree.com/insights-resources/blog-posts/deadline-approaches-for-complying-with-california-rules-on-automated-decision-making-technology/"
+      }
+     ]
+    },
+    {
+     "t": "ワシントン州、AI の話し相手に表示と安全策を義務化",
+     "b": "1月1日施行。AI のコンパニオン型チャットボットは、人間でないことを最初と3時間ごと（未成年には1時間ごと）に示し、自殺や自傷の兆しに気づいて相談先を案内する手順を持たなければならない。",
+     "w": "AI と長く話す子どもを守るルールが、州ごとに広がっている。",
+     "tag": [
+      "政策と法令",
+      "安全とセキュリティ"
+     ],
+     "src": [
+      {
+       "n": "ワシントン州議会（法案の最終報告）",
+       "u": "https://lawfilesext.leg.wa.gov/Biennium/2025-26/Htm/Bill%20Reports/House/2225-S.E%20HBR%20FBR%2026.htm"
+      }
+     ]
+    },
+    {
+     "t": "AWS、HyperPod で推論の設定を自動で比べる",
+     "b": "SageMaker の推論設定の提案が、EKS で動く HyperPod クラスタでも使えるようになった。自社のトラフィックで候補の設定を試し、処理量・最初の応答の速さ・費用のどれかを目標に順位をつける。東京リージョンでも使える。",
+     "w": "モデルを動かす設定選びの手間が減り、費用を抑えやすくなる。",
+     "tag": [
+      "製品"
+     ],
+     "src": [
+      {
+       "n": "AWS Machine Learning Blog",
+       "u": "https://aws.amazon.com/blogs/machine-learning/amazon-sagemaker-optimized-generative-ai-inference-recommendations-are-now-available-on-your-amazon-sagemaker-hyperpod-clusters/"
+      }
+     ]
+    },
+    {
+     "t": "Samsung アカウントの運用を AI エージェントで",
+     "b": "20億を超える利用者がいる Samsung アカウントの運用チームが、Bedrock AgentCore で階層型のエージェントを組み、障害の分析や監視を自動化した。エージェントは直接変更できず、人が承認した操作だけが実行される。",
+     "w": "本番の大規模運用で、AI に任せる範囲と人の承認の線引きの手本になる。",
+     "tag": [
+      "エージェント",
+      "ビジネスと事例"
+     ],
+     "src": [
+      {
+       "n": "AWS Machine Learning Blog",
+       "u": "https://aws.amazon.com/blogs/machine-learning/samsung-account-aiops-multiagent-operations-automation-journey-with-amazon-bedrock-agentcore/"
+      },
+      {
+       "n": "AWS 技術ブログ（韓国語の原文）",
+       "u": "https://aws.amazon.com/ko/blogs/tech/agentcore-aiops-samsung-1/"
+      }
+     ]
+    }
+   ]
+  },
+  {
    "d": "2026-12-31",
    "sum": "米議会が AI 大手のトップを公聴会へ、中国は AI 法の草案とロボットの輸出規制。",
    "at": "2026-12-31 06:40",
