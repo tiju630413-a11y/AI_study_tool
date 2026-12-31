@@ -2979,6 +2979,75 @@ IMG_ALIAS.update({'sc_press': '会見 フラッシュ 芸能', 'sc_magazine': '�
   'fd_malatang': 'マーラータン まーらーたん', 'fd_tteok': 'トッポギ', 'fd_pistachoco': 'ドバイ チョコ ピスタチオ', 'hd_fheart': 'ハート 指', 'hd_shh': 'しー 内緒', 'e_smug': 'どや', 'p_seiza': 'せいざ'})
 
 # =====================================================================
+# 第11版（2026-12-31 夜）：見る人・見やすさの配慮・色の指定・髪の動き・動画のカットのつなぎと画面の文字・用途のおすすめ
+# =====================================================================
+_new(dict(k='aud', t='見る人', one=True, sec='qual', own=True, jp='見る人は、', ep='Audience', rnd=False,
+  note='だれに見せるかを決めると、分かりやすさや印象を合わせやすくなります。', opts=[
+  ['au_general', '一般の人', 'だれでも（だれが見ても分かりやすく）', 'clear and easy to understand for a general audience', 'clear for general audience'],
+  ['au_family', '子どもや家族', '子どもや家族（分かりやすく、やさしい印象に）', 'friendly and easy to understand for children and families', 'family friendly'],
+  ['au_senior', '年配の人', '年配の人（形や文字をはっきりさせ、見やすく）', 'easy to see for older viewers, with clear shapes and text', 'easy to see for seniors'],
+  ['au_young', '若い人（SNS）', 'SNS で見る若い人（目を引く、今っぽい印象に）', 'trendy and eye-catching for young social media users', 'trendy, eye-catching'],
+  ['au_biz', '仕事の相手', '仕事の相手（信頼できる、落ち着いた印象に）', 'trustworthy and professional for business audiences', 'professional, trustworthy'],
+  ['au_staff', '社内の人', '社内の人（親しみやすく、分かりやすく）', 'approachable and clear for colleagues inside the company', 'approachable, clear'],
+  ['au_customer', 'お客さま', 'お客さま（明るく、親しみやすい印象に）', 'bright and welcoming for customers', 'bright, welcoming'],
+  ['au_newbie', '学びはじめの人', '学びはじめの人（要素をしぼって、分かりやすく）', 'simple and focused for beginners who are learning', 'simple for beginners'],
+  ['au_expert', '専門の人', '専門の人（正確で、くわしく）', 'precise and detailed for expert viewers', 'precise, detailed'],
+  ['au_global', '海外の人', '海外の人（特定の文化に寄りすぎず、だれにでも伝わるように）', 'universally understandable for international viewers, without culture-specific references', 'universal, international']]))
+_insert_after('use', 'purpose', ['aud'])
+_new(dict(k='access', t='見やすさの配慮', sec='qual', own=True, jp='見やすさの配慮は、', ep='Readability', rnd=False,
+  note='資料・ポスター・図解・広告で、多くの人に伝わるようにします。', opts=[
+  ['ax_cvd', '色覚に配慮', '色の見え方がちがう人にも区別できる配色', 'a color-blind-friendly palette that stays distinguishable', 'colorblind friendly palette'],
+  ['ax_nocolor', '色だけにたよらない', '色だけでなく形や記号でも区別できる見せ方', 'differences shown by shape and symbols, not by color alone', 'shape coded, not color only'],
+  ['ax_contrast', 'くっきり見せる', '主役と背景の明るさの差がはっきりした見せ方', 'strong contrast between the subject and the background', 'high contrast'],
+  ['ax_simple', '要素を少なく', 'ひと目で分かる少ない要素', 'few elements, understandable at a glance', 'minimal elements'],
+  ['ax_small', '小さく表示しても分かる', '小さく表示しても分かる形', 'still readable when displayed at a small size', 'readable at small size'],
+  ['ax_bigtext', '文字は大きく少なく', '大きく少ない文字', 'large and minimal text', 'large minimal text'],
+  ['ax_calm', '目にやさしく', 'まぶしすぎない目にやさしい色', 'soft colors that are easy on the eyes', 'easy on the eyes']]))
+_insert_after('fin', 'textpos', ['access'])
+_new(dict(k='brandcol', t='使う色の指定（自由に）', sec='color', own=True, jp='色の指定は、', ep='Color specification', free='例：#1E88E5 の青と白を中心に（会社の色など）'))
+_insert_after('fin', 'tone', ['brandcol'])
+_new(dict(k='hmove', t='髪の動き', one=True, on=P, sec='hair', kp='hair', own=True, jp='髪は、', hl='動き', ep='Hair movement', opts=[
+  ['hm_wind', '風になびく', '風になびいている', 'blowing in the wind', 'hair blowing in wind'], ['hm_flow', 'ふわっと広がる', 'ふわっと広がっている', 'flowing out softly with movement', 'flowing hair'],
+  ['hm_still', 'きちんと整える', 'きちんと整って動きがない', 'neatly styled and still', 'neat hair'], ['hm_face', '顔に少しかかる', '少し顔にかかっている', 'a few strands falling across the face', 'strands across face'],
+  ['hm_loose', 'おくれ毛を少し', 'まとめた髪から少しおくれ毛が出ている', 'a few loose strands escaping from the tied hair', 'loose strands'],
+  ['hm_turn', '振り向いて舞う', '振り向いた勢いで舞っている', 'swirling as the person turns', 'hair swirling']]))
+_insert_after('hair', 'htex', ['hmove'])
+VID.append(dict(k='vtrans', t='カットのつなぎ', one=True, note='2カット以上や、カット割りのときに使います。', opts=[
+  ['tr_cut', 'そのままつなぐ', 'カットとカットは、そのままつなぐ', 'Shots are joined with simple straight cuts.'],
+  ['tr_cross', '重ねてつなぐ（クロスフェード）', 'カットとカットは、ゆっくり重ねてつなぐ（クロスフェード）', 'Shots blend together with soft crossfades.'],
+  ['tr_white', '白く光ってつなぐ', 'カットの間は、白く光ってつなぐ', 'Shots are joined with a bright white flash transition.'],
+  ['tr_black', '暗転してつなぐ', 'カットの間は、いちど暗くしてつなぐ', 'Shots are joined with a fade through black.'],
+  ['tr_match', '形や動きでつなぐ（マッチカット）', 'カットの間は、同じ形や動きでつなぐ（マッチカット）', 'Shots are joined with match cuts on matching shapes or motion.'],
+  ['tr_whip', 'すばやく振ってつなぐ', 'カットの間は、カメラをすばやく振ってつなぐ', 'Shots are joined with fast whip-pan transitions.'],
+  ['tr_zoom', 'ズームでつなぐ', 'カットの間は、ズームしながらつなぐ', 'Shots are joined with zoom transitions.'],
+  ['tr_wipe', '横にすべらせる（ワイプ）', 'カットの間は、画面を横にすべらせてつなぐ（ワイプ）', 'Shots are joined with sideways wipe transitions.']]))
+_V['vtrans'] = VID[-1]
+VID_STEPS[2][2].insert(VID_STEPS[2][2].index('vcut') + 1, 'vtrans')
+VID.append(dict(k='vtelop', t='画面の文字', one=True, note='動画の中の文字はくずれやすいです。正確な文字は、あとで編集で入れるのが確実です。', opts=[
+  ['tl_none', '入れない（あとで入れる）', '画面に文字は入れない（文字はあとで編集で入れる）', 'No on-screen text; captions will be added later in editing.'],
+  ['tl_space', '文字の余白を空ける', '最後の数秒は、文字を入れる余白を空けておく', 'Leave clear empty space for text in the final seconds.'],
+  ['tl_sub', '下に短い字幕', '画面の下に、短い字幕を入れる', 'Short subtitles at the bottom of the frame.'],
+  ['tl_title', 'はじめにタイトル', 'はじめに大きなタイトルを入れる', 'A large title card at the beginning.'],
+  ['tl_logo', '最後にロゴの場面', '最後は、ロゴを入れる場面で終える', 'End on a clean shot with space for a logo.']]))
+_V['vtelop'] = VID[-1]
+VID_STEPS[5][2].insert(VID_STEPS[5][2].index('vextra'), 'vtelop')
+IMG_ALIAS.update({'ax_cvd': '色覚 ユニバーサル カラーユニバーサル', 'ax_contrast': 'コントラスト', 'au_young': 'ターゲット 若者', 'au_biz': 'ターゲット ビジネス', 'hm_wind': 'なびく 風',
+  'tr_cross': 'トランジション フェード', 'tl_sub': 'テロップ 字幕', 'tl_none': 'テロップ 字幕'})
+# 用途のおすすめ（用途を選ぶと、まだ決めていない所に入れられる）
+IMG_PUREC = {
+  'pu_thumb': dict(ar='a169', pos='ps_side', aud='au_young', access=['ax_contrast', 'ax_small']), 'pu_ad': dict(pos='ps_side', aud='au_customer', access=['ax_small', 'ax_contrast']),
+  'pu_post': dict(ar='a45', aud='au_young'), 'pu_story': dict(ar='a916', pos='ps_top', aud='au_young'), 'pu_slide': dict(ar='a169', pos='ps_side', aud='au_staff', access=['ax_simple']),
+  'pu_doc': dict(ar='a43', aud='au_newbie', access=['ax_simple', 'ax_cvd', 'ax_nocolor']), 'pu_teach': dict(ar='a43', aud='au_newbie', access=['ax_simple', 'ax_cvd']),
+  'pu_safety': dict(ar='a23', aud='au_general', access=['ax_bigtext', 'ax_contrast', 'ax_cvd']), 'pu_recruit': dict(ar='a169', aud='au_young'), 'pu_web': dict(ar='a169', pos='ps_side', aud='au_customer'),
+  'pu_event': dict(ar='a23', pos='ps_top', aud='au_general'), 'pu_menu': dict(ar='a43', aud='au_customer'), 'pu_icon': dict(ar='a11', access=['ax_small', 'ax_simple']),
+  'pu_wall': dict(ar='a916'), 'pu_pcwall': dict(ar='a169'), 'pu_blog': dict(ar='a169', pos='ps_side'), 'pu_nenga': dict(ar='a23'), 'pu_cover': dict(ar='a23', pos='ps_top'),
+  'pu_clinic': dict(aud='au_senior', access=['ax_calm', 'ax_bigtext', 'ax_cvd']), 'pu_press': dict(ar='a169', aud='au_biz'), 'pu_profile': dict(ar='a11', aud='au_biz'),
+  'pu_logo': dict(ar='a11', access=['ax_small', 'ax_simple']), 'pu_sticker': dict(ar='a11', access=['ax_small']), 'pu_onlinebg': dict(ar='a169', aud='au_biz'),
+  'pu_expo': dict(ar='a169', aud='au_biz', access=['ax_bigtext', 'ax_contrast']), 'pu_pop': dict(ar='a34', aud='au_customer', access=['ax_bigtext', 'ax_contrast']),
+  'pu_news': dict(ar='a169', aud='au_staff'), 'pu_report': dict(ar='a34', aud='au_biz', access=['ax_simple']), 'pu_product': dict(ar='a11', aud='au_customer'),
+  'pu_tour': dict(ar='a23', aud='au_global'), 'pu_app': dict(ar='a11', access=['ax_simple', 'ax_small']), 'pu_book': dict(ar='a43', aud='au_family'), 'pu_goods': dict(ar='a11', access=['ax_simple'])}
+
+# =====================================================================
 # 選択肢の追加の記録（build/trends.json）：毎週の「人気の要素」の追加もここから入る
 # 項目の形は tools/trend_rules.md。新しい選択肢は ja があるもの（定義もここで足す）
 # =====================================================================

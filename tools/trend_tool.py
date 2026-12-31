@@ -102,7 +102,7 @@ def cmd_check():
             if e['preset'] not in P: err.append(f'{w}: そのセットがない')
             continue
         if e.get('group'):
-            if e.get('k') not in G: err.append(f'{e.get("k")}: その項目がない')
+            if e.get('k') not in {g['k'] for g in M.IMG}: err.append(f'{e.get("k")}: その項目がない')
             if e.get('by') == 'trend': err.append(f'{e.get("k")}: 毎週の追加では、新しい項目は作らない（選択肢だけを足す）')
             continue
         k = e.get('k')

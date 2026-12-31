@@ -204,7 +204,7 @@ function secHead(M) {
   const out = [];
   D.imgsecs.forEach(([k, , , hd]) => {
     const L = M[k]; if (!L) return;
-    const parts = L.filter(e => !(e.g.own && e.g.jp)).map(e => e.ja.join('、')).concat(L.filter(e => e.g.own && e.g.jp).map(e => `${e.g.jp.replace(/は、$/, '')}：${e.ja.join('・')}`));
+    const parts = L.filter(e => !(e.g.own && e.g.jp)).map(e => e.ja.join('、')).concat(L.filter(e => e.g.own && e.g.jp).map(e => `${e.g.hl || e.g.jp.replace(/は、$/, '')}：${e.ja.join('・')}`));
     out.push(`【${hd}】${parts.join('／')}`);
   });
   return out;
@@ -696,8 +696,8 @@ function jstToday() { return new Date(Date.now() + 9 * 3600e3).toISOString().sli
 function trAge(at) { return Math.round((Date.parse(jstToday()) - Date.parse(at)) / 864e5); }
 function isNew(id) { const a = NEWD[id]; return !!a && trAge(a) <= NEWDAYS; }
 const NWB = id => isNew(id) ? '<span class="nw" aria-label="新しく足した選択肢">NEW</span>' : '';
-const TRCAT = [['comp', '構図・撮り方', ['phone', 'shot', 'cam', 'angle', 'lens', 'dof', 'pos', 'shoot']], ['style', '画風・仕上げ', ['style', 'tone', 'mood', 'era', 'mat', 'istyle', 'post']],
-  ['fash', 'ファッション', ['wtheme', 'job', 'top', 'outer', 'bottom', 'dress', 'shoes', 'legw', 'wcol', 'wpat', 'wmat', 'fit', 'acc']], ['hair', '髪・メイク', ['hlen', 'hstyle', 'harr', 'bang', 'htex', 'hcol', 'hcol2', 'hacc', 'makeup', 'nail', 'skin']],
+const TRCAT = [['comp', '構図・撮り方', ['phone', 'shot', 'cam', 'angle', 'lens', 'dof', 'pos', 'shoot']], ['style', '画風・仕上げ', ['style', 'tone', 'mood', 'era', 'mat', 'istyle', 'post', 'brandcol', 'access', 'aud']],
+  ['fash', 'ファッション', ['wtheme', 'job', 'top', 'outer', 'bottom', 'dress', 'shoes', 'legw', 'wcol', 'wpat', 'wmat', 'fit', 'acc']], ['hair', '髪・メイク', ['hlen', 'hstyle', 'harr', 'bang', 'htex', 'hcol', 'hcol2', 'hacc', 'hmove', 'makeup', 'nail', 'skin']],
   ['pose', '表情・ポーズ・小物', ['expr', 'gaze', 'facing', 'pose', 'hand', 'item', 'inten', 'icol', 'ipat', 'pcase']], ['scene', '場面', ['scene']], ['food', '料理・飲み物', ['fdish', 'fplate', 'fware', 'fstate', 'fprops']],
   ['place', '場所・季節', ['bg', 'event', 'season', 'time', 'weather', 'light', 'sky', 'ldir']], ['set', 'セット', []], ['other', 'そのほか', []]];
 function trCat(e) { if (e.preset) return 'set'; const c = TRCAT.find(x => x[2].includes(e.k)); return c ? c[0] : 'other'; }
@@ -712,9 +712,9 @@ function trItem(e) {
     const p = D.presets.find(x => x.id === e.preset); if (!p) return '';
     name = p.name; sub = 'おすすめセット（画像）'; btn = `<button class="btn sm" data-trpre="${esc(p.id)}">セットを入れる</button>`;
   } else if (e.group) {
-    const g = IG(e.k); if (!g || !g.opts) return '';
+    const g = IG(e.k); if (!g) return '';
     const ct = (TRCAT.find(x => x[0] === trCat(e)) || [, 'そのほか'])[1];
-    name = (e.grow ? '選択肢を増やした項目：' : '新しい項目：') + g.t; sub = `${ct}・選択肢 ${g.opts.length}個` + (e.grow ? '' : `（${g.opts.slice(0, 4).map(o => o[1]).join('・')} など）`);
+    name = (e.grow ? '選択肢を増やした項目：' : '新しい項目：') + g.t; sub = g.opts ? `${ct}・選択肢 ${g.opts.length}個` + (e.grow ? '' : `（${g.opts.slice(0, 4).map(o => o[1]).join('・')} など）`) : `${ct}・自由に書く項目`;
     btn = `<button class="btn sm" data-truse="i:${esc(e.k)}:">画像の項目を見る</button>`;
   } else {
     const g = IG(e.k), o = g && g.opts.find(x => x[0] === e.id); if (!o) return '';
@@ -817,6 +817,18 @@ function sbHTML() {
   h += `<div class="row" style="margin-top:8px"><b style="flex:1">カット割りの文</b><button class="btn sm" data-copysb="1">コピー</button></div><div class="out" id="sbout">${esc(sbText())}</div><p class="note" style="margin:6px 0 0">${sb.out === 'each' ? '1カットずつ作る道具では、カットごとに作り、あとで編集でつなぎます。' : '長い動画を作れる道具では、1本の文として使います。合計の長さは、道具の上限に合わせます。'}2カット目からは、1カット目の最後の画面を「画像から動画」に使うと、つながりやすくなります。</p>`;
   return h + '</div>';
 }
+/* ---------- 用途のおすすめ ---------- */
+const PUREC = D.purec || {};
+function purecPend() {
+  const r = PUREC[IM.s.purpose], items = [], pend = []; if (!r) return [items, pend];
+  Object.entries(r).forEach(([k, v]) => { const g = IG(k); if (!g || !gVis(g)) return; arr(v).forEach(x => { const o = g.opts.find(y => y[0] === x); if (!o) return; const has = arr(IM.s[k]).includes(x), empty = !arr(IM.s[k]).length; items.push([g.t.replace(/（[^）]*）/g, ''), o[1], has]); if (!has && (empty || !g.one) && !optWhy(g, x, kindOf(), IM.s)) pend.push([k, x, g.one]); }); });
+  return [items, pend];
+}
+function purecHTML() {
+  if (IM.md !== 'new') return '';
+  const [items, pend] = purecPend(); if (!items.length) return '';
+  return `<div class="purec"><p class="note" style="margin:0 0 6px"><b>この用途のおすすめ</b>　${items.map(([t, l, has]) => `<span class="pri${has ? ' on' : ''}">${esc(t)}：${esc(l)}${has ? ' ✓' : ''}</span>`).join('')}</p>${pend.length ? `<button class="btn sm" data-purec="1">まだ決めていない所に入れる（${pend.length}）</button>` : '<span class="mut" style="font-size:calc(12px*var(--z))">おすすめは入っています（決めてある所は変えません）</span>'}</div>`;
+}
 function presetsHTML() { return presetBox(D.presets, IM.prc, 'imprc', 'impre', 'おすすめセット', 'i'); }
 function optSearchHTML(ns) {
   const V = ns === 'v', q = ((V ? VD.q : IM.q) || '').trim(), S = V ? VD.s : IM.s, kd = kindOf(S);
@@ -838,6 +850,7 @@ function groupHTML(g) {
   h += `</div>`;
   if (g.note) h += `<p class="note gnote">${esc(g.note)}</p>`;
   h += careNGNote(g, IM.s);
+  if (g.k === 'purpose') h += purecHTML();
   const gw = gWhy(g, IM.s); if (gw) h += `<p class="note gnote goffn">${esc(gw.msg)}</p>`;
   if (g.free !== undefined) h += `<input type="text" data-imf="${g.k}" value="${esc(IM.f[g.k] || '')}" placeholder="${esc(g.free)}" aria-label="${esc(g.t)}">`;
   else { const kd = kindOf(), [dh, os, f] = divChips(g, g.opts, 'i', sel); h += dh + `<div class="chips">${os.map(o => (f ? '' : divLab(g, o[0], os)) + optChip(g, o, sel, kd, IM.s, 'im')).join('')}</div>`; }
@@ -1125,7 +1138,7 @@ function buildVideo() {
     if (tl) s.push(`Timing: ${tl}${/[.。]$/.test(tl) ? '' : '.'}`);
     if (vone('vspeed', 3)) s.push(vone('vspeed', 3));
     const cam = [vone('vshot', 3), vone('vangle', 3)].filter(Boolean); if (cam.length) s.push(`Shot: ${cam.join(', ')}.`);
-    ['vmove', 'vcamspd', 'vlens', 'vcut'].forEach(k => { if (vone(k, 3)) s.push(vone(k, 3)); });
+    ['vmove', 'vcamspd', 'vlens', 'vcut', 'vtrans'].forEach(k => { if (vone(k, 3)) s.push(vone(k, 3)); });
     const env = [vone('event', 3), vone('sky', 3), vone('season', 3)].filter(Boolean); if (env.length) s.push(`Setting details: ${env.join(', ')}.`);
     if (vone('light', 3)) s.push(`Lighting: ${vone('light', 3)}.`);
     const col = [vone('tone', 3), ...vmany('mood', 3)].filter(Boolean); if (col.length) s.push(`Color and mood: ${col.join(', ')}.`);
@@ -1144,6 +1157,7 @@ function buildVideo() {
     if (perNow(true)) s.push(PERV_EN);
     if (ext) s.push(ext + (/[.。]$/.test(ext) ? '' : '.'));
     s.push([vone('vratio', 3), vone('vlen', 3), vone('vres', 3)].filter(Boolean).join(', ') + (vone('vratio', 3) || vone('vlen', 3) || vone('vres', 3) ? '.' : ''));
+    if (vone('vtelop', 3)) s.push(vone('vtelop', 3));
     return s.filter(Boolean).join(' ') + '\n（日本語の欄は英語に直すと確実です）';
   }
   if (m === 'head') {
@@ -1156,7 +1170,7 @@ function buildVideo() {
     if (tl) L.push(`【時間ごとの動き】${tl}`);
     if (vone('vspeed', 2)) L.push(`【動きの速さ】${vone('vspeed', 2)}`);
     const pl = [vone('bg', 2), vone('event', 2), vone('sky', 2), vone('season', 2), vone('time', 2), vone('weather', 2)].filter(Boolean); if (pl.length) L.push(`【場所と時間】${pl.join('、')}`);
-    const cam = [vone('vshot', 2), vone('vangle', 2), vone('vmove', 2).replace(/。$/, ''), vone('vcamspd', 2), vone('vlens', 2), vone('vcut', 2)].filter(Boolean); if (cam.length) L.push(`【カメラ】${cam.join('、')}`);
+    const cam = [vone('vshot', 2), vone('vangle', 2), vone('vmove', 2).replace(/。$/, ''), vone('vcamspd', 2), vone('vlens', 2), vone('vcut', 2), vone('vtrans', 2)].filter(Boolean); if (cam.length) L.push(`【カメラ】${cam.join('、')}`);
     const lc = [vone('light', 2), vone('tone', 2), ...vmany('mood', 2)].filter(Boolean); if (lc.length) L.push(`【光と雰囲気】${lc.join('、')}`);
     if (vone('vpace', 2)) L.push(`【時間の流れ】${vone('vpace', 2)}`);
     if (noAu) L.push('【音】音なし');
@@ -1171,6 +1185,7 @@ function buildVideo() {
     if (perNow(true)) L.push(`【同じ人物】${PERV_JA.replace(/。$/, '')}`);
     if (ext) L.push(`【付け足し】${ext}`);
     const fmt = [vone('vlen', 2), vone('vratio', 2) || '横長の16:9', vone('vres', 2)].filter(Boolean); L.push(`【長さ・向き・解像度】${fmt.join('・')}`);
+    if (vone('vtelop', 2)) L.push(`【画面の文字】${vone('vtelop', 2)}`);
     return '次の内容で動画を作ってください。\n' + L.join('\n');
   }
   const s = [], pre = vPre(false); if (pre) s.push(pre);
@@ -1189,7 +1204,7 @@ function buildVideo() {
   const env = [vone('event', 2), vone('sky', 2), vone('season', 2), vone('time', 2), vone('weather', 2)].filter(Boolean); if (env.length) s.push(env.join('、') + '。');
   const cam = [vone('vshot', 2), vone('vangle', 2)].filter(Boolean); if (cam.length) s.push(cam.join('、') + '撮る。');
   if (vone('vmove', 2)) s.push(vone('vmove', 2));
-  ['vcamspd', 'vlens', 'vcut'].forEach(k => { if (vone(k, 2)) s.push(vone(k, 2) + '。'); });
+  ['vcamspd', 'vlens', 'vcut', 'vtrans'].forEach(k => { if (vone(k, 2)) s.push(vone(k, 2) + '。'); });
   if (vone('light', 2)) s.push(`光は、${vone('light', 2)}。`);
   const col = [vone('tone', 2), ...vmany('mood', 2)].filter(Boolean); if (col.length) s.push(col.join('、') + '。');
   if (vone('vpace', 2)) s.push(vone('vpace', 2) + '。');
@@ -1206,7 +1221,8 @@ function buildVideo() {
   }
   const q = vmany('vreal', 2).concat(vmany('vavoid', 2)).map(x => x + '。').join('') + (P && isCare(VD.s) ? CARE_JA : '') + (perNow(true) ? PERV_JA : '');
   const fmt = [vone('vratio', 2), vone('vlen', 2) && vone('vlen', 2) + 'の動画', vone('vres', 2) && '解像度は' + vone('vres', 2)].filter(Boolean);
-  const tail = '\n' + q + (ext ? ext + (/[。.]$/.test(ext) ? '' : '。') : '') + (fmt.length ? fmt.join('、') + '。' : '');
+  const tlp = vone('vtelop', 2) ? vone('vtelop', 2) + '。' : '';
+  const tail = '\n' + q + tlp + (ext ? ext + (/[。.]$/.test(ext) ? '' : '。') : '') + (fmt.length ? fmt.join('、') + '。' : '');
   return (s.join('') + snd + tail).replace(/。。/g, '。').replace(/、、/g, '、').replace(/\n+$/, '');
 }
 function checkVideo() {
@@ -1240,6 +1256,7 @@ function vPush() { VDH.push(JSON.stringify({ s: VD.s, f: VD.f })); if (VDH.lengt
 function toggleIn(list, v) { const a = arr(list); return a.includes(v) ? a.filter(x => x !== v) : a.concat(v); }
 function imgClick(d, b) {
   if (!(d.impre || d.immy || d.impset || d.vpre || d.vmy || d.vpset || d.imper || d.vper || d.impervary || d.imprc || d.vprc || d.prexp || d.selshow || d.divf || d.jump || d.ist === 'out' || d.vst === 'out')) APPLIED = null;
+  if (d.purec) { const [, pend] = purecPend(); if (!pend.length) return true; imPush(); pend.forEach(([k, x, one]) => { if (one) IM.s[k] = x; else IM.s[k] = Array.from(new Set(arr(IM.s[k]).concat([x]))); }); saveIM(); refreshIm(); toast(`この用途のおすすめを ${pend.length} 個入れました（「もどす」で元にもどせます）`); return true; }
   if (d.olink) { const [ns, k, id] = d.olink.split(':'), st = (ns === 'v' ? D.vidsteps : D.imgsteps).find(x => x[2].includes(k)); if (!st) return true; if (ns === 'v') { VD.step = st[0]; saveVD(); } else { IM.step = st[0]; saveIM(); } render(true); trJump(ns, k, id); return true; }
   if (d.sbon) { const sb = sbInit(); sb.on = !sb.on; if (sb.on && !sb.cuts.slice(0, sb.n).some(c => c.shot || c.move || c.role)) sbAuto(); saveVD(); render(true); return true; }
   if (d.sbn) { const sb = sbInit(); sb.n = +d.sbn; if (!sb.cuts.slice(0, sb.n).some(c => c.shot || c.move || c.role) || confirm('おまかせのカット割りで入れなおしますか？（「キャンセル」なら、いまの内容を残します）')) sbAuto(); saveVD(); render(true); return true; }
