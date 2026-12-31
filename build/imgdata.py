@@ -636,7 +636,7 @@ IMG += [
    ['ps_frame', '手前の物で囲む', '手前の物で額縁のように囲む', 'framed by foreground elements', 'frame within a frame'], ['ps_lead', '道や線で奥へ導く', '道や線で視線を奥へ導く', 'leading lines drawing the eye into the scene', 'leading lines']]),
  dict(k='angle', t='カメラの角度', one=True, sec='cam', opts=[
    ['v_eye', '目の高さ', 'カメラは目の高さから', 'from eye level', 'eye level'], ['v_low', '下から（あおり）', 'カメラは低い位置から見上げる', 'from a low angle looking up', 'low angle'],
-   ['v_high', '上から', 'カメラは少し上から見下ろす', 'from a slightly high angle', 'high angle'], ['v_top', '真上から', 'カメラは真上から', 'from directly overhead', 'top-down view'],
+   ['v_high', 'やや上から', 'カメラは少し上から見下ろす', 'from a slightly high angle', 'high angle'], ['v_top', '真上から', 'カメラは真上から', 'from directly overhead', 'top-down view'],
    ['v_side', '横から', 'カメラは横から', 'from the side', 'side view'], ['v_ground', '地面すれすれ', 'カメラは地面すれすれから', 'from ground level', 'ground level shot'],
    ['v_ots', '肩ごし', 'カメラは人物の肩ごしから', 'over the shoulder', 'over the shoulder'], ['v_pov', '本人の目線（主観）', '本人の目線から見た主観の構図', 'a first-person point of view', 'pov'],
    ['v_dutch', 'ななめに傾ける', 'カメラをななめに傾ける', 'with a tilted Dutch angle', 'dutch angle']]),
@@ -868,7 +868,7 @@ VID = [
    ['vh_full', '全身', '全身が入るように', 'a full shot'], ['vh_two', '2人が入る', '2人が入るツーショットで', 'a two-shot'], ['vh_wide', '引き（場所がわかる）', '場所全体がわかる引きの画で', 'a wide establishing shot'],
    ['vh_ots', '肩ごし', '肩ごしのショットで', 'an over-the-shoulder shot'], ['vh_pov', '主観（人物の目線）', '人物の目線（主観）で', 'a point-of-view shot']]),
  dict(k='vangle', t='カメラの角度', one=True, opts=[
-   ['va_eye', '目の高さ', '目の高さから', 'at eye level'], ['va_low', '下から', '低い位置から見上げて', 'from a low angle'], ['va_high', '上から', '高い位置から見下ろして', 'from a high angle'],
+   ['va_eye', '目の高さ', '目の高さから', 'at eye level'], ['va_low', '下から', '低い位置から見上げて', 'from a low angle'], ['va_high', 'やや上から', '少し高い位置から見下ろして', 'from a slightly high angle'],
    ['va_top', '真上から', '真上から', "from a top-down bird's-eye view"], ['va_ground', '地面すれすれ', '地面すれすれから', 'from ground level'], ['va_dutch', 'ななめに傾ける', 'カメラをななめに傾けて', 'with a Dutch (canted) angle']]),
  dict(k='vmove', t='カメラの動き', one=True, opts=[
    ['vm_static', '固定', 'カメラは固定。', 'The camera is static.'], ['vm_pan', 'パン（左右に首をふる）', 'カメラはゆっくり左から右へパンする。', 'The camera slowly pans from left to right.'],
@@ -3048,6 +3048,141 @@ IMG_PUREC = {
   'pu_tour': dict(ar='a23', aud='au_global'), 'pu_app': dict(ar='a11', access=['ax_simple', 'ax_small']), 'pu_book': dict(ar='a43', aud='au_family'), 'pu_goods': dict(ar='a11', access=['ax_simple'])}
 
 # =====================================================================
+# 第12版：カメラの角度・写る範囲・構図・撮り方の工夫・漫画とアニメの演出（画像と動画）
+# 言葉は、よく知られた撮影と映像の技法を、このツールの言い方で書いたもの
+# =====================================================================
+_ext('angle', [
+  ['v_highs', '高い所から見下ろす（俯瞰）', 'カメラは高い位置から、大きく見下ろす（俯瞰）', 'from a high vantage point looking steeply down', 'from above, high angle'],
+  ['v_below', '真下から見上げる', 'カメラは真下近くから、大きく見上げる', 'from almost directly below, looking steeply up', 'from below, extreme low angle'],
+  ['v_birds', '空から（鳥の目）', 'カメラは空の高い所から、まわりの景色ごと見下ろす', "from a high aerial bird's-eye view that takes in the surroundings", "aerial view, bird's-eye view"]])
+_order('angle', [('高さ', ['v_eye', 'v_high', 'v_highs', 'v_top', 'v_birds', 'v_low', 'v_below', 'v_ground']), ('向きと視点', ['v_side', 'v_ots', 'v_pov', 'v_dutch'])])
+_G['angle']['note'] = '上からは小さく親しみやすく、下からは大きく力強く見えます。ななめに傾けると、不安定さや動きが出ます。人物の向きは「表情・ポーズ」の「体の向き」で選べます。'
+_ext('facing', [['fc_34b', 'ななめ後ろ', '体はななめ後ろを向き、顔の輪郭が少し見える', 'turned away at a three-quarter back angle, with the face partly visible', 'from behind, three-quarter back view']])
+_place('facing', 'fc_34b', 'fc_back')
+_ext('shot', [
+  ['c_eyes', '目元だけのアップ', '構図は目元だけを大きく写すアップ', 'an extreme close-up of just the eyes', 'extreme close-up, eyes'],
+  ['c_xwide', 'とても引き（景色が主役）', '構図はとても引きで、景色が主役になり、人はごく小さく', 'an extreme wide shot where the landscape dominates and the person is tiny', 'extreme wide shot, tiny figure']])
+_place('shot', 'c_eyes', 'c_detail')
+_ext('pos', [
+  ['ps_tri', '三角構図', '主題が三角形におさまるように置く三角構図', 'a stable triangular composition', 'triangular composition'],
+  ['ps_s', 'S字の流れ', '道や川などのS字の流れで、視線を奥へ導く', 'an S-curve composition that guides the eye through the scene', 's-curve composition'],
+  ['ps_radial', '放射状（線が中心に集まる）', 'まわりの線が主題に向かって集まる、放射状の構図', 'a radial composition with lines converging on the subject', 'radial composition'],
+  ['ps_spiral', '黄金のうず（黄金螺旋）', '黄金のうず（黄金螺旋）にそって主題を置く', 'a golden-spiral composition', 'golden spiral composition'],
+  ['ps_odd', '3つなど奇数でまとめる', '物を3つなど奇数でまとめて置く', 'objects arranged in a group of three, an odd number', 'rule of odds'],
+  ['ps_layer', '手前・中・奥の3層', '手前・中ほど・奥の3つの層を重ねて、奥行きを出す', 'layered foreground, midground and background for depth', 'layered composition, depth'],
+  ['ps_tunnel', 'トンネル（暗い枠の先が明るい）', '暗いトンネルのような枠の先に、明るい主題を置く', 'a dark tunnel-like frame opening onto the bright subject', 'tunnel composition'],
+  ['ps_repeat', 'くり返しの模様', '同じ形がくり返す模様を、画面に入れる', 'a repeating pattern across the frame', 'repeating pattern'],
+  ['ps_hlow', '地平線を下に（空を広く）', '地平線を画面の下3分の1に置き、空を広くとる', 'the horizon on the lower third, leaving a wide sky', 'low horizon, wide sky'],
+  ['ps_hhigh', '地平線を上に（地面を広く）', '地平線を画面の上3分の1に置き、地面を広くとる', 'the horizon on the upper third, showing more of the ground', 'high horizon']])
+_order('pos', [('置き方', ['ps_c', 'ps_l', 'ps_r', 'ps_small', 'ps_sym', 'ps_diag', 'ps_tri', 'ps_s', 'ps_radial', 'ps_golden', 'ps_spiral', 'ps_odd']),
+  ('奥行きと線', ['ps_frame', 'ps_lead', 'ps_layer', 'ps_tunnel', 'ps_repeat', 'ps_hlow', 'ps_hhigh']), ('文字の余白', ['ps_top', 'ps_bottom', 'ps_side', 'ps_neg'])])
+_G['pos']['note'] = 'どこに置くかで、落ち着き・動き・奥行きが変わります。文字を入れるなら「文字の余白」から。'
+_new(dict(k='ptech', t='撮り方の工夫', sec='cam', rnd=False, hj='／', note='人物にも、物や風景にも使えます。', opts=[
+  ['pt_fgblur', '手前をぼかす（前ボケ）', '手前に物を置いてぼかし、前ボケを入れる', 'soft out-of-focus elements in the foreground, close to the lens', 'foreground bokeh'],
+  ['pt_peek', '物かげからのぞく', '物かげから、そっとのぞくように撮る', 'framed as if peeking from behind an object', 'peeking from behind'],
+  ['pt_glass', '窓やガラスごし', '窓やガラスごしに撮り、映り込みを少し入れる', 'shot through a window pane, with faint reflections', 'through glass'],
+  ['pt_refl', '鏡や水面に映す（反射）', '主題を、鏡や水面やガラスに映った姿で見せる', 'the subject shown as a reflection in a mirror, water or glass', 'reflection'],
+  ['pt_puddle', '水たまりに映す', '水たまりに映った姿を、上下さかさに見せる', 'an upside-down reflection in a puddle', 'puddle reflection'],
+  ['pt_shadow', '影で見せる', '主題を、地面や壁に落ちた影で見せる', "the subject told through its shadow on the ground or a wall", 'shadow'],
+  ['pt_silh', 'シルエット', '明るい背景の前で、主題を黒いシルエットにする', 'the subject as a dark silhouette against a bright background', 'silhouette'],
+  ['pt_bokeh', '背景に玉ボケ', '背景の明かりを、丸い玉ボケにする', 'round bokeh highlights from the background lights', 'bokeh lights'],
+  ['pt_flare', 'レンズフレア', '光の方から、やわらかいレンズフレアを入れる', 'soft lens flare from the light source', 'lens flare'],
+  ['pt_prism', 'プリズムの光', 'レンズの前にプリズムを置き、虹色の光を少し重ねる', 'subtle rainbow light from a prism held near the lens', 'prism effect'],
+  ['pt_double', '二重露光', '主題と景色を重ねた、二重露光にする', 'a double exposure blending the subject with a landscape', 'double exposure'],
+  ['pt_candid', '気づかないうちに撮ったよう', 'こちらに気づいていない、自然な瞬間をとらえる', 'a candid moment, as if the subject has not noticed the camera', 'candid']]))
+_insert_after('cam', 'dof', ['ptech'])
+IMG_SECS.insert([x[0] for x in IMG_SECS].index('cam') + 1, ['fx', '', 'Effects', '演出', '。'])
+_new(dict(k='mfx', t='漫画・アニメの演出', sec='fx', rnd=False, hj='／', note='アニメや漫画の画風でよく効きます。写真の画風でも、演出として入ります。', opts=[
+  ['mf_focus', '集中線', '主役に向かう集中線を入れる', 'manga-style focus lines converging on the subject', 'focus lines'],
+  ['mf_speed', 'スピード線', '動きの向きに、スピード線を入れる', 'speed lines along the direction of motion', 'speed lines'],
+  ['mf_after', '残像', '動きに残像を重ねて、すばやさを見せる', 'afterimages trailing the movement to show speed', 'afterimage'],
+  ['mf_smear', '絵がのびる（スミア）', '速い動きの所を、のばしたようにえがく（スミア）', 'smear-frame stretching on the fastest motion', 'smear frame'],
+  ['mf_impact', '衝撃の一枚（インパクトフレーム）', '白と黒の強い線と、反転したような色で、衝撃の瞬間を見せる', 'an impact-frame look with stark black-and-white lines and inverted tones', 'impact frame'],
+  ['mf_cutin', '目元のカットイン', '横長のコマに、目元だけを大きく入れる', 'a wide cut-in panel showing only the eyes', 'eye cut-in'],
+  ['mf_panel', '漫画のコマ割り', '漫画のように、いくつかのコマに分けて見せる', 'split into several manga-style panels', 'manga panels'],
+  ['mf_freeze', '決めの瞬間で止める', '決めポーズの瞬間を、背景に模様を入れて止めたように見せる', 'a freeze-frame on the finishing pose, with a patterned backdrop', 'freeze frame'],
+  ['mf_sparkle', 'キラキラ', 'まわりに、小さなきらめきを散らす', 'small sparkles scattered around', 'sparkles'],
+  ['mf_flower', '背景に花（少女漫画風）', '背景に花ときらめきを飾る、少女漫画のような演出にする', 'decorative flowers and sparkles in the background, in a classic shoujo-manga way', 'shoujo manga background, flowers'],
+  ['mf_glow', '光る輪郭', '主題の輪郭に、光をまとわせる', 'a glowing outline around the subject', 'glowing outline'],
+  ['mf_shatter', 'ガラスが割れる', 'ガラスが割れて、かけらが飛び散る演出を入れる', 'shattering glass shards flying across the frame', 'shattered glass'],
+  ['mf_tone', 'スクリーントーン', '影や背景を、漫画のスクリーントーンでえがく', 'shading and backgrounds in manga screentone', 'screentone'],
+  ['mf_symbol', '漫画の記号（汗・音符など）', '汗マークや音符などの漫画の記号を、少し添える', 'a few manga symbols such as sweat drops or music notes', 'manga symbols']]))
+_insert_after('fin', 'post', ['mfx'])
+_ext('sheet', [
+  ['sh_angle', 'アングルの見比べ', '同じ人物（物）を、正面・やや上から・真上から・やや下から・横から・後ろからの6つの角度で、1枚に並べた見比べにする', 'a comparison sheet showing the same subject from six camera angles (front, slightly above, directly overhead, slightly below, side and behind) on one image', 'camera angle comparison sheet, multiple views'],
+  ['sh_shot', '写る範囲の見比べ', '同じ人物（物）を、顔のアップ・胸から上・全身・引きの4つの写る範囲で、1枚に並べた見比べにする', 'a comparison sheet showing the same subject in four framings (close-up, chest-up, full body and wide) on one image', 'shot size comparison sheet'],
+  ['sh_light', '光の見比べ', '同じ人物（物）を、朝・昼・夕方・夜の4つの光で、1枚に並べた見比べにする', 'a comparison sheet showing the same subject in four kinds of light (morning, midday, sunset and night) on one image', 'lighting comparison sheet']])
+_ext('dtype', [['dt_tech', '技法の見比べ図鑑', '同じ絵柄の人物（物）で技法のちがいを見比べる、図鑑のページ（ラベルつきの小さなコマを並べる）', 'a technique guide page that compares techniques with the same character in small labeled panels', 'technique guide, labeled panels']])
+_place('dtype', 'dt_tech', 'dt_zukan')
+# ---- 動画 ----
+_vext('vangle', [
+  ['va_highs', '高い所から（俯瞰）', '高い所から大きく見下ろして', 'from a high vantage point looking steeply down'],
+  ['va_below', '真下から見上げる', '真下近くから大きく見上げて', 'from almost directly below, looking steeply up'],
+  ['va_birds', '空から（鳥の目）', '空の高い所から見下ろして', "from a high aerial bird's-eye view"]])
+_V['vangle']['note'] = '上からは小さく親しみやすく、下からは大きく力強く見えます。'
+VID.append(dict(k='vdir', t='撮る向き', one=True, opts=[
+  ['vd_front', '正面から', '正面から', 'from the front'], ['vd_34', 'ななめ前から', 'ななめ前から', 'from a three-quarter front angle'],
+  ['vd_side', '横から', '真横から', 'from the side, in profile'], ['vd_34b', 'ななめ後ろから', 'ななめ後ろから', 'from a three-quarter back angle'],
+  ['vd_back', '後ろから', '後ろから', 'from behind']]))
+_V['vdir'] = VID[-1]
+VID_STEPS[2][2].insert(VID_STEPS[2][2].index('vangle'), 'vdir')
+_vext('vshot', [
+  ['vh_eyes', '目元のアップ', '目元だけに寄ったアップで', 'an extreme close-up on the eyes'],
+  ['vh_bust', '胸から上', '胸から上のショットで', 'a medium close-up from the chest up'],
+  ['vh_knee', 'ひざから上', 'ひざから上のショットで', 'a medium-long shot from the knees up'],
+  ['vh_xwide', 'とても引き（景色が主役）', '景色が主役の、とても引いた画で', 'an extreme wide shot where the landscape dominates']])
+_vext('vmove', [
+  ['vm_pedup', 'ペデスタル（まっすぐ上がる）', 'カメラは向きを変えずに、まっすぐ上へ上がる（ペデスタル）。', 'The camera pedestals straight up without changing its angle.'],
+  ['vm_peddown', 'ペデスタル（まっすぐ下がる）', 'カメラは向きを変えずに、まっすぐ下へ下がる（ペデスタル）。', 'The camera pedestals straight down without changing its angle.'],
+  ['vm_cranedown', 'クレーン（降りてくる）', 'カメラは高い所から、弧をえがいて降りてくる（クレーン）。', 'The camera cranes down from high above in a smooth arc.'],
+  ['vm_zoomout', 'ズームアウト', 'カメラはゆっくりズームアウトして、まわりを見せる。', 'The camera slowly zooms out to reveal the surroundings.'],
+  ['vm_crash', '急ズーム（一気に寄る）', 'カメラは一気にズームして、主役に寄る（クラッシュズーム）。', 'A sudden crash zoom punches in on the subject.'],
+  ['vm_reveal', '物かげから見せる（リビール）', 'カメラは手前の物かげから横に出て、主役を見せる（リビール）。', 'The camera moves out from behind a foreground object to reveal the subject.'],
+  ['vm_through', '物の間を通り抜ける', 'カメラは窓や木々の間を、通り抜けるように進む。', 'The camera moves through a gap, such as a window or the space between trees.'],
+  ['vm_slider', 'スライダーで少し動く', 'カメラはスライダーで、ほんの少し横にすべる。', 'The camera glides a short distance sideways on a slider.'],
+  ['vm_gimbal', 'なめらかについていく（ジンバル）', 'カメラはジンバルで、被写体になめらかについていく。', 'The camera follows the subject smoothly on a gimbal.'],
+  ['vm_topspin', '真上から回る', 'カメラは真上から見下ろしたまま、ゆっくり回る。', 'The camera looks straight down and slowly rotates.']])
+_V['vmove']['note'] = 'パン・ティルトはカメラの向きだけ、ドリー・トラック・ペデスタル・クレーンはカメラごと動きます。'
+VID.append(dict(k='vfx', t='映像の演出', note='アニメの画風でよく効きます。実写の画風でも、演出として入ります。', opts=[
+  ['vf_impact', 'インパクトフレーム', '衝撃の瞬間に、白と黒の強い線の一枚をはさむ（インパクトフレーム）', 'an impact frame of stark black-and-white lines flashes at the moment of impact'],
+  ['vf_smear', '絵がのびる（スミア）', '速い動きの瞬間を、のばしたような絵で見せる（スミア）', 'smear frames stretch the fastest motion'],
+  ['vf_after', '残像', '動きに残像を重ねて、すばやさを見せる', 'afterimages trail the movement'],
+  ['vf_cutin', '目元のカットイン', '一瞬、目元のアップをはさむ', 'a quick cut-in close-up of the eyes'],
+  ['vf_silh', 'シルエット', '逆光のシルエットで、形だけを見せる場面を入れる', 'a moment shown as a backlit silhouette'],
+  ['vf_split', '画面を分ける（コマ割り）', '画面をいくつかのコマに分けて、同時に見せる', 'the frame splits into several panels shown at once'],
+  ['vf_freeze', '決めで止める（フリーズフレーム）', '最後の決めの瞬間で、画面を止める', 'a freeze frame on the final pose'],
+  ['vf_ramp', '速くしてから遅く（スピードランプ）', '動きを速めてから、見せ場でゆっくりにする（スピードランプ）', 'speed ramping, with fast motion slowing down at the key moment'],
+  ['vf_focus', '集中線', '見せ場で、主役に向かう集中線を入れる', 'focus lines converge on the subject at the key moment'],
+  ['vf_speed', 'スピード線', '速い動きに、スピード線を入れる', 'speed lines accompany the fast motion'],
+  ['vf_sparkle', 'キラキラ', 'まわりに、小さなきらめきを散らす', 'small sparkles drift around'],
+  ['vf_flare', 'レンズフレア', '光の方から、やわらかいレンズフレアを入れる', 'soft lens flares from the light source'],
+  ['vf_shake', '画面のゆれ（衝撃）', '衝撃の瞬間に、画面を少しゆらす', 'a brief camera shake at the moment of impact']]))
+_V['vfx'] = VID[-1]
+VID_STEPS[2][2].insert(VID_STEPS[2][2].index('vtrans') + 1, 'vfx')
+_vext('vtrans', [
+  ['tr_shatter', 'ガラスが割れて切りかわる', 'カットの間は、画面がガラスのように割れて切りかわる', 'Shots change as the frame shatters like glass.'],
+  ['tr_iris', '円でしぼる（アイリス）', 'カットの間は、円がしぼんで閉じ、また開く（アイリス）', 'Shots are joined with an iris wipe that closes and opens in a circle.'],
+  ['tr_morph', '形が変わってつなぐ（モーフィング）', 'カットの間は、形がなめらかに変わってつながる（モーフィング）', 'Shots morph smoothly from one shape into the next.']])
+IMG_ALIAS.update({'v_highs': '俯瞰 ハイアングル', 'v_below': 'ローアングル あおり ワームアイ', 'v_ground': 'ワームアイ ローアングル', 'v_birds': '鳥瞰 空撮 ドローン', 'v_dutch': 'ダッチアングル',
+  'v_pov': 'POV 一人称', 'v_ots': 'オーバーショルダー', 'ps_spiral': '黄金螺旋 フィボナッチ', 'ps_radial': '放射線構図', 'ps_layer': '前景 中景 背景',
+  'pt_fgblur': '前ボケ', 'pt_refl': '反射ショット リフレクション', 'mf_impact': 'インパクトフレーム', 'mf_focus': '集中線', 'vf_impact': 'インパクトフレーム', 'vm_pedup': 'ペデスタル', 'vm_crash': 'クラッシュズーム ダイナミックズーム',
+  'vd_back': '後ろ姿 背中', 'tr_shatter': 'トランジション ガラス破砕'})
+def _vorder(k, ids):
+    o = {x[0]: x for x in _V[k]['opts']}; assert set(ids) == set(o), (k, set(ids) ^ set(o)); _V[k]['opts'] = [o[x] for x in ids]
+_vorder('vangle', ['va_eye', 'va_high', 'va_highs', 'va_top', 'va_birds', 'va_low', 'va_below', 'va_ground', 'va_dutch'])
+_vorder('vshot', ['vh_ecu', 'vh_eyes', 'vh_cu', 'vh_bust', 'vh_med', 'vh_knee', 'vh_full', 'vh_two', 'vh_wide', 'vh_xwide', 'vh_ots', 'vh_pov'])
+_vorder('vmove', [x[0] for x in _V['vmove']['opts'] if x[0] not in ('vm_pedup', 'vm_peddown', 'vm_cranedown', 'vm_zoomout', 'vm_crash', 'vm_reveal', 'vm_through', 'vm_slider', 'vm_gimbal', 'vm_topspin')][:0] +
+  ['vm_static', 'vm_pan', 'vm_tilt', 'vm_dolly', 'vm_out', 'vm_truck', 'vm_slider', 'vm_pedup', 'vm_peddown', 'vm_follow', 'vm_lead', 'vm_gimbal', 'vm_arc', 'vm_orbit', 'vm_zoom', 'vm_zoomout', 'vm_crash',
+   'vm_vertigo', 'vm_crane', 'vm_cranedown', 'vm_topspin', 'vm_drone', 'vm_fpv', 'vm_through', 'vm_reveal', 'vm_hand', 'vm_whip', 'vm_roll'])
+# 下からの角度（人物）：真下から・地面すれすれは、スカート・ワンピース・一部の衣装と組み合わせない。人物を下から撮るときは、品のある写り方の文を入れる
+LOW_HARD = ['v_below', 'v_ground']
+LOW_SOFT = ['v_low']
+VLOW = ['va_low', 'va_below', 'va_ground']
+LOW_SKIRT = {'bottom': [o[0] for o in _G['bottom']['opts'] if 'スカート' in o[1]], 'dress': [o[0] for o in _G['dress']['opts'] if o[0] not in ('dr_jump', 'dr_set')],
+  'wtheme': sorted(set(IMG_CARE) & {o[0] for o in _G['wtheme']['opts']} | {'wt_maid', 'wt_maidmini', 'wt_cheer', 'wt_idol', 'wt_alice', 'wt_waitress', 'wt_princess', 'wt_classic', 'wt_wdress',
+    'wt_china', 'wt_flamenco', 'wt_santaf', 'wt_dirndl', 'wt_kilt', 'wt_sp_ballet', 'wt_sp_figure', 'wt_sp_tennis', 'wt_jirai', 'wt_ryosan'})}
+
+# =====================================================================
 # 選択肢の追加の記録（build/trends.json）：毎週の「人気の要素」の追加もここから入る
 # 項目の形は tools/trend_rules.md。新しい選択肢は ja があるもの（定義もここで足す）
 # =====================================================================
@@ -3057,6 +3192,9 @@ IMG_TRENDS = []
 for _e in reversed(_TRF['items']):
     if 'preset' in _e:
         assert any(p['id'] == _e['preset'] for p in IMG_PRESETS), ('trend preset', _e['preset'])
+    elif _e.get('v'):
+        assert _e['k'] in _V and 'ja' not in _e, ('trend video', _e)
+        assert _e.get('group') or any(o[0] == _e['id'] for o in _V[_e['k']]['opts']), ('trend video id', _e)
     elif _e.get('group'):
         assert _e['k'] in _G, ('trend group', _e)
     else:
@@ -3068,5 +3206,5 @@ for _e in reversed(_TRF['items']):
             if _e.get('only') == 'm': _mo(_e['k'], [_e['id']])
             if _e.get('alias'): IMG_ALIAS[_e['id']] = _e['alias']
         assert any(o[0] == _e['id'] for o in _G[_e['k']]['opts']), ('trend id', _e)
-    IMG_TRENDS.insert(0, {x: _e[x] for x in ('k', 'id', 'preset', 'group', 'grow', 'at', 'by', 'why', 'src') if x in _e})
+    IMG_TRENDS.insert(0, {x: _e[x] for x in ('k', 'id', 'preset', 'group', 'grow', 'v', 'at', 'by', 'why', 'src') if x in _e})
 IMG_TRENDS_UPDATED = _TRF.get('updated', '')

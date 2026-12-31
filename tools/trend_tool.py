@@ -7,7 +7,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'build'))
 TRF = os.path.join(ROOT, 'build', 'trends.json')
 ALLOWED = ['style', 'hstyle', 'harr', 'bang', 'hcol', 'hacc', 'makeup', 'nail', 'wtheme', 'top', 'outer', 'bottom', 'dress', 'shoes', 'legw', 'wpat', 'wmat', 'fit', 'acc',
-           'expr', 'pose', 'hand', 'item', 'fdish', 'fplate', 'fprops', 'otype', 'plant', 'bg', 'event', 'light', 'tone', 'mood', 'phone', 'shot', 'cam', 'era', 'istyle', 'wcol']
+           'expr', 'pose', 'hand', 'item', 'fdish', 'fplate', 'fprops', 'otype', 'plant', 'bg', 'event', 'light', 'tone', 'mood', 'phone', 'shot', 'cam', 'era', 'istyle', 'wcol', 'pos', 'ptech', 'mfx']
 NODIV = {'wtheme': ['水着・ビーチ', 'ステージ・衣装']}
 NG = ['セクシー', 'エロ', '色っぽ', '胸', '谷間', 'おしり', 'お尻', '太もも', 'ふともも', '下着', 'ランジェリー', 'ブラジャー', 'ショーツ', 'ボディライン', '体の線', '露出', '透け',
       'ミニスカ', 'ミニ丈', 'ミニワンピ', '制服', 'セーラー', 'ブレザー', 'スクール', 'スク水', '学生', '女子高', '女子中', 'JK', '童顔', '幼', 'ロリ', '少女', '少年', '子ども', '子供', 'キッズ', 'ベビー', '赤ちゃん',
@@ -100,6 +100,12 @@ def cmd_check():
             if not (isinstance(s, dict) and s.get('n') and re.match(r'https?://', str(s.get('u', '')))): err.append(f'{w}: src は {{"n","u"}}（u は http で始まる）')
         if 'preset' in e:
             if e['preset'] not in P: err.append(f'{w}: そのセットがない')
+            continue
+        if e.get('v'):
+            VG = {g['k']: g for g in M.VID}
+            if e.get('k') not in VG: err.append(f'{w}: 動画の項目 {e.get("k")} がない')
+            elif not e.get('group') and not any(o[0] == e.get('id') for o in VG[e['k']].get('opts') or []): err.append(f'{w}: 動画の {e["k"]} にその選択肢がない')
+            if e.get('by') != 'user' or 'ja' in e: err.append(f'{w}: 動画の記録は by user で、いまある選択肢だけ')
             continue
         if e.get('group'):
             if e.get('k') not in {g['k'] for g in M.IMG}: err.append(f'{e.get("k")}: その項目がない')
