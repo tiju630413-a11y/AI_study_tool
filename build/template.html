@@ -1060,6 +1060,7 @@ function viewAbout() {
 }
 
 /* ================= 描画と操作 ================= */
+let LASTVIEW = '';
 function render(keepScroll) {
   const app = $('#app'), top = app.scrollTop;
   document.querySelectorAll('#nav button').forEach(b => b.setAttribute('aria-current', b.dataset.tab === V.tab ? 'page' : 'false'));
@@ -1071,6 +1072,7 @@ function render(keepScroll) {
   if (V.tab === 'news') h = viewNews();
   if (V.tab === 'more') h = viewMore();
   $('#v').innerHTML = h;
+  LASTVIEW = V.tab + ':' + (V.tab === 'prompt' ? V.pt : '');
   app.scrollTop = keepScroll ? top : 0;
   $('#thb').textContent = document.documentElement.getAttribute('data-theme') === 'dark' ? 'ライト' : 'ダーク';
   const a = document.querySelector('#dchips [aria-pressed="true"]'); if (a) a.scrollIntoView({ block: 'nearest', inline: 'center' });

@@ -434,7 +434,8 @@ function imConflicts(S0) {
 /* ---------- 画面 ---------- */
 IM.step = IM.step || 'use';
 function viewImage() {
-  let h = `<h2>画像のプロンプト</h2><p class="lead">項目をタップして選ぶと、プロンプトになります。選ばなかった所は AI にまかせます。「固定」にした項目は、おまかせでも変わりません。</p>`;
+  if (LASTVIEW !== 'prompt:image') { IM.step = 'use'; IM.q = ''; }
+  let h = `<h2>画像のプロンプト</h2><p class="lead">項目をタップして選ぶと、プロンプトになります。左の段（1 用途と画風）から順に選び、「次へ」で右へ進みます。選ばなかった所は AI にまかせます。「固定」にした項目は、おまかせでも変わりません。</p>`;
   h += `<label class="f">作り方</label><div class="seg mode hs" role="group" aria-label="作り方">${[['new', '新しく作る'], ['ref', '添付画像をもとに作る'], ['edit', 'いまある画像を直す'], ['up', '高画質にする']].map(([k, l]) => `<button data-immd="${k}" aria-pressed="${IM.md === k}">${l}</button>`).join('')}</div>`;
   if (IM.md === 'edit') return h + editHTML() + imOut();
   if (IM.md === 'up') return h + upHTML() + imOut();
@@ -821,7 +822,8 @@ function vSteps() { return D.vidsteps.filter(st => st[2].some(k => vShown(VG(k))
 function vCount() { let n = 0, all = 0; vSteps().forEach(([, , ks]) => ks.forEach(k => { const g = VG(k); if (!vShown(g)) return; all++; if (g.free !== undefined ? (VD.f[k] || '').trim() : arr(VD.s[k]).length) n++; })); return [n, all]; }
 const MVK = ['mvp', 'mva', 'mvv', 'mvfood', 'mvobj', 'mvpl', 'mvland', 'mvarch', 'mvcr', 'mvdiag'];
 function viewVideo() {
-  let h = `<h2>動画のプロンプト</h2><p class="lead">項目をタップして選ぶと、動画の生成（Gemini の動画・Gemini Omni など）に使える文になります。選ばなかった所は AI にまかせます。</p>`;
+  if (LASTVIEW !== 'prompt:video') { VD.step = 'what'; VD.q = ''; }
+  let h = `<h2>動画のプロンプト</h2><p class="lead">項目をタップして選ぶと、動画の生成（Gemini の動画・Gemini Omni など）に使える文になります。左の段（1 何を：用途と画風もここ）から順に選び、「次へ」で右へ進みます。選ばなかった所は AI にまかせます。</p>`;
   h += `<label class="f">作り方</label><div class="seg mode hs" role="group" aria-label="作り方">${D.vidhow.map(([k, l]) => `<button data-vhow="${k}" aria-pressed="${VD.how === k}">${esc(l)}</button>`).join('')}</div>`;
   if (VD.how === 'edit') {
     h += `<label class="f" for="ved_part">変えたい所</label><div class="chips" style="margin-bottom:6px">${D.videdit.map(k => `<button class="chip sm" data-vpart="${esc(k)}" aria-pressed="${VD.ed.part === k}">${esc(k)}</button>`).join('')}</div><input type="text" id="ved_part" value="${esc(VD.ed.part)}" placeholder="例：背景の車">`;
@@ -1052,8 +1054,8 @@ function imgClick(d, b) {
     ST.saved.unshift({ n: nm, t, d: today() }); ST.saved = ST.saved.slice(0, 50); save(); toast('保存しました'); return true;
   }
   if (d.imtr) { copy(trPrompt(d.imtr === 'v' ? buildVideo() : buildImage())); return true; }
-  if (d.immd) { IM.md = d.immd; IMV = []; saveIM(); render(true); return true; }
-  if (d.imkind) { if (kindOf() !== d.imkind) { imPush(); IM.s.kind = d.imkind; IMV = []; saveIM(); } render(true); return true; }
+  if (d.immd) { if (IM.md !== d.immd) IM.step = 'use'; IM.md = d.immd; IMV = []; saveIM(); render(true); return true; }
+  if (d.imkind) { if (kindOf() !== d.imkind) { imPush(); IM.s.kind = d.imkind; IM.step = 'use'; IMV = []; saveIM(); } render(true); return true; }
   if (d.im) {
     const [k, id] = d.im.split(':'); const g = IG(k); if (!g) return true; imPush();
     if (g.one) IM.s[k] = IM.s[k] === id ? '' : id; else IM.s[k] = toggleIn(IM.s[k], id);
@@ -1169,10 +1171,10 @@ function imgClick(d, b) {
   if (d.imupf) { IM.up.fix = toggleIn(IM.up.fix, d.imupf); saveIM(); b.setAttribute('aria-pressed', IM.up.fix.includes(d.imupf)); refreshImage(); return true; }
   if (d.imupk) { IM.up.keep = toggleIn(IM.up.keep, d.imupk); saveIM(); b.setAttribute('aria-pressed', IM.up.keep.includes(d.imupk)); refreshImage(); return true; }
   if (d.imups) { IM.up.size = IM.up.size === d.imups ? '' : d.imups; saveIM(); document.querySelectorAll('[data-imups]').forEach(x => x.setAttribute('aria-pressed', x.dataset.imups === IM.up.size)); refreshImage(); return true; }
-  if (d.imreset) { imPush(); IM.s = { kind: kindOf() }; IM.f = {}; IMV = []; IM.ed = { part: '', nw: '', keep: [] }; saveIM(); render(true); return true; }
+  if (d.imreset) { imPush(); IM.s = { kind: kindOf() }; IM.f = {}; IMV = []; IM.ed = { part: '', nw: '', keep: [] }; IM.step = 'use'; saveIM(); render(true); return true; }
   /* 動画 */
-  if (d.vhow) { VD.how = d.vhow; saveVD(); render(true); return true; }
-  if (d.vkind) { if (kindOf(VD.s) !== d.vkind) { vPush(); VD.s.kind = d.vkind; saveVD(); } render(true); return true; }
+  if (d.vhow) { if (VD.how !== d.vhow) VD.step = 'what'; VD.how = d.vhow; saveVD(); render(true); return true; }
+  if (d.vkind) { if (kindOf(VD.s) !== d.vkind) { vPush(); VD.s.kind = d.vkind; VD.step = 'what'; saveVD(); } render(true); return true; }
   if (d.vref) { VD.ref = toggleIn(VD.ref, d.vref); saveVD(); b.setAttribute('aria-pressed', VD.ref.includes(d.vref)); refreshVideoText(); return true; }
   if (d.vpart) { VD.ed.part = VD.ed.part === d.vpart ? '' : d.vpart; saveVD(); render(true); return true; }
   if (d.vm) {
@@ -1188,7 +1190,7 @@ function imgClick(d, b) {
   if (d.vundo) { const last = VDH.pop(); if (!last) return true; const o = JSON.parse(last); VD.s = o.s; VD.f = o.f; saveVD(); render(true); return true; }
   if (d.vst) { VD.q = ''; const q = $('#vq'); if (q) q.value = ''; goStep(d.vst, 'v'); return true; }
   if (d.vmode) { VD.mode = d.vmode; saveVD(); render(true); return true; }
-  if (d.vreset) { vPush(); VD.s = { kind: kindOf(VD.s) }; VD.f = {}; VD.ed = { part: '', nw: '' }; saveVD(); render(true); return true; }
+  if (d.vreset) { vPush(); VD.s = { kind: kindOf(VD.s) }; VD.f = {}; VD.ed = { part: '', nw: '' }; VD.step = 'what'; saveVD(); render(true); return true; }
   return false;
 }
 function imgInput(t) {
