@@ -2792,6 +2792,193 @@ IMG_PRESETS += [
 ]
 
 # =====================================================================
+# 第10版（2026-12-31 夜）：場面（こんな場面）・料理と飲み物・手のしぐさ・表情・ポーズ・仕事の拡充
+# =====================================================================
+def _divadd(k, label, opts):
+    """小見出し label の最後に opts を足す。小見出しがなければ、最後に新しく作る"""
+    g = _G[k]; _ext(k, opts); ids = [o[0] for o in opts]
+    for x in ids: g['opts'] = [o for o in g['opts'] if o[0] != x]
+    byid = {o[0]: o for o in opts}
+    if label in (g.get('div') or {}).values():
+        cur, last = None, None
+        for i, o in enumerate(g['opts']):
+            if o[0] in g['div']: cur = g['div'][o[0]]
+            if cur == label: last = i
+        for j, x in enumerate(ids): g['opts'].insert(last + 1 + j, byid[x])
+    else:
+        g.setdefault('div', {})[ids[0]] = label; g['opts'] += [byid[x] for x in ids]
+S_ = lambda i, l, ja, en, tg: [i, l, ja + ('場面' if ja[-1] in 'るたいう' else 'の場面'), 'a scene of ' + en, tg]
+_divadd('scene', '仕事・学び', [
+  S_('sc_deal', '商談', 'お客さまと商談をしている', 'a business negotiation with a client', 'business meeting with client'),
+  S_('sc_online', 'オンラインの打ち合わせ', 'パソコンでオンラインの打ち合わせをしている', 'an online video meeting on a laptop', 'online video meeting'),
+  S_('sc_phonecall', '電話で対応する', 'デスクで電話の対応をしている', 'handling a phone call at a desk', 'phone call at desk'),
+  S_('sc_chorei', '朝礼', '朝礼で話を聞いている', 'a morning team briefing', 'morning briefing'),
+  S_('sc_newhire', '新人のあいさつ', '新しく入った人が職場であいさつをしている', 'a new employee introducing themselves to the team', 'new employee greeting'),
+  S_('sc_expo', '展示会で説明する', '展示会のブースで来た人に説明している', 'explaining products to visitors at a trade show booth', 'trade show explanation'),
+  S_('sc_open', '開店の準備', '店の開店の準備をしている', 'preparing a shop before opening', 'shop opening preparation'),
+  S_('sc_inspect', '点検する', '現場で設備を点検している', 'inspecting equipment on site', 'equipment inspection'),
+  S_('sc_lab', '研究・実験', '研究室で実験をしている', 'conducting an experiment in a lab', 'lab experiment'),
+  S_('sc_teach', '授業をする', '先生として授業をしている', 'teaching a class as an instructor', 'teaching a class'),
+  S_('sc_chefwork', '厨房で調理する', '厨房で料理を作っている', 'cooking in a professional kitchen', 'professional kitchen cooking'),
+  S_('sc_deliver', '配達する', '荷物を配達している', 'delivering packages', 'package delivery'),
+  S_('sc_farmwork', '畑仕事', '畑で作物の世話をしている', 'tending crops in a field', 'farm work'),
+  S_('sc_break', '休憩室で一息', '休憩室でひと息ついている', 'taking a short break in a break room', 'break room'),
+  S_('sc_overtime', '夜のオフィス', '夜のオフィスで仕事を続けている', 'working late in an office at night', 'working late'),
+  S_('sc_biztrip', '出張', '出張で移動している', 'traveling on a business trip', 'business trip'),
+  S_('sc_lang', '語学の勉強', '語学の勉強をしている', 'studying a foreign language', 'language study'),
+  S_('sc_coding', 'プログラミング', 'パソコンでプログラムを書いている', 'writing code on a computer', 'coding')])
+_divadd('scene', '暮らし', [
+  S_('sc_coffee', '朝のコーヒー', '朝のコーヒーを楽しんでいる', 'enjoying a morning coffee', 'morning coffee'),
+  S_('sc_laundry', '洗濯物をたたむ', '洗濯物をたたんでいる', 'folding laundry at home', 'folding laundry'),
+  S_('sc_skincare', '寝る前のスキンケア', '寝る前にスキンケアをしている', 'doing a skincare routine before bed', 'skincare routine'),
+  S_('sc_pet', 'ペットと遊ぶ', 'ペットと遊んでいる', 'playing with a pet', 'playing with pet'),
+  S_('sc_dogwalk', '犬の散歩', '犬の散歩をしている', 'walking a dog', 'dog walking'),
+  S_('sc_family', '家族でごはん', '家族で食卓をかこんでいる', 'a family meal around the table', 'family dinner'),
+  S_('sc_water', '植物に水やり', '植物に水をやっている', 'watering plants', 'watering plants'),
+  S_('sc_parcel', '荷物を受けとる', '玄関で荷物を受けとっている', 'receiving a package at the door', 'receiving package'),
+  S_('sc_meetup', '待ち合わせ', '駅前で待ち合わせをしている', 'waiting to meet someone in front of a station', 'waiting to meet'),
+  S_('sc_rainshelter', '雨宿り', '軒下で雨宿りをしている', 'sheltering from the rain under an awning', 'sheltering from rain'),
+  S_('sc_diary', '日記を書く', '日記を書いている', 'writing in a diary', 'writing diary'),
+  S_('sc_phonetime', 'スマホを見る', 'スマホを見てくつろいでいる', 'relaxing while looking at a smartphone', 'looking at smartphone')])
+_divadd('scene', 'おでかけ・行事', [
+  S_('sc_airport', '空港で出発を待つ', '空港で出発を待っている', 'waiting for a flight at the airport', 'airport waiting'),
+  S_('sc_drive', 'ドライブ', 'ドライブを楽しんでいる', 'enjoying a drive', 'road trip drive'),
+  S_('sc_amuse', '遊園地', '遊園地で遊んでいる', 'having fun at an amusement park', 'amusement park'),
+  S_('sc_aquarium', '水族館', '水族館を見てまわっている', 'strolling through an aquarium', 'aquarium visit'),
+  S_('sc_streetfood', '食べ歩き', '屋台や店で食べ歩きをしている', 'trying street food while strolling', 'street food tour'),
+  S_('sc_thrift', '古着屋めぐり', '古着屋をめぐっている', 'browsing vintage clothing shops', 'thrift shopping'),
+  S_('sc_nightview', '夜景を見る', '夜景を見ている', 'looking out over a city night view', 'night view'),
+  S_('sc_stars', '星を見る', '星空を見上げている', 'stargazing under the night sky', 'stargazing'),
+  S_('sc_autumn', '紅葉狩り', '紅葉を楽しんでいる', 'enjoying autumn leaves', 'autumn leaves viewing'),
+  S_('sc_berry', 'いちご狩り', 'いちご狩りをしている', 'picking strawberries at a farm', 'strawberry picking'),
+  S_('sc_abroad', '海外旅行', '海外の街を旅している', 'traveling in a foreign city', 'traveling abroad'),
+  S_('sc_photospot', '写真スポットで撮る', '人気の写真スポットで写真を撮っている', 'taking photos at a popular photo spot', 'photo spot'),
+  S_('sc_halloween', 'ハロウィンの街', 'ハロウィンでにぎわう街を歩いている', 'walking through a festive Halloween street', 'halloween street'),
+  S_('sc_nye', '年越し', '年越しのカウントダウンをしている', 'counting down to the New Year', 'new year countdown'),
+  S_('sc_osechi', 'おせちを食べる', 'お正月におせち料理を食べている', 'eating osechi New Year dishes', 'osechi new year'),
+  S_('sc_welcome', '歓迎会・送別会', '職場の歓迎会や送別会をしている', 'a welcome or farewell party with coworkers', 'farewell party'),
+  S_('sc_newyearparty', '新年会・忘年会', '新年会や忘年会で乾杯している', 'toasting at a year-end or New Year party', 'year end party toast')])
+_divadd('scene', 'スポーツ', [
+  S_('sc_volley', 'バレーボール', 'バレーボールをしている', 'playing volleyball', 'volleyball'), S_('sc_tabletennis', '卓球', '卓球をしている', 'playing table tennis', 'table tennis'),
+  S_('sc_badminton', 'バドミントン', 'バドミントンをしている', 'playing badminton', 'badminton'), S_('sc_boulder', 'ボルダリング', 'ボルダリングをしている', 'bouldering on a climbing wall', 'bouldering'),
+  S_('sc_bowling', 'ボウリング', 'ボウリングをしている', 'bowling', 'bowling'), S_('sc_pilates', 'ピラティス', 'ピラティスをしている', 'doing pilates', 'pilates'),
+  S_('sc_esports', 'eスポーツ', 'eスポーツの大会でゲームをしている', 'competing in an esports tournament', 'esports tournament'),
+  S_('sc_watchgame', 'スポーツ観戦', 'スタジアムでスポーツを観戦している', 'watching a game at a stadium', 'watching sports at stadium')])
+_divadd('scene', '趣味・習いごと', [
+  S_('sc_cookclass', '料理教室', '料理教室で料理を習っている', 'learning to cook in a cooking class', 'cooking class'),
+  S_('sc_knit', '編み物', '編み物をしている', 'knitting', 'knitting'), S_('sc_bread', 'パン作り', 'パンを作っている', 'baking bread', 'baking bread'),
+  S_('sc_videoedit', '動画の編集', 'パソコンで動画を編集している', 'editing a video on a computer', 'video editing'),
+  S_('sc_bookclub', '読書会', '読書会で感想を話している', 'sharing thoughts at a book club', 'book club'),
+  S_('sc_workshop', 'ワークショップ', 'ワークショップで手を動かしている', 'taking part in a hands-on workshop', 'workshop'),
+  S_('sc_kitsuke', '着物の着付け', '着物を着付けている', 'being dressed in a kimono', 'kimono dressing')])
+_divadd('scene', '芸能・メディア・推し活', [
+  S_('sc_magazine', '雑誌の撮影', 'スタジオで雑誌の撮影をしている', 'a magazine photo shoot in a studio', 'magazine photo shoot'),
+  S_('sc_press', '記者会見・発表会', '記者会見や発表会でフラッシュを浴びている', 'a press conference with camera flashes', 'press conference'),
+  S_('sc_redcarpet', 'レッドカーペット', 'レッドカーペットを歩いている', 'walking the red carpet at a premiere', 'red carpet'),
+  S_('sc_stagegreet', '舞台あいさつ', '映画の舞台あいさつをしている', 'a stage greeting at a film premiere', 'stage greeting'),
+  S_('sc_tvstudio', 'テレビの収録', 'テレビ番組のスタジオで収録をしている', 'recording a TV show in a studio', 'tv studio recording'),
+  S_('sc_radio', 'ラジオの収録', 'ラジオのブースでマイクに向かって話している', 'speaking into a microphone in a radio booth', 'radio booth'),
+  S_('sc_mvshoot', 'ミュージックビデオの撮影', 'ミュージックビデオを撮影している', 'filming a music video', 'music video shoot'),
+  S_('sc_cmshoot', 'CM・広告の撮影', '広告の撮影現場で撮影している', 'a commercial shoot on set', 'commercial shoot'),
+  S_('sc_filmset', '映画の撮影現場', '映画の撮影現場にいる', 'being on a movie set', 'movie set'),
+  S_('sc_runway', 'ファッションショー', 'ファッションショーのランウェイを歩いている', 'walking the runway at a fashion show', 'fashion show runway'),
+  S_('sc_backstage', 'ライブの舞台裏', 'ライブの舞台裏で出番を待っている', 'waiting backstage before a live show', 'backstage'),
+  S_('sc_rehearsal', 'リハーサル', 'ステージでリハーサルをしている', 'rehearsing on stage', 'rehearsal'),
+  S_('sc_greenroom', '楽屋でヘアメイク', '楽屋でヘアメイクをしてもらっている', 'getting hair and makeup done in a dressing room', 'dressing room hair and makeup'),
+  S_('sc_interviewed', '取材を受ける', 'インタビューの取材を受けている', 'being interviewed by a reporter', 'being interviewed'),
+  S_('sc_location', '番組のロケ', '番組のロケで街を歩いている', 'filming a TV segment on location in the city', 'tv location shoot'),
+  S_('sc_signing', 'サイン会', 'サイン会でサインをしている', 'signing autographs at a signing event', 'autograph signing'),
+  S_('sc_fanmeet', 'ファンミーティング', 'ファンミーティングで話している', 'talking at a fan meeting event', 'fan meeting'),
+  S_('sc_merch', 'ライブの物販', 'ライブ会場の物販に並んでいる', 'lining up at a concert merchandise booth', 'concert merch line'),
+  S_('sc_oshibday', '推しの誕生日を祝う', '推しの色でかざって誕生日を祝っている', 'celebrating a favorite performer\'s birthday with decorations in their color', 'fan birthday celebration'),
+  S_('sc_ensei', '遠征の旅', 'ライブに行くために遠くまで旅している', 'traveling far to attend a concert', 'concert trip')])
+_divadd('scene', '人生の節目', [
+  S_('sc_pass', '合格を喜ぶ', '試験の合格を喜んでいる', 'celebrating passing an exam', 'celebrating passing exam'),
+  S_('sc_offer', '内定の知らせ', '内定の知らせを受けて喜んでいる', 'rejoicing at receiving a job offer', 'job offer joy'),
+  S_('sc_firstday', '初出勤', '初出勤の日に職場に向かっている', 'heading to work on the first day of a new job', 'first day at work'),
+  S_('sc_gradu', '大学の卒業式', '大学の卒業式で、はかま姿で記念撮影をしている', 'a university graduation ceremony photo in hakama', 'university graduation hakama'),
+  S_('sc_propose', 'プロポーズ', 'プロポーズをしている', 'a marriage proposal', 'marriage proposal'),
+  S_('sc_newhome', '新しい家', '新しい家の鍵を受けとっている', 'receiving the keys to a new home', 'new home keys'),
+  S_('sc_retire', '定年のお祝い', '定年退職を花束で祝われている', 'being celebrated with flowers at retirement', 'retirement celebration'),
+  S_('sc_kanreki', '還暦のお祝い', '還暦を家族に祝われている', 'a family celebrating a 60th birthday', '60th birthday celebration'),
+  S_('sc_golden', '金婚式', '金婚式を祝っている', 'celebrating a golden wedding anniversary', 'golden wedding anniversary')])
+_divadd('fdish', '丼・麺・鍋', [
+  ['fd_biangbiang', 'ビャンビャン麺', '辣油をかけた幅広のビャンビャン麺', 'wide hand-pulled biangbiang noodles topped with chili oil', 'biangbiang noodles'],
+  ['fd_malatang', '麻辣湯（マーラータン）', '好きな具を選んだピリ辛の麻辣湯', 'a bowl of spicy malatang soup with assorted toppings', 'malatang soup'],
+  ['fd_hotpot', '火鍋', '2種類のスープの火鍋', 'a bubbling Chinese hot pot with a spicy and a mild broth', 'chinese hot pot'],
+  ['fd_champon', 'ちゃんぽん', '野菜たっぷりのちゃんぽん', 'champon noodle soup loaded with vegetables and seafood', 'champon noodles'],
+  ['fd_jingisukan', 'ジンギスカン', '鉄なべで焼くジンギスカン', 'jingisukan, grilled lamb on a domed iron skillet', 'jingisukan grilled lamb']])
+_divadd('fdish', '洋食', [
+  ['fd_hayashi', 'ハヤシライス', 'ハヤシライス', 'hayashi rice with a rich demi-glace beef sauce', 'hayashi rice'],
+  ['fd_beefstew', 'ビーフシチュー', 'じっくり煮こんだビーフシチュー', 'a slow-cooked beef stew', 'beef stew']])
+_divadd('fdish', 'アジア・世界の料理', [
+  ['fd_kchicken', '韓国風フライドチキン', '甘辛いたれの韓国風フライドチキン', 'Korean fried chicken glazed in a sweet and spicy sauce', 'korean fried chicken'],
+  ['fd_tteok', 'トッポッキ', '赤いたれのトッポッキ', 'tteokbokki rice cakes in a red chili sauce', 'tteokbokki'],
+  ['fd_kimbap', 'キンパ', '切り口が見えるキンパ', 'sliced kimbap rolls showing colorful fillings', 'kimbap'],
+  ['fd_corndog', 'チーズハットグ', 'チーズがのびるハットグ', 'a Korean cheese corn dog with stretchy cheese', 'cheese corn dog'],
+  ['fd_kaoman', 'カオマンガイ', 'ゆで鶏をのせたカオマンガイ', 'khao man gai, poached chicken over fragrant rice', 'khao man gai'],
+  ['fd_falafel', 'ファラフェル', 'ファラフェルのピタサンド', 'a pita sandwich with falafel and fresh vegetables', 'falafel pita'],
+  ['fd_churrasco', 'シュラスコ', '串に刺した肉のシュラスコ', 'churrasco, grilled meat on large skewers', 'churrasco skewers']])
+_divadd('fdish', 'パン・朝ごはん', [
+  ['fd_fruitsando', 'フルーツサンド', '断面がきれいなフルーツサンド', 'a Japanese fruit sandwich with a neat cross-section', 'fruit sandwich'],
+  ['fd_onigirazu', 'おにぎらず', '具が見えるおにぎらず', 'onigirazu rice sandwiches showing the filling', 'onigirazu']])
+_divadd('fdish', 'ケーキ・洋菓子', [
+  ['fd_maritozzo', 'マリトッツォ', 'クリームをはさんだマリトッツォ', 'a maritozzo bun filled with whipped cream', 'maritozzo'],
+  ['fd_croffle', 'クロッフル', 'クロワッサン生地のクロッフル', 'a croffle, a croissant pressed in a waffle iron', 'croffle'],
+  ['fd_canele', 'カヌレ', '外がかりっとしたカヌレ', 'caneles with a dark caramelized crust', 'canele'],
+  ['fd_basque', 'バスクチーズケーキ', '表面を焦がしたバスクチーズケーキ', 'a Basque burnt cheesecake', 'basque burnt cheesecake'],
+  ['fd_pistachoco', 'ピスタチオのチョコ', 'ピスタチオクリームとカダイフ入りのチョコ', 'a chocolate bar filled with pistachio cream and crispy kataifi', 'pistachio kataifi chocolate'],
+  ['fd_gelato', 'ジェラート', 'カップに盛ったジェラート', 'scoops of gelato in a cup', 'gelato'],
+  ['fd_churros', 'チュロス', '砂糖をまぶしたチュロス', 'sugar-dusted churros', 'churros'],
+  ['fd_taiwancake', '台湾カステラ', 'ふわふわの台湾カステラ', 'a fluffy jiggly Taiwanese castella cake', 'taiwanese castella']])
+_divadd('fdish', '和菓子', [
+  ['fd_mitarashi', 'みたらし団子', 'みたらし団子', 'mitarashi dango skewers with sweet soy glaze', 'mitarashi dango'],
+  ['fd_zenzai', 'ぜんざい', '焼いた餅の入ったぜんざい', 'zenzai, sweet red bean soup with toasted mochi', 'zenzai'],
+  ['fd_ichigoame', 'いちご飴', 'つやつやのいちご飴', 'glossy candied strawberries on a stick', 'candied strawberries']])
+_divadd('fdish', '飲み物', [
+  ['fd_chai', 'チャイ', 'スパイスのきいたチャイ', 'a cup of spiced chai', 'masala chai'], ['fd_cocoa', 'ココア', 'マシュマロをのせたココア', 'hot cocoa topped with marshmallows', 'hot cocoa'],
+  ['fd_hojicha', 'ほうじ茶ラテ', 'ほうじ茶ラテ', 'a hojicha roasted green tea latte', 'hojicha latte'], ['fd_espresso', 'エスプレッソ', '小さなカップのエスプレッソ', 'an espresso in a small cup', 'espresso'],
+  ['fd_milktea', 'ミルクティー', 'あたたかいミルクティー', 'a cup of hot milk tea', 'milk tea'], ['fd_cola', 'コーラ', '氷の入ったコーラ', 'a glass of cola with ice', 'cola'],
+  ['fd_ramune', 'ラムネ', 'ビー玉入りのびんのラムネ', 'a bottle of ramune soda with a glass marble', 'ramune soda'], ['fd_amazake', '甘酒', 'あたたかい甘酒', 'a cup of warm amazake', 'amazake']])
+_divadd('fdish', 'お酒', [
+  ['fd_craftbeer', 'クラフトビール', '色のちがうクラフトビールの飲みくらべ', 'a flight of craft beers in different colors', 'craft beer flight'],
+  ['fd_umeshu', '梅酒', '氷の入った梅酒', 'umeshu plum wine on the rocks', 'umeshu']])
+_ext('hand', [
+  ['hd_fheart', '指ハート', '指でハートを作っている', 'making a small finger heart', 'finger heart'],
+  ['hd_cover', '口元に手', '笑いながら口元に手をそえている', 'covering the mouth with a hand while laughing', 'hand over mouth laughing'],
+  ['hd_ear', '髪を耳にかける', '髪を耳にかけている', 'tucking hair behind the ear', 'tucking hair behind ear'],
+  ['hd_glasses', 'めがねにふれる', 'めがねのふちに指をそえている', 'touching the frame of the glasses', 'touching glasses'],
+  ['hd_hat', '帽子のつばにふれる', '帽子のつばに手をそえている', 'touching the brim of the hat', 'touching hat brim'],
+  ['hd_tie', 'ネクタイを直す', 'ネクタイを直している', 'adjusting the necktie', 'adjusting necktie'],
+  ['hd_pray', '顔の前で手を合わせる', '顔の前で手を合わせている', 'hands pressed together in front of the face', 'hands together'],
+  ['hd_shh', 'しーっ（人さし指を口に）', '人さし指を口にあてている', 'a finger to the lips in a shh gesture', 'finger on lips'],
+  ['hd_beckon', '手招き', '片手で手招きしている', 'beckoning with one hand', 'beckoning'],
+  ['hd_ok', 'OK サイン', '指で OK サインをしている', 'making an OK hand sign', 'ok sign'],
+  ['hd_frame', '指でフレーム', '両手の指で四角いフレームを作っている', 'framing the view with the fingers of both hands', 'finger frame'],
+  ['hd_cupcheeks', '両手でほおを包む', '両手でほおを包んでいる', 'cupping the cheeks with both hands', 'hands on cheeks']])
+_ext('expr', [
+  ['e_bashful', '照れ笑い', '照れたように笑う', 'a bashful smile', 'bashful smile'], ['e_smug', 'ドヤ顔', '得意そうなドヤ顔', 'a smug, self-satisfied look', 'smug face'],
+  ['e_dreamy', 'うっとり', 'うっとりした表情', 'a dreamy, enchanted expression', 'dreamy expression'], ['e_vacant', 'ぼんやり', 'ぼんやりした表情', 'a vacant, absent-minded look', 'absent-minded'],
+  ['e_satisfied', '満足げ', '満足そうな表情', 'a satisfied expression', 'satisfied'], ['e_wistful', '切ない', '切ない表情', 'a wistful, bittersweet expression', 'wistful'],
+  ['e_tongue', '舌を少し出す', 'いたずらっぽく舌を少し出す', 'playfully sticking out the tip of the tongue', 'tongue out playful'],
+  ['e_crinkle', 'くしゃっと笑う', '目を細めてくしゃっと笑う', 'a scrunched-up laugh with crinkled eyes', 'crinkled eyes laugh'],
+  ['e_eyesclosed', '目を閉じて', '目を閉じて、おだやかな表情', 'eyes gently closed with a calm expression', 'eyes closed calm'],
+  ['e_nostalgic', 'なつかしそう', 'なつかしそうな表情', 'a nostalgic expression', 'nostalgic']])
+_divadd('pose', '立つ', [['p_tiptoe', '背伸び', 'つま先で背伸びしている', 'standing on tiptoe', 'on tiptoe'], ['p_spread', '両手を広げる', '両手を大きく広げている', 'spreading both arms wide', 'arms spread wide'],
+  ['p_railing', '手すりにもたれる', '手すりにもたれている', 'leaning on a railing', 'leaning on railing']])
+_divadd('pose', '座る・くつろぐ', [['p_seiza', '正座', '正座している', 'sitting formally in seiza', 'seiza'], ['p_crossleg', 'あぐら', 'あぐらをかいて座っている', 'sitting cross-legged on the floor', 'sitting cross-legged'],
+  ['p_chinrest', 'ほおづえ', 'テーブルでほおづえをついている', 'resting the chin on a hand at a table', 'chin resting on hand'], ['p_grass', '芝生に寝転ぶ', '芝生に寝転んで空を見ている', 'lying on the grass looking up at the sky', 'lying on grass']])
+_divadd('job', '教育・文化・表現', [
+  ['jb_hairmake', 'ヘアメイク', 'メイク道具のベルトをつけたヘアメイク', 'a hair and makeup artist with a makeup tool belt', 'hair and makeup artist'], ['jb_actor', '俳優', '台本を手にした俳優', 'an actor holding a script', 'actor'],
+  ['jb_comedian', 'お笑い芸人', 'センターマイクの前に立つお笑い芸人', 'a comedian standing at a stand microphone', 'comedian'], ['jb_talentmgr', '芸能マネージャー', 'スーツでスケジュール帳を持つ芸能マネージャー', 'a talent manager in a suit holding a schedule book', 'talent manager'],
+  ['jb_streamer', '配信者', 'ヘッドセットをつけた配信者', 'a live streamer wearing a headset', 'live streamer'], ['jb_vdirector', '映像ディレクター', 'モニターを見る映像ディレクター', 'a video director checking a monitor', 'video director'],
+  ['jb_lighting', '照明スタッフ', '黒い作業着の照明スタッフ', 'a lighting technician in black work clothes', 'lighting technician'], ['jb_soundeng', '音響スタッフ', 'ヘッドホンでミキサーをあつかう音響スタッフ', 'a sound engineer at a mixing console wearing headphones', 'sound engineer']])
+_G['scene']['t'] = '場面（こんな場面）'
+IMG_ALIAS.update({'sc_press': '会見 フラッシュ 芸能', 'sc_magazine': '撮影 雑誌 モデル 表紙', 'sc_redcarpet': '芸能 映画 プレミア', 'sc_tvstudio': 'テレビ 収録 芸能',
+  'sc_merch': '推し活 グッズ 物販', 'sc_oshibday': '推し活 推し 誕生日', 'sc_ensei': '推し活 遠征', 'sc_fanmeet': '推し活 ファンミ 芸能', 'sc_signing': '芸能 サイン',
+  'fd_malatang': 'マーラータン まーらーたん', 'fd_tteok': 'トッポギ', 'fd_pistachoco': 'ドバイ チョコ ピスタチオ', 'hd_fheart': 'ハート 指', 'hd_shh': 'しー 内緒', 'e_smug': 'どや', 'p_seiza': 'せいざ'})
+
+# =====================================================================
 # 選択肢の追加の記録（build/trends.json）：毎週の「人気の要素」の追加もここから入る
 # 項目の形は tools/trend_rules.md。新しい選択肢は ja があるもの（定義もここで足す）
 # =====================================================================
@@ -2812,5 +2999,5 @@ for _e in reversed(_TRF['items']):
             if _e.get('only') == 'm': _mo(_e['k'], [_e['id']])
             if _e.get('alias'): IMG_ALIAS[_e['id']] = _e['alias']
         assert any(o[0] == _e['id'] for o in _G[_e['k']]['opts']), ('trend id', _e)
-    IMG_TRENDS.insert(0, {x: _e[x] for x in ('k', 'id', 'preset', 'group', 'at', 'by', 'why', 'src') if x in _e})
+    IMG_TRENDS.insert(0, {x: _e[x] for x in ('k', 'id', 'preset', 'group', 'grow', 'at', 'by', 'why', 'src') if x in _e})
 IMG_TRENDS_UPDATED = _TRF.get('updated', '')

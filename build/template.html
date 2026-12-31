@@ -167,6 +167,16 @@ html[data-theme="dark"] .vt>button[aria-pressed="true"]::after{color:#15122b}
 .goffn{border-left:3px solid var(--acc);padding-left:8px}
 .entog{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;margin:8px 0 4px}
 .entog .mut{font-size:calc(12px*var(--z))}
+.olink{text-decoration:underline;text-decoration-color:var(--acc);text-decoration-thickness:1.5px;text-underline-offset:3px;cursor:pointer;border-radius:3px}
+.olink:hover,.olink:focus{background:color-mix(in srgb,var(--acc) 15%,transparent);outline:none}
+.olhint{font-size:calc(12px*var(--z));margin:4px 0 8px}
+.recent{display:flex;flex-direction:column;gap:4px;margin:4px 0 10px;padding:6px 10px;border:1px dashed var(--line);border-radius:12px}
+.recent>.mut{font-size:calc(12px*var(--z));font-weight:700}
+.recent .chip .mut{font-size:calc(11px*var(--z))}
+.sbc{border:1px solid var(--line);border-radius:12px;padding:8px 10px;margin:8px 0 0;background:var(--card)}
+.sbc .lab{margin:6px 0 2px}
+.sbc input{width:100%;margin-top:6px}
+#sbout{white-space:pre-wrap}
 .chk .score{font-size:calc(13px*var(--z));font-weight:700;color:var(--acc3)}
 .chkl{list-style:none;margin:6px 0 0;padding:0}
 .chkl li{display:flex;gap:8px;align-items:flex-start;padding:5px 0;border-top:1px solid var(--line)}
@@ -1118,7 +1128,7 @@ function uiBack() { if (HD > 0) { try { history.back(); return; } catch (e) {} }
 function savePT() { ST.pt = PT; save(); }
 function refreshText() { const o = $('#pout'); if (o) o.textContent = buildText(); const c = $('#pchk'); if (c) c.innerHTML = checkText(); }
 document.addEventListener('click', e => {
-  const b = e.target.closest('button, [data-ck]'); if (!b) return;
+  const b = e.target.closest('button, [data-ck], [data-olink]'); if (!b) return;
   const d = b.dataset;
   if (imgClick(d, b)) return;
   if (d.tab) return go(d.tab);

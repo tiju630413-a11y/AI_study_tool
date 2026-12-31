@@ -691,14 +691,14 @@ const PERV_EN = 'Keep the same person throughout, with the same face, hairstyle,
 /* ---------- 新着（人気の要素の追加） ---------- */
 const KEEPSTEP = { i: false, v: false }, NEWDAYS = 30;
 const TRUPD = D.trends[0], TRL = D.trends[1];
-const NEWD = {}; TRL.forEach(e => { const id = e.preset ? 'p:' + e.preset : e.group ? 'g:' + e.k : e.id; if (!NEWD[id] || NEWD[id] < e.at) NEWD[id] = e.at; });
+const NEWD = {}; TRL.forEach(e => { const id = e.preset ? 'p:' + e.preset : e.group ? (e.grow ? 'gg:' + e.k : 'g:' + e.k) : e.id; if (!NEWD[id] || NEWD[id] < e.at) NEWD[id] = e.at; });
 function jstToday() { return new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10); }
 function trAge(at) { return Math.round((Date.parse(jstToday()) - Date.parse(at)) / 864e5); }
 function isNew(id) { const a = NEWD[id]; return !!a && trAge(a) <= NEWDAYS; }
 const NWB = id => isNew(id) ? '<span class="nw" aria-label="新しく足した選択肢">NEW</span>' : '';
 const TRCAT = [['comp', '構図・撮り方', ['phone', 'shot', 'cam', 'angle', 'lens', 'dof', 'pos', 'shoot']], ['style', '画風・仕上げ', ['style', 'tone', 'mood', 'era', 'mat', 'istyle', 'post']],
   ['fash', 'ファッション', ['wtheme', 'job', 'top', 'outer', 'bottom', 'dress', 'shoes', 'legw', 'wcol', 'wpat', 'wmat', 'fit', 'acc']], ['hair', '髪・メイク', ['hlen', 'hstyle', 'harr', 'bang', 'htex', 'hcol', 'hcol2', 'hacc', 'makeup', 'nail', 'skin']],
-  ['pose', '表情・ポーズ・小物', ['expr', 'gaze', 'facing', 'pose', 'hand', 'item', 'inten', 'icol', 'ipat', 'pcase']], ['food', '料理・飲み物', ['fdish', 'fplate', 'fware', 'fstate', 'fprops']],
+  ['pose', '表情・ポーズ・小物', ['expr', 'gaze', 'facing', 'pose', 'hand', 'item', 'inten', 'icol', 'ipat', 'pcase']], ['scene', '場面', ['scene']], ['food', '料理・飲み物', ['fdish', 'fplate', 'fware', 'fstate', 'fprops']],
   ['place', '場所・季節', ['bg', 'event', 'season', 'time', 'weather', 'light', 'sky', 'ldir']], ['set', 'セット', []], ['other', 'そのほか', []]];
 function trCat(e) { if (e.preset) return 'set'; const c = TRCAT.find(x => x[2].includes(e.k)); return c ? c[0] : 'other'; }
 function trNewCount() { return TRL.filter(e => trAge(e.at) <= NEWDAYS).length; }
@@ -714,7 +714,7 @@ function trItem(e) {
   } else if (e.group) {
     const g = IG(e.k); if (!g || !g.opts) return '';
     const ct = (TRCAT.find(x => x[0] === trCat(e)) || [, 'そのほか'])[1];
-    name = '新しい項目：' + g.t; sub = `${ct}・選択肢 ${g.opts.length}個（${g.opts.slice(0, 4).map(o => o[1]).join('・')} など）`;
+    name = (e.grow ? '選択肢を増やした項目：' : '新しい項目：') + g.t; sub = `${ct}・選択肢 ${g.opts.length}個` + (e.grow ? '' : `（${g.opts.slice(0, 4).map(o => o[1]).join('・')} など）`);
     btn = `<button class="btn sm" data-truse="i:${esc(e.k)}:">画像の項目を見る</button>`;
   } else {
     const g = IG(e.k), o = g && g.opts.find(x => x[0] === e.id); if (!o) return '';
@@ -754,6 +754,69 @@ function trUse(ns, k, id) {
   return true;
 }
 function trJump(ns, k, id) { setTimeout(() => { const el = document.querySelector('[data-' + (ns === 'v' ? 'vm' : 'im') + '="' + k + ':' + id + '"]') || document.querySelector('[data-g="' + k + '"]'), app = $('#app'), pv = $('#ipv') || $('#vpv'); if (!el || !app) return; const top = (pv ? pv.getBoundingClientRect().bottom : app.getBoundingClientRect().top); app.scrollTop += el.getBoundingClientRect().top - top - Math.max(60, (app.clientHeight - (top - app.getBoundingClientRect().top)) / 3); }, 30); }
+/* ---------- できあがりの文から、その選択肢へ ---------- */
+function linkOut(ns) {
+  const V = ns === 'v', t = V ? buildVideo() : buildImage(), GG = V ? VG : IG, cand = [];
+  selItems(ns).filter(x => !x.off && !x.free).forEach(x => { const g = GG(x.k), o = g && g.opts && g.opts.find(y => y[0] === x.id); if (!o) return; [o[2], o[3], o[4], o[1]].forEach(p => { p = String(p || '').replace(/[。．.]$/, ''); if (p.length >= 2) cand.push([p, x.k, x.id]); }); });
+  cand.sort((a, b) => b[0].length - a[0].length);
+  const used = new Uint8Array(t.length), marks = [], done = new Set();
+  cand.forEach(([p, k, id]) => { if (done.has(k + ':' + id)) return; let i = t.indexOf(p); while (i >= 0) { let ok = true; for (let j = i; j < i + p.length; j++) if (used[j]) { ok = false; break; } if (ok) { used.fill(1, i, i + p.length); marks.push([i, i + p.length, k, id]); done.add(k + ':' + id); break; } i = t.indexOf(p, i + 1); } });
+  marks.sort((a, b) => a[0] - b[0]);
+  let h = '', pos = 0;
+  marks.forEach(([a, b, k, id]) => { h += esc(t.slice(pos, a)) + `<span class="olink" role="button" tabindex="0" data-olink="${ns}:${k}:${id}">${esc(t.slice(a, b))}</span>`; pos = b; });
+  return h + esc(t.slice(pos));
+}
+/* ---------- 最近使った選択肢 ---------- */
+function recentPush(ns, k, id) { const key = ns + '|' + k + ':' + id; ST.recent = [key].concat(arr(ST.recent).filter(x => x !== key)).slice(0, 60); save(); }
+function recentHTML(ns, gs) {
+  const V = ns === 'v', S = V ? VD.s : IM.s, kd = kindOf(S), ks = gs.map(g => g.k), out = [];
+  arr(ST.recent).forEach(x => { if (out.length >= 8 || !x.startsWith(ns + '|')) return; const [k, id] = x.slice(2).split(':'); if (!ks.includes(k)) return; const g = (V ? VG : IG)(k), o = g && g.opts && g.opts.find(y => y[0] === id); if (!o || arr(S[k]).includes(id) || optWhy(g, id, kd, S) || gWhy(g, S, V ? 'v' : 'i')) return; out.push([g, o]); });
+  if (!out.length) return '';
+  return `<div class="recent"><span class="mut">最近使った</span><div class="chips">${out.map(([g, o]) => `<button class="chip sm" data-${V ? 'vm' : 'im'}="${g.k}:${o[0]}" aria-pressed="false" title="${esc(g.t)}"><span class="mut">${esc(g.t.replace(/（[^）]*）/g, '').slice(0, 8))}：</span>${esc(o[1])}</button>`).join('')}</div></div>`;
+}
+/* ---------- 動画のカット割り ---------- */
+const SBROLE = [['intro', '場所と全体を見せる', 'establishing the setting and the whole scene'], ['start', '動き出す', 'the subject starts to move'], ['detail', '手元や小物を見せる', 'showing details such as hands and small items'],
+  ['face', '表情を見せる', 'showing the facial expression'], ['peak', 'いちばんの見せ場', 'the key moment of the video'], ['end', '全体を見せて終わる', 'ending on a wide view of the whole scene']];
+const SBMOVE = ['vm_static', 'vm_pan', 'vm_dolly', 'vm_out', 'vm_truck', 'vm_follow', 'vm_lead', 'vm_arc', 'vm_crane', 'vm_drone', 'vm_hand'];
+const SBAUTO = { 3: [['vh_wide', 'vm_dolly', 'intro'], ['vh_med', 'vm_truck', 'start'], ['vh_cu', 'vm_static', 'face']],
+  4: [['vh_wide', 'vm_drone', 'intro'], ['vh_full', 'vm_follow', 'start'], ['vh_ecu', 'vm_static', 'detail'], ['vh_cu', 'vm_dolly', 'face']],
+  5: [['vh_wide', 'vm_drone', 'intro'], ['vh_full', 'vm_lead', 'start'], ['vh_ecu', 'vm_static', 'detail'], ['vh_cu', 'vm_dolly', 'peak'], ['vh_wide', 'vm_out', 'end']] };
+function sbInit() {
+  if (!VD.sb || typeof VD.sb !== 'object') VD.sb = { on: false, n: 3, out: 'one', cuts: [] };
+  const sb = VD.sb; if (![3, 4, 5].includes(sb.n)) sb.n = 3; if (!['one', 'each'].includes(sb.out)) sb.out = 'one';
+  sb.cuts = arr(sb.cuts).filter(c => c && typeof c === 'object').slice(0, 5); while (sb.cuts.length < 5) sb.cuts.push({ shot: '', move: '', role: '', act: '', sec: 4 });
+  return sb;
+}
+function sbAuto() { const sb = sbInit(), per = Math.max(2, Math.round(8 / sb.n) * 2 / 2); SBAUTO[sb.n].forEach(([shot, move, role], i) => { const c = sb.cuts[i]; c.shot = shot; c.move = move; c.role = role; c.sec = sb.n === 5 ? 2 : sb.n === 4 ? 2 : 4; }); }
+function sbText() {
+  const sb = sbInit(), EN = VD.mode === 'en', cuts = sb.cuts.slice(0, sb.n), G1 = VG('vshot'), G2 = VG('vmove');
+  const S0 = VD.s; VD.s = Object.assign({}, S0); ['vshot', 'vmove', 'vcut', 'vlen', 'vcamspd'].forEach(k => delete VD.s[k]); let base; try { base = buildVideo(); } finally { VD.s = S0; }
+  const tot = cuts.reduce((a, c) => a + (+c.sec || 0), 0);
+  const line = (c, i) => {
+    const sh = G1.opts.find(o => o[0] === c.shot), mv = G2.opts.find(o => o[0] === c.move), r = SBROLE.find(x => x[0] === c.role), act = (c.act || '').trim();
+    if (EN) { const a1 = [sh && sh[3], r && r[2]].filter(Boolean).join(', '), m = mv ? String(mv[3]).replace(/\.+$/, '') + '.' : '', ac = act ? act.replace(/[。.]+$/, '') + '.' : ''; return `Shot ${i + 1} (about ${c.sec} s): ` + ([a1 ? a1.charAt(0).toUpperCase() + a1.slice(1) + '.' : '', m, ac].filter(Boolean).join(' ') || 'Continue the scene.'); }
+    const a = [sh && sh[2], r && r[1]].filter(Boolean).join('、');
+    return `カット${i + 1}（約${c.sec}秒）：${a ? a + '。' : ''}${mv ? mv[2] : ''}${act ? act + (/[。.]$/.test(act) ? '' : '。') : ''}` || `カット${i + 1}（約${c.sec}秒）：場面を続ける。`;
+  };
+  const keep = EN ? 'Keep the same person, outfit, art style and lighting in every shot, with natural transitions between shots.' : 'すべてのカットで、同じ人物・同じ服装・同じ画風と光を保ち、カットのつなぎを自然にする。';
+  if (sb.out === 'each') return cuts.map((c, i) => (EN ? `--- Shot ${i + 1} of ${sb.n} ---\n` : `--- カット${i + 1}（全${sb.n}カット）---\n`) + base + '\n' + line(c, i) + '\n' + keep).join('\n\n');
+  return base + '\n\n' + (EN ? `Shot list (${sb.n} shots, about ${tot} seconds in total):\n` : `カット割り（全${sb.n}カット・合計約${tot}秒）：\n`) + cuts.map(line).join('\n') + '\n' + keep;
+}
+function sbHTML() {
+  if (VD.how === 'edit') return '';
+  const sb = sbInit();
+  let h = `<div class="box sbx"><div class="row"><b style="flex:1">カット割り（3〜5カット）</b><button class="chip sm" data-sbon="1" aria-pressed="${sb.on}">カット割りで作る</button></div><p class="note" style="margin:4px 0 0">同じ人物・同じ画風のまま、いくつかのカットに分けた動画の文を作ります。ショットとカメラの動きは、カットごとに決めたものが使われます。</p>`;
+  if (!sb.on) return h + '</div>';
+  const G1 = VG('vshot'), G2 = VG('vmove');
+  h += `<div class="row" style="gap:6px;margin-top:8px;flex-wrap:wrap"><span class="mut">カットの数</span>${[3, 4, 5].map(n => `<button class="chip sm" data-sbn="${n}" aria-pressed="${sb.n === n}">${n}</button>`).join('')}<span style="flex:1"></span><button class="btn sm ghost" data-sbauto="1">おまかせで割る</button></div>`;
+  h += `<div class="row" style="gap:6px;margin-top:6px;flex-wrap:wrap"><span class="mut">文の形</span><button class="chip sm" data-sbout="one" aria-pressed="${sb.out === 'one'}">1本の動画にまとめる</button><button class="chip sm" data-sbout="each" aria-pressed="${sb.out === 'each'}">カットごとに分ける</button></div>`;
+  sb.cuts.slice(0, sb.n).forEach((c, i) => {
+    const ch = (f, list) => `<div class="chips">${list.map(([v, l]) => `<button class="chip sm" data-sbset="${i}|${f}|${v}" aria-pressed="${String(c[f]) === String(v)}">${esc(l)}</button>`).join('')}</div>`;
+    h += `<div class="sbc"><b>カット${i + 1}</b><p class="lab">役わり</p>${ch('role', SBROLE.map(r => [r[0], r[1]]))}<p class="lab">ショット</p>${ch('shot', G1.opts.map(o => [o[0], o[1]]))}<p class="lab">カメラの動き</p>${ch('move', SBMOVE.map(x => G2.opts.find(o => o[0] === x)).filter(Boolean).map(o => [o[0], o[1]]))}<p class="lab">長さ</p>${ch('sec', [[2, '約2秒'], [4, '約4秒'], [6, '約6秒'], [8, '約8秒']])}<input type="text" data-sbact="${i}" value="${esc(c.act || '')}" placeholder="このカットで起きること（例：改札を出て手を振る）" aria-label="カット${i + 1}で起きること"></div>`;
+  });
+  h += `<div class="row" style="margin-top:8px"><b style="flex:1">カット割りの文</b><button class="btn sm" data-copysb="1">コピー</button></div><div class="out" id="sbout">${esc(sbText())}</div><p class="note" style="margin:6px 0 0">${sb.out === 'each' ? '1カットずつ作る道具では、カットごとに作り、あとで編集でつなぎます。' : '長い動画を作れる道具では、1本の文として使います。合計の長さは、道具の上限に合わせます。'}2カット目からは、1カット目の最後の画面を「画像から動画」に使うと、つながりやすくなります。</p>`;
+  return h + '</div>';
+}
 function presetsHTML() { return presetBox(D.presets, IM.prc, 'imprc', 'impre', 'おすすめセット', 'i'); }
 function optSearchHTML(ns) {
   const V = ns === 'v', q = ((V ? VD.q : IM.q) || '').trim(), S = V ? VD.s : IM.s, kd = kindOf(S);
@@ -819,7 +882,7 @@ function imStepHTML() {
   else if (IM.step !== 'use' && IM.md === 'new' && isPerson()) h += perBar('i');
   h += partHTML(IM.step);
   const gs = st[2].map(IG).filter(g => gVis(g));
-  h += jumpHTML(gs, 'i');
+  h += jumpHTML(gs, 'i') + recentHTML('i', gs);
   gs.forEach(g => { h += groupHTML(g); });
   const steps = imSteps(), i = steps.findIndex(x => x[0] === IM.step);
   h += `<div class="row stepnav"><button class="btn ghost sm" data-imrand="1">この段をおまかせ</button><span style="flex:1"></span>${i > 0 ? `<button class="btn ghost sm" data-ist="${steps[i - 1][0]}">← 前へ</button>` : ''}<button class="btn sm" data-ist="${i < steps.length - 1 ? steps[i + 1][0] : 'out'}">${i < steps.length - 1 ? '次へ →' : 'できあがりへ →'}</button></div>`;
@@ -847,7 +910,7 @@ function imOut() {
   let h = `<div class="box warn"><p class="note" style="margin:0">性的な表現や、露出・体の線を強調する選択肢は入れていません。水着や体の線が出やすい衣装を選ぶと、「成人として、上品に、性的に強調しない」文が自動で入ります（おまかせでは選びません）。実在の人（有名人・知り合い）に似せる指定、子どもの指定、作家名・作品名・キャラクター名で似せる指定は入れていません。添付する画像は、自分で撮った・作った・使ってよいものだけにし、実在の人の写真は本人の同意を得てください。各サービスの規約と、会社のルールに従ってください。</p></div>`;
   h += `<label class="f">出力の形</label><div class="chips">${D.imgmodes.map(([k, l]) => `<button class="chip sm" data-immode="${k}" aria-pressed="${IM.mode === k}">${esc(l)}</button>`).join('')}</div>`;
   if (IM.mode === 'mj' && (IM.md === 'new' || IM.md === 'ref')) h += `<p class="lab">Midjourney の設定</p><div class="chips"><button class="chip sm" data-immjraw="1" aria-pressed="${!!IM.mjo.raw}">Raw（脚色を少なく）</button>${[['', '様式化：標準'], ['50', '少なめ（50）'], ['300', '多め（300）'], ['600', 'とても多め（600）']].map(([v, l]) => `<button class="chip sm" data-immjst="${v}" aria-pressed="${(IM.mjo.st || '') === v}">${l}</button>`).join('')}</div><p class="note">--stylize は 0〜1000（標準は100）。低いほどプロンプトどおり、高いほど Midjourney らしい絵に。解像度で「高い・とても高い」を選ぶと --hd がつきます。アニメ風の絵は、アニメ向けのモデル Niji 8 を選ぶのも手です。</p>`;
-  h += `<div class="sticky"><div class="row"><b style="flex:1">できあがり</b><button class="btn sm" data-copy="image">コピー</button><button class="btn sm ghost" data-savei="1">保存</button><button class="btn sm ghost" data-imreset="1">リセット</button></div></div><div class="out" id="iout">${esc(buildImage())}</div>`;
+  h += `<div class="sticky"><div class="row"><b style="flex:1">できあがり</b><button class="btn sm" data-copy="image">コピー</button><button class="btn sm ghost" data-savei="1">保存</button><button class="btn sm ghost" data-imreset="1">リセット</button></div></div><div class="out olk" id="iout">${linkOut('i')}</div><p class="mut olhint">下線の言葉をタップすると、その選択肢の所へ移って変えられます。</p>`;
   h += `<div id="itr">${trHTML('image')}</div>`;
   h += `<div id="ichk">${checkImage()}</div>`;
   if (IM.md === 'new' || IM.md === 'ref') {
@@ -879,7 +942,7 @@ function refreshIm() {
   app.scrollTop = y;
 }
 function refreshImage() {
-  const o = $('#iout'); if (o) o.textContent = buildImage();
+  const o = $('#iout'); if (o) { if (o.classList.contains('olk')) o.innerHTML = linkOut('i'); else o.textContent = buildImage(); }
   const c = $('#ichk'); if (c) c.innerHTML = checkImage();
   const tr = $('#itr'); if (tr) tr.innerHTML = trHTML('image');
   const n = $('#icnt'); if (n) n.textContent = imCount()[0];
@@ -988,7 +1051,7 @@ function vStepHTML() {
   const st = D.vidsteps.find(x => x[0] === VD.step); let h = appliedHTML('v');
   if (VD.step === 'what') h += trLink('v') + presetBox(D.vidpresets, VD.prc, 'vprc', 'vpre', 'おすすめセット', 'v') + personHTML('v') + partHTML('wear', 'v') + partHTML('hair', 'v');
   const gs = st[2].map(VG).filter(g => gVis(g, VD.s));
-  h += jumpHTML(gs, 'v');
+  h += jumpHTML(gs, 'v') + recentHTML('v', gs);
   gs.forEach(g => { h += vGroupHTML(g); });
   const steps = vSteps(), i = steps.findIndex(x => x[0] === VD.step), L = steps.length;
   h += `<div class="row stepnav"><button class="btn ghost sm" data-vrand="1">この段をおまかせ</button><span style="flex:1"></span>${i > 0 ? `<button class="btn ghost sm" data-vst="${steps[i - 1][0]}">← 前へ</button>` : ''}<button class="btn sm" data-vst="${i < L - 1 ? steps[i + 1][0] : 'out'}">${i < L - 1 ? '次へ →' : 'できあがりへ →'}</button></div>`;
@@ -998,7 +1061,8 @@ function vStepHTML() {
 function vOut() {
   let h = `<div class="box warn"><p class="note" style="margin:0">性的な表現や、露出・体の線を強調する選択肢は入れていません。水着や体の線が出やすい衣装には、「成人として、上品に」の文が自動で入ります。実在の人に似せる指定、子どもの指定、作家名・作品名・キャラクター名は入れていません。音や声も、実在の人に似せないでください。添付する画像と動画は、使ってよいものだけにしてください。</p></div>`;
   h += `<label class="f">出力の形</label><div class="chips">${D.vidmodes.map(([k, l]) => `<button class="chip sm" data-vmode="${k}" aria-pressed="${VD.mode === k}">${esc(l)}</button>`).join('')}</div>`;
-  h += `<div class="sticky"><div class="row"><b style="flex:1">できあがり</b><button class="btn sm" data-copy="video">コピー</button><button class="btn sm ghost" data-savev="1">保存</button><button class="btn sm ghost" data-vreset="1">リセット</button></div></div><div class="out" id="vout">${esc(buildVideo())}</div><div id="vtr">${trHTML('v')}</div><div id="vchk">${checkVideo()}</div>`;
+  h += `<div class="sticky"><div class="row"><b style="flex:1">できあがり</b><button class="btn sm" data-copy="video">コピー</button><button class="btn sm ghost" data-savev="1">保存</button><button class="btn sm ghost" data-vreset="1">リセット</button></div></div><div class="out olk" id="vout">${linkOut('v')}</div><p class="mut olhint">下線の言葉をタップすると、その選択肢の所へ移って変えられます。</p><div id="vtr">${trHTML('v')}</div><div id="vchk">${checkVideo()}</div>`;
+  h += sbHTML();
   if (VD.how !== 'edit') h += mySaveHTML('v');
   h += `<h3>書き方のコツ（Google の公式の資料から）</h3><ul class="srcl ks"><li>主題・動作・場面に加えて、カメラの位置と動き、構図、ピントとレンズ、雰囲気を書く。</li><li>音は別の文で書く。セリフはかぎかっこで、人物に「言う」とつける。</li><li>1つのショットにしたいときは「1つの続いたショットで、場面は切りかえない」と書く。</li><li>時間で動きを分けるときは「3秒後に」や [0-3秒] のように書く。</li><li>入れたくないものも、文の中に書く（Gemini Omni には negative prompt の設定がない）。</li><li>参照の画像は、最初のコマではなく見た目をそろえるために使う、と書き分ける。</li><li>直すときは、変える所をしぼって「ほかはそのまま」とつける。</li><li>長さ・解像度は道具でちがう。Gemini Omni 1.2 Flash は3〜15秒。1080p と 4K は、作ったあとに高画質にする。</li></ul><div class="chips">${['video', 'imgprompt', 'c2pa'].map(cardChip).join('')}</div>${srcList(['g_omni', 'g_omni12', 'g_video', 'g_veoguide', 'g_veo'])}`;
   return h;
@@ -1163,7 +1227,8 @@ function refreshVid() {
   app.scrollTop = y;
 }
 function refreshVideoText() {
-  const o = $('#vout'); if (o) o.textContent = buildVideo();
+  const o = $('#vout'); if (o) { if (o.classList.contains('olk')) o.innerHTML = linkOut('v'); else o.textContent = buildVideo(); }
+  const sbo = $('#sbout'); if (sbo) sbo.textContent = sbText();
   const c = $('#vchk'); if (c) c.innerHTML = checkVideo();
   const tr = $('#vtr'); if (tr) tr.innerHTML = trHTML('v');
   const n = $('#vcnt'); if (n) n.textContent = vCount()[0];
@@ -1175,6 +1240,13 @@ function vPush() { VDH.push(JSON.stringify({ s: VD.s, f: VD.f })); if (VDH.lengt
 function toggleIn(list, v) { const a = arr(list); return a.includes(v) ? a.filter(x => x !== v) : a.concat(v); }
 function imgClick(d, b) {
   if (!(d.impre || d.immy || d.impset || d.vpre || d.vmy || d.vpset || d.imper || d.vper || d.impervary || d.imprc || d.vprc || d.prexp || d.selshow || d.divf || d.jump || d.ist === 'out' || d.vst === 'out')) APPLIED = null;
+  if (d.olink) { const [ns, k, id] = d.olink.split(':'), st = (ns === 'v' ? D.vidsteps : D.imgsteps).find(x => x[2].includes(k)); if (!st) return true; if (ns === 'v') { VD.step = st[0]; saveVD(); } else { IM.step = st[0]; saveIM(); } render(true); trJump(ns, k, id); return true; }
+  if (d.sbon) { const sb = sbInit(); sb.on = !sb.on; if (sb.on && !sb.cuts.slice(0, sb.n).some(c => c.shot || c.move || c.role)) sbAuto(); saveVD(); render(true); return true; }
+  if (d.sbn) { const sb = sbInit(); sb.n = +d.sbn; if (!sb.cuts.slice(0, sb.n).some(c => c.shot || c.move || c.role) || confirm('おまかせのカット割りで入れなおしますか？（「キャンセル」なら、いまの内容を残します）')) sbAuto(); saveVD(); render(true); return true; }
+  if (d.sbout) { sbInit().out = d.sbout; saveVD(); render(true); return true; }
+  if (d.sbauto) { sbAuto(); saveVD(); render(true); toast('おまかせでカットを割りました'); return true; }
+  if (d.sbset) { const [i, f, v] = d.sbset.split('|'), c = sbInit().cuts[+i]; if (!c) return true; const val = f === 'sec' ? +v : v; c[f] = String(c[f]) === String(val) && f !== 'sec' ? '' : val; saveVD(); render(true); return true; }
+  if (d.copysb) { copy(sbText()); return true; }
   if (d.chkgo) { const [ns, st, k] = d.chkgo.split(':'); if (ns === 'v') { VD.step = st; saveVD(); } else { IM.step = st; saveIM(); } render(true); trJump(ns, k, ''); return true; }
   if (d.enshow) { ENSHOW = !ENSHOW; try { localStorage.setItem('ai_enshow', ENSHOW ? '1' : '0'); } catch (e) {} render(true); return true; }
   if (d.trgo) { V.pt = 'new'; V.xu = null; render(); return true; }
@@ -1203,6 +1275,7 @@ function imgClick(d, b) {
     } else imPush();
     if (g.one) IM.s[k] = IM.s[k] === id ? '' : id; else IM.s[k] = toggleIn(IM.s[k], id);
     if (!arr(IM.s[k]).length) delete IM.s[k];
+    if (!was) recentPush('i', k, id);
     saveIM(); refreshIm();
     if (pre.length) { const o = g.opts.find(x => x[0] === id); toast(pre.join('、') + `「${o ? o[1] : ''}」を選びました（「もどす」で元にもどせます）`); }
     return true;
@@ -1334,6 +1407,7 @@ function imgClick(d, b) {
     if (g.one) VD.s[k] = VD.s[k] === id ? '' : id;
     else { VD.s[k] = toggleIn(VD.s[k], id); if (k === 'vaudio') VD.s[k] = id === 'vo_none' && VD.s[k].includes('vo_none') ? ['vo_none'] : VD.s[k].filter(x => x !== 'vo_none' || id === 'vo_none'); }
     if (!arr(VD.s[k]).length) delete VD.s[k];
+    if (!was) recentPush('v', k, id);
     saveVD(); refreshVid(); return true;
   }
   if (d.vclr) { vPush(); delete VD.s[d.vclr]; saveVD(); refreshVid(); return true; }
@@ -1351,6 +1425,7 @@ function imgInput(t) {
   if (id === 'vq') { VD.q = t.value; const st = $('#vstep'); if (st) st.innerHTML = vStepHTML(); return true; }
   if (ds.prq) { const V = ds.prq === 'v'; if (V) VD.prq = t.value; else IM.prq = t.value; const el = $('#' + ds.prq + 'prl'); if (el) el.innerHTML = presetList(V ? D.vidpresets : D.presets, ds.prq, V ? VD.prc : IM.prc); return true; }
   if (ds.vf) { VD.f[ds.vf] = t.value; saveVD(); refreshVideoText(); return true; }
+  if (ds.sbact !== undefined) { const c = sbInit().cuts[+ds.sbact]; if (c) { c.act = t.value.slice(0, 120); saveVD(); const o = $('#sbout'); if (o) o.textContent = sbText(); } return true; }
   if (ds.imf) {
     IM.f[ds.imf] = t.value; saveIM();
     if (ds.imf === 'text') { const had = !!document.querySelector('[data-im^="font:"]'); if (had !== !!t.value.trim()) { const pos = t.selectionStart; refreshIm(); const n = document.querySelector('[data-imf="text"]'); if (n) { n.focus(); try { n.setSelectionRange(pos, pos); } catch (er) {} } return true; } }
@@ -1362,3 +1437,4 @@ function imgInput(t) {
   if (id === 'ved_nw') { VD.ed.nw = t.value; saveVD(); refreshVideoText(); return true; }
   return false;
 }
+document.addEventListener('keydown', e => { const t = e.target; if ((e.key === 'Enter' || e.key === ' ') && t && t.classList && t.classList.contains('olink')) { e.preventDefault(); t.click(); } });
