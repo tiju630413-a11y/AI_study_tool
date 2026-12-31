@@ -117,6 +117,13 @@ async def main():
           const b=document.querySelector('[data-impset="'+p.id+'"]'); if(!b){out.push('nobtn '+p.id);return;} b.click(); if(!partOn(p))out.push('notapplied '+p.id); const c=imConflicts(); if(c.length)out.push('cf '+p.id);
           ['gem','gemen','sd','mj','head'].forEach(m=>{IM.mode=m;const t=buildImage();if(/undefined|null|NaN|（）|、。|。、|、、|。。/.test(t))out.push('bad '+p.id+' '+m)});});IM.mode='gem';return [D.partsets.length,out]})()""")
         print('partsets', r)
+        r = await pg.evaluate("""(()=>{const out=[];let vs=0;PERX.forEach(p=>{IM.md='new';IM.s={kind:p.kind};IM.f={};IM.lock=[];IM.step='who';render(true);
+          const b=document.querySelector('[data-imper="'+p.id+'"]');if(!b){out.push('no card '+p.id);return}b.click();
+          if(!perOn(p,IM.s,false))out.push('not on '+p.id);if(PERK.some(k=>IG(k).rnd!==false&&!IM.lock.includes(k)))out.push('lock '+p.id);
+          ['gem','gemen','sd','mj','head'].forEach(m=>{IM.mode=m;const t=buildImage();if(/undefined|null|NaN|（）|、。|。、|、、|。。/.test(t))out.push('bad '+p.id+' '+m);if(m==='gem'&&!t.includes(PER_JA))out.push('no per '+p.id)});IM.mode='gem';
+          for(let i=0;i<15;i++){const w=perVary();if(!w){out.push('vary null '+p.id);break}vs++;if(!perOn(p,IM.s,false))out.push('vary changed '+p.id);if(arr(IM.s.wtheme).some(x=>CARE.has(x)))out.push('vary care '+p.id);const c=imConflicts(IM.s);if(c.length)out.push('vary conflict '+p.id+' '+c[0].slice(0,40))}});
+          IM.per=null;IM.lock=[];return [PERX.length,vs,[...new Set(out)]]})()""")
+        print('persons', r)
         await pg.evaluate("(()=>{IM.md='new';IM.s={kind:'kf'};IM.step='face';render(true)})()"); await pg.wait_for_timeout(120); await shot('partset_face'); bad['partset'] = await pg.evaluate(ovf)
         await pg.evaluate("(()=>{IM.s={kind:'kf'};IM.step='use';render(true)})()")
         hits = {}

@@ -2624,3 +2624,62 @@ IMG_PRESETS += [
   dict(id='pm_shopwin', c='life', name='ショーウィンドウに映る男性', s=dict(kind='km', purpose='pu_post', ar='a45', style='s_film', num='n1', age='g30', wtheme='wt_smart', outer='ot_chester', phone=['ph_shopwin', 'ph_friend'], expr='e_calm', gaze='gz_far', pose='p_walk', bg='b_city', time='t_blue', light='l_neon', tone='o_teal', mood=['m_cool'], real=['re_cam'])),
   dict(id='pm_timer', c='life', name='キャンプでタイマー撮影', s=dict(kind='km', purpose='pu_post', ar='a45', style='s_photo', num='n3', rel='rl_friend', age='g30', wtheme='wt_outdoor', phone=['ph_timer', 'ph_crop'], expr='e_laugh', pose='p_armsup', bg='b_camp', time='t_gold', light='l_back', shot='c_full', tone='o_warm', mood=['m_fun'], real=['re_cam'])),
 ]
+
+# =====================================================================
+# 第8版（2026-12-31）：人気の投稿の画像から読み取った、まだない要素
+# 体を強調する角度・制服風の組み合わせ・特定の人に似せるセット・既存のキャラクターは入れない
+# =====================================================================
+def _place(k, x, after):
+    """x の選択肢を after のすぐうしろへ動かす（小見出しは after と同じになる）"""
+    o = _G[k]['opts']; it = next(v for v in o if v[0] == x); o.remove(it)
+    o.insert(next(i for i, v in enumerate(o) if v[0] == after) + 1, it)
+_ext('acc', [['ac_earmuff', 'ファーのイヤーマフ', 'ふわふわのイヤーマフ', 'fluffy faux-fur earmuffs', 'fluffy earmuffs'],
+  ['ac_snood', 'ファーのスヌード', 'ふわふわのファーのスヌード', 'a fluffy faux-fur snood scarf', 'fluffy fur snood']])
+_ext('fit', [['fi_sleeve', '萌え袖', '袖を手の甲までのばした萌え袖', 'sweater sleeves pulled down over the hands', 'sleeves past wrists']])
+_ext('hand', [['hd_collar', 'えりもとに両手', 'マフラーやえりもとに両手を添えている', 'both hands resting at the collar near the chin', 'hands at collar'],
+  ['hd_dpeace', 'ほおの横で両手ピース', 'ほおの横で両手のピースサインをしている', 'making a double peace sign beside the cheeks', 'double peace sign']])
+_ext('pose', [['p_sidesit', '横ずわり', '足を横にくずして座っている', 'sitting on the ground with the legs folded to one side', 'sitting, legs folded to the side']])
+_place('pose', 'p_sidesit', 'p_floor')
+_ext('top', [['tp_collar', '丸襟のブラウス', 'レースの丸襟のブラウス', 'a blouse with a rounded lace collar', 'lace round collar blouse']])
+_fo('top', ['tp_collar'])
+_ext('wpat', [['wp_piping', 'ふちの色ちがい（パイピング）', 'ふちを別の色でふちどった配色', 'contrast piping along the edges', 'contrast piping']])
+_ext('wtheme', [['wt_sw_frillbk', 'フリルのビキニ', 'ふちにフリルのついたビキニ', 'a bikini with frilled edges', 'frilled bikini']])
+_place('wtheme', 'wt_sw_frillbk', 'wt_sw_frill')
+_fo('wtheme', ['wt_sw_frillbk'])
+IMG_CARE += ['wt_sw_frillbk']
+IMG_COS.append('wt_sw_frillbk')
+_ext('bg', [['b_illumist', 'イルミネーションの並木道', 'イルミネーションに包まれた並木道', 'on a tree-lined street wrapped in warm golden illuminations', 'illuminated tree-lined street, golden lights'],
+  ['b_pinkroom', 'ピンクでそろえた部屋', 'ぬいぐるみと壁の電球でかざった、ピンクでそろえた部屋', 'in a pastel-pink room decorated with plush toys and warm string lights', 'pastel pink room, plush toys, string lights']])
+_place('bg', 'b_illumist', 'b_neon')
+_place('bg', 'b_pinkroom', 'b_bedroom')
+_ext('makeup', [['mk_blushw', 'チークを広めに', '頬に広めにのせたピンクのチーク', 'soft pink blush swept broadly across the cheeks', 'pink blush across cheeks'],
+  ['mk_aegyo', '涙袋を強調', 'ふっくら見せた涙袋', 'softly emphasized under-eye puffiness (aegyo-sal)', 'aegyo sal'],
+  ['mk_circle', 'カラコン風の瞳', 'ふちのはっきりしたカラコン風の瞳', 'eyes with defined dark limbal rings, like circle lenses', 'circle lenses']])
+IMG_ALIAS.update({'ac_earmuff': '耳あて イヤーマフラー 冬', 'ac_snood': 'マフラー ファー 冬', 'fi_sleeve': 'もえそで 袖', 'hd_collar': 'マフラー えりもと',
+  'hd_dpeace': 'ダブルピース ピース', 'p_sidesit': '横座り すわる', 'tp_collar': '丸えり ピーターパンカラー 襟', 'wp_piping': 'パイピング ふちどり 配色',
+  'wt_sw_frillbk': '水着 ビキニ フリル', 'b_illumist': 'イルミネーション クリスマス 冬 夜', 'b_pinkroom': 'ピンク 部屋 かわいい 自撮り',
+  'mk_blushw': 'チーク 頬 量産型', 'mk_aegyo': '涙袋 なみだぶくろ', 'mk_circle': 'カラコン 瞳'})
+IMG_PRESETS += [
+  dict(id='pf_illumi', c='season', name='冬のイルミネーションで', s=dict(kind='kf', purpose='pu_post', ar='a45', style='s_photo', num='n1', age='g20b', hlen='hl_l', hcol='hc_dbr', wtheme='wt_fem', outer='ot_duffle', top=['tp_cable'], acc=['ac_earmuff', 'ac_snood'], fit=['fi_sleeve'], expr='e_smile', gaze='gz_cam', hand=['hd_collar'], pose='p_stand', bg='b_illumist', season='se_win', time='t_night', light='l_illumi', lens='z_85', dof='d_bokeh', mood=['m_cozy'])),
+  dict(id='pm_illumi', c='season', name='冬のイルミネーションを歩く男性', s=dict(kind='km', purpose='pu_post', ar='a45', style='s_photo', num='n1', age='g30', hlen='hl_s', hstyle=['hs_center'], wtheme='wt_smart', outer='ot_chester', top=['tp_knit'], acc=['ac_scarf'], expr='e_soft', gaze='gz_side', pose='p_walk', bg='b_illumist', season='se_win', time='t_night', light='l_illumi', lens='z_85', dof='d_bokeh')),
+  dict(id='pf_pinkroom', c='life', name='ピンクの部屋で0.5倍の自撮り', s=dict(kind='kf', purpose='pu_post', ar='a916', style='s_photo', num='n1', age='g20b', hlen='hl_l', wtheme='wt_ryosan', makeup=['mk_blushw', 'mk_aegyo'], phone=['ph_ultra', 'ph_phoneq'], expr='e_soft', gaze='gz_cam', hand=['hd_peace'], pose='p_selfie', bg='b_pinkroom', light='l_soft')),
+]
+
+# ---------------------------------------------------------------------
+# 同じ人物で作り続けるための「人物の例」（架空の人物。実在の人に似せるものではない）
+# s には、顔・髪・体の項目だけを入れる（服・表情・ポーズ・場所は入れない）
+# ---------------------------------------------------------------------
+PERSON_KEYS = ['age', 'region', 'height', 'build', 'shoulder', 'prop', 'posture', 'fshape', 'eye', 'brow', 'eyecol', 'nose', 'lips', 'skint', 'fmark', 'beard', 'glasses',
+               'hlen', 'hstyle', 'bang', 'htex', 'hcol', 'hcol2', 'makeup', 'skin']
+IMG_PERSONS = [
+  dict(id='pe_f1', g='f', name='明るい茶髪のセミロング', s=dict(age='g20a', region='rg_jp', height='ht_m', build='bd_slender', fshape='fs_oval', eye='ey_round', brow='br_nat', eyecol='ec_dbr', nose='ns_small', lips='lp_up', skint='st_light', hlen='hl_semi', hstyle=['hs_inner'], bang='bg_see', htex='tx_soft', hcol='hc_br', makeup=['mk_nat'], skin=['sk_glow'])),
+  dict(id='pe_f2', g='f', name='黒髪ショートのクールな人', s=dict(age='g20b', region='rg_jp', height='ht_t', build='bd_slim', fshape='fs_long', eye='ey_almond', brow='br_str', eyecol='ec_bk', nose='ns_high', lips='lp_thin', skint='st_fair', hlen='hl_s', hstyle=['hs_str'], bang='bg_side', htex='tx_silk', hcol='hc_bk', makeup=['mk_line'], skin=['sk_matte'])),
+  dict(id='pe_f3', g='f', name='やさしい雰囲気のボブ', s=dict(age='g30', region='rg_jp', height='ht_m', build='bd_avg', fshape='fs_round', eye='ey_down', brow='br_arch', eyecol='ec_lbr', nose='ns_round', lips='lp_full', skint='st_med', fmark=['fm_dimple'], hlen='hl_m', hstyle=['hs_wave'], bang='bg_cen', htex='tx_soft', hcol='hc_ash', makeup=['mk_cheek'], skin=['sk_pore'])),
+  dict(id='pe_f4', g='f', name='上品なロングの40代', s=dict(age='g40', region='rg_jp', height='ht_m', build='bd_slender', posture='po_str', fshape='fs_oval', eye='ey_dbl', brow='br_arch', eyecol='ec_dbr', nose='ns_high', lips='lp_full', skint='st_fair', hlen='hl_l', hstyle=['hs_wave'], bang='bg_none', htex='tx_shine', hcol='hc_dbr', makeup=['mk_brown'], skin=['sk_age'])),
+  dict(id='pe_f5', g='f', name='そばかすのある金髪', s=dict(age='g30', region='rg_eu', height='ht_t', build='bd_toned', fshape='fs_dia', eye='ey_almond', brow='br_nat', eyecol='ec_gr', nose='ns_high', lips='lp_wide', skint='st_light', fmark=['fm_freck'], hlen='hl_l', hstyle=['hs_natcurl'], bang='bg_side', htex='tx_soft', hcol='hc_blonde', makeup=['mk_light'], skin=['sk_pore'])),
+  dict(id='pe_m1', g='m', name='さわやかなセンター分け', s=dict(age='g20b', region='rg_jp', height='ht_t', build='bd_slender', fshape='fs_oval', eye='ey_dbl', brow='br_str', eyecol='ec_dbr', nose='ns_high', lips='lp_up', skint='st_light', beard='be_none', hlen='hl_s', hstyle=['hs_center'], bang='bg_cen', htex='tx_silk', hcol='hc_bk', skin=['sk_matte'])),
+  dict(id='pe_m2', g='m', name='がっしりした短髪', s=dict(age='g30', region='rg_jp', height='ht_t', build='bd_musc', shoulder=['sd_wide'], fshape='fs_square', eye='ey_almond', brow='br_bold', eyecol='ec_bk', nose='ns_wide', lips='lp_wide', skint='st_tan', beard='be_short', hlen='hl_vs', hstyle=['hs_fade'], bang='bg_none', htex='tx_matte', hcol='hc_bk', skin=['sk_tan'])),
+  dict(id='pe_m3', g='m', name='めがねの40代', s=dict(age='g40', region='rg_jp', height='ht_m', build='bd_avg', fshape='fs_long', eye='ey_hood', brow='br_nat', eyecol='ec_dbr', nose='ns_high', lips='lp_thin', skint='st_med', glasses='gl_thin', beard='be_stub', hlen='hl_s', hstyle=['hs_side'], bang='bg_side', htex='tx_soft', hcol='hc_dbr', hcol2='c2_gray', skin=['sk_age'])),
+  dict(id='pe_m4', g='m', name='白髪の60代', s=dict(age='g60', region='rg_jp', height='ht_m', build='bd_avg', posture='po_str', fshape='fs_oval', eye='ey_down', brow='br_thin', eyecol='ec_dbr', nose='ns_round', lips='lp_up', skint='st_med', fmark=['fm_line'], beard='be_gray', hlen='hl_s', hstyle=['hs_grayshort'], bang='bg_none', htex='tx_fine', hcol='hc_gr', skin=['sk_age'])),
+  dict(id='pe_m5', g='m', name='ツイストパーマの20代', s=dict(age='g20b', region='rg_af', height='ht_t', build='bd_ath', fshape='fs_oval', eye='ey_big', brow='br_bold', eyecol='ec_dbr', nose='ns_wide', lips='lp_full', skint='st_deep', beard='be_stub', hlen='hl_s', hstyle=['hs_twist'], bang='bg_none', htex='tx_coily', hcol='hc_bk', skin=['sk_glow'])),
+]

@@ -6,7 +6,7 @@ from src import S
 from cards import CATS, CARDS
 from prompt import ROLES, TASKS, READERS, FORMATS, LENS, TONES, CHECKS, TPL, TPL_SCENES
 from imgdata import (IMG, IMG_MODES, IMG_PRESETS, IMG_STEPS, IMG_SECS, IMG_EDIT_PARTS, IMG_EDIT_KEEP, IMG_REF_IMGS, IMG_REF_KEEP, IMG_UP_FIX, IMG_UP_KEEP, IMG_UP_SIZE,
-                     VID, VID_STEPS, VID_MODES, VID_HOW, VID_REF, VID_EDIT_PARTS, IMG_PRESET_CATS, VID_PRESETS, IMG_CARE, IMG_CARE_NG, IMG_COS, IMG_ALIAS, IMG_PARTSETS)
+                     VID, VID_STEPS, VID_MODES, VID_HOW, VID_REF, VID_EDIT_PARTS, IMG_PRESET_CATS, VID_PRESETS, IMG_CARE, IMG_CARE_NG, IMG_COS, IMG_ALIAS, IMG_PARTSETS, IMG_PERSONS, PERSON_KEYS)
 from world import TL, TL_AREAS, CASES, TOOLS, TOOLS_AT, TOOLS_PICK, SAFE, HOWTO
 from learn import MCQ, SKILLS, GLOSS
 from system import LEVELS, DOMAINS, FW_DSS, FW_AIL, FW_UN_DIM, FW_UN_LV, GK, GP, FW_SRC, GOALS, EX, CASES2, PROJ, KATA, COURSE2, OLD_COURSE
@@ -254,6 +254,24 @@ for p in IMG_PARTSETS:
             if p['g'] == 'f' and x in (g.get('mo') or []): err.append(('partset mo', p['id'], x))
         on = g.get('on')
         if on and ((p['g'] == 'f' and 'kf' not in on) or (p['g'] == 'm' and 'km' not in on)): err.append(('partset hidden', p['id'], k))
+_qid = set()
+for k in PERSON_KEYS:
+    if k not in _GG: err.append(('person key', k))
+for p in IMG_PERSONS:
+    if p['id'] in _qid: err.append(('person dup', p['id']))
+    _qid.add(p['id'])
+    if p['g'] not in ('f', 'm'): err.append(('person g', p['id']))
+    for k, v in p['s'].items():
+        g = _GG.get(k)
+        if k not in PERSON_KEYS or not g or not g.get('opts'): err.append(('person key', p['id'], k)); continue
+        ids = {o[0] for o in g['opts']}; vals = v if isinstance(v, list) else [v]
+        if bool(g.get('one')) == isinstance(v, list): err.append(('person one/multi', p['id'], k))
+        for x in vals:
+            if x not in ids or x in IMG_CARE: err.append(('person value', p['id'], k, x))
+            if p['g'] == 'm' and x in (g.get('fo') or []): err.append(('person fo', p['id'], x))
+            if p['g'] == 'f' and x in (g.get('mo') or []): err.append(('person mo', p['id'], x))
+        on = g.get('on')
+        if on and 'k' + p['g'] not in on: err.append(('person hidden', p['id'], k))
 for x in IMG_ALIAS:
     if not any(x in {o[0] for o in g.get('opts') or []} for g in IMG): err.append(('alias id', x))
 unused = set(S) - used
@@ -270,7 +288,7 @@ _xbad = [k for k in XV['kata'] for c in k[2] if c not in _cid]
 assert not _xbad, ('ex_vocab kata cards', _xbad)
 D = dict(ver=VER, checked=CHECKED, cats=CATS, cards=CARDS, src=S, roles=ROLES, tasks=TASKS, readers=READERS, formats=FORMATS, lens=LENS, tones=TONES,
          checks=CHECKS, tpl=TPL, scenes=TPL_SCENES, img=IMG, imgmodes=IMG_MODES, presets=IMG_PRESETS, imgsteps=IMG_STEPS, imgsecs=IMG_SECS, imgedit=[IMG_EDIT_PARTS, IMG_EDIT_KEEP], imgref=[IMG_REF_IMGS, IMG_REF_KEEP], imgup=[IMG_UP_FIX, IMG_UP_KEEP, IMG_UP_SIZE],
-         vid=VID, vidsteps=VID_STEPS, vidmodes=VID_MODES, presetcats=IMG_PRESET_CATS, vidpresets=VID_PRESETS, care=[IMG_CARE, IMG_CARE_NG, IMG_COS], alias=IMG_ALIAS, partsets=IMG_PARTSETS, vidhow=VID_HOW, vidref=VID_REF, videdit=VID_EDIT_PARTS, tl=TL, tlareas=TL_AREAS, cases=CASES, tools=TOOLS, toolsat=TOOLS_AT,
+         vid=VID, vidsteps=VID_STEPS, vidmodes=VID_MODES, presetcats=IMG_PRESET_CATS, vidpresets=VID_PRESETS, care=[IMG_CARE, IMG_CARE_NG, IMG_COS], alias=IMG_ALIAS, partsets=IMG_PARTSETS, persons=[PERSON_KEYS, IMG_PERSONS], vidhow=VID_HOW, vidref=VID_REF, videdit=VID_EDIT_PARTS, tl=TL, tlareas=TL_AREAS, cases=CASES, tools=TOOLS, toolsat=TOOLS_AT,
          pick=TOOLS_PICK, safe=SAFE, howto=HOWTO, course=COURSE, mcq=MCQ, skills=SKILLS, gloss=GLOSS,
          levels=LEVELS, domains=DOMAINS, fw=dict(dss=FW_DSS, ail=FW_AIL, undim=FW_UN_DIM, unlv=FW_UN_LV, gk=GK, gp=GP, src=FW_SRC),
          goals=[dict(dom=k[0], lv=k[1], **v) for k, v in GOALS.items()], ex=EX, cs=CASES2, pj=PROJ, kata=KATA, oldcourse=OLD_COURSE, xv=XV)
