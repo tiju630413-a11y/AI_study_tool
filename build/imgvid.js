@@ -63,12 +63,20 @@ function saveIM() { ST.im = IM; save(); }
 function kindOf(S) { return (S || IM.s).kind || 'kp'; }
 function isPerson(S) { return PKS.includes(kindOf(S)); }
 const CARE = new Set(D.care[0]), CARENG = D.care[1], COS = new Set(D.care[2] || []), ALIAS = D.alias || {};
-function isCare(S) { const kd = kindOf(S), g = IG('wtheme'); return PKS.includes(kd) && arr((S || IM.s).wtheme).some(x => CARE.has(x) && !(kd === 'km' && g.fo && g.fo.includes(x)) && !(kd === 'kf' && g.mo && g.mo.includes(x))); }
+function careW(S) { const kd = kindOf(S), g = IG('wtheme'); return PKS.includes(kd) && arr((S || IM.s).wtheme).some(x => CARE.has(x) && !(kd === 'km' && g.fo && g.fo.includes(x)) && !(kd === 'kf' && g.mo && g.mo.includes(x))); }
+function isCare(S) { return careW(S) || (PKS.includes(kindOf(S)) && arr((S || IM.s).bg).some(x => CARE.has(x))); }
+function careNGLabs(S) { const L = []; Object.entries(CARENG).forEach(([k, ids]) => { const g = IG(k); arr(S[k]).forEach(x => { if (ids.includes(x)) { const o = g && g.opts.find(y => y[0] === x); if (o) L.push(o[1]); } }); }); return L; }
+function careNGNote(g, S) {
+  let h = '';
+  if (g.k === 'wtheme' && careNG(S)) h += `<p class="note gnote">水着や一部の衣装は、「${careNGLabs(S).map(esc).join('」「')}」を選んでいるときは選べません。そちらを変えると出ます。</p>`;
+  if (CARENG[g.k] && careW(S)) { const hid = CARENG[g.k].map(x => (g.opts.find(o => o[0] === x) || [])[1]).filter(Boolean); if (hid.length) h += `<p class="note gnote">「${hid.map(esc).join('」「')}」は、水着や一部の衣装を選んでいるときは出しません。</p>`; }
+  return h;
+}
 function careNG(S) { return Object.entries(CARENG).some(([k, ids]) => arr(S[k]).some(x => ids.includes(x))); }
 function optOK(g, id, kd, S) {
   const S0 = S || IM.s;
   if (g.k === 'wtheme' && CARE.has(id) && !arr(S0.wtheme).includes(id) && careNG(S0)) return false;
-  if (CARENG[g.k] && CARENG[g.k].includes(id) && isCare(S0)) return false;
+  if (CARENG[g.k] && CARENG[g.k].includes(id) && careW(S0)) return false;
   if (kd === 'km' && g.fo && g.fo.includes(id)) return false;
   if (kd === 'kf' && g.mo && g.mo.includes(id)) return false;
   if (!PKS.includes(kd) && PONLY[g.k] && PONLY[g.k].includes(id)) return false;
@@ -428,7 +436,9 @@ function imConflicts(S0) {
   if (is('wtheme', [...COS]) && has('job')) out.push('衣装・水着と、職業の服が両方入っています。どちらか一方にすると服がまざりません。');
   if (is('wtheme', [...COS]) && (has('dress') || has('bottom'))) out.push('衣装・水着と、ワンピースやボトムスの指定が重なっています。どちらかにすると伝わりやすくなります。');
   if (is('wtheme', SW.filter(x => x !== 'wt_sw_trunks' && x !== 'wt_sw_shorts')) && (has('top') || has('outer'))) out.push('水着の上にトップスや上着を選んでいます。はおるなら「水着とラッシュパーカー」「水着と T シャツ」も使えます。');
-  if (isCare(S) && is('scene', ['sc_meet', 'sc_present', 'sc_train', 'sc_interview', 'sc_remote'])) out.push('仕事の場面と衣装が合っていません。衣装に合う場面を選ぶと伝わりやすくなります。');
+  if ((has('icol') || has('ipat')) && !(has('item') || has('acc') || has('hacc') || has('pcase'))) out.push('小物の色や柄は、「持ち物・小物」「身につけるもの」「髪飾り」「スマホケース」のどれかを選ぶと、何の色なのかが伝わります。');
+  if (has('pcase') && !(is('item', ['i_phone']) || is('phone', ['ph_mirror', 'ph_mirrorfull', 'ph_elevator', 'ph_shopwin', 'ph_facehide', 'ph_hand', 'ph_stick']))) out.push('スマホケースは、スマホが写るとき（鏡越しの自撮り・手元だけ・持ち物のスマホなど）に写ります。');
+  if (careW(S) && is('scene', ['sc_meet', 'sc_present', 'sc_train', 'sc_interview', 'sc_remote'])) out.push('仕事の場面と衣装が合っていません。衣装に合う場面を選ぶと伝わりやすくなります。');
   return out;
 }
 /* ---------- 画面 ---------- */
@@ -634,14 +644,14 @@ const PERV_EN = 'Keep the same person throughout, with the same face, hairstyle,
 /* ---------- 新着（人気の要素の追加） ---------- */
 const KEEPSTEP = { i: false, v: false }, NEWDAYS = 30;
 const TRUPD = D.trends[0], TRL = D.trends[1];
-const NEWD = {}; TRL.forEach(e => { const id = e.preset ? 'p:' + e.preset : e.id; if (!NEWD[id] || NEWD[id] < e.at) NEWD[id] = e.at; });
+const NEWD = {}; TRL.forEach(e => { const id = e.preset ? 'p:' + e.preset : e.group ? 'g:' + e.k : e.id; if (!NEWD[id] || NEWD[id] < e.at) NEWD[id] = e.at; });
 function jstToday() { return new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10); }
 function trAge(at) { return Math.round((Date.parse(jstToday()) - Date.parse(at)) / 864e5); }
 function isNew(id) { const a = NEWD[id]; return !!a && trAge(a) <= NEWDAYS; }
 const NWB = id => isNew(id) ? '<span class="nw" aria-label="新しく足した選択肢">NEW</span>' : '';
-const TRCAT = [['comp', '構図・撮り方', ['phone', 'shot', 'cam', 'angle', 'lens', 'dof', 'pos', 'shoot']], ['style', '画風・仕上げ', ['style', 'tone', 'mood', 'era', 'mat', 'istyle']],
+const TRCAT = [['comp', '構図・撮り方', ['phone', 'shot', 'cam', 'angle', 'lens', 'dof', 'pos', 'shoot']], ['style', '画風・仕上げ', ['style', 'tone', 'mood', 'era', 'mat', 'istyle', 'post']],
   ['fash', 'ファッション', ['wtheme', 'job', 'top', 'outer', 'bottom', 'dress', 'shoes', 'legw', 'wcol', 'wpat', 'wmat', 'fit', 'acc']], ['hair', '髪・メイク', ['hlen', 'hstyle', 'harr', 'bang', 'htex', 'hcol', 'hcol2', 'hacc', 'makeup', 'nail', 'skin']],
-  ['pose', '表情・ポーズ・小物', ['expr', 'gaze', 'facing', 'pose', 'hand', 'item', 'inten']], ['food', '料理・飲み物', ['fdish', 'fplate', 'fware', 'fstate', 'fprops']],
+  ['pose', '表情・ポーズ・小物', ['expr', 'gaze', 'facing', 'pose', 'hand', 'item', 'inten', 'icol', 'ipat', 'pcase']], ['food', '料理・飲み物', ['fdish', 'fplate', 'fware', 'fstate', 'fprops']],
   ['place', '場所・季節', ['bg', 'event', 'season', 'time', 'weather', 'light', 'sky', 'ldir']], ['set', 'セット', []], ['other', 'そのほか', []]];
 function trCat(e) { if (e.preset) return 'set'; const c = TRCAT.find(x => x[2].includes(e.k)); return c ? c[0] : 'other'; }
 function trNewCount() { return TRL.filter(e => trAge(e.at) <= NEWDAYS).length; }
@@ -654,6 +664,11 @@ function trItem(e) {
   if (e.preset) {
     const p = D.presets.find(x => x.id === e.preset); if (!p) return '';
     name = p.name; sub = 'おすすめセット（画像）'; btn = `<button class="btn sm" data-trpre="${esc(p.id)}">セットを入れる</button>`;
+  } else if (e.group) {
+    const g = IG(e.k); if (!g || !g.opts) return '';
+    const ct = (TRCAT.find(x => x[0] === trCat(e)) || [, 'そのほか'])[1];
+    name = '新しい項目：' + g.t; sub = `${ct}・選択肢 ${g.opts.length}個（${g.opts.slice(0, 4).map(o => o[1]).join('・')} など）`;
+    btn = `<button class="btn sm" data-truse="i:${esc(e.k)}:">画像の項目を見る</button>`;
   } else {
     const g = IG(e.k), o = g && g.opts.find(x => x[0] === e.id); if (!o) return '';
     const vk = D.vidsteps.some(st => st[2].includes(e.k)), only = arr(g.fo).includes(e.id) ? '（女性）' : arr(g.mo).includes(e.id) ? '（男性）' : '';
@@ -677,17 +692,17 @@ function viewNew() {
   return h;
 }
 function trUse(ns, k, id) {
-  const isV = ns === 'v', g = isV ? VG(k) : IG(k), o = g && g.opts && g.opts.find(x => x[0] === id); if (!o) return false;
+  const isV = ns === 'v', g = isV ? VG(k) : IG(k), o = g && g.opts && g.opts.find(x => x[0] === id); if (!g || !g.opts || (id && !o)) return false;
   const S = isV ? VD.s : IM.s; if (isV) vPush(); else imPush();
   let kd = kindOf(S); const on = g.on;
   if (arr(g.fo).includes(id) && kd !== 'kf') kd = 'kf'; else if (arr(g.mo).includes(id) && kd !== 'km') kd = 'km';
   if (on && !on.includes(kd)) kd = on.includes('kp') ? 'kp' : on[0];
   S.kind = kd;
-  if (g.one) S[k] = id; else S[k] = Array.from(new Set(arr(S[k]).concat([id])));
+  if (id) { if (g.one) S[k] = id; else S[k] = Array.from(new Set(arr(S[k]).concat([id]))); }
   const st = (isV ? D.vidsteps : D.imgsteps).find(x => x[2].includes(k));
   if (isV) { if (VD.how === 'edit') VD.how = 'text'; VD.step = st ? st[0] : 'what'; KEEPSTEP.v = true; saveVD(); }
   else { if (IM.md === 'edit' || IM.md === 'up') IM.md = 'new'; IM.step = st ? st[0] : 'use'; KEEPSTEP.i = true; IMV = []; saveIM(); }
-  APPLIED = { ns: isV ? 'v' : 'i', name: o[1], n: 1 };
+  APPLIED = id ? { ns: isV ? 'v' : 'i', name: o[1], n: 1 } : null;
   V.pt = isV ? 'video' : 'image'; V.xu = null;
   return true;
 }
@@ -707,12 +722,12 @@ function optSearchHTML(ns) {
 }
 function groupHTML(g) {
   const sel = arr(IM.s[g.k]);
-  let h = `<div class="imgsel" data-g="${g.k}"><div class="row gh"><h4>${esc(g.t)}${g.one || g.free !== undefined ? '' : '<span class="cnt">（いくつでも）</span>'}</h4>`;
+  let h = `<div class="imgsel" data-g="${g.k}"><div class="row gh"><h4>${esc(g.t)}${g.one || g.free !== undefined ? '' : '<span class="cnt">（いくつでも）</span>'}${NWB('g:' + g.k)}</h4>`;
   if (g.opts && sel.length) h += `<button class="gbtn" data-imclr="${g.k}" aria-label="${esc(g.t)}を選ばない">選ばない</button>`;
   if (g.opts && g.rnd !== false) { const lk = arr(IM.lock).includes(g.k); h += `<button class="gbtn lk" data-imlock="${g.k}" aria-pressed="${lk}" aria-label="${esc(g.t)}を、おまかせで変えない" title="おまかせのときに変えない">${lk ? '🔒 固定中' : '固定'}</button>`; }
   h += `</div>`;
   if (g.note) h += `<p class="note gnote">${esc(g.note)}</p>`;
-  if (g.k === 'wtheme' && careNG(IM.s)) h += `<p class="note gnote">水着や一部の衣装は、デフォルメ（ちびキャラ）や2〜3頭身では選べません。画風や頭身を変えると出ます。</p>`;
+  h += careNGNote(g, IM.s);
   if (g.free !== undefined) h += `<input type="text" data-imf="${g.k}" value="${esc(IM.f[g.k] || '')}" placeholder="${esc(g.free)}" aria-label="${esc(g.t)}">`;
   else { const [dh, os, f] = divChips(g, gOpts(g), 'i', sel); h += dh + `<div class="chips">${os.map(o => (f ? '' : divLab(g, o[0], os)) + `<button class="chip sm opt" data-im="${g.k}:${o[0]}" aria-pressed="${sel.includes(o[0])}">${esc(o[1])}${NWB(o[0])}</button>`).join('')}</div>`; }
   return h + `</div>`;
@@ -912,7 +927,7 @@ function vGroupHTML(g) {
   if (g.opts && sel.length) h += `<button class="gbtn" data-vclr="${g.k}" aria-label="${esc(g.t)}を選ばない">選ばない</button>`;
   h += `</div>`;
   if (g.note) h += `<p class="note gnote">${esc(g.note)}</p>`;
-  if (g.k === 'wtheme' && careNG(VD.s)) h += `<p class="note gnote">水着や一部の衣装は、デフォルメ（ちびキャラ）の画風では選べません。画風を変えると出ます。</p>`;
+  h += careNGNote(g, VD.s);
   if (g.free !== undefined) h += `<input type="text" data-vf="${g.k}" value="${esc(VD.f[g.k] || '')}" placeholder="${esc(g.free)}" aria-label="${esc(g.t)}">`;
   else { const [dh, os, f] = divChips(g, g.opts.filter(o => optOK(g, o[0], kindOf(VD.s), VD.s)), 'v', sel); h += dh + `<div class="chips">${os.map(o => (f ? '' : divLab(g, o[0], os)) + `<button class="chip sm opt" data-vm="${g.k}:${o[0]}" aria-pressed="${sel.includes(o[0])}">${esc(o[1])}${NWB(o[0])}</button>`).join('')}</div>`; }
   return h + `</div>`;

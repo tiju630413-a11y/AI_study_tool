@@ -231,7 +231,7 @@ for g in SAFE:
     for it in g['items']: used.add(it[2])
 used |= {'jp_dss', 'jp_dss2', 'jp_dss12', 'g_ws', 'a_pbp', 'o_pe', 'g_ps', 'g_img', 'jp_ppc', 'jp_cr2', 'jp_gl', 'owasp'}
 used |= {'o_img', 'o_img15', 'mj_ver', 'mj_edit', 'mj_param', 'mj_sty', 'sai_35', 'g_omni', 'g_omni12'}  # 画像・動画の道具（imgvid.js）
-_wt = {o[0] for g in IMG if g['k'] == 'wtheme' for o in g['opts']}
+_wt = {o[0] for g in IMG if g['k'] in ('wtheme', 'bg') for o in g['opts']}  # 注意の文がつくのは、服装のテーマ（水着など）と場所（試着室）
 for x in IMG_CARE:
     if x not in _wt: err.append(('care id', x))
 for k, ids in IMG_CARE_NG.items():

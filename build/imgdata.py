@@ -2685,6 +2685,113 @@ IMG_PERSONS = [
 ]
 
 # =====================================================================
+# 第9版（2026-12-31 夕）：小物の色・柄・素材、スマホケース、SNS 風の加工、撮る場所・持ち物・光の追加
+# =====================================================================
+_new(dict(k='icol', t='小物・持ち物の色', on=P, sec='item', kp='item', own=True, jp='持ち物や小物の色は、', jj='と', ep='Colors of props and accessories',
+  note='スマホ・バッグ・持ち物・身につける小物の色です。服の色とは別に決められます。', opts=[
+  ['ic_wh', '白', '白', 'white', 'white accessories'], ['ic_bk', '黒', '黒', 'black', 'black accessories'], ['ic_sil', 'シルバー', 'シルバー', 'silver', 'silver accessories'],
+  ['ic_gold', 'ゴールド', 'ゴールド', 'gold', 'gold accessories'], ['ic_pink', 'パステルピンク', 'パステルピンク', 'pastel pink', 'pastel pink accessories'],
+  ['ic_lav', 'ラベンダー', 'ラベンダー', 'lavender', 'lavender accessories'], ['ic_mint', 'ミントグリーン', 'ミントグリーン', 'mint green', 'mint green accessories'],
+  ['ic_sky', '水色', '水色', 'light blue', 'light blue accessories'], ['ic_yellow', 'レモンイエロー', 'レモンイエロー', 'lemon yellow', 'yellow accessories'],
+  ['ic_beige', 'ベージュ', 'ベージュ', 'beige', 'beige accessories'], ['ic_brown', 'ブラウン', 'ブラウン', 'brown', 'brown accessories'], ['ic_red', '赤', '赤', 'red', 'red accessories'],
+  ['ic_navy', '紺', '紺', 'navy', 'navy accessories'], ['ic_dull', 'くすみカラー', 'くすんだやさしい色', 'soft muted colors', 'muted color accessories'],
+  ['ic_vivid', 'ビビッドカラー', 'あざやかなビビッドカラー', 'vivid bright colors', 'vivid color accessories'], ['ic_clear', '透明（クリア）', '透明', 'clear and transparent', 'clear accessories'],
+  ['ic_aurora', 'オーロラ（虹色に光る）', '虹色に光るオーロラカラー', 'iridescent aurora colors', 'iridescent accessories'], ['ic_mono', 'モノトーン', '白黒のモノトーン', 'black-and-white monochrome', 'monochrome accessories'],
+  ['ic_match', '服と同じ色', '服の色とそろえた色', 'colors matched to the outfit', 'color-coordinated accessories'], ['ic_accent', '服の差し色', '服に差し色を入れる色', 'an accent color that pops against the outfit', 'accent color accessories']]))
+_new(dict(k='ipat', t='小物・持ち物の柄と素材', on=P, sec='item', kp='item', own=True, jp='持ち物や小物の柄と素材は、', ep='Patterns and materials of props and accessories', opts=[
+  ['ip_plain', '無地', '無地', 'plain and solid', 'plain'], ['ip_gingham', 'ギンガムチェック', 'ギンガムチェック', 'gingham check', 'gingham pattern'], ['ip_check', 'チェック', 'チェック', 'checks', 'checkered pattern'],
+  ['ip_flower', '花柄', '花柄', 'a floral print', 'floral pattern'], ['ip_dot', '水玉', '水玉', 'polka dots', 'polka dot pattern'], ['ip_stripe', 'ストライプ', 'ストライプ', 'stripes', 'striped'],
+  ['ip_heart', 'ハート柄', 'ハート柄', 'a heart print', 'heart pattern'], ['ip_star', '星柄', '星柄', 'a star print', 'star pattern'], ['ip_leopard', 'レオパード柄', 'レオパード柄', 'a leopard print', 'leopard print'],
+  ['ip_marble', 'マーブル', 'マーブル模様', 'a marble pattern', 'marble pattern'], ['ip_retro', 'レトロ柄', 'レトロな柄', 'a retro pattern', 'retro pattern'],
+  ['ip_glitter', 'ラメ・グリッター', 'ラメのきらめき', 'sparkly glitter', 'glitter'], ['ip_pearl', 'パール', 'パールのかざり', 'pearl embellishments', 'pearls'],
+  ['ip_rhine', 'ラインストーン（ビジュー）', 'きらきらのラインストーン', 'sparkling rhinestones', 'rhinestones'], ['ip_ribbon', 'リボンつき', 'リボンのかざり', 'ribbon details', 'ribbon details'],
+  ['ip_puffy', 'ぷっくり立体', 'ぷっくりした立体のかざり', 'puffy 3D decorations', 'puffy 3d decorations'], ['ip_pressed', '押し花', '押し花', 'pressed flowers', 'pressed flowers'],
+  ['ip_leather', 'レザー', 'レザー', 'leather', 'leather'], ['ip_quilt', 'キルティング', 'キルティング', 'quilted fabric', 'quilted'], ['ip_fur', 'ファー', 'ふわふわのファー', 'fluffy faux fur', 'faux fur'],
+  ['ip_wicker', 'かご編み', 'かご編み', 'woven wicker', 'wicker'], ['ip_denim', 'デニム', 'デニム', 'denim', 'denim'], ['ip_canvas', 'キャンバス地', 'キャンバス地', 'canvas fabric', 'canvas'],
+  ['ip_wood', '木目', '木目', 'wood grain', 'wood grain'], ['ip_metal', 'メタリック', 'メタリックなつや', 'a metallic sheen', 'metallic'], ['ip_matte', 'マット（つや消し）', 'つや消しのマット', 'a matte finish', 'matte finish']]))
+_insert_after('act', 'item', ['icol', 'ipat'])
+_new(dict(k='pcase', t='スマホケース', one=True, on=P, sec='item', kp='item', own=True, jp='スマホケースは、', ep='Phone case',
+  note='鏡越しの自撮りや、スマホを持つ写真で写ります。', opts=[
+  ['pc_clear', '透明なクリアケース', '透明なクリアケース', 'a clear transparent phone case', 'clear phone case'],
+  ['pc_strap', 'ショルダーストラップつき', '肩からさげるショルダーストラップつきのケース', 'a phone case with a crossbody shoulder strap', 'phone shoulder strap'],
+  ['pc_ring', 'スマホリングつき', '背面にスマホリングをつけたケース', 'a phone case with a finger ring holder on the back', 'phone ring holder'],
+  ['pc_grip', '丸いグリップつき', '背面に丸いグリップをつけたケース', 'a phone case with a round pop-out grip on the back', 'phone grip'],
+  ['pc_book', '手帳型', '手帳型のケース', 'a folio wallet-style phone case', 'folio phone case'], ['pc_card', 'カード入れつき', 'カードを入れたクリアケース', 'a clear phone case with a card tucked inside', 'card holder phone case'],
+  ['pc_glitter', 'ラメ入り', 'ラメがきらめくケース', 'a glittery phone case', 'glitter phone case'], ['pc_flower', '押し花入り', '押し花を入れたクリアケース', 'a clear phone case with pressed flowers inside', 'pressed flower phone case'],
+  ['pc_photo', '写真を入れたクリア', '自分で撮った写真を入れたクリアケース', 'a clear phone case with a personal photo inside', 'photo insert phone case'],
+  ['pc_mirror', 'ミラーつき', '背面がミラーになったケース', 'a phone case with a mirrored back', 'mirror phone case'], ['pc_puffy', 'ぷっくり立体', 'ぷっくりした立体のシリコンケース', 'a puffy 3D silicone phone case', 'puffy silicone phone case'],
+  ['pc_fur', 'ふわふわのファー', 'ふわふわのファーのケース', 'a fluffy faux-fur phone case', 'fluffy phone case'], ['pc_leather', 'レザー', 'シンプルなレザーのケース', 'a simple leather phone case', 'leather phone case'],
+  ['pc_simple', '黒のシンプル', '黒いシンプルなケース', 'a plain black phone case', 'black phone case'], ['pc_pastel', 'パステルの無地', 'パステルカラーの無地のケース', 'a plain pastel phone case', 'pastel phone case'],
+  ['pc_beads', 'ビーズのストラップ', 'ビーズのストラップをつけたケース', 'a phone case with a beaded strap charm', 'beaded phone strap']]))
+_insert_after('cam', 'phone', ['pcase'])
+_new(dict(k='post', t='SNS 風の加工', sec='color', own=True, jp='仕上げの加工は、', ep='Photo editing',
+  note='写真にあとからのせる加工です。色調（上の「色」）とあわせて使えます。', opts=[
+  ['po_doodle', '手書きの落書き', '白いペンの手書きの落書きやメモを重ねた加工', 'hand-drawn white doodles and notes drawn over the photo', 'doodles over photo'],
+  ['po_sticker', 'シールやスタンプ', 'かわいいシールやスタンプを重ねた加工', 'cute stickers and stamps layered over the photo', 'stickers over photo'],
+  ['po_date', '日付の写し込み', 'すみに日付が写し込まれた写真', 'a date stamp printed in the corner, like an old digital camera', 'date stamp'],
+  ['po_border', '白いフチ', '白いフチどりのある写真', 'a white border framing the photo', 'white photo border'],
+  ['po_collage', 'コラージュ', '何枚かの写真をならべたコラージュ', 'a collage of several photos arranged together', 'photo collage'],
+  ['po_split', '2枚くらべ（ビフォー・アフター）', '左右に2枚をならべたくらべ写真', 'a side-by-side two-panel comparison', 'side by side two panels'],
+  ['po_leak', '光もれ', 'フィルムの光もれのような、にじむ光', 'warm film light leaks', 'light leaks'], ['po_grain', '粒子（ざらつき）', 'ざらっとした粒子をのせた加工', 'added film grain', 'film grain'],
+  ['po_vignette', 'まわりを暗く（ビネット）', 'まわりを少し暗くした加工', 'a soft vignette around the edges', 'vignette'],
+  ['po_soft', 'ふんわり明るい加工', '明るくふんわりした、やさしい加工', 'a soft, bright and airy edit', 'soft bright edit'],
+  ['po_glow', '光のにじみ（ソフトフォーカス）', '光がふんわりにじむソフトフォーカス', 'a dreamy soft-focus glow', 'soft focus glow'],
+  ['po_glitch', 'グリッチ', 'デジタルのずれとノイズのグリッチ', 'a digital glitch effect', 'glitch effect']]))
+_insert_after('fin', 'era', ['post'])
+_ext('bg', [
+  ['b_fitting', '試着室', 'カーテンと大きな鏡のある、服屋の試着室', 'in a clothing store fitting room with a curtain and a large mirror', 'fitting room, curtain, large mirror'],
+  ['b_entrance', '玄関の姿見', '玄関の姿見（全身が映る鏡）の前', 'in front of a full-length mirror in a home entryway', 'entryway, full-length mirror'],
+  ['b_kcafe', '白い韓国風カフェ', '白でまとめた韓国風のカフェ', 'in a minimalist all-white Korean-style cafe', 'white minimalist cafe'],
+  ['b_bookstore', '本屋', '本屋の棚の間', 'among the shelves of a bookstore', 'bookstore'],
+  ['b_vending', '夜の自販機の前', '夜に明るく光る自動販売機の前', 'in front of brightly glowing vending machines at night', 'vending machines at night'],
+  ['b_laundry', 'コインランドリー', 'レトロなコインランドリー', 'in a retro coin laundromat with rows of washing machines', 'coin laundromat'],
+  ['b_vintage', '古着屋', '服のラックがならぶ古着屋', 'inside a vintage clothing shop lined with clothing racks', 'vintage clothing store'],
+  ['b_record', 'レコード店', 'レコードがならぶレコード店', 'inside a record shop with crates of vinyl records', 'record store'],
+  ['b_florist', '花屋', '花があふれる花屋の店先', 'in front of a flower shop overflowing with blooms', 'flower shop'],
+  ['b_mall', 'ショッピングモール', 'ショッピングモールの吹き抜け', 'in the bright atrium of a shopping mall', 'shopping mall atrium'],
+  ['b_scramble', 'スクランブル交差点', '人が行きかうスクランブル交差点', 'at a busy scramble crossing in the city', 'scramble crossing'],
+  ['b_footbridge', '歩道橋', '街を見下ろす歩道橋の上', 'on a pedestrian overpass above a busy street', 'pedestrian overpass'],
+  ['b_busstop', 'バス停', '街角のバス停', 'at a bus stop on a street corner', 'bus stop'],
+  ['b_photobooth', 'プリ機のブース', '明るい照明のプリントシール機のブースの中', 'inside a brightly lit Japanese photo sticker booth', 'purikura photo booth'],
+  ['b_ferris', '観覧車のゴンドラ', '観覧車のゴンドラの中', 'inside a Ferris wheel gondola with a view over the city', 'ferris wheel gondola'],
+  ['b_planet', 'プラネタリウム', 'プラネタリウムの星空の下', 'under the starry dome of a planetarium', 'planetarium'],
+  ['b_greenhouse', '植物園の温室', '植物園のガラスの温室', 'inside a glass greenhouse at a botanical garden', 'glass greenhouse'],
+  ['b_observ', '展望台', '展望台のガラス窓の前', 'by the tall glass windows of an observation deck', 'observation deck'],
+  ['b_expo', '展示会のブース', '展示会のブース', 'at a trade show booth', 'trade show booth']])
+for _x, _a in [('b_entrance', 'b_window'), ('b_kcafe', 'b_cafe'), ('b_bookstore', 'b_lib'), ('b_expo', 'b_showroom'), ('b_laundry', 'b_conv'), ('b_vending', 'b_conv'),
+               ('b_scramble', 'b_city'), ('b_mall', 'b_city'), ('b_record', 'b_harajuku'), ('b_vintage', 'b_harajuku'), ('b_fitting', 'b_harajuku'), ('b_florist', 'b_market'),
+               ('b_footbridge', 'b_bridge'), ('b_busstop', 'b_station'), ('b_ferris', 'b_amuse'), ('b_planet', 'b_aqua'), ('b_greenhouse', 'b_zoo'), ('b_photobooth', 'b_arcade'), ('b_observ', 'b_roof')]:
+    _place('bg', _x, _a)
+IMG_CARE += ['b_fitting']
+IMG_CARE_NG['bg'] = ['b_fitting']
+_ext('item', [
+  ['i_filmcam', 'フィルムカメラ', 'コンパクトなフィルムカメラ', 'a compact film camera', 'compact film camera'], ['i_planner', '手帳', '手帳', 'a planner notebook', 'planner'],
+  ['i_bottle', 'ペットボトルの飲み物', 'ペットボトルの飲み物', 'a plastic bottle of drink', 'plastic bottle drink'], ['i_can', '缶の飲み物', '缶の飲み物', 'a can of soda', 'soda can'],
+  ['i_handmirror', '手鏡', '小さな手鏡', 'a small hand mirror', 'hand mirror'], ['i_lipstick', 'リップ（口紅）', 'リップ', 'a lipstick', 'lipstick'],
+  ['i_perfume', '香水のびん', '香水のびん', 'a perfume bottle', 'perfume bottle'], ['i_oneflower', '一輪の花', '一輪の花', 'a single flower', 'single flower'],
+  ['i_hanger', 'ハンガーにかけた服', 'ハンガーにかけた服', 'clothes on a hanger', 'clothes on hanger'], ['i_handfan', 'ハンディファン', '小さなハンディファン', 'a small handheld electric fan', 'handheld fan'],
+  ['i_newspaper', '新聞', 'たたんだ新聞', 'a folded newspaper', 'newspaper'], ['i_donut', 'ドーナツ', 'ドーナツ', 'a donut', 'donut'], ['i_onigiri', 'おにぎり', 'おにぎり', 'an onigiri rice ball', 'onigiri']])
+_ext('light', [
+  ['l_vending', '自販機の明かり', '自動販売機の白い明かり', 'the bright white glow of vending machines', 'vending machine glow'],
+  ['l_fairy', 'ガーランドライト', '小さな電球のガーランドライトのやさしい光', 'the soft glow of warm fairy string lights', 'fairy lights'],
+  ['l_phonelight', 'スマホのライト', 'スマホのライトで照らした光', 'lit by a smartphone flashlight', 'phone flashlight'],
+  ['l_booth', 'プリ機のような正面の光', 'プリ機のような明るく均一な正面の光', 'bright, even frontal light like a photo sticker booth', 'bright even frontal light']])
+IMG_ALIAS.update({'b_fitting': 'フィッティングルーム 更衣 試着 鏡', 'b_entrance': '姿見 玄関 鏡 コーデ', 'b_kcafe': 'かんこく カフェ 白', 'b_vending': '自動販売機 じはんき 夜',
+  'b_laundry': 'コインランドリー 洗濯', 'b_vintage': 'ふるぎ ヴィンテージ', 'b_photobooth': 'プリクラ プリ シール', 'b_ferris': 'かんらんしゃ', 'b_scramble': '交差点 渋谷',
+  'b_expo': '展示会 ブース イベント', 'pc_clear': 'スマホケース ケース', 'pc_strap': 'スマホショルダー ストラップ', 'i_handfan': 'ハンディ 扇風機 携帯扇風機',
+  'i_filmcam': 'カメラ フィルム', 'l_fairy': 'ガーランド 電球 フェアリーライト', 'po_doodle': '落書き らくがき 手書き', 'po_sticker': 'シール スタンプ'})
+IMG_PRESETS += [
+  dict(id='pf_fitting', c='life', name='試着室の鏡越しにコーデを確かめる', s=dict(kind='kf', purpose='pu_post', ar='a916', style='s_photo', num='n1', age='g20b', hlen='hl_l', wtheme='wt_fem', top=['tp_knit'], bottom='bt_flare', shoes='sh_strap', phone=['ph_mirror', 'ph_phoneq'], pcase='pc_clear', icol=['ic_pink'], expr='e_soft', pose='p_stand', bg='b_fitting', light='l_soft')),
+  dict(id='pm_fitting', c='life', name='試着室の鏡で全身を確かめる男性', s=dict(kind='km', purpose='pu_post', ar='a916', style='s_photo', num='n1', age='g20b', hlen='hl_s', wtheme='wt_smart', outer='ot_jacket', top=['tp_tee'], bottom='bt_wide', shoes='sh_sneak', phone=['ph_mirrorfull', 'ph_phoneq'], pcase='pc_simple', pose='p_stand', bg='b_fitting', light='l_soft')),
+  dict(id='pf_entrance', c='life', name='玄関の姿見で今日のコーデ', s=dict(kind='kf', purpose='pu_post', ar='a916', style='s_photo', num='n1', age='g30', hlen='hl_m', wtheme='wt_casual', outer='ot_trench', top=['tp_border'], bottom='bt_jeans', shoes='sh_flats', phone=['ph_mirrorfull', 'ph_noface'], pcase='pc_strap', icol=['ic_beige'], bg='b_entrance', light='l_soft')),
+  dict(id='pf_phonecase', c='life', name='スマホケースを見せる手元の写真', s=dict(kind='kf', purpose='pu_post', ar='a45', style='s_photo', num='n1', phone=['ph_hand'], item=['i_phone'], pcase='pc_flower', icol=['ic_lav'], nail='nl_pink', bg='b_cafe', light='l_soft', dof='d_bokeh')),
+  dict(id='pf_vending', c='life', name='夜の自販機の前で', s=dict(kind='kf', purpose='pu_post', ar='a45', style='s_photo', num='n1', age='g20b', hlen='hl_semi', wtheme='wt_street', outer='ot_blouson', item=['i_can'], expr='e_smile', pose='p_stand', phone=['ph_flash'], bg='b_vending', time='t_night', light='l_vending')),
+  dict(id='pm_laundry', c='life', name='コインランドリーで本を読む男性', s=dict(kind='km', purpose='pu_post', ar='a45', style='s_photo', num='n1', age='g30', hlen='hl_s', wtheme='wt_casual', top=['tp_sweat'], bottom='bt_wide', shoes='sh_sneak', item=['i_book'], expr='e_calm', pose='p_sit', bg='b_laundry', light='l_soft', cam='cm_film')),
+  dict(id='pf_oneflower', c='life', name='花屋の店先で一輪の花を', s=dict(kind='kf', purpose='pu_post', ar='a45', style='s_photo', num='n1', age='g30', hlen='hl_l', wtheme='wt_natural', dress='dr_long', item=['i_oneflower'], expr='e_soft', pose='p_stand', bg='b_florist', light='l_soft', dof='d_bokeh')),
+  dict(id='pf_ferris', c='life', name='観覧車のゴンドラから街を見る', s=dict(kind='kf', purpose='pu_post', ar='a45', style='s_photo', num='n1', age='g20b', hlen='hl_semi', wtheme='wt_fem', outer='ot_chester', expr='e_smile', gaze='gz_far', pose='p_window', bg='b_ferris', light='l_soft')),
+]
+
+# =====================================================================
 # 選択肢の追加の記録（build/trends.json）：毎週の「人気の要素」の追加もここから入る
 # 項目の形は tools/trend_rules.md。新しい選択肢は ja があるもの（定義もここで足す）
 # =====================================================================
@@ -2694,6 +2801,8 @@ IMG_TRENDS = []
 for _e in reversed(_TRF['items']):
     if 'preset' in _e:
         assert any(p['id'] == _e['preset'] for p in IMG_PRESETS), ('trend preset', _e['preset'])
+    elif _e.get('group'):
+        assert _e['k'] in _G, ('trend group', _e)
     else:
         assert _e['k'] in _G, ('trend group', _e)
         if 'ja' in _e:
@@ -2703,5 +2812,5 @@ for _e in reversed(_TRF['items']):
             if _e.get('only') == 'm': _mo(_e['k'], [_e['id']])
             if _e.get('alias'): IMG_ALIAS[_e['id']] = _e['alias']
         assert any(o[0] == _e['id'] for o in _G[_e['k']]['opts']), ('trend id', _e)
-    IMG_TRENDS.insert(0, {x: _e[x] for x in ('k', 'id', 'preset', 'at', 'by', 'why', 'src') if x in _e})
+    IMG_TRENDS.insert(0, {x: _e[x] for x in ('k', 'id', 'preset', 'group', 'at', 'by', 'why', 'src') if x in _e})
 IMG_TRENDS_UPDATED = _TRF.get('updated', '')

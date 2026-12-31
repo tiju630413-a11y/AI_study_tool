@@ -84,8 +84,8 @@ def cmd_check():
     seen = set(); today = dt.datetime.now(dt.timezone(dt.timedelta(hours=9))).date()
     newids = {e.get('id') for e in T['items'] if 'ja' in e}
     for e in T['items']:
-        w = e.get('id') or e.get('preset')
-        key = ('p:' if 'preset' in e else 'o:') + str(w)
+        w = e.get('id') or e.get('preset') or ('項目 ' + str(e.get('k')))
+        key = ('p:' if 'preset' in e else 'g:' if e.get('group') else 'o:') + str(w)
         if key in seen: err.append(f'{w}: 2回入っている')
         seen.add(key)
         if not re.fullmatch(r'\d{4}-\d\d-\d\d', str(e.get('at', ''))): err.append(f'{w}: at は YYYY-MM-DD')
@@ -100,6 +100,10 @@ def cmd_check():
             if not (isinstance(s, dict) and s.get('n') and re.match(r'https?://', str(s.get('u', '')))): err.append(f'{w}: src は {{"n","u"}}（u は http で始まる）')
         if 'preset' in e:
             if e['preset'] not in P: err.append(f'{w}: そのセットがない')
+            continue
+        if e.get('group'):
+            if e.get('k') not in G: err.append(f'{e.get("k")}: その項目がない')
+            if e.get('by') == 'trend': err.append(f'{e.get("k")}: 毎週の追加では、新しい項目は作らない（選択肢だけを足す）')
             continue
         k = e.get('k')
         if k not in G: err.append(f'{w}: 項目 {k} がない'); continue
