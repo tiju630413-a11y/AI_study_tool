@@ -1,0 +1,287 @@
+{
+ "updated": "2026-12-31 11:00",
+ "note": "選択肢の追加の記録。新しいものを先頭に。ルールは tools/trend_rules.md、確かめるのは python3 tools/trend_tool.py check",
+ "items": [
+  {
+   "k": "fdish",
+   "id": "fd_aburasoba",
+   "label": "油そば",
+   "ja": "油そば（汁なしのラーメン）",
+   "en": "a bowl of abura soba, soupless ramen tossed in a rich savory oil sauce",
+   "tag": "abura soba, soupless ramen",
+   "after": "fd_tsukemen",
+   "alias": "あぶらそば 汁なし 背徳グルメ",
+   "at": "2026-12-31",
+   "by": "trend",
+   "why": "ぐるなびの2026年「今年の一皿」に選ばれた「背徳グルメ」の例として紹介された料理",
+   "src": [
+    {
+     "n": "神奈川新聞（共同通信）「今年の一皿に背徳グルメ」",
+     "u": "https://www.kanaloco.jp/news/culture/bunka/article-1325447.html"
+    }
+   ]
+  },
+  {
+   "k": "fdish",
+   "id": "fd_frites",
+   "label": "フリッツ（ベルギー風ポテト）",
+   "ja": "二度揚げしたベルギー風のフライドポテト（フリッツ）とソース",
+   "en": "Belgian-style twice-fried frites in a paper cone with a dipping sauce",
+   "tag": "belgian frites, paper cone",
+   "after": "fd_fries",
+   "alias": "ふりっつ ベルギー ポテト",
+   "at": "2026-12-31",
+   "by": "trend",
+   "why": "日本で専門店が増えているとして、2027年に来る食の一つに挙げられている",
+   "src": [
+    {
+     "n": "macaroni「2027年の食トレンドを先取り」",
+     "u": "https://macaro-ni.jp/180508"
+    }
+   ]
+  },
+  {
+   "k": "wtheme",
+   "id": "wt_treppy",
+   "label": "トレッピー（山×プレッピー）",
+   "ja": "ハイキングの服にプレッピーな服を合わせたトレッピーの装い",
+   "en": "trekking-meets-preppy style: hiking gear paired with a rugby shirt and neat preppy pieces",
+   "tag": "trekking preppy style",
+   "after": "wt_ivy",
+   "alias": "とれっぴー ゴープコア アウトドア プレッピー",
+   "at": "2026-12-31",
+   "by": "trend",
+   "why": "Pinterest の2027年のトレンド予測に「トレッピースタイル」として入っている",
+   "src": [
+    {
+     "n": "Pinterest Predicts 2027",
+     "u": "https://business.pinterest.com/ja/pinterest-predicts/"
+    }
+   ]
+  },
+  {
+   "k": "wcol",
+   "id": "wc_moss",
+   "label": "モスグリーン",
+   "ja": "苔のような深いモスグリーン",
+   "en": "deep moss green",
+   "tag": "moss green clothes",
+   "alias": "もすぐりーん 苔 緑",
+   "at": "2026-12-31",
+   "by": "trend",
+   "why": "Pinterest の2027年のトレンド予測で、服・髪・インテリアに広がる色として挙げられている",
+   "src": [
+    {
+     "n": "Pinterest Predicts 2027",
+     "u": "https://business.pinterest.com/ja/pinterest-predicts/"
+    }
+   ]
+  },
+  {
+   "k": "makeup",
+   "id": "mk_glitter",
+   "label": "フェイスグリッター",
+   "ja": "ほおや目元に細かなラメをのせたきらめくメイク",
+   "en": "fine face glitter on the cheekbones and eyelids",
+   "tag": "face glitter makeup",
+   "alias": "らめ ぐりったー フェアリー",
+   "at": "2026-12-31",
+   "by": "trend",
+   "why": "Pinterest の2027年のトレンド予測「フェアリーグラム」で、ラメやクリスタルのメイクが挙げられている",
+   "src": [
+    {
+     "n": "Pinterest Predicts 2027",
+     "u": "https://business.pinterest.com/ja/pinterest-predicts/"
+    }
+   ]
+  },
+  {
+   "k": "top",
+   "id": "tp_peplum",
+   "label": "ペプラムのブラウス",
+   "ja": "ウエストからすそがふわりと広がるペプラムのブラウス",
+   "en": "a peplum blouse that flares out from the waist",
+   "tag": "peplum blouse",
+   "only": "f",
+   "alias": "ぺぷらむ",
+   "at": "2026-12-31",
+   "by": "trend",
+   "why": "2026-27年秋冬の、今季らしいデザインの細部として、ラッフルとペプラムが挙げられている",
+   "src": [
+    {
+     "n": "WWDJAPAN「2026-27年秋冬らしいデザインを生むディテール」",
+     "u": "https://www.wwdjapan.com/articles/2380493"
+    }
+   ]
+  },
+  {
+   "k": "cam",
+   "id": "cm_making",
+   "label": "メイキング（作業の途中）",
+   "ja": "作業の途中や道具まで見せる、メイキングのような写り",
+   "en": "a behind-the-scenes look that shows the work in progress and the tools",
+   "tag": "behind the scenes, work in progress",
+   "alias": "めいきんぐ 舞台裏 制作過程",
+   "at": "2026-12-31",
+   "by": "trend",
+   "why": "Adobe Express の2027年のデザイントレンドで、作業の途中を見せる写真が挙げられている",
+   "src": [
+    {
+     "n": "Adobe Express「Design trends for 2027」",
+     "u": "https://www.adobe.com/br/express/learn/blog/design-trends-2027"
+    }
+   ]
+  },
+  {
+   "k": "tone",
+   "id": "o_honey",
+   "label": "はちみつとテラコッタ",
+   "ja": "はちみつ色とテラコッタのあたたかい色合い",
+   "en": "warm honey and terracotta tones",
+   "tag": "honey and terracotta tones",
+   "alias": "テラコッタ はちみつ あたたかい",
+   "at": "2026-12-31",
+   "by": "trend",
+   "why": "Adobe Express の2027年のデザイントレンドで、はちみつとテラコッタの色の写真が挙げられている",
+   "src": [
+    {
+     "n": "Adobe Express「Design trends for 2027」",
+     "u": "https://www.adobe.com/br/express/learn/blog/design-trends-2027"
+    }
+   ]
+  },
+  {
+   "preset": "pf_illumi",
+   "at": "2026-12-31",
+   "by": "user",
+   "why": "人気の投稿の画像から読み取った要素を使ったセット",
+   "src": []
+  },
+  {
+   "preset": "pm_illumi",
+   "at": "2026-12-31",
+   "by": "user",
+   "why": "人気の投稿の画像から読み取った要素を使ったセット",
+   "src": []
+  },
+  {
+   "preset": "pf_pinkroom",
+   "at": "2026-12-31",
+   "by": "user",
+   "why": "人気の投稿の画像から読み取った要素を使ったセット",
+   "src": []
+  },
+  {
+   "k": "acc",
+   "id": "ac_earmuff",
+   "at": "2026-12-31",
+   "by": "user",
+   "why": "人気の投稿の画像（2026年12月31日にもらったもの）から読み取った要素",
+   "src": []
+  },
+  {
+   "k": "acc",
+   "id": "ac_snood",
+   "at": "2026-12-31",
+   "by": "user",
+   "why": "人気の投稿の画像（2026年12月31日にもらったもの）から読み取った要素",
+   "src": []
+  },
+  {
+   "k": "fit",
+   "id": "fi_sleeve",
+   "at": "2026-12-31",
+   "by": "user",
+   "why": "人気の投稿の画像（2026年12月31日にもらったもの）から読み取った要素",
+   "src": []
+  },
+  {
+   "k": "hand",
+   "id": "hd_collar",
+   "at": "2026-12-31",
+   "by": "user",
+   "why": "人気の投稿の画像（2026年12月31日にもらったもの）から読み取った要素",
+   "src": []
+  },
+  {
+   "k": "hand",
+   "id": "hd_dpeace",
+   "at": "2026-12-31",
+   "by": "user",
+   "why": "人気の投稿の画像（2026年12月31日にもらったもの）から読み取った要素",
+   "src": []
+  },
+  {
+   "k": "pose",
+   "id": "p_sidesit",
+   "at": "2026-12-31",
+   "by": "user",
+   "why": "人気の投稿の画像（2026年12月31日にもらったもの）から読み取った要素",
+   "src": []
+  },
+  {
+   "k": "top",
+   "id": "tp_collar",
+   "at": "2026-12-31",
+   "by": "user",
+   "why": "人気の投稿の画像（2026年12月31日にもらったもの）から読み取った要素",
+   "src": []
+  },
+  {
+   "k": "wpat",
+   "id": "wp_piping",
+   "at": "2026-12-31",
+   "by": "user",
+   "why": "人気の投稿の画像（2026年12月31日にもらったもの）から読み取った要素",
+   "src": []
+  },
+  {
+   "k": "wtheme",
+   "id": "wt_sw_frillbk",
+   "at": "2026-12-31",
+   "by": "user",
+   "why": "人気の投稿の画像（2026年12月31日にもらったもの）から読み取った要素",
+   "src": []
+  },
+  {
+   "k": "bg",
+   "id": "b_illumist",
+   "at": "2026-12-31",
+   "by": "user",
+   "why": "人気の投稿の画像（2026年12月31日にもらったもの）から読み取った要素",
+   "src": []
+  },
+  {
+   "k": "bg",
+   "id": "b_pinkroom",
+   "at": "2026-12-31",
+   "by": "user",
+   "why": "人気の投稿の画像（2026年12月31日にもらったもの）から読み取った要素",
+   "src": []
+  },
+  {
+   "k": "makeup",
+   "id": "mk_blushw",
+   "at": "2026-12-31",
+   "by": "user",
+   "why": "人気の投稿の画像（2026年12月31日にもらったもの）から読み取った要素",
+   "src": []
+  },
+  {
+   "k": "makeup",
+   "id": "mk_aegyo",
+   "at": "2026-12-31",
+   "by": "user",
+   "why": "人気の投稿の画像（2026年12月31日にもらったもの）から読み取った要素",
+   "src": []
+  },
+  {
+   "k": "makeup",
+   "id": "mk_circle",
+   "at": "2026-12-31",
+   "by": "user",
+   "why": "人気の投稿の画像（2026年12月31日にもらったもの）から読み取った要素",
+   "src": []
+  }
+ ]
+}

@@ -434,7 +434,8 @@ function imConflicts(S0) {
 /* ---------- 画面 ---------- */
 IM.step = IM.step || 'use';
 function viewImage() {
-  if (LASTVIEW !== 'prompt:image') { IM.step = 'use'; IM.q = ''; }
+  if (LASTVIEW !== 'prompt:image' && !KEEPSTEP.i) { IM.step = 'use'; IM.q = ''; }
+  KEEPSTEP.i = false;
   let h = `<h2>画像のプロンプト</h2><p class="lead">項目をタップして選ぶと、プロンプトになります。左の段（1 用途と画風）から順に選び、「次へ」で右へ進みます。選ばなかった所は AI にまかせます。「固定」にした項目は、おまかせでも変わりません。</p>`;
   h += `<label class="f">作り方</label><div class="seg mode hs" role="group" aria-label="作り方">${[['new', '新しく作る'], ['ref', '添付画像をもとに作る'], ['edit', 'いまある画像を直す'], ['up', '高画質にする']].map(([k, l]) => `<button data-immd="${k}" aria-pressed="${IM.md === k}">${l}</button>`).join('')}</div>`;
   if (IM.md === 'edit') return h + editHTML() + imOut();
@@ -541,7 +542,7 @@ function setSum(p, ns) {
 function setOn(p, ns) { const S = ns === 'v' ? VD.s : IM.s; return Object.entries(p.s).every(([k, v]) => JSON.stringify(arr(S[k]).slice().sort()) === JSON.stringify(arr(v).slice().sort())); }
 function setCard(p, ns, attr, name) {
   const [n, sum] = setSum(p, ns);
-  return `<button class="setb" data-${attr}="${esc(p.id)}" aria-pressed="${setOn(p, ns)}"><span class="setn">${p.my ? '★ ' : ''}${esc(name || p.name)}</span><span class="sets">${n}項目${sum ? '・' + esc(sum) : ''}</span></button>`;
+  return `<button class="setb" data-${attr}="${esc(p.id)}" aria-pressed="${setOn(p, ns)}"><span class="setn">${p.my ? '★ ' : ''}${esc(name || p.name)}${p.my ? '' : NWB('p:' + p.id)}</span><span class="sets">${n}項目${sum ? '・' + esc(sum) : ''}</span></button>`;
 }
 function mySaveHTML(ns) {
   const n = myList(ns).length;
@@ -630,6 +631,67 @@ const PER_JA = 'この人物は、シリーズで何枚も使う同じ人物と�
 const PER_EN = 'This is the same recurring character across a series: keep the face, hairstyle, hair color and build exactly as described, and change only the outfit, expression, pose and setting.';
 const PERV_JA = '人物の顔立ち・髪型・髪の色・体つきは、最初から最後まで変えない。';
 const PERV_EN = 'Keep the same person throughout, with the same face, hairstyle, hair color and build.';
+/* ---------- 新着（人気の要素の追加） ---------- */
+const KEEPSTEP = { i: false, v: false }, NEWDAYS = 30;
+const TRUPD = D.trends[0], TRL = D.trends[1];
+const NEWD = {}; TRL.forEach(e => { const id = e.preset ? 'p:' + e.preset : e.id; if (!NEWD[id] || NEWD[id] < e.at) NEWD[id] = e.at; });
+function jstToday() { return new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10); }
+function trAge(at) { return Math.round((Date.parse(jstToday()) - Date.parse(at)) / 864e5); }
+function isNew(id) { const a = NEWD[id]; return !!a && trAge(a) <= NEWDAYS; }
+const NWB = id => isNew(id) ? '<span class="nw" aria-label="新しく足した選択肢">NEW</span>' : '';
+const TRCAT = [['comp', '構図・撮り方', ['phone', 'shot', 'cam', 'angle', 'lens', 'dof', 'pos', 'shoot']], ['style', '画風・仕上げ', ['style', 'tone', 'mood', 'era', 'mat', 'istyle']],
+  ['fash', 'ファッション', ['wtheme', 'job', 'top', 'outer', 'bottom', 'dress', 'shoes', 'legw', 'wcol', 'wpat', 'wmat', 'fit', 'acc']], ['hair', '髪・メイク', ['hlen', 'hstyle', 'harr', 'bang', 'htex', 'hcol', 'hcol2', 'hacc', 'makeup', 'nail', 'skin']],
+  ['pose', '表情・ポーズ・小物', ['expr', 'gaze', 'facing', 'pose', 'hand', 'item', 'inten']], ['food', '料理・飲み物', ['fdish', 'fplate', 'fware', 'fstate', 'fprops']],
+  ['place', '場所・季節', ['bg', 'event', 'season', 'time', 'weather', 'light', 'sky', 'ldir']], ['set', 'セット', []], ['other', 'そのほか', []]];
+function trCat(e) { if (e.preset) return 'set'; const c = TRCAT.find(x => x[2].includes(e.k)); return c ? c[0] : 'other'; }
+function trNewCount() { return TRL.filter(e => trAge(e.at) <= NEWDAYS).length; }
+function trLink(ns) { const n = trNewCount(); if (!n) return ''; return `<div class="trlink"><span>新しく足した選択肢・セット <b>${n}</b>（この${NEWDAYS}日）</span><button class="gbtn" data-trgo="1">新着を見る →</button></div>`; }
+const TRWD = '日月火水木金土';
+function trDate(at) { const d = new Date(at + 'T00:00:00'); return `${d.getFullYear()}年${d.getMonth() + 1}月${d.getDate()}日（${TRWD[d.getDay()]}）`; }
+let TRC = 'all';
+function trItem(e) {
+  let name, sub, btn;
+  if (e.preset) {
+    const p = D.presets.find(x => x.id === e.preset); if (!p) return '';
+    name = p.name; sub = 'おすすめセット（画像）'; btn = `<button class="btn sm" data-trpre="${esc(p.id)}">セットを入れる</button>`;
+  } else {
+    const g = IG(e.k), o = g && g.opts.find(x => x[0] === e.id); if (!o) return '';
+    const vk = D.vidsteps.some(st => st[2].includes(e.k)), only = arr(g.fo).includes(e.id) ? '（女性）' : arr(g.mo).includes(e.id) ? '（男性）' : '';
+    const ct = (TRCAT.find(x => x[0] === trCat(e)) || [, 'そのほか'])[1], gt = g.t.replace(/（[^）]*）/g, '');
+    name = o[1]; sub = (ct === gt ? ct : ct + '・' + gt) + only;
+    btn = `<button class="btn sm" data-truse="i:${esc(e.k)}:${esc(e.id)}">画像で使う</button>` + (vk ? `<button class="btn sm ghost" data-truse="v:${esc(e.k)}:${esc(e.id)}">動画で使う</button>` : '');
+  }
+  const src = arr(e.src).filter(x => x && x.u);
+  return `<div class="trc"><div class="row" style="gap:6px;align-items:baseline"><b class="trn">${esc(name)}</b>${trAge(e.at) <= NEWDAYS ? '<span class="nw">NEW</span>' : ''}</div><p class="mut trs">${esc(sub)}</p><p class="note" style="margin:4px 0">${esc(e.why)}</p>${src.length ? `<p class="mut trs">出典：${src.map(x => `<a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.n)}</a>`).join('、')}</p>` : ''}<div class="row" style="gap:6px;margin-top:6px">${btn}</div></div>`;
+}
+function viewNew() {
+  let h = `<h2>新着の選択肢</h2><p class="lead">人気やニーズのある要素を、画像・動画のプロンプトの選択肢に足しています。毎週月曜の朝に、公開の記事やランキングで人気を確かめたものを、最大8個足します（性的な表現・実在の人・既存のキャラクターやブランドなど、ルールに合わないものは足しません）。足してから${NEWDAYS}日のあいだは、選択肢に <span class="nw">NEW</span> の印がつきます。</p><p class="mut">最終の更新：${esc(TRUPD)}</p>`;
+  const cats = [['all', 'すべて', TRL.length]].concat(TRCAT.map(([k, l]) => [k, l, TRL.filter(e => trCat(e) === k).length]).filter(x => x[2]));
+  if (!cats.some(x => x[0] === TRC)) TRC = 'all';
+  h += `<div class="ptabs hs" role="tablist" aria-label="新着の分類">${cats.map(([k, l, n]) => `<button role="tab" data-trc="${k}" aria-selected="${k === TRC}">${esc(l)}<span class="tn">${n}</span></button>`).join('')}</div>`;
+  const L = TRL.filter(e => TRC === 'all' || trCat(e) === TRC), key = 'tr:' + TRC, open = !!PREXP[key], LIM = 20, shown = open ? L : L.slice(0, LIM);
+  let cur = '';
+  shown.forEach(e => { if (e.at !== cur) { cur = e.at; h += `<h3 class="trd">${trDate(e.at)}に追加</h3>`; } h += trItem(e); });
+  if (L.length > LIM) h += `<button class="gbtn more" data-trmore="${esc(key)}">${open ? 'たたむ' : `すべて見る（${L.length}）`}</button>`;
+  if (!L.length) h += '<p class="mut">まだありません。</p>';
+  return h;
+}
+function trUse(ns, k, id) {
+  const isV = ns === 'v', g = isV ? VG(k) : IG(k), o = g && g.opts && g.opts.find(x => x[0] === id); if (!o) return false;
+  const S = isV ? VD.s : IM.s; if (isV) vPush(); else imPush();
+  let kd = kindOf(S); const on = g.on;
+  if (arr(g.fo).includes(id) && kd !== 'kf') kd = 'kf'; else if (arr(g.mo).includes(id) && kd !== 'km') kd = 'km';
+  if (on && !on.includes(kd)) kd = on.includes('kp') ? 'kp' : on[0];
+  S.kind = kd;
+  if (g.one) S[k] = id; else S[k] = Array.from(new Set(arr(S[k]).concat([id])));
+  const st = (isV ? D.vidsteps : D.imgsteps).find(x => x[2].includes(k));
+  if (isV) { if (VD.how === 'edit') VD.how = 'text'; VD.step = st ? st[0] : 'what'; KEEPSTEP.v = true; saveVD(); }
+  else { if (IM.md === 'edit' || IM.md === 'up') IM.md = 'new'; IM.step = st ? st[0] : 'use'; KEEPSTEP.i = true; IMV = []; saveIM(); }
+  APPLIED = { ns: isV ? 'v' : 'i', name: o[1], n: 1 };
+  V.pt = isV ? 'video' : 'image'; V.xu = null;
+  return true;
+}
+function trJump(ns, k, id) { setTimeout(() => { const el = document.querySelector('[data-' + (ns === 'v' ? 'vm' : 'im') + '="' + k + ':' + id + '"]') || document.querySelector('[data-g="' + k + '"]'), app = $('#app'), pv = $('#ipv') || $('#vpv'); if (!el || !app) return; const top = (pv ? pv.getBoundingClientRect().bottom : app.getBoundingClientRect().top); app.scrollTop += el.getBoundingClientRect().top - top - Math.max(60, (app.clientHeight - (top - app.getBoundingClientRect().top)) / 3); }, 30); }
 function presetsHTML() { return presetBox(D.presets, IM.prc, 'imprc', 'impre', 'おすすめセット', 'i'); }
 function optSearchHTML(ns) {
   const V = ns === 'v', q = ((V ? VD.q : IM.q) || '').trim(), S = V ? VD.s : IM.s;
@@ -639,7 +701,7 @@ function optSearchHTML(ns) {
     if (!g.opts) return;
     const gh = hit(g.t, q), os = (V ? g.opts.filter(o => optOK(g, o[0], kindOf(S), S)) : gOpts(g)).filter(o => gh || hit([o[1], o[2], ALIAS[o[0]] || ''].join('／'), q));
     if (!os.length) return; n += os.length; const sel = arr(S[g.k]);
-    h += `<div class="imgsel"><div class="row gh"><h4>${esc(V && g.k === 'bg' ? '場所' : g.t)}</h4></div><div class="chips">${os.map(o => `<button class="chip sm" data-${V ? 'vm' : 'im'}="${g.k}:${o[0]}" aria-pressed="${sel.includes(o[0])}">${esc(o[1])}</button>`).join('')}</div></div>`;
+    h += `<div class="imgsel"><div class="row gh"><h4>${esc(V && g.k === 'bg' ? '場所' : g.t)}</h4></div><div class="chips">${os.map(o => `<button class="chip sm" data-${V ? 'vm' : 'im'}="${g.k}:${o[0]}" aria-pressed="${sel.includes(o[0])}">${esc(o[1])}${NWB(o[0])}</button>`).join('')}</div></div>`;
   });
   return `<p class="note" style="margin:6px 0">「${esc(q)}」に当たる選択肢：${n}件（いまの「${esc((IG('kind').opts.find(o => o[0] === kindOf(S)) || [, ''])[1])}」で使えるものだけ）。タップで選べます。</p>` + (n ? h : '<p class="mut">見つかりませんでした。別のことばでさがすか、上の種類を変えてみてください。</p>') + `<div class="row stepnav"><button class="btn ghost sm" data-${ns}qclr="1">検索をやめる</button></div>`;
 }
@@ -652,7 +714,7 @@ function groupHTML(g) {
   if (g.note) h += `<p class="note gnote">${esc(g.note)}</p>`;
   if (g.k === 'wtheme' && careNG(IM.s)) h += `<p class="note gnote">水着や一部の衣装は、デフォルメ（ちびキャラ）や2〜3頭身では選べません。画風や頭身を変えると出ます。</p>`;
   if (g.free !== undefined) h += `<input type="text" data-imf="${g.k}" value="${esc(IM.f[g.k] || '')}" placeholder="${esc(g.free)}" aria-label="${esc(g.t)}">`;
-  else { const [dh, os, f] = divChips(g, gOpts(g), 'i', sel); h += dh + `<div class="chips">${os.map(o => (f ? '' : divLab(g, o[0], os)) + `<button class="chip sm opt" data-im="${g.k}:${o[0]}" aria-pressed="${sel.includes(o[0])}">${esc(o[1])}</button>`).join('')}</div>`; }
+  else { const [dh, os, f] = divChips(g, gOpts(g), 'i', sel); h += dh + `<div class="chips">${os.map(o => (f ? '' : divLab(g, o[0], os)) + `<button class="chip sm opt" data-im="${g.k}:${o[0]}" aria-pressed="${sel.includes(o[0])}">${esc(o[1])}${NWB(o[0])}</button>`).join('')}</div>`; }
   return h + `</div>`;
 }
 const DIVF = {};
@@ -689,7 +751,7 @@ function imStepHTML() {
   if ((IM.q || '').trim()) return optSearchHTML('i');
   if (IM.step === 'out') return appliedHTML('i') + imOut();
   const st = D.imgsteps.find(x => x[0] === IM.step); let h = appliedHTML('i');
-  if (IM.step === 'use' && IM.md === 'new') h += presetsHTML();
+  if (IM.step === 'use' && IM.md === 'new') h += trLink('i') + presetsHTML();
   if (IM.step === 'who') h += personHTML('i');
   else if (IM.step !== 'use' && IM.md === 'new' && isPerson()) h += perBar('i');
   h += partHTML(IM.step);
@@ -822,7 +884,8 @@ function vSteps() { return D.vidsteps.filter(st => st[2].some(k => vShown(VG(k))
 function vCount() { let n = 0, all = 0; vSteps().forEach(([, , ks]) => ks.forEach(k => { const g = VG(k); if (!vShown(g)) return; all++; if (g.free !== undefined ? (VD.f[k] || '').trim() : arr(VD.s[k]).length) n++; })); return [n, all]; }
 const MVK = ['mvp', 'mva', 'mvv', 'mvfood', 'mvobj', 'mvpl', 'mvland', 'mvarch', 'mvcr', 'mvdiag'];
 function viewVideo() {
-  if (LASTVIEW !== 'prompt:video') { VD.step = 'what'; VD.q = ''; }
+  if (LASTVIEW !== 'prompt:video' && !KEEPSTEP.v) { VD.step = 'what'; VD.q = ''; }
+  KEEPSTEP.v = false;
   let h = `<h2>動画のプロンプト</h2><p class="lead">項目をタップして選ぶと、動画の生成（Gemini の動画・Gemini Omni など）に使える文になります。左の段（1 何を：用途と画風もここ）から順に選び、「次へ」で右へ進みます。選ばなかった所は AI にまかせます。</p>`;
   h += `<label class="f">作り方</label><div class="seg mode hs" role="group" aria-label="作り方">${D.vidhow.map(([k, l]) => `<button data-vhow="${k}" aria-pressed="${VD.how === k}">${esc(l)}</button>`).join('')}</div>`;
   if (VD.how === 'edit') {
@@ -851,14 +914,14 @@ function vGroupHTML(g) {
   if (g.note) h += `<p class="note gnote">${esc(g.note)}</p>`;
   if (g.k === 'wtheme' && careNG(VD.s)) h += `<p class="note gnote">水着や一部の衣装は、デフォルメ（ちびキャラ）の画風では選べません。画風を変えると出ます。</p>`;
   if (g.free !== undefined) h += `<input type="text" data-vf="${g.k}" value="${esc(VD.f[g.k] || '')}" placeholder="${esc(g.free)}" aria-label="${esc(g.t)}">`;
-  else { const [dh, os, f] = divChips(g, g.opts.filter(o => optOK(g, o[0], kindOf(VD.s), VD.s)), 'v', sel); h += dh + `<div class="chips">${os.map(o => (f ? '' : divLab(g, o[0], os)) + `<button class="chip sm opt" data-vm="${g.k}:${o[0]}" aria-pressed="${sel.includes(o[0])}">${esc(o[1])}</button>`).join('')}</div>`; }
+  else { const [dh, os, f] = divChips(g, g.opts.filter(o => optOK(g, o[0], kindOf(VD.s), VD.s)), 'v', sel); h += dh + `<div class="chips">${os.map(o => (f ? '' : divLab(g, o[0], os)) + `<button class="chip sm opt" data-vm="${g.k}:${o[0]}" aria-pressed="${sel.includes(o[0])}">${esc(o[1])}${NWB(o[0])}</button>`).join('')}</div>`; }
   return h + `</div>`;
 }
 function vStepHTML() {
   if ((VD.q || '').trim()) return optSearchHTML('v');
   if (VD.step === 'out') return appliedHTML('v') + vOut();
   const st = D.vidsteps.find(x => x[0] === VD.step); let h = appliedHTML('v');
-  if (VD.step === 'what') h += presetBox(D.vidpresets, VD.prc, 'vprc', 'vpre', 'おすすめセット', 'v') + personHTML('v') + partHTML('wear', 'v') + partHTML('hair', 'v');
+  if (VD.step === 'what') h += trLink('v') + presetBox(D.vidpresets, VD.prc, 'vprc', 'vpre', 'おすすめセット', 'v') + personHTML('v') + partHTML('wear', 'v') + partHTML('hair', 'v');
   const gs = st[2].map(VG).filter(g => vShown(g));
   h += jumpHTML(gs, 'v');
   gs.forEach(g => { h += vGroupHTML(g); });
@@ -1045,6 +1108,11 @@ function vPush() { VDH.push(JSON.stringify({ s: VD.s, f: VD.f })); if (VDH.lengt
 function toggleIn(list, v) { const a = arr(list); return a.includes(v) ? a.filter(x => x !== v) : a.concat(v); }
 function imgClick(d, b) {
   if (!(d.impre || d.immy || d.impset || d.vpre || d.vmy || d.vpset || d.imper || d.vper || d.impervary || d.imprc || d.vprc || d.prexp || d.selshow || d.divf || d.jump || d.ist === 'out' || d.vst === 'out')) APPLIED = null;
+  if (d.trgo) { V.pt = 'new'; V.xu = null; render(); return true; }
+  if (d.trc) { TRC = d.trc; render(true); return true; }
+  if (d.trmore) { PREXP[d.trmore] = !PREXP[d.trmore]; render(true); return true; }
+  if (d.truse) { const [ns, k, id] = d.truse.split(':'); if (trUse(ns, k, id)) { render(); trJump(ns, k, id); } return true; }
+  if (d.trpre) { const pr = D.presets.find(x => x.id === d.trpre); if (!pr) return true; imPush(); IM.s = JSON.parse(JSON.stringify(pr.s)); IM.f = Object.assign({}, pr.f || {}); IM.md = 'new'; IM.step = 'use'; IMV = []; saveIM(); KEEPSTEP.i = true; APPLIED = { ns: 'i', name: pr.name, n: setSum(pr, 'i')[0] }; V.pt = 'image'; render(); showApplied(); return true; }
   if (d.jump) { const el = document.querySelector('[data-g="' + d.jump + '"]'), app = $('#app'), pv = $('#ipv') || $('#vpv'); if (el && app) app.scrollTo({ top: el.getBoundingClientRect().top - app.getBoundingClientRect().top + app.scrollTop - (pv ? pv.offsetHeight : 0) - 8, behavior: 'smooth' }); return true; }
   if (d.copy === 'image') { const t = buildImage(); imHist(t); copy(t); return true; }
   if (d.copy === 'video') { copy(buildVideo()); return true; }

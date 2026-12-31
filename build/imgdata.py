@@ -2683,3 +2683,25 @@ IMG_PERSONS = [
   dict(id='pe_m4', g='m', name='白髪の60代', s=dict(age='g60', region='rg_jp', height='ht_m', build='bd_avg', posture='po_str', fshape='fs_oval', eye='ey_down', brow='br_thin', eyecol='ec_dbr', nose='ns_round', lips='lp_up', skint='st_med', fmark=['fm_line'], beard='be_gray', hlen='hl_s', hstyle=['hs_grayshort'], bang='bg_none', htex='tx_fine', hcol='hc_gr', skin=['sk_age'])),
   dict(id='pe_m5', g='m', name='ツイストパーマの20代', s=dict(age='g20b', region='rg_af', height='ht_t', build='bd_ath', fshape='fs_oval', eye='ey_big', brow='br_bold', eyecol='ec_dbr', nose='ns_wide', lips='lp_full', skint='st_deep', beard='be_stub', hlen='hl_s', hstyle=['hs_twist'], bang='bg_none', htex='tx_coily', hcol='hc_bk', skin=['sk_glow'])),
 ]
+
+# =====================================================================
+# 選択肢の追加の記録（build/trends.json）：毎週の「人気の要素」の追加もここから入る
+# 項目の形は tools/trend_rules.md。新しい選択肢は ja があるもの（定義もここで足す）
+# =====================================================================
+import json as _json, os as _os
+_TRF = _json.load(open(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), 'trends.json'), encoding='utf-8'))
+IMG_TRENDS = []
+for _e in reversed(_TRF['items']):
+    if 'preset' in _e:
+        assert any(p['id'] == _e['preset'] for p in IMG_PRESETS), ('trend preset', _e['preset'])
+    else:
+        assert _e['k'] in _G, ('trend group', _e)
+        if 'ja' in _e:
+            _ext(_e['k'], [[_e['id'], _e['label'], _e['ja'], _e['en'], _e['tag']]])
+            if _e.get('after'): _place(_e['k'], _e['id'], _e['after'])
+            if _e.get('only') == 'f': _fo(_e['k'], [_e['id']])
+            if _e.get('only') == 'm': _mo(_e['k'], [_e['id']])
+            if _e.get('alias'): IMG_ALIAS[_e['id']] = _e['alias']
+        assert any(o[0] == _e['id'] for o in _G[_e['k']]['opts']), ('trend id', _e)
+    IMG_TRENDS.insert(0, {x: _e[x] for x in ('k', 'id', 'preset', 'at', 'by', 'why', 'src') if x in _e})
+IMG_TRENDS_UPDATED = _TRF.get('updated', '')

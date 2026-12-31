@@ -198,6 +198,14 @@ html[data-theme="dark"] .cntb{color:#15122b}
 .perbar.off{border-style:dashed}
 .perbar .pt{font-weight:700;color:var(--acc3);font-size:calc(13px*var(--z))}
 .perbar .row{gap:6px}
+.nw{display:inline-block;margin-left:4px;padding:0 5px;border-radius:6px;background:#d9480f;color:#fff;font-size:calc(10px*var(--z));font-weight:800;line-height:1.6;vertical-align:1px;letter-spacing:.02em}
+.trlink{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:space-between;border:1px dashed var(--acc);border-radius:12px;padding:6px 10px;margin:6px 0 10px;font-size:calc(13px*var(--z))}
+.trlink .gbtn{min-height:32px}
+.trd{margin:16px 0 6px;font-size:calc(14px*var(--z))}
+.trc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:6px 0}
+.trn{font-size:calc(15px*var(--z))}
+.trs{margin:2px 0 0;font-size:calc(12px*var(--z))}
+.trs a{color:var(--acc3)}
 .applied .apt{font-weight:700;color:var(--acc3);font-size:calc(13.5px*var(--z))}
 .jump{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;align-items:center;margin:6px 0 4px;white-space:nowrap}
 .jump::-webkit-scrollbar{display:none}
@@ -722,10 +730,11 @@ const PT = ST.pt || { role: '', task: '', reader: '', ctx: '', mat: '', fmt: 'bu
 
 function viewPrompt() {
   if (V.pt === 'uses' && V.xu) return viewUse();
-  let h = seg('pt', V.pt, [['text', '文章'], ['image', '画像'], ['video', '動画'], ['uses', '活用例'], ['tpl', '仕事での使い方'], ['saved', '保存']]);
+  let h = seg('pt', V.pt, [['text', '文章'], ['image', '画像'], ['video', '動画'], ['new', '新着'], ['uses', '活用例'], ['tpl', '仕事での使い方'], ['saved', '保存']]);
   if (V.pt === 'text') h += viewText();
   if (V.pt === 'image') h += viewImage();
   if (V.pt === 'video') h += viewVideo();
+  if (V.pt === 'new') h += viewNew();
   if (V.pt === 'tpl') h += viewTpl();
   if (V.pt === 'saved') h += viewSaved();
   if (V.pt === 'uses') h += viewUses();
