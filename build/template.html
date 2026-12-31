@@ -159,6 +159,23 @@ html[data-theme="dark"] .vt>button[aria-pressed="true"]::after{color:#15122b}
 /* 見た目の役割：ふち線の丸ボタン＝1つの選択肢、色つきのカード＝まとめて入るセット、下線のタブ＝分類としぼりこみ */
 .opt[aria-pressed="true"]::before{content:"✓";margin-right:4px}
 .imgsel .chips .chip.opt{min-height:34px;padding:4px 12px}
+.chip.off{opacity:.55;border-style:dashed}
+.chip.off[aria-pressed="true"]{opacity:.8}
+.chip .why{display:inline-block;margin-left:5px;padding:0 5px;border-radius:6px;border:1px solid currentColor;font-size:calc(10px*var(--z));font-weight:700;line-height:1.5;opacity:.85}
+.chip .oen{display:block;font-size:calc(10.5px*var(--z));font-weight:400;line-height:1.25;opacity:.75;text-align:left}
+.imgsel.goff>.gh h4{opacity:.7}
+.goffn{border-left:3px solid var(--acc);padding-left:8px}
+.entog{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;margin:8px 0 4px}
+.entog .mut{font-size:calc(12px*var(--z))}
+.chk .score{font-size:calc(13px*var(--z));font-weight:700;color:var(--acc3)}
+.chkl{list-style:none;margin:6px 0 0;padding:0}
+.chkl li{display:flex;gap:8px;align-items:flex-start;padding:5px 0;border-top:1px solid var(--line)}
+.chkl li:first-child{border-top:0}
+.chkl .cmk{width:1.2em;flex:none;font-weight:800;color:var(--acc3)}
+.chkl li.ng .cmk{color:var(--mut)}
+.chkl .ctx{flex:1;min-width:0}
+.chkl .chn{display:block;font-size:calc(12px*var(--z));color:var(--mut);margin-top:1px}
+.chkl .gbtn{flex:none}
 .gbtn{border:0;background:none;color:var(--acc);font-size:calc(12.5px*var(--z));font-weight:700;padding:4px 8px;min-height:32px;border-radius:8px;cursor:pointer;white-space:nowrap}
 .gbtn:hover{background:var(--chip)}
 .gbtn.lk[aria-pressed="true"]{background:var(--acc2);color:var(--acc3)}

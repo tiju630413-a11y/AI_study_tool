@@ -34,7 +34,7 @@ async def main():
                 # 各項目の最初の選択肢（2つめもあれば）を押す
                 gs = await pg.evaluate("[...document.querySelectorAll('#istep .imgsel')].map(e=>e.dataset.g).filter(Boolean)")
                 for g in gs:
-                    btns = await pg.query_selector_all(f'#istep .imgsel[data-g="{g}"] [data-im]')
+                    btns = await pg.query_selector_all(f'#istep .imgsel[data-g="{g}"] [data-im]:not([aria-disabled="true"])')
                     if btns:
                         await btns[min(1, len(btns) - 1)].click(); await pg.wait_for_timeout(25)
                     inp = await pg.query_selector(f'#istep .imgsel[data-g="{g}"] input[data-imf]')
@@ -183,7 +183,7 @@ async def main():
                 await pg.evaluate(f"(()=>{{VD.step='{st}';render(true)}})()"); await pg.wait_for_timeout(50)
                 btns = await pg.evaluate("[...document.querySelectorAll('#vstep .imgsel')].map((e,i)=>i)")
                 for i in btns:
-                    bs = await pg.query_selector_all(f'#vstep .imgsel:nth-of-type({i + 1}) [data-vm]')
+                    bs = await pg.query_selector_all(f'#vstep .imgsel:nth-of-type({i + 1}) [data-vm]:not([aria-disabled="true"])')
                     if bs: await bs[min(2, len(bs) - 1)].click(); await pg.wait_for_timeout(20)
                     inp = await pg.query_selector(f'#vstep .imgsel:nth-of-type({i + 1}) input[data-vf]')
                     if inp: await inp.fill('テスト'); await pg.wait_for_timeout(20)

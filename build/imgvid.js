@@ -68,21 +68,60 @@ function isCare(S) { return careW(S) || (PKS.includes(kindOf(S)) && arr((S || IM
 function careNGLabs(S) { const L = []; Object.entries(CARENG).forEach(([k, ids]) => { const g = IG(k); arr(S[k]).forEach(x => { if (ids.includes(x)) { const o = g && g.opts.find(y => y[0] === x); if (o) L.push(o[1]); } }); }); return L; }
 function careNGNote(g, S) {
   let h = '';
-  if (g.k === 'wtheme' && careNG(S)) h += `<p class="note gnote">水着や一部の衣装は、「${careNGLabs(S).map(esc).join('」「')}」を選んでいるときは選べません。そちらを変えると出ます。</p>`;
-  if (CARENG[g.k] && careW(S)) { const hid = CARENG[g.k].map(x => (g.opts.find(o => o[0] === x) || [])[1]).filter(Boolean); if (hid.length) h += `<p class="note gnote">「${hid.map(esc).join('」「')}」は、水着や一部の衣装を選んでいるときは出しません。</p>`; }
+  if (g.k === 'wtheme' && careNG(S)) h += `<p class="note gnote">水着や一部の衣装（うすく出ているもの）は、「${careNGLabs(S).map(esc).join('」「')}」と一緒には選べません。選ぶと「${careNGLabs(S).map(esc).join('」「')}」をはずします。</p>`;
+  if (CARENG[g.k] && careW(S)) { const hid = CARENG[g.k].map(x => (g.opts.find(o => o[0] === x) || [])[1]).filter(Boolean); if (hid.length) h += `<p class="note gnote">「${hid.map(esc).join('」「')}」は、水着や一部の衣装と一緒には選べません。選ぶと、服装のテーマの「${careWLabs(S).map(esc).join('」「')}」をはずします。</p>`; }
   return h;
 }
 function careNG(S) { return Object.entries(CARENG).some(([k, ids]) => arr(S[k]).some(x => ids.includes(x))); }
-function optOK(g, id, kd, S) {
+/* 選択肢は、いつも同じ所に出す。いまの組み合わせで使えないものは、うすく出して理由を書く（optWhy）。
+   直せるもの（fix）は、選ぶと、ぶつかる方をはずしてから選ぶ。出力やおまかせには optOK（使えるものだけ）を使う */
+function careWLabs(S) { const g = IG('wtheme'); return arr(S.wtheme).filter(x => CARE.has(x)).map(x => (g.opts.find(o => o[0] === x) || [])[1]).filter(Boolean); }
+function optWhy(g, id, kd, S) {
   const S0 = S || IM.s;
-  if (g.k === 'wtheme' && CARE.has(id) && !arr(S0.wtheme).includes(id) && careNG(S0)) return false;
-  if (CARENG[g.k] && CARENG[g.k].includes(id) && careW(S0)) return false;
-  if (kd === 'km' && g.fo && g.fo.includes(id)) return false;
-  if (kd === 'kf' && g.mo && g.mo.includes(id)) return false;
-  if (!PKS.includes(kd) && PONLY[g.k] && PONLY[g.k].includes(id)) return false;
-  if (g.k === 'shot' && !PKS.includes(kd) && !OBJSHOT[id]) return false;
-  return true;
+  if (g.k === 'wtheme' && CARE.has(id) && !arr(S0.wtheme).includes(id) && careNG(S0)) {
+    const L = careNGLabs(S0);
+    return { lab: '組み合わせ', msg: `「${L.join('」「')}」と一緒には選べません。選ぶと「${L.join('」「')}」をはずします。`, fix: S1 => { Object.entries(CARENG).forEach(([k, ids]) => { const G2 = IG(k); if (!G2) return; if (G2.one) { if (ids.includes(S1[k])) delete S1[k]; } else { const v = arr(S1[k]).filter(x => !ids.includes(x)); if (v.length) S1[k] = v; else delete S1[k]; } }); return `「${L.join('」「')}」をはずして`; } };
+  }
+  if (CARENG[g.k] && CARENG[g.k].includes(id) && careW(S0)) {
+    const L = careWLabs(S0);
+    return { lab: '組み合わせ', msg: `「${L.join('」「')}」と一緒には選べません。選ぶと「${L.join('」「')}」をはずします。`, fix: S1 => { const v = arr(S1.wtheme).filter(x => !CARE.has(x)); if (IG('wtheme').one || !v.length) delete S1.wtheme; else S1.wtheme = v; return `「${L.join('」「')}」をはずして`; } };
+  }
+  if (kd === 'km' && g.fo && g.fo.includes(id)) return { lab: '女性向け', msg: '女性向けの選択肢です。上の「何を作る」を「女性」か「人物」にすると選べます。' };
+  if (kd === 'kf' && g.mo && g.mo.includes(id)) return { lab: '男性向け', msg: '男性向けの選択肢です。上の「何を作る」を「男性」か「人物」にすると選べます。' };
+  if (!PKS.includes(kd) && PONLY[g.k] && PONLY[g.k].includes(id)) return { lab: '人物のとき', msg: '人物を写すときの選択肢です。上の「何を作る」を人物にすると選べます。' };
+  if (g.k === 'shot' && !PKS.includes(kd) && !OBJSHOT[id]) return { lab: '人物のとき', msg: '人物を写すときの選択肢です。上の「何を作る」を人物にすると選べます。' };
+  return null;
 }
+function optOK(g, id, kd, S) { return !optWhy(g, id, kd, S); }
+/* 項目（グループ）は、「何を作る」で決まる組み合わせの中では、いつも出す（gVis）。いま効かない項目は理由を書く（gWhy） */
+function gVis(g, S) { S = S || IM.s; return !!g && g.k !== 'kind' && !(g.on && !g.on.includes(kindOf(S))); }
+function gWhy(g, S, ns) {
+  S = S || (ns === 'v' ? VD.s : IM.s);
+  if (!gVis(g, S) || gShown(g, S, ns)) return null;
+  const GG = ns === 'v' ? VG : IG;
+  if (g.when) {
+    const miss = Object.entries(g.when).find(([k, ids]) => !arr(S[k]).some(x => ids.includes(x)));
+    if (miss) {
+      const [k, ids] = miss, G2 = GG(k), labs = ids.map(x => (G2.opts.find(o => o[0] === x) || [])[1]).filter(Boolean);
+      return { msg: `「${G2.t}」が「${labs.join('」「')}」のときに使う項目です。ここで選ぶと「${G2.t}」を「${labs[0]}」にします。`, fix: S1 => { if (G2.one) S1[k] = ids[0]; else S1[k] = Array.from(new Set(arr(S1[k]).concat([ids[0]]))); return `「${G2.t}」を「${labs[0]}」にして`; } };
+    }
+  }
+  if (ns !== 'v') {
+    if (g.k === 'font' || g.k === 'textcol' || g.k === 'textpos') return { msg: '「入れる文字」を書いたときに効きます。先に選んでおけます。', soft: true };
+    if (IM.md === 'ref') {
+      if (REFSUBJ.includes(g.k) || g.k === 'sheet') return { msg: '「添付画像をもとに作る」では、写っているものは1枚目の画像のままです。変えるときは、上の「作り方」を「新しく作る」にします。', block: true };
+      if (g.kp && refKeep().includes(g.kp)) return { msg: '添付画像のままにしている項目です。ここで選ぶと、上の「変えないもの」や添付の画像からはずして、選んだものに変えます。', fix: () => { IM.ref.keep = arr(IM.ref.keep).filter(x => x !== g.kp); IM.ref.imgs = arr(IM.ref.imgs).filter(i => { const r = D.imgref[0].find(x => x[0] === i); return !(r && r[4] === g.kp); }); return '添付画像のままにするのをやめて'; } };
+    }
+  }
+  return null;
+}
+function optChip(g, o, sel, kd, S, at) {
+  const w = optWhy(g, o[0], kd, S), on = sel.includes(o[0]), r = w ? o : optRow(g, o, kd), en = ENSHOW ? `<span class="oen">${esc(r[3] || '')}</span>` : '';
+  return `<button class="chip sm opt${w ? ' off' : ''}" data-${at}="${g.k}:${o[0]}" aria-pressed="${on}"${w && !w.fix && !on ? ' aria-disabled="true"' : ''}${w ? ` title="${esc(w.msg)}"` : ''}>${esc(r[1])}${NWB(o[0])}${w ? `<span class="why">${esc(w.lab)}</span>` : ''}${en}</button>`;
+}
+let ENSHOW = false;
+function enToggle() { return `<div class="entog"><button class="chip sm" data-enshow="1" aria-pressed="${ENSHOW}">英語の言い方も出す</button><span class="mut">選択肢の下に、プロンプトで使う英語を小さく出します（覚えるのに便利）</span></div>`; }
+try { ENSHOW = localStorage.getItem('ai_enshow') === '1'; } catch (e) {}
 function optRow(g, o, kd) { if (g.k === 'shot' && !PKS.includes(kd) && OBJSHOT[o[0]]) return [o[0]].concat(OBJSHOT[o[0]]); return o; }
 function gOpts(g, S) { const kd = kindOf(S); return g.opts.filter(o => optOK(g, o[0], kd, S)).map(o => optRow(g, o, kd)); }
 function refKeep() {
@@ -108,7 +147,8 @@ function many(k, i) { return selO(k).map(o => o[i]).filter(Boolean); }
 function fr(k) { const g = IG(k); if (!g || !gShown(g)) return ''; return (IM.f[k] || '').trim(); }
 const IMH = [];
 function imPush() { IMH.push(JSON.stringify({ s: IM.s, f: IM.f })); if (IMH.length > 40) IMH.shift(); }
-function imSteps() { return D.imgsteps.filter(st => st[2].some(k => gShown(IG(k)))); }
+function imSteps() { return D.imgsteps.filter(st => st[2].some(k => gVis(IG(k)))); }
+function imUIGroups() { return imSteps().flatMap(st => st[2]).map(IG).filter(g => gVis(g)); }
 function imAllGroups() { return imSteps().flatMap(st => st[2]).map(IG).filter(g => gShown(g)); }
 function imCount() { let n = 0, all = 0; imAllGroups().forEach(g => { all++; if (g.free !== undefined ? (IM.f[g.k] || '').trim() : selO(g.k).length) n++; }); return [n, all]; }
 const NORND = ['vavoid', 'vreal', 'vlen', 'vres', 'vcut', 'vaudio'];
@@ -406,17 +446,23 @@ function buildImage() {
   if (ratio()) s.push(one('purpose', 2) ? `画像の比は ${ratio()} で。` : `${arLabel()}に使うので、画像の比は ${ratio()} で。`);
   return s.join('').replace(/。。/g, '。').replace(/、、/g, '、');
 }
+function chkStep(ns, k) { const st = (ns === 'v' ? D.vidsteps : D.imgsteps).find(x => x[2].includes(k)); return st ? ns + ':' + st[0] + ':' + k : ''; }
+function chkBox(ns, it) {
+  const n = it.filter(x => x[0]).length, L = selItems(ns), off = L.filter(x => x.off).length, tips = [];
+  if (L.length > 30) tips.push(`選んだものが多い（${L.length}個）と、AI が一部を落としやすくなります。大事なものから残すのも手です。`);
+  if (off) tips.push(`いまの組み合わせでは効かない選択が ${off} 個あります。上の「選んだもの」で確かめられます。`);
+  return `<div class="box chk"><div class="row"><b style="flex:1">プロンプトの点検</b><span class="score">決めた項目 ${n} / ${it.length}</span></div><ul class="chkl">${it.map(([ok, lab, hint, go]) => `<li class="${ok ? 'ok' : 'ng'}"><span class="cmk" aria-hidden="true">${ok ? '✓' : '・'}</span><span class="ctx"><b>${esc(lab)}</b>${ok ? '' : `<span class="chn">${esc(hint)}</span>`}</span>${!ok && go ? `<button class="gbtn" data-chkgo="${esc(go)}" aria-label="${esc(lab)}を選びに行く">選ぶ →</button>` : ''}</li>`).join('')}</ul>${tips.map(t => `<p class="note" style="margin:6px 0 0">${esc(t)}</p>`).join('')}</div>`;
+}
 function checkImage() {
   if (IM.md === 'edit') return `<p class="mut">直すときは、変える所を1つにしぼり、残すものをはっきり書くと、思わぬ所が変わりにくくなります。</p>`;
   if (IM.md === 'up') return `<p class="mut">変えないもの（顔立ち・構図など）を選んでおくと、高画質にするときに中身が変わりにくくなります。</p>`;
   const kd = kindOf(), P = isPerson();
   const main = { ka: 'ani', kv: 'veh', kfood: 'fdish', kobj: 'otype', kpl: 'plant', kland: 'terrain', karch: 'btype', kcr: 'crtype', kdiag: 'dtype' }[kd];
-  const it = [[!!IM.s.style || refKeep().includes('style'), '画風'],
-    [P ? !!(IM.s.pose || IM.s.wtheme || IM.s.job || IM.md === 'ref') : (IM.md === 'ref' || !!IM.s[main] || !!(IM.f.what || '').trim()), P ? '服装かポーズ' : '主題'],
-    [!!(IM.s.bg || IM.s.obg || IM.s.terrain || IM.s.btype || kd === 'kdiag'), '場所・背景'], [!!(IM.s.light || kd === 'kdiag'), '光'],
-    [!!(IM.s.shot || IM.s.angle || IM.s.lens || kd === 'kdiag'), 'カメラ'], [!!IM.s.ar, '用途と比']];
-  const n = it.filter(x => x[0]).length;
-  return `<p class="mut">決めた項目 ${n} / ${it.length}：${it.map(x => (x[0] ? '✓' : '・') + x[1]).join('　')}</p>` + cfHTML(imConflicts());
+  const it = [[!!IM.s.style || refKeep().includes('style'), '画風', '決めると、毎回の見た目がそろいます。', chkStep('i', 'style')],
+    [P ? !!(IM.s.pose || IM.s.wtheme || IM.s.job || IM.md === 'ref') : (IM.md === 'ref' || !!IM.s[main] || !!(IM.f.what || '').trim()), P ? '服装かポーズ' : '主題', P ? '服装かポーズを決めると、人物の印象がはっきりします。' : '何を写すか（料理名・物の種類など）を決めると、ねらいどおりになりやすくなります。', P ? chkStep('i', 'wtheme') : chkStep('i', main)],
+    [!!(IM.s.bg || IM.s.obg || IM.s.terrain || IM.s.btype || kd === 'kdiag'), '場所・背景', '場所や背景を決めると、絵にまとまりが出ます。', chkStep('i', gVis(IG('bg')) ? 'bg' : 'obg')], [!!(IM.s.light || kd === 'kdiag'), '光', '光を決めると、写真らしさや雰囲気が上がります。', chkStep('i', 'light')],
+    [!!(IM.s.shot || IM.s.angle || IM.s.lens || kd === 'kdiag'), 'カメラ', '写る範囲や角度を決めると、思った構図に近づきます。', chkStep('i', 'shot')], [!!IM.s.ar, '用途と比', '使う場所（SNS・資料など）に合わせて、縦長・横長を決めます。', chkStep('i', 'ar')]];
+  return chkBox('i', it) + cfHTML(imConflicts());
 }
 function cfHTML(cf) { return cf.length ? `<div class="box warn" style="margin-top:6px"><b>気になる組み合わせ</b><ul style="margin:4px 0 0;padding-left:1.2em">${cf.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''; }
 function imConflicts(S0) {
@@ -451,6 +497,7 @@ function viewImage() {
   if (IM.md === 'edit') return h + editHTML() + imOut();
   if (IM.md === 'up') return h + upHTML() + imOut();
   h += `<label class="f">何を作る</label><div class="seg mode hs" role="group" aria-label="何を作る">${IG('kind').opts.map(o => `<button data-imkind="${o[0]}" aria-pressed="${kindOf() === o[0]}">${esc(o[1])}</button>`).join('')}</div>`;
+  h += enToggle();
   if (IM.md === 'ref') h += refHTML();
   const steps = imSteps(); if (IM.step !== 'out' && !steps.some(x => x[0] === IM.step)) IM.step = steps[0][0];
   h += imBar() + `<div class="xbar osearch"><input type="search" id="imq" value="${esc(IM.q || '')}" placeholder="選択肢をさがす（例：ポニーテール）" aria-label="選択肢をさがす"></div>`;
@@ -462,12 +509,12 @@ function imBar() { const [n] = imCount(); return `<div class="ipv" id="ipv"><div
 const SELOPEN = { i: false, v: false };
 function selItems(ns) {
   const V = ns === 'v', S = V ? VD.s : IM.s, F = V ? VD.f : IM.f, out = [];
-  const groups = V ? vSteps().flatMap(st => st[2]).map(VG).filter(g => vShown(g)) : imAllGroups();
+  const groups = V ? vSteps().flatMap(st => st[2]).map(VG).filter(g => gVis(g, S)) : imUIGroups();
   groups.forEach(g => {
-    const t = V && g.k === 'bg' ? '場所' : g.t.replace(/（いくつでも）/, '');
-    if (g.free !== undefined) { const v = (F[g.k] || '').trim(); if (v) out.push({ k: g.k, t, l: v.length > 18 ? v.slice(0, 18) + '…' : v, free: true }); return; }
+    const t = V && g.k === 'bg' ? '場所' : g.t.replace(/（いくつでも）/, ''), act = V ? vShown(g) : gShown(g);
+    if (g.free !== undefined) { const v = (F[g.k] || '').trim(); if (v) out.push({ k: g.k, t, l: v.length > 18 ? v.slice(0, 18) + '…' : v, free: true, off: !act }); return; }
     const kd = kindOf(S);
-    arr(S[g.k]).forEach(id => { const o = g.opts.find(x => x[0] === id); if (o && optOK(g, id, kd, S)) out.push({ k: g.k, id, t, l: o[1] }); });
+    arr(S[g.k]).forEach(id => { const o = g.opts.find(x => x[0] === id); if (o) out.push({ k: g.k, id, t, l: o[1], off: !act || !optOK(g, id, kd, S) }); });
   });
   return out;
 }
@@ -475,7 +522,7 @@ function selHTML(ns) {
   if (!SELOPEN[ns]) return '';
   const L = selItems(ns), V = ns === 'v';
   if (!L.length) return `<div class="box mini selp"><p class="mut" style="margin:0">まだ何も選んでいません。</p></div>`;
-  return `<div class="box mini selp"><div class="row"><b style="flex:1">選んだもの（${L.length}）</b><span class="mut" style="font-size:calc(12px*var(--z))">タップで外す</span></div><div class="chips" style="margin-top:6px">${L.map(x => x.free ? `<button class="chip sm" data-${V ? 'vfclr' : 'imfclr'}="${x.k}" aria-label="${esc(x.t)}の「${esc(x.l)}」を外す"><span class="mut">${esc(x.t)}：</span>${esc(x.l)} ×</button>` : `<button class="chip sm" data-${V ? 'vm' : 'im'}="${x.k}:${x.id}" aria-label="${esc(x.t)}の「${esc(x.l)}」を外す"><span class="mut">${esc(x.t)}：</span>${esc(x.l)} ×</button>`).join('')}</div></div>`;
+  return `<div class="box mini selp"><div class="row"><b style="flex:1">選んだもの（${L.length}）</b><span class="mut" style="font-size:calc(12px*var(--z))">タップで外す</span></div><div class="chips" style="margin-top:6px">${L.map(x => x.free ? `<button class="chip sm" data-${V ? 'vfclr' : 'imfclr'}="${x.k}" aria-label="${esc(x.t)}の「${esc(x.l)}」を外す"><span class="mut">${esc(x.t)}：</span>${esc(x.l)}${x.off ? '<span class="why">いまは効かない</span>' : ''} ×</button>` : `<button class="chip sm${x.off ? ' off' : ''}" data-${V ? 'vm' : 'im'}="${x.k}:${x.id}" aria-label="${esc(x.t)}の「${esc(x.l)}」を外す${x.off ? '（いまの組み合わせでは効かない）' : ''}"><span class="mut">${esc(x.t)}：</span>${esc(x.l)}${x.off ? '<span class="why">いまは効かない</span>' : ''} ×</button>`).join('')}</div>${L.some(x => x.off) ? '<p class="note" style="margin:6px 0 0">「いまは効かない」は、選んだままですが、いまの組み合わせではプロンプトに入りません。</p>' : ''}</div>`;
 }
 function stepCount(st, ns) {
   const V = ns === 'v', S = V ? VD.s : IM.s, F = V ? VD.f : IM.f;
@@ -709,16 +756,16 @@ function trUse(ns, k, id) {
 function trJump(ns, k, id) { setTimeout(() => { const el = document.querySelector('[data-' + (ns === 'v' ? 'vm' : 'im') + '="' + k + ':' + id + '"]') || document.querySelector('[data-g="' + k + '"]'), app = $('#app'), pv = $('#ipv') || $('#vpv'); if (!el || !app) return; const top = (pv ? pv.getBoundingClientRect().bottom : app.getBoundingClientRect().top); app.scrollTop += el.getBoundingClientRect().top - top - Math.max(60, (app.clientHeight - (top - app.getBoundingClientRect().top)) / 3); }, 30); }
 function presetsHTML() { return presetBox(D.presets, IM.prc, 'imprc', 'impre', 'おすすめセット', 'i'); }
 function optSearchHTML(ns) {
-  const V = ns === 'v', q = ((V ? VD.q : IM.q) || '').trim(), S = V ? VD.s : IM.s;
-  const groups = V ? vSteps().flatMap(st => st[2]).map(VG).filter(g => vShown(g)) : imAllGroups();
+  const V = ns === 'v', q = ((V ? VD.q : IM.q) || '').trim(), S = V ? VD.s : IM.s, kd = kindOf(S);
+  const groups = V ? vSteps().flatMap(st => st[2]).map(VG).filter(g => gVis(g, S)) : imUIGroups();
   let n = 0, h = '';
   groups.forEach(g => {
     if (!g.opts) return;
-    const gh = hit(g.t, q), os = (V ? g.opts.filter(o => optOK(g, o[0], kindOf(S), S)) : gOpts(g)).filter(o => gh || hit([o[1], o[2], ALIAS[o[0]] || ''].join('／'), q));
+    const gh = hit(g.t, q), os = g.opts.filter(o => gh || hit([o[1], o[2], ALIAS[o[0]] || ''].join('／'), q));
     if (!os.length) return; n += os.length; const sel = arr(S[g.k]);
-    h += `<div class="imgsel"><div class="row gh"><h4>${esc(V && g.k === 'bg' ? '場所' : g.t)}</h4></div><div class="chips">${os.map(o => `<button class="chip sm" data-${V ? 'vm' : 'im'}="${g.k}:${o[0]}" aria-pressed="${sel.includes(o[0])}">${esc(o[1])}${NWB(o[0])}</button>`).join('')}</div></div>`;
+    h += `<div class="imgsel"><div class="row gh"><h4>${esc(V && g.k === 'bg' ? '場所' : g.t)}</h4></div><div class="chips">${os.map(o => optChip(g, o, sel, kd, S, V ? 'vm' : 'im')).join('')}</div></div>`;
   });
-  return `<p class="note" style="margin:6px 0">「${esc(q)}」に当たる選択肢：${n}件（いまの「${esc((IG('kind').opts.find(o => o[0] === kindOf(S)) || [, ''])[1])}」で使えるものだけ）。タップで選べます。</p>` + (n ? h : '<p class="mut">見つかりませんでした。別のことばでさがすか、上の種類を変えてみてください。</p>') + `<div class="row stepnav"><button class="btn ghost sm" data-${ns}qclr="1">検索をやめる</button></div>`;
+  return `<p class="note" style="margin:6px 0">「${esc(q)}」に当たる選択肢：${n}件（いまの「${esc((IG('kind').opts.find(o => o[0] === kd) || [, ''])[1])}」の項目から。うすいものは、いまの組み合わせでは使えない理由つき）。タップで選べます。</p>` + (n ? h : '<p class="mut">見つかりませんでした。ほかの言い方でさがすか、「何を作る」を変えてみてください。</p>') + `<div class="row stepnav"><button class="btn ghost sm" data-${ns}qclr="1">検索をやめる</button></div>`;
 }
 function groupHTML(g) {
   const sel = arr(IM.s[g.k]);
@@ -728,9 +775,10 @@ function groupHTML(g) {
   h += `</div>`;
   if (g.note) h += `<p class="note gnote">${esc(g.note)}</p>`;
   h += careNGNote(g, IM.s);
+  const gw = gWhy(g, IM.s); if (gw) h += `<p class="note gnote goffn">${esc(gw.msg)}</p>`;
   if (g.free !== undefined) h += `<input type="text" data-imf="${g.k}" value="${esc(IM.f[g.k] || '')}" placeholder="${esc(g.free)}" aria-label="${esc(g.t)}">`;
-  else { const [dh, os, f] = divChips(g, gOpts(g), 'i', sel); h += dh + `<div class="chips">${os.map(o => (f ? '' : divLab(g, o[0], os)) + `<button class="chip sm opt" data-im="${g.k}:${o[0]}" aria-pressed="${sel.includes(o[0])}">${esc(o[1])}${NWB(o[0])}</button>`).join('')}</div>`; }
-  return h + `</div>`;
+  else { const kd = kindOf(), [dh, os, f] = divChips(g, g.opts, 'i', sel); h += dh + `<div class="chips">${os.map(o => (f ? '' : divLab(g, o[0], os)) + optChip(g, o, sel, kd, IM.s, 'im')).join('')}</div>`; }
+  return h.replace('<div class="imgsel" ', `<div class="imgsel${gw ? ' goff' : ''}" `) + `</div>`;
 }
 const DIVF = {};
 function divChips(g, opts, ns, sel) {
@@ -770,7 +818,7 @@ function imStepHTML() {
   if (IM.step === 'who') h += personHTML('i');
   else if (IM.step !== 'use' && IM.md === 'new' && isPerson()) h += perBar('i');
   h += partHTML(IM.step);
-  const gs = st[2].map(IG).filter(g => gShown(g));
+  const gs = st[2].map(IG).filter(g => gVis(g));
   h += jumpHTML(gs, 'i');
   gs.forEach(g => { h += groupHTML(g); });
   const steps = imSteps(), i = steps.findIndex(x => x[0] === IM.step);
@@ -895,7 +943,7 @@ function vSel(k) { const g = VG(k); if (!g || !g.opts || !vShown(g)) return []; 
 function vone(k, i) { const o = vSel(k)[0]; return o ? (o[i] || '') : ''; }
 function vmany(k, i) { return vSel(k).map(o => o[i]).filter(Boolean); }
 function vfr(k) { const g = VG(k); if (!g || !vShown(g)) return ''; return (VD.f[k] || '').trim(); }
-function vSteps() { return D.vidsteps.filter(st => st[2].some(k => vShown(VG(k)))); }
+function vSteps() { return D.vidsteps.filter(st => st[2].some(k => gVis(VG(k), VD.s))); }
 function vCount() { let n = 0, all = 0; vSteps().forEach(([, , ks]) => ks.forEach(k => { const g = VG(k); if (!vShown(g)) return; all++; if (g.free !== undefined ? (VD.f[k] || '').trim() : arr(VD.s[k]).length) n++; })); return [n, all]; }
 const MVK = ['mvp', 'mva', 'mvv', 'mvfood', 'mvobj', 'mvpl', 'mvland', 'mvarch', 'mvcr', 'mvdiag'];
 function viewVideo() {
@@ -912,6 +960,7 @@ function viewVideo() {
   if (VD.how === 'fl') h += `<p class="note">1枚目を最初のコマ、2枚目を最後のコマにして、そのあいだを動画にします。あいだの動きとカメラを選びます。</p>`;
   if (VD.how === 'ref') h += `<label class="f">参照に使うもの</label><div class="chips">${D.vidref.map(r => `<button class="chip sm" data-vref="${r[0]}" aria-pressed="${arr(VD.ref).includes(r[0])}">${esc(r[1])}</button>`).join('')}</div>`;
   h += `<label class="f">何を写す</label><div class="seg mode hs" role="group" aria-label="何を写す">${IG('kind').opts.map(o => `<button data-vkind="${o[0]}" aria-pressed="${kindOf(VD.s) === o[0]}">${esc(o[1])}</button>`).join('')}</div>`;
+  h += enToggle();
   const [n, all] = vCount();
   const steps = vSteps(); if (VD.step !== 'out' && !steps.some(x => x[0] === VD.step)) VD.step = steps[0][0];
   h += `<div class="ipv" id="vpv"><div class="ipvrow"><button class="btn sm" data-copy="video">コピー</button><button class="btn sm ghost" data-vundo="1" ${VDH.length ? '' : 'disabled'}>もどす</button><button class="btn sm ghost" data-vrandall="1">全部おまかせ</button><button class="btn sm ghost" data-selshow="v" aria-expanded="${!!SELOPEN.v}" id="vselb">選んだもの<b class="cntb" id="vcnt">${n}</b></button></div><div class="seg ist hs" role="group" aria-label="段" id="vsteps">${stepTabs('v')}</div></div><div id="vsel">${selHTML('v')}</div>`;
@@ -928,16 +977,17 @@ function vGroupHTML(g) {
   h += `</div>`;
   if (g.note) h += `<p class="note gnote">${esc(g.note)}</p>`;
   h += careNGNote(g, VD.s);
+  const gw = gWhy(g, VD.s, 'v'); if (gw) h += `<p class="note gnote goffn">${esc(gw.msg)}</p>`;
   if (g.free !== undefined) h += `<input type="text" data-vf="${g.k}" value="${esc(VD.f[g.k] || '')}" placeholder="${esc(g.free)}" aria-label="${esc(g.t)}">`;
-  else { const [dh, os, f] = divChips(g, g.opts.filter(o => optOK(g, o[0], kindOf(VD.s), VD.s)), 'v', sel); h += dh + `<div class="chips">${os.map(o => (f ? '' : divLab(g, o[0], os)) + `<button class="chip sm opt" data-vm="${g.k}:${o[0]}" aria-pressed="${sel.includes(o[0])}">${esc(o[1])}${NWB(o[0])}</button>`).join('')}</div>`; }
-  return h + `</div>`;
+  else { const kd = kindOf(VD.s), [dh, os, f] = divChips(g, g.opts, 'v', sel); h += dh + `<div class="chips">${os.map(o => (f ? '' : divLab(g, o[0], os)) + optChip(g, o, sel, kd, VD.s, 'vm')).join('')}</div>`; }
+  return h.replace('<div class="imgsel" ', `<div class="imgsel${gw ? ' goff' : ''}" `) + `</div>`;
 }
 function vStepHTML() {
   if ((VD.q || '').trim()) return optSearchHTML('v');
   if (VD.step === 'out') return appliedHTML('v') + vOut();
   const st = D.vidsteps.find(x => x[0] === VD.step); let h = appliedHTML('v');
   if (VD.step === 'what') h += trLink('v') + presetBox(D.vidpresets, VD.prc, 'vprc', 'vpre', 'おすすめセット', 'v') + personHTML('v') + partHTML('wear', 'v') + partHTML('hair', 'v');
-  const gs = st[2].map(VG).filter(g => vShown(g));
+  const gs = st[2].map(VG).filter(g => gVis(g, VD.s));
   h += jumpHTML(gs, 'v');
   gs.forEach(g => { h += vGroupHTML(g); });
   const steps = vSteps(), i = steps.findIndex(x => x[0] === VD.step), L = steps.length;
@@ -1098,9 +1148,11 @@ function buildVideo() {
 function checkVideo() {
   if (VD.how === 'edit') return `<p class="mut">直すときは、変える所を1つにしぼり、「ほかはそのまま」とつけると、思わぬ所が変わりにくくなります。</p>`;
   const kd = kindOf(VD.s), mv = MVK.some(k => arr(VD.s[k]).length);
-  const it = [[!!(VD.f.vsubj || '').trim() || VD.how !== 'text' || ['num', 'age', 'ani', 'veh', 'fdish', 'otype', 'plant', 'terrain', 'btype', 'crtype', 'dtype'].some(k => arr(VD.s[k]).length), '主題'], [mv || !!(VD.f.vact || '').trim(), '動き'], [!!VD.s.bg || ['kland', 'karch', 'kdiag', 'kobj', 'kfood'].includes(kd) || VD.how !== 'text', '場所'], [!!VD.s.vmove, 'カメラの動き'], [!!VD.s.vshot, 'ショット'], [arr(VD.s.vaudio).length > 0 || arr(VD.s.vamb).length > 0 || !!VD.s.vmusic || !!(VD.f.vline || '').trim(), '音']];
-  const n = it.filter(x => x[0]).length;
-  return `<p class="mut">決めた項目 ${n} / ${it.length}：${it.map(x => (x[0] ? '✓' : '・') + x[1]).join('　')}</p>` + cfHTML(imConflicts(VD.s));
+  const it = [[!!(VD.f.vsubj || '').trim() || VD.how !== 'text' || ['num', 'age', 'ani', 'veh', 'fdish', 'otype', 'plant', 'terrain', 'btype', 'crtype', 'dtype'].some(k => arr(VD.s[k]).length), '主題', '何が写るか（人物・動物・料理など）を決めます。', 'v:what:vsubj'],
+    [mv || !!(VD.f.vact || '').trim(), '動き', '何がどう動くかを決めると、動画らしくなります。', 'v:act:vact'], [!!VD.s.bg || ['kland', 'karch', 'kdiag', 'kobj', 'kfood'].includes(kd) || VD.how !== 'text', '場所', '場所を決めると、場面がはっきりします。', chkStep('v', 'bg')],
+    [!!VD.s.vmove, 'カメラの動き', 'カメラの動き（寄る・横に動くなど）を決めると、見せ方が安定します。', chkStep('v', 'vmove')], [!!VD.s.vshot, 'ショット', '写る範囲を決めると、構図が安定します。', chkStep('v', 'vshot')],
+    [arr(VD.s.vaudio).length > 0 || arr(VD.s.vamb).length > 0 || !!VD.s.vmusic || !!(VD.f.vline || '').trim(), '音', '音の入れ方（音なし・環境音・音楽など）を決めます。', chkStep('v', 'vaudio')]];
+  return chkBox('v', it) + cfHTML(imConflicts(VD.s));
 }
 function refreshVid() {
   const app = $('#app'), y = app.scrollTop;
@@ -1123,6 +1175,8 @@ function vPush() { VDH.push(JSON.stringify({ s: VD.s, f: VD.f })); if (VDH.lengt
 function toggleIn(list, v) { const a = arr(list); return a.includes(v) ? a.filter(x => x !== v) : a.concat(v); }
 function imgClick(d, b) {
   if (!(d.impre || d.immy || d.impset || d.vpre || d.vmy || d.vpset || d.imper || d.vper || d.impervary || d.imprc || d.vprc || d.prexp || d.selshow || d.divf || d.jump || d.ist === 'out' || d.vst === 'out')) APPLIED = null;
+  if (d.chkgo) { const [ns, st, k] = d.chkgo.split(':'); if (ns === 'v') { VD.step = st; saveVD(); } else { IM.step = st; saveIM(); } render(true); trJump(ns, k, ''); return true; }
+  if (d.enshow) { ENSHOW = !ENSHOW; try { localStorage.setItem('ai_enshow', ENSHOW ? '1' : '0'); } catch (e) {} render(true); return true; }
   if (d.trgo) { V.pt = 'new'; V.xu = null; render(); return true; }
   if (d.trc) { TRC = d.trc; render(true); return true; }
   if (d.trmore) { PREXP[d.trmore] = !PREXP[d.trmore]; render(true); return true; }
@@ -1140,10 +1194,18 @@ function imgClick(d, b) {
   if (d.immd) { if (IM.md !== d.immd) IM.step = 'use'; IM.md = d.immd; IMV = []; saveIM(); render(true); return true; }
   if (d.imkind) { if (kindOf() !== d.imkind) { imPush(); IM.s.kind = d.imkind; IM.step = 'use'; IMV = []; saveIM(); } render(true); return true; }
   if (d.im) {
-    const [k, id] = d.im.split(':'); const g = IG(k); if (!g) return true; imPush();
+    const [k, id] = d.im.split(':'); const g = IG(k); if (!g) return true;
+    const was = arr(IM.s[k]).includes(id), pre = [];
+    if (!was) {
+      const w = optWhy(g, id, kindOf(), IM.s), gw = gWhy(g, IM.s);
+      if ((w && !w.fix) || (gw && gw.block)) { toast(w && !w.fix ? w.msg : gw.msg); return true; }
+      imPush(); if (gw && gw.fix) pre.push(gw.fix(IM.s)); if (w && w.fix) pre.push(w.fix(IM.s));
+    } else imPush();
     if (g.one) IM.s[k] = IM.s[k] === id ? '' : id; else IM.s[k] = toggleIn(IM.s[k], id);
     if (!arr(IM.s[k]).length) delete IM.s[k];
-    saveIM(); refreshIm(); return true;
+    saveIM(); refreshIm();
+    if (pre.length) { const o = g.opts.find(x => x[0] === id); toast(pre.join('、') + `「${o ? o[1] : ''}」を選びました（「もどす」で元にもどせます）`); }
+    return true;
   }
   if (d.imclr) { imPush(); delete IM.s[d.imclr]; saveIM(); refreshIm(); return true; }
   if (d.divf) { const i = d.divf.indexOf('|'), key = d.divf.slice(0, i); DIVF[key] = d.divf.slice(i + 1); key[0] === 'v' ? refreshVid() : refreshIm(); return true; }
@@ -1261,7 +1323,14 @@ function imgClick(d, b) {
   if (d.vref) { VD.ref = toggleIn(VD.ref, d.vref); saveVD(); b.setAttribute('aria-pressed', VD.ref.includes(d.vref)); refreshVideoText(); return true; }
   if (d.vpart) { VD.ed.part = VD.ed.part === d.vpart ? '' : d.vpart; saveVD(); render(true); return true; }
   if (d.vm) {
-    const [k, id] = d.vm.split(':'); const g = VG(k); if (!g) return true; vPush();
+    const [k, id] = d.vm.split(':'); const g = VG(k); if (!g) return true;
+    const was = arr(VD.s[k]).includes(id), pre = [];
+    if (!was) {
+      const w = optWhy(g, id, kindOf(VD.s), VD.s), gw = gWhy(g, VD.s, 'v');
+      if ((w && !w.fix) || (gw && gw.block)) { toast(w && !w.fix ? w.msg : gw.msg); return true; }
+      vPush(); if (gw && gw.fix) pre.push(gw.fix(VD.s)); if (w && w.fix) pre.push(w.fix(VD.s));
+      if (pre.length) { const o = g.opts.find(x => x[0] === id); setTimeout(() => toast(pre.join('、') + `「${o ? o[1] : ''}」を選びました（「もどす」で元にもどせます）`), 0); }
+    } else vPush();
     if (g.one) VD.s[k] = VD.s[k] === id ? '' : id;
     else { VD.s[k] = toggleIn(VD.s[k], id); if (k === 'vaudio') VD.s[k] = id === 'vo_none' && VD.s[k].includes('vo_none') ? ['vo_none'] : VD.s[k].filter(x => x !== 'vo_none' || id === 'vo_none'); }
     if (!arr(VD.s[k]).length) delete VD.s[k];
