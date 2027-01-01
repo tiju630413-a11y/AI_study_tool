@@ -1,6 +1,13 @@
 [
 {
 "d": "2027-01-01",
+"t": "図解で分かる「AI変革」のギモン DXとの違い、情シス任せにしない推進体制――まとめてチェック",
+"u": "https://www.itmedia.co.jp/business/articles/2701/01/news005.html",
+"s": "itmedia",
+"k": "media"
+},
+{
+"d": "2027-01-01",
 "t": "Samsung Account AIOps: Practical use cases and expanding autonomy with Amazon Bedrock AgentCore",
 "u": "https://aws.amazon.com/blogs/machine-learning/samsung-account-aiops-practical-use-cases-and-expanding-autonomy-with-amazon-bedrock-agentcore/",
 "s": "aws",
@@ -10,6 +17,13 @@
 "d": "2027-01-01",
 "t": "Samsung Account AIOps: Multiagent operations automation journey with Amazon Bedrock AgentCore",
 "u": "https://aws.amazon.com/blogs/machine-learning/samsung-account-aiops-multiagent-operations-automation-journey-with-amazon-bedrock-agentcore/",
+"s": "aws",
+"k": "co"
+},
+{
+"d": "2027-01-01",
+"t": "Reduce block storage costs with Amazon EBS Adaptive Volumes and AWS Transform",
+"u": "https://aws.amazon.com/blogs/machine-learning/reduce-block-storage-costs-with-amazon-ebs-adaptive-volumes-and-aws-transform/",
 "s": "aws",
 "k": "co"
 },
@@ -138,6 +152,13 @@
 "u": "https://kn.itmedia.co.jp/kn/article/2612/30/2000004447/",
 "s": "itmedia",
 "k": "media"
+},
+{
+"d": "2026-12-30",
+"t": "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data",
+"u": "https://huggingface.co/blog/agentic-resource-discovery",
+"s": "hf",
+"k": "co"
 },
 {
 "d": "2026-12-30",
