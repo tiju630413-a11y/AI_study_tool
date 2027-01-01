@@ -730,8 +730,8 @@ let TRC = 'all';
 function trItem(e) {
   let name, sub, btn;
   if (e.preset) {
-    const p = D.presets.find(x => x.id === e.preset); if (!p) return '';
-    name = p.name; sub = 'おすすめセット（画像）'; btn = `<button class="btn sm" data-trpre="${esc(p.id)}">セットを入れる</button>`;
+    const p = (e.v ? D.vidpresets : D.presets).find(x => x.id === e.preset); if (!p) return '';
+    name = p.name; sub = `おすすめセット（${e.v ? '動画' : '画像'}）`; btn = `<button class="btn sm" data-${e.v ? 'trvpre' : 'trpre'}="${esc(p.id)}">セットを入れる</button>`;
   } else if (e.group) {
     const g = e.v ? VG(e.k) : IG(e.k); if (!g) return '';
     const ct = (TRCAT.find(x => x[0] === trCat(e)) || [, 'そのほか'])[1];
@@ -947,6 +947,7 @@ const IMFIXN = { g: 'Gemini の資料', o: 'OpenAI の資料', m: 'Midjourney �
 function hasJa(t) { return /[\u3040-\u30ff\u4e00-\u9fff]/.test(t.replace(/（[^）]*）/g, '').replace(/〔[^〕]*〕/g, '')); }
 function imOut() {
   let h = `<div class="box warn"><p class="note" style="margin:0">性的な表現や、露出・体の線を強調する選択肢は入れていません。水着や体の線が出やすい衣装を選ぶと、「成人として、上品に、性的に強調しない」文が自動で入ります（おまかせでは選びません）。実在の人（有名人・知り合い）に似せる指定、子どもの指定、作家名・作品名・キャラクター名で似せる指定は入れていません。添付する画像は、自分で撮った・作った・使ってよいものだけにし、実在の人の写真は本人の同意を得てください。各サービスの規約と、会社のルールに従ってください。</p></div>`;
+  if (IM.s.shoot === 'sp_idphoto') h += `<div class="box warn"><p class="note" style="margin:0">${esc(IG('shoot').note)}</p></div>`;
   h += `<label class="f">出力の形</label><div class="chips">${D.imgmodes.map(([k, l]) => `<button class="chip sm" data-immode="${k}" aria-pressed="${IM.mode === k}">${esc(l)}</button>`).join('')}</div>`;
   if (IM.mode === 'mj' && (IM.md === 'new' || IM.md === 'ref')) h += `<p class="lab">Midjourney の設定</p><div class="chips"><button class="chip sm" data-immjraw="1" aria-pressed="${!!IM.mjo.raw}">Raw（脚色を少なく）</button>${[['', '様式化：標準'], ['50', '少なめ（50）'], ['300', '多め（300）'], ['600', 'とても多め（600）']].map(([v, l]) => `<button class="chip sm" data-immjst="${v}" aria-pressed="${(IM.mjo.st || '') === v}">${l}</button>`).join('')}</div><p class="note">--stylize は 0〜1000（標準は100）。低いほどプロンプトどおり、高いほど Midjourney らしい絵に。解像度で「高い・とても高い」を選ぶと --hd がつきます。アニメ風の絵は、アニメ向けのモデル Niji 8 を選ぶのも手です。</p>`;
   h += `<div class="sticky"><div class="row"><b style="flex:1">できあがり</b><button class="btn sm" data-copy="image">コピー</button><button class="btn sm ghost" data-savei="1">保存</button><button class="btn sm ghost" data-imreset="1">リセット</button></div></div><div class="out olk" id="iout">${linkOut('i')}</div><p class="mut olhint">下線の言葉をタップすると、その選択肢の所へ移って変えられます。</p>`;
@@ -1301,6 +1302,7 @@ function imgClick(d, b) {
   if (d.trc) { TRC = d.trc; render(true); return true; }
   if (d.trmore) { PREXP[d.trmore] = !PREXP[d.trmore]; render(true); return true; }
   if (d.truse) { const [ns, k, id] = d.truse.split(':'); if (trUse(ns, k, id)) { render(); trJump(ns, k, id); } return true; }
+  if (d.trvpre) { const pr = D.vidpresets.find(x => x.id === d.trvpre); if (!pr) return true; vPush(); VD.s = JSON.parse(JSON.stringify(pr.s)); VD.f = Object.assign({}, pr.f || {}); VD.how = pr.how || 'text'; VD.step = 'what'; saveVD(); KEEPSTEP.v = true; APPLIED = { ns: 'v', name: pr.name, n: setSum(pr, 'v')[0] }; V.pt = 'video'; render(); showApplied(); return true; }
   if (d.trpre) { const pr = D.presets.find(x => x.id === d.trpre); if (!pr) return true; imPush(); IM.s = JSON.parse(JSON.stringify(pr.s)); IM.f = Object.assign({}, pr.f || {}); IM.md = 'new'; IM.step = 'use'; IMV = []; saveIM(); KEEPSTEP.i = true; APPLIED = { ns: 'i', name: pr.name, n: setSum(pr, 'i')[0] }; V.pt = 'image'; render(); showApplied(); return true; }
   if (d.jump) { const el = document.querySelector('[data-g="' + d.jump + '"]'), app = $('#app'), pv = $('#ipv') || $('#vpv'); if (el && app) app.scrollTo({ top: el.getBoundingClientRect().top - app.getBoundingClientRect().top + app.scrollTop - (pv ? pv.offsetHeight : 0) - 8, behavior: 'smooth' }); return true; }
   if (d.copy === 'image') { const t = buildImage(); imHist(t); copy(t); return true; }

@@ -85,7 +85,7 @@ def cmd_check():
     newids = {e.get('id') for e in T['items'] if 'ja' in e}
     for e in T['items']:
         w = e.get('id') or e.get('preset') or ('項目 ' + str(e.get('k')))
-        key = ('p:' if 'preset' in e else 'g:' if e.get('group') else 'o:') + str(w)
+        key = ('p:' if 'preset' in e else 'g:' if e.get('group') else 'o:') + ('v:' if e.get('v') else '') + str(w)
         if key in seen: err.append(f'{w}: 2回入っている')
         seen.add(key)
         if not re.fullmatch(r'\d{4}-\d\d-\d\d', str(e.get('at', ''))): err.append(f'{w}: at は YYYY-MM-DD')
@@ -99,7 +99,7 @@ def cmd_check():
         for s in src if isinstance(src, list) else []:
             if not (isinstance(s, dict) and s.get('n') and re.match(r'https?://', str(s.get('u', '')))): err.append(f'{w}: src は {{"n","u"}}（u は http で始まる）')
         if 'preset' in e:
-            if e['preset'] not in P: err.append(f'{w}: そのセットがない')
+            if e['preset'] not in (({p['id'] for p in M.VID_PRESETS}) if e.get('v') else P): err.append(f'{w}: そのセットがない')
             continue
         if e.get('v'):
             VG = {g['k']: g for g in M.VID}

@@ -1,7 +1,634 @@
 {
- "updated": "2027-01-01 09:05",
+ "updated": "2027-01-01 10:00",
  "note": "選択肢の追加の記録。新しいものを先頭に。ルールは tools/trend_rules.md、確かめるのは python3 tools/trend_tool.py check",
  "items": [
+  {
+   "k": "shoot",
+   "id": "sp_idphoto",
+   "at": "2027-01-01",
+   "by": "user",
+   "why": "正面・胸から上・無地の背景。見本やデザイン用（公的な書類には使えません）",
+   "src": []
+  },
+  {
+   "k": "shoot",
+   "id": "sp_purikura",
+   "at": "2027-01-01",
+   "by": "user",
+   "why": "プリ機で撮ったような、明るくなめらかな写り",
+   "src": []
+  },
+  {
+   "k": "shoot",
+   "id": "sp_4cut",
+   "at": "2027-01-01",
+   "by": "user",
+   "why": "縦に4コマが並ぶ、フォトブースの写真",
+   "src": []
+  },
+  {
+   "k": "shoot",
+   "id": "sp_photostudio",
+   "at": "2027-01-01",
+   "by": "user",
+   "why": "写真館の記念写真。背景幕と整った照明",
+   "src": []
+  },
+  {
+   "k": "shoot",
+   "id": "sp_sekizai",
+   "at": "2027-01-01",
+   "by": "user",
+   "why": "仕事の宣伝に使う、明るく清潔な宣材写真",
+   "src": []
+  },
+  {
+   "k": "bg",
+   "id": "b_idblue",
+   "at": "2027-01-01",
+   "by": "user",
+   "why": "証明写真の定番の、水色の無地",
+   "src": []
+  },
+  {
+   "k": "bg",
+   "id": "b_idwhite",
+   "at": "2027-01-01",
+   "by": "user",
+   "why": "パスポート風の、白の無地",
+   "src": []
+  },
+  {
+   "k": "bg",
+   "id": "b_idgray",
+   "at": "2027-01-01",
+   "by": "user",
+   "why": "社員証などに合う、グレーの無地",
+   "src": []
+  },
+  {
+   "k": "light",
+   "id": "l_even",
+   "at": "2027-01-01",
+   "by": "user",
+   "why": "顔に影が出ない、均一な正面の光（証明写真に）",
+   "src": []
+  },
+  {
+   "k": "post",
+   "id": "po_frame",
+   "at": "2027-01-01",
+   "by": "user",
+   "why": "ふちのかわいいフレーム（プリクラ風に）",
+   "src": []
+  },
+  {
+   "k": "fdish",
+   "id": "fd_tsukimi",
+   "at": "2027-01-01",
+   "by": "user",
+   "why": "お月見の月見団子とすすき",
+   "src": []
+  },
+  {
+   "preset": "pf_idphoto",
+   "at": "2027-01-01",
+   "by": "user",
+   "why": "履歴書の見本向け。水色の背景・影の出ない光・きちんとした服装",
+   "src": []
+  },
+  {
+   "preset": "pm_idphoto",
+   "at": "2027-01-01",
+   "by": "user",
+   "why": "履歴書の見本向け（男性）。スーツとネクタイ、水色の背景",
+   "src": []
+  },
+  {
+   "preset": "pp_passport",
+   "at": "2027-01-01",
+   "by": "user",
+   "why": "白背景・正面・口を閉じたおだやかな表情の見本",
+   "src": []
+  },
+  {
+   "preset": "pf_staffid",
+   "at": "2027-01-01",
+   "by": "user",
+   "why": "社員証に合う、グレーの背景とやわらかい笑顔",
+   "src": []
+  },
+  {
+   "preset": "pm_staffid",
+   "at": "2027-01-01",
+   "by": "user",
+   "why": "社員証に合う、めがねの男性の見本",
+   "src": []
+  },
+  {
+   "preset": "pf_sekizai",
+   "at": "2027-01-01",
+   "by": "user",
+   "why": "明るいスタジオで撮った宣材写真",
+   "src": []
+  },
+  {
+   "preset": "pm_sekizai",
+   "at": "2027-01-01",
+   "by": "user",
+   "why": "ジャケットの男性の宣材写真",
+   "src": []
+  },
+  {
+   "preset": "pf_ecmodel",
+   "at": "2027-01-01",
+   "by": "user",
+   "why": "通販に使える、白背景・全身の着用写真",
+   "src": []
+  },
+  {
+   "preset": "pm_ecmodel",
+   "at": "2027-01-01",
+   "by": "user",
+   "why": "コートとスラックスの着用写真（白背景・全身）",
+   "src": []
+  },
+  {
+   "preset": "pp_team",
+   "at": "2027-01-01",
+   "by": "user",
+   "why": "採用ページ向けの、オフィスでの集合写真",
+   "src": []
+  },
+  {
+   "preset": "pm_speaker",
+   "at": "2027-01-01",
+   "by": "user",
+   "why": "セミナーや講演会の告知に",
+   "src": []
+  },
+  {
+   "preset": "pd_goodbad",
+   "at": "2027-01-01",
+   "by": "user",
+   "why": "研修で使う、よい例とわるい例を並べた図",
+   "src": []
+  },
+  {
+   "preset": "pf_dh",
+   "at": "2027-01-01",
+   "by": "user",
+   "why": "歯科医院・クリニックの案内に",
+   "src": []
+  },
+  {
+   "preset": "pf_callc",
+   "at": "2027-01-01",
+   "by": "user",
+   "why": "コールセンターの採用ページに",
+   "src": []
+  },
+  {
+   "preset": "pf_course",
+   "at": "2027-01-01",
+   "by": "user",
+   "why": "文字入りの、オンライン講座のサムネイル",
+   "src": []
+  },
+  {
+   "preset": "pf_puri2",
+   "at": "2027-01-01",
+   "by": "user",
+   "why": "プリ機の光と、落書き・日付・フレームの加工まで入るプリクラ風",
+   "src": []
+  },
+  {
+   "preset": "pf_puri1",
+   "at": "2027-01-01",
+   "by": "user",
+   "why": "1人で撮った、ふんわりしたプリクラ風",
+   "src": []
+  },
+  {
+   "preset": "pm_puri2",
+   "at": "2027-01-01",
+   "by": "user",
+   "why": "男性2人のプリクラ風",
+   "src": []
+  },
+  {
+   "preset": "pp_puric",
+   "at": "2027-01-01",
+   "by": "user",
+   "why": "カップルのプリクラ風（指ハート）",
+   "src": []
+  },
+  {
+   "preset": "pf_4cut",
+   "at": "2027-01-01",
+   "by": "user",
+   "why": "縦に4コマが並ぶ、友だちとのフォトブース写真",
+   "src": []
+  },
+  {
+   "preset": "pp_4cutc",
+   "at": "2027-01-01",
+   "by": "user",
+   "why": "カップルのフォトブース写真",
+   "src": []
+  },
+  {
+   "preset": "pf_shootpark",
+   "at": "2027-01-01",
+   "by": "user",
+   "why": "公園の夕方、逆光と前ボケの撮影会の1枚",
+   "src": []
+  },
+  {
+   "preset": "pf_shootstudio",
+   "at": "2027-01-01",
+   "by": "user",
+   "why": "洋館の広間で、クラシカルな衣装の撮影会",
+   "src": []
+  },
+  {
+   "preset": "pm_shootcity",
+   "at": "2027-01-01",
+   "by": "user",
+   "why": "夜の路地で、ネオンと玉ボケの撮影会の1枚",
+   "src": []
+  },
+  {
+   "preset": "pf_cafe2",
+   "at": "2027-01-01",
+   "by": "user",
+   "why": "友だちとカフェで笑う2人",
+   "src": []
+  },
+  {
+   "preset": "pf_oshibday",
+   "at": "2027-01-01",
+   "by": "user",
+   "why": "推し色の部屋で、推しの誕生日を祝う",
+   "src": []
+  },
+  {
+   "preset": "pf_gym",
+   "at": "2027-01-01",
+   "by": "user",
+   "why": "ジムで筋トレ（女性）",
+   "src": []
+  },
+  {
+   "preset": "pm_gym",
+   "at": "2027-01-01",
+   "by": "user",
+   "why": "ジムで筋トレ（男性）",
+   "src": []
+  },
+  {
+   "preset": "pf_solotrip",
+   "at": "2027-01-01",
+   "by": "user",
+   "why": "駅のホームで旅立つ、ななめ後ろ姿",
+   "src": []
+  },
+  {
+   "preset": "pp_nightdate",
+   "at": "2027-01-01",
+   "by": "user",
+   "why": "展望台で夜景を見るふたりの後ろ姿",
+   "src": []
+  },
+  {
+   "preset": "pf_dogwalk",
+   "at": "2027-01-01",
+   "by": "user",
+   "why": "朝の公園で、犬の散歩",
+   "src": []
+  },
+  {
+   "preset": "pm_cookclass",
+   "at": "2027-01-01",
+   "by": "user",
+   "why": "料理教室で学ぶ男性",
+   "src": []
+  },
+  {
+   "preset": "pf_snsprof",
+   "at": "2027-01-01",
+   "by": "user",
+   "why": "カフェで撮った、自然な笑顔のプロフィール写真",
+   "src": []
+  },
+  {
+   "preset": "pm_snsprof",
+   "at": "2027-01-01",
+   "by": "user",
+   "why": "公園で撮った、自然な笑顔のプロフィール写真",
+   "src": []
+  },
+  {
+   "preset": "pm_snowboard",
+   "at": "2027-01-01",
+   "by": "user",
+   "why": "雪山でジャンプする瞬間",
+   "src": []
+  },
+  {
+   "preset": "pf_hatsumode",
+   "at": "2027-01-01",
+   "by": "user",
+   "why": "振袖で初詣（かんざしと和装のまとめ髪）",
+   "src": []
+  },
+  {
+   "preset": "pm_hatsumode",
+   "at": "2027-01-01",
+   "by": "user",
+   "why": "着物と羽織で初詣",
+   "src": []
+  },
+  {
+   "preset": "pf_gradu",
+   "at": "2027-01-01",
+   "by": "user",
+   "why": "袴と桜と花束の、卒業式の記念写真",
+   "src": []
+  },
+  {
+   "preset": "pm_gradu",
+   "at": "2027-01-01",
+   "by": "user",
+   "why": "スーツと卒業証書の、卒業式の記念写真",
+   "src": []
+  },
+  {
+   "preset": "pp_kanreki",
+   "at": "2027-01-01",
+   "by": "user",
+   "why": "写真館で撮る、還暦のお祝いの家族写真",
+   "src": []
+  },
+  {
+   "preset": "pl_mothers",
+   "at": "2027-01-01",
+   "by": "user",
+   "why": "カーネーションの水彩に「いつもありがとう」",
+   "src": []
+  },
+  {
+   "preset": "pl_tanabata",
+   "at": "2027-01-01",
+   "by": "user",
+   "why": "天の川と笹かざりの水彩",
+   "src": []
+  },
+  {
+   "preset": "pd_tsukimi",
+   "at": "2027-01-01",
+   "by": "user",
+   "why": "月見団子とすすきの、お月見の写真",
+   "src": []
+  },
+  {
+   "preset": "pf_momiji",
+   "at": "2027-01-01",
+   "by": "user",
+   "why": "紅葉の山道で、木もれ日を見上げる",
+   "src": []
+  },
+  {
+   "preset": "pp_xmasparty",
+   "at": "2027-01-01",
+   "by": "user",
+   "why": "友だちとクリスマスの乾杯",
+   "src": []
+  },
+  {
+   "preset": "pf_anglesheet",
+   "at": "2027-01-01",
+   "by": "user",
+   "why": "同じキャラクターを6つの角度で並べた見比べ",
+   "src": []
+  },
+  {
+   "preset": "pm_shotsheet",
+   "at": "2027-01-01",
+   "by": "user",
+   "why": "同じキャラクターを、アップから引きまで並べた見比べ",
+   "src": []
+  },
+  {
+   "preset": "pd_techzukan",
+   "at": "2027-01-01",
+   "by": "user",
+   "why": "カメラの角度のちがいを見比べる図鑑のページ",
+   "src": []
+  },
+  {
+   "preset": "pm_mangaimpact",
+   "at": "2027-01-01",
+   "by": "user",
+   "why": "集中線・インパクト・スピード線の漫画の見せ場",
+   "src": []
+  },
+  {
+   "preset": "pf_shoujo",
+   "at": "2027-01-01",
+   "by": "user",
+   "why": "花ときらめきの、少女漫画の表紙風",
+   "src": []
+  },
+  {
+   "preset": "pf_tachie",
+   "at": "2027-01-01",
+   "by": "user",
+   "why": "配信に使う、オリジナルの立ち絵",
+   "src": []
+  },
+  {
+   "preset": "pa_diorama",
+   "at": "2027-01-01",
+   "by": "user",
+   "why": "俯瞰とチルトシフトで、ミニチュアのような商店街",
+   "src": []
+  },
+  {
+   "preset": "pa_cyber",
+   "at": "2027-01-01",
+   "by": "user",
+   "why": "雨の夜、水たまりに映るネオンの街",
+   "src": []
+  },
+  {
+   "preset": "pa_ukiyo",
+   "at": "2027-01-01",
+   "by": "user",
+   "why": "雪の古い町並みを浮世絵風に",
+   "src": []
+  },
+  {
+   "preset": "po_jewel",
+   "at": "2027-01-01",
+   "by": "user",
+   "why": "白背景・接写の、アクセサリーの商品写真",
+   "src": []
+  },
+  {
+   "preset": "po_plantroom",
+   "at": "2027-01-01",
+   "by": "user",
+   "why": "朝の窓辺の、モンステラのある部屋",
+   "src": []
+  },
+  {
+   "preset": "pa_catowner",
+   "at": "2027-01-01",
+   "by": "user",
+   "why": "飼い主の手に甘える猫",
+   "src": []
+  },
+  {
+   "preset": "pa_enaga",
+   "at": "2027-01-01",
+   "by": "user",
+   "why": "雪の森の、ふわふわのシマエナガ",
+   "src": []
+  },
+  {
+   "preset": "pa_nightcity",
+   "at": "2027-01-01",
+   "by": "user",
+   "why": "高い所から見た、ブルーアワーの夜景",
+   "src": []
+  },
+  {
+   "preset": "pa_kominka",
+   "at": "2027-01-01",
+   "by": "user",
+   "why": "夏の午後、木もれ日の古民家",
+   "src": []
+  },
+  {
+   "preset": "pd_teishoku",
+   "at": "2027-01-01",
+   "by": "user",
+   "why": "メニューに使える、湯気の立つ定食",
+   "src": []
+  },
+  {
+   "preset": "vf_puri",
+   "at": "2027-01-01",
+   "by": "user",
+   "why": "プリ機で撮ったような縦動画。最後にきらめいて止まる",
+   "src": [],
+   "v": true
+  },
+  {
+   "preset": "vf_shoot",
+   "at": "2027-01-01",
+   "by": "user",
+   "why": "夕方の公園で振り向く、撮影会のようなスロー",
+   "src": [],
+   "v": true
+  },
+  {
+   "preset": "vf_hatsumode",
+   "at": "2027-01-01",
+   "by": "user",
+   "why": "鐘と鳥の声の中、振袖で初詣",
+   "src": [],
+   "v": true
+  },
+  {
+   "preset": "vf_gradu",
+   "at": "2027-01-01",
+   "by": "user",
+   "why": "桜の下、袴で振り返って手を振る",
+   "src": [],
+   "v": true
+  },
+  {
+   "preset": "vc_impact",
+   "at": "2027-01-01",
+   "by": "user",
+   "why": "急ズーム・インパクトフレーム・集中線のアニメの見せ場",
+   "src": [],
+   "v": true
+  },
+  {
+   "preset": "vc_shatter",
+   "at": "2027-01-01",
+   "by": "user",
+   "why": "ガラスが割れて、次の場面に切りかわる",
+   "src": [],
+   "v": true
+  },
+  {
+   "preset": "vo_slider",
+   "at": "2027-01-01",
+   "by": "user",
+   "why": "スライダーで少しずつ動く、腕時計の商品動画",
+   "src": [],
+   "v": true
+  },
+  {
+   "preset": "vo_reveal",
+   "at": "2027-01-01",
+   "by": "user",
+   "why": "物かげから新商品が見える広告",
+   "src": [],
+   "v": true
+  },
+  {
+   "preset": "vd_topspin",
+   "at": "2027-01-01",
+   "by": "user",
+   "why": "真上から回って見せる、定食の縦動画",
+   "src": [],
+   "v": true
+  },
+  {
+   "preset": "vm_gimbalwalk",
+   "at": "2027-01-01",
+   "by": "user",
+   "why": "夜の街を歩く男性を、後ろからジンバルで",
+   "src": [],
+   "v": true
+  },
+  {
+   "preset": "va_castle",
+   "at": "2027-01-01",
+   "by": "user",
+   "why": "空からお城へ、クレーンで降りていく",
+   "src": [],
+   "v": true
+  },
+  {
+   "preset": "vp_team",
+   "at": "2027-01-01",
+   "by": "user",
+   "why": "オフィスのチームを、ドリーアウトで見せる会社の紹介",
+   "src": [],
+   "v": true
+  },
+  {
+   "preset": "vf_gymramp",
+   "at": "2027-01-01",
+   "by": "user",
+   "why": "ジャンプの瞬間でゆっくりになる、ジムの縦動画",
+   "src": [],
+   "v": true
+  },
+  {
+   "preset": "vp_xmastoast",
+   "at": "2027-01-01",
+   "by": "user",
+   "why": "友だちとクリスマスの乾杯",
+   "src": [],
+   "v": true
+  },
   {
    "k": "ptech",
    "group": true,

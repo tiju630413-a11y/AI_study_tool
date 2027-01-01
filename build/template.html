@@ -231,6 +231,7 @@ html[data-theme="dark"] .cntb{color:#15122b}
 .nw{display:inline-block;margin-left:4px;padding:0 5px;border-radius:6px;background:#d9480f;color:#fff;font-size:calc(10px*var(--z));font-weight:800;line-height:1.6;vertical-align:1px;letter-spacing:.02em}
 .trlink{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:space-between;border:1px dashed var(--acc);border-radius:12px;padding:6px 10px;margin:6px 0 10px;font-size:calc(13px*var(--z))}
 .trlink .gbtn{min-height:32px}
+.gsec{padding:10px 12px}.gsec>summary{cursor:pointer;min-height:32px;display:flex;align-items:center}.gsec .gbody{margin-top:6px}.gsec .st,.gsec .ks{margin:6px 0 8px}.gtoc{margin:10px 0 4px}
 .trd{margin:16px 0 6px;font-size:calc(14px*var(--z))}
 .trc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:6px 0}
 .trn{font-size:calc(15px*var(--z))}
@@ -421,6 +422,7 @@ function viewHome() {
   const pg = (lab, v, unit, pct) => `<div><span>${lab}</span><b>${v}</b><span>${unit}</span><div class="bar"><i style="width:${pct}%"></i></div></div>`;
   h += `<div class="box"><div class="row"><b style="flex:1">学びの進み具合</b><button class="chip sm" data-go="learn:map">学びの地図</button></div><div class="prog">${pg('コース', ST.done.length, '/ ' + D.course.length + ' 日', Math.round(ST.done.length / D.course.length * 100))}${pg('演習・ケース', en, '/ ' + et, Math.round(en / et * 100))}${pg('読んだカード', rd, '/ ' + D.cards.length + ' 枚', Math.round(rd / D.cards.length * 100))}${pg('クイズの正解', qn ? Math.round(qok / qn * 100) + '%' : '—', qn + ' 問', qn ? Math.round(qok / qn * 100) : 0)}</div>${ST.rc[0] && C[ST.rc[0]] ? `<div class="row" style="margin-top:8px"><span class="mut" style="flex:1">続きから：${esc(C[ST.rc[0]].name)}</span><button class="chip sm" data-card="${esc(ST.rc[0])}">開く</button></div>` : ''}</div>`;
   h += `<div class="grid2">
+   <button class="tile" data-go="more:guide"><b>使い方</b><span>はじめての方へ。3分で1枚から</span></button>
    <button class="tile" data-go="learn:map"><b>学びの地図</b><span>7つの領域×3つのレベルの到達目標</span></button>
    <button class="tile" data-go="prac:ex"><b>演習</b><span>課題・採点の基準・模範例（${D.ex.length}）</span></button>
    <button class="tile" data-go="prac:pj"><b>プロジェクト</b><span>段階的に作って仕事で使う（${D.pj.length}）</span></button>
@@ -761,6 +763,7 @@ const PT = ST.pt || { role: '', task: '', reader: '', ctx: '', mat: '', fmt: 'bu
 function viewPrompt() {
   if (V.pt === 'uses' && V.xu) return viewUse();
   let h = seg('pt', V.pt, [['text', '文章'], ['image', '画像'], ['video', '動画'], ['new', '新着'], ['uses', '活用例'], ['tpl', '仕事での使い方'], ['saved', '保存']]);
+  if (!ST.ghide && ['text', 'image', 'video'].includes(V.pt)) h += `<div class="trlink gdl"><span>はじめての方へ</span><span class="row" style="gap:6px"><button class="gbtn" data-go="more:guide">使い方（3分で1枚）→</button><button class="gbtn" data-ghide="1" aria-label="この案内を閉じる">閉じる</button></span></div>`;
   if (V.pt === 'text') h += viewText();
   if (V.pt === 'image') h += viewImage();
   if (V.pt === 'video') h += viewVideo();
@@ -1045,7 +1048,8 @@ function viewCases() {
 /* ================= もっと ================= */
 function viewMore() {
   if (V.how) return viewHow();
-  let h = seg('mt', V.mt, [['safe', '安全チェック'], ['tools', 'ツール比較'], ['how', '作り方'], ['src', '出典'], ['about', 'このツール']]);
+  let h = seg('mt', V.mt, [['guide', '使い方'], ['safe', '安全チェック'], ['tools', 'ツール比較'], ['how', '作り方'], ['src', '出典'], ['about', 'このツール']]);
+  if (V.mt === 'guide') h += viewGuide();
   if (V.mt === 'safe') h += viewSafe();
   if (V.mt === 'tools') h += viewTools();
   if (V.mt === 'how') h += viewHowList();
@@ -1067,6 +1071,28 @@ function viewTools() {
   let h = `<h2>ツールの比較</h2><div class="box warn"><p class="note" style="margin:0">確認日 ${esc(D.toolsat)}。料金・プラン・モデル名は月ごとに変わります。契約の前に、必ず公式のページで確かめてください。会社で使うときは、会社が認めたサービスかを先に確かめます。</p></div>`;
   h += `<h3>こんなときは</h3><table class="t">${D.pick.map(p => `<tr><th>${esc(p[0])}</th><td>${esc(p[1])}</td></tr>`).join('')}</table>`;
   h += D.tools.map(t => `<div class="box"><b style="font-size:calc(16px*var(--z))">${esc(t.name)}</b> <span class="mut">${esc(t.co)}</span><table class="t" style="margin-top:6px">${t.plans.map(p => `<tr><th>${esc(p[0])}</th><td>${esc(p[1])}</td></tr>`).join('')}</table><h4>特徴</h4><ul style="margin:2px 0;padding-left:20px">${t.feat.map(x => `<li>${esc(x)}</li>`).join('')}</ul><p class="mut">モデル：${esc(t.models)}</p><p class="note">${esc(t.note)}</p><details><summary class="mut">出典</summary>${srcList(t.src)}</details></div>`).join('');
+  return h;
+}
+/* ---------- 使い方（はじめての方へ） ---------- */
+function viewGuide() {
+  const np = D.presets.length, nv = D.vidpresets.length;
+  const go = (to, lab) => `<button class="btn sm ghost" data-go="${to}">${lab}</button>`;
+  const sec = (id, t, body, open) => `<details class="box gsec" id="${id}"${open ? ' open' : ''}><summary><b>${t}</b></summary><div class="gbody">${body}</div></details>`;
+  const ol = L => `<ol class="st">${L.map(x => `<li>${x}</li>`).join('')}</ol>`, ul = L => `<ul class="srcl ks">${L.map(x => `<li>${x}</li>`).join('')}</ul>`;
+  const toc = [['g_tabs', '画面のつくり'], ['g_img', '画像の選び方'], ['g_out', 'できあがりとコピー'], ['g_set', 'おすすめセット'], ['g_per', '同じ人物'], ['g_vid', '動画'], ['g_txt', '文章'], ['g_fix', 'うまくいかない時'], ['g_rule', '守ること'], ['g_data', 'データ']];
+  let h = `<h2>使い方（はじめての方へ）</h2><p class="lead">AI のしくみを学び、AI に頼む文（プロンプト）を、タップで組み立てる道具です。まずは「3分で1枚」を試してください。入力した内容は、この端末の中だけに保存されます。</p>`;
+  h += `<div class="box acc"><b>3分で1枚（画像）</b>${ol(['下の「プロンプト」を押し、上の「画像」を開く', '「1 用途と画風」の「おすすめセット」から、作りたいものに近いセットをタップ（例：証明写真、プリクラ風）。いくつもの項目がまとめて入ります', '上の「コピー」を押す', '画像を作れる AI（Gemini や ChatGPT など）を開き、入力欄に貼りつけて送る', '気になる所だけ項目を変えて、もう一度コピーして送る'])}<div class="row" style="gap:6px;flex-wrap:wrap">${go('prompt:image', '画像のプロンプトを開く')}${go('prompt:video', '動画')}${go('prompt:text', '文章')}</div></div>`;
+  h += `<div class="chips gtoc" aria-label="目次">${toc.map(([id, t]) => `<button class="chip sm" data-gopen="${id}">${t}</button>`).join('')}</div>`;
+  h += sec('g_tabs', '画面のつくり（下のボタン）', ul(['<b>ホーム</b>：今日の30分の学び、ニュース、活用例の入口', '<b>学ぶ</b>：学びの地図・コース・カード・用語・クイズ・診断', '<b>実践</b>：演習・プロジェクト・ケース演習・考え方の型', '<b>プロンプト</b>：文章・画像・動画のプロンプトを作る。新着・活用例・仕事での使い方・保存もここ', '<b>ニュース</b>：今日の要約・一覧・動向・事例', '<b>もっと</b>：この使い方・安全チェック・ツール比較・作り方・出典・このツール（文字の大きさ）']));
+  h += sec('g_img', '画像のプロンプト：選び方の基本', ol(['<b>作り方</b>を選ぶ：新しく作る／添付画像をもとに作る（自分の写真やキャラクターの画像をもとに）／いまある画像を直す／高画質にする', '<b>何を作る</b>を選ぶ：女性・男性・人物・動物・乗り物・料理・物・植物・風景・建物・空想・図解。選んだものに合う段と項目が出ます', '<b>段</b>を左から順に進む（1 用途と画風 → 2 人物 → … → できあがり）。「次へ」で右へ。段の名前をタップすると、どの段にも飛べます', '<b>選択肢</b>をタップして選ぶ。もう一度タップで外す。「（いくつでも）」の項目は、いくつも選べます', '選ばなかった所は AI にまかせます。全部を選ぶ必要はありません。まずは主題・場所・光・カメラから']) + `<p class="lab">よく使うボタン</p>` + ul(['<b>選ばない</b>：その項目で選んだものを外す', '<b>固定</b>：おまかせを押しても、その項目は変わらない', '<b>この段をおまかせ</b>・<b>全部おまかせ</b>：固定していない項目を、ツールが選び直す', '<b>もどす</b>：1つ前の状態にもどす', '<b>選んだもの</b>：選んだ項目の一覧。タップで外せる', '<b>選択肢をさがす</b>：ことばでさがす（例：ポニーテール、証明写真）', '<b>この段の項目</b>：押すと、その項目まで移動する', '<b>英語の言い方も出す</b>：選択肢の下に、プロンプトで使う英語を出す']) + `<p class="lab">うすい選択肢と NEW</p>` + ul(['うすく出ている選択肢は、いまの組み合わせでは効かないものです。小さな字で理由が出ます（例：組み合わせ・女性向け・人物のとき）。押すと、ぶつかる方を外して選べるものもあります', '<span class="nw">NEW</span> は、この30日に足した選択肢やセットです。一覧は「プロンプト」の「新着」']) + go('prompt:image', '画像のプロンプトを開く'));
+  h += sec('g_out', 'できあがりとコピー', `<p class="note" style="margin:0 0 6px">最後の段「できあがり」で、AI に合わせて<b>出力の形</b>を選びます。</p>` + ul(['<b>Gemini（自然な文・日本語）</b>：日本語で頼める AI に', '<b>Gemini・ChatGPT（英語）</b>：英語のほうが伝わりやすいときに', '<b>見出しつき</b>：どの AI でも読みやすい形。迷ったらこれ', '<b>Stable Diffusion 系（タグ）</b>：ことばを並べる形と、入れたくないもの（ネガティブ）', '<b>Midjourney</b>：比などの設定つき']) + `<p class="lab">できあがりの下にあるもの</p>` + ul(['文の中の、下線のついた言葉をタップすると、その選択肢にもどれます', '<b>プロンプトの点検</b>：足りない所や、気になる組み合わせを教えます', '<b>4つの案</b>：決めていない所を変えた案を4つ作ります', '<b>英語に直す文</b>：英語の形で日本語が残るとき、AI に英語へ直してもらう文をコピーします', '<b>保存</b>・<b>マイセットに保存</b>・<b>履歴</b>・<b>設定コード</b>（ほかの端末へ持っていく）', '<b>うまくいかない時</b>：よくある失敗と直し方']));
+  h += sec('g_set', 'おすすめセットとマイセット', ul([`<b>おすすめセット</b>（画像 ${np}・動画 ${nv}）：1回のタップで、いくつもの項目がまとめて入ります。入れたあとで1つずつ変えられます`, '分類（仕事・学び／暮らし・SNS／季節・お祝い／創作・趣味／動物・物・場所）や、女性・男性で絞れます。名前でもさがせます', '<b>人気の顔立ち・髪型・ファッションのセット</b>：その段だけをまとめて入れます', '<b>マイセット</b>：自分の選び方に名前をつけて保存（50まで）。おすすめセットと同じ所から入れられます', '<b>用途のおすすめ</b>：「用途」を選ぶと、合う比・余白・見る人・見やすさが出ます。「まだ決めていない所に入れる」で、決めていない所だけに入ります']));
+  h += sec('g_per', '同じ人物で作り続ける', ol(['「2 人物」の段の「同じ人物で作り続ける」で、人物を選ぶか、新しく作る', '服・ポーズ・場所を変えても、顔立ちと体つきの文がそろいます', '気に入った1枚ができたら、作り方を「添付画像をもとに作る」にして、その画像を1枚目に添付し、顔立ちを「変えないもの」にする（文だけより、そろいやすくなります）']));
+  h += sec('g_vid', '動画のプロンプト', ul(['<b>作り方</b>：文章から作る／画像を動かす／最初と最後のコマ／参照画像でそろえる／動画を直す', '<b>段</b>：1 何を → 動き → カメラ → 場所と光 → 音 → 長さと仕上がり。画像と同じように、タップで選びます', '<b>カット割りで作る</b>：いくつかのカットに分けて、カットごとに写し方と動きを決めます', 'セリフは短く。画面の文字はくずれやすいので、正確な文字はあとで編集で入れるのが確実です', '<b>出力の形</b>：Gemini（日本語）／英語（どの AI でも）／見出しつき']) + go('prompt:video', '動画のプロンプトを開く'));
+  h += sec('g_txt', '文章のプロンプト', ul(['「役割・作業・背景・形」を選んで埋めると、どの AI でも使える指示になります。コピーして、チャットの AI に貼ります', '資料の欄には、個人情報や社外秘を入れないでください', '<b>直してもらう文</b>：このプロンプトを AI に見せて、さらに良くしてもらう文をコピーします', '<b>仕事での使い方</b>：場面ごとのひな形があります']) + go('prompt:text', '文章のプロンプトを開く'));
+  h += sec('g_fix', 'うまくいかない時', ul(['<b>思った絵にならない</b>：選ぶ項目を減らし、主題・場所・光・カメラをはっきりさせる。「プロンプトの点検」も見る', '<b>毎回ちがう人になる</b>：「同じ人物で作り続ける」と、添付画像をいっしょに使う', '<b>文字がくずれる</b>：入れる文字は短くする。長い文字や正確な文字は、あとで入れる', '<b>押せない選択肢がある</b>：うすい選択肢の小さな字（理由）を読む', '<b>日本語が残る</b>：「英語に直す文」を使う', '<b>AI に断られる</b>：実在の人に似せる、性的な表現、他人の作品に似せる、などは AI の側で断られます。このツールにも入れていません']));
+  h += sec('g_rule', '守ること', ul(['実在の人（有名人や知り合い）に似せない。他人の写真を勝手に使わない', '既存のキャラクター・ブランド・ロゴをまねない', '証明写真風の画像は、本人確認や公的な書類（パスポート・運転免許証など）には使わない', '仕事で使うときは、会社のルールを確かめる（「もっと」の「安全チェック」も）', 'AI の答えや画像は、使う前に自分の目で確かめる']) + go('more:safe', '安全チェックを開く'));
+  h += sec('g_data', 'データと保存', ul(['選んだ内容・保存したもの・学びの記録は、この端末のブラウザにだけ保存され、外には送りません', 'ブラウザのデータを消すと消えます。ほかの端末へは「設定コード」で持っていけます', '文字の大きさは「もっと」の「このツール」で変えられます']) + go('more:about', 'このツールを開く'));
   return h;
 }
 function viewHowList() {
@@ -1135,6 +1161,8 @@ document.addEventListener('click', e => {
   const d = b.dataset;
   if (imgClick(d, b)) return;
   if (d.tab) return go(d.tab);
+  if (d.ghide) { ST.ghide = 1; save(); toast('案内を閉じました。使い方は「もっと」の「使い方」にあります'); render(true); return; }
+  if (d.gopen) { const el = document.getElementById(d.gopen); if (el) { el.open = true; setTimeout(() => el.scrollIntoView({ block: 'start', behavior: 'smooth' }), 30); } return; }
   if (d.go) { const [t, s] = d.go.split(':'); return go(t, s); }
   if (d.card) return openCard(d.card);
   if (d.back) return uiBack();
