@@ -1,6 +1,128 @@
 {
  "days": [
   {
+   "d": "2027-01-02",
+   "sum": "子ども・職場・医療の AI を縛る州法が米国で施行。中国は AI 条例と運転支援の基準。",
+   "at": "2027-01-02 06:53",
+   "items": [
+    {
+     "t": "NY 州、子ども向け AI の危険な機能を禁止",
+     "b": "1月1日施行。AI が人間を装う、恋人のようにふるまう、自傷や秘密を勧めるなどの機能を18歳未満に出すことを禁じ、政府 ID だけに頼らない年齢確認を求める。違反は1件2万5千ドルまで。同日、オレゴン州でも同種の法が施行した。",
+     "w": "子どもと AI の付き合い方に、州法で具体的な線が引かれた。",
+     "tag": [
+      "政策と法令",
+      "安全とセキュリティ"
+     ],
+     "src": [
+      {
+       "n": "ニューヨーク州知事室",
+       "u": "https://www.governor.ny.gov/news/governor-hochul-signs-nation-leading-legislation-protect-kids-ai-chatbots-and-ensure-baby"
+      },
+      {
+       "n": "IAPP",
+       "u": "https://iapp.org/news/a/new-york-s-governor-signs-youth-ai-chatbot-safety-bill"
+      },
+      {
+       "n": "オレゴン州議会（法律の本文）",
+       "u": "https://www.oregonlegislature.gov/bills_laws/lawsstatutes/2026orLaw0085.pdf"
+      }
+     ]
+    },
+    {
+     "t": "コロラド州、AI の判断と会話 AI の2つの法が施行",
+     "b": "1月1日、雇用や住宅、融資などの重要な判断に AI を使う企業に、通知、不利な結果の説明、人による見直しを求める法と、チャットボットに AI の表示や10代の保護を求める法が施行した。前者は3か月は取り締まらない。",
+     "w": "AI が人生を左右する判断に、説明と見直しを求める権利ができた。",
+     "tag": [
+      "政策と法令"
+     ],
+     "src": [
+      {
+       "n": "コロラド州司法長官室",
+       "u": "https://coag.gov/ai/"
+      },
+      {
+       "n": "Ogletree（法律事務所の解説）",
+       "u": "https://ogletree.com/insights-resources/blog-posts/colorado-ai-rules-take-effect-january-14-2027-amid-ag-concerns/"
+      }
+     ]
+    },
+    {
+     "t": "カリフォルニア、職場で AI が感情を読むのを禁止",
+     "b": "1月1日施行。雇用主は、AI を使う監視の道具で従業員の感情を認識・推測したり、神経のデータを集めたりしてはならない。安全のための利用などは例外。州の労働長官などが取り締まり、違反1件に500ドルまでの罰金がある。",
+     "w": "AI による職場の監視に、はっきりした上限ができた。",
+     "tag": [
+      "政策と法令",
+      "ビジネスと事例"
+     ],
+     "src": [
+      {
+       "n": "Hunton（法律事務所の解説）",
+       "u": "https://www.hunton.com/privacy-and-cybersecurity-law-blog/california-enacts-new-restrictions-on-ai-based-employee-monitoring"
+      },
+      {
+       "n": "Fisher Phillips（法律事務所の解説）",
+       "u": "https://www.fisherphillips.com/en/insights/insights/california-bans-ai-tools-that-read-employees-emotions-or-nervous-system-data.html"
+      }
+     ]
+    },
+    {
+     "t": "医療保険の支払い拒否、AI だけで決めない",
+     "b": "ジョージア州で1月1日、入院や手術の必要性を認めない判断の前に、同じ分野の医師などの見直しを求める法が施行した。AI は補助に使えるが医師の判断は覆せない。ユタ州やコロラド州でも保険の AI 利用を制限する法が同日施行した。",
+     "w": "健康にかかわる判断で、人の責任を残すルールが広がっている。",
+     "tag": [
+      "政策と法令"
+     ],
+     "src": [
+      {
+       "n": "Atlanta News First",
+       "u": "https://www.atlantanewsfirst.com/2026/12/28/can-ai-deny-your-medical-care-new-georgia-law-requires-human-review/"
+      },
+      {
+       "n": "Becker's Hospital Review",
+       "u": "https://beckershospitalreview.com/healthcare-information-technology/ai/12-healthcare-ai-laws-taking-effect-in-2027"
+      }
+     ]
+    },
+    {
+     "t": "広州市、AI の発展を促す条例を施行",
+     "b": "中国・広州市で1月1日、22条の AI 発展促進条例が施行した。計算資源を安く使える共通の仕組みや利用券、AI の需要や製品の一覧を毎年つくると定める。ルールのない新しい AI 製品を一律に禁じず、まず指導や警告で対応する。",
+     "w": "中国の大都市が、AI の普及を条例で後押しする例になる。",
+     "tag": [
+      "政策と法令"
+     ],
+     "src": [
+      {
+       "n": "広州日報（大洋網）",
+       "u": "https://news.dayoo.com/guangzhou/202612/23/139995_55036325.htm"
+      },
+      {
+       "n": "中国新聞社（ECNS）",
+       "u": "https://www.ecns.cn/cns-wire/2026-12-24/detail-ihfpfxpq1888684.shtml"
+      }
+     ]
+    },
+    {
+     "t": "中国、L2 の運転支援に初の強制の安全基準",
+     "b": "中国で1月1日、組合せ運転支援システムの安全要件を定めた初めての強制国家標準が施行した。運転者の状態の検知、システムと運転者の責任の境界、工事区間やロータリーでの試験、事故の記録などを求める。",
+     "w": "AI が運転を助ける車に、国として守るべき最低限の線が引かれた。",
+     "tag": [
+      "政策と法令",
+      "安全とセキュリティ"
+     ],
+     "src": [
+      {
+       "n": "中国日報（中国語版）",
+       "u": "https://cn.chinadaily.com.cn/a/202612/30/WS6b347ad2e4b0e14252fd40bc.html"
+      },
+      {
+       "n": "澎湃新聞",
+       "u": "https://www.thepaper.cn/newsDetail_forward_34813103"
+      }
+     ]
+    }
+   ]
+  },
+  {
    "d": "2027-01-01",
    "sum": "米国で AI の州法が一斉に施行、半導体の輸出規制法も成立へ。",
    "at": "2027-01-01 06:50",
